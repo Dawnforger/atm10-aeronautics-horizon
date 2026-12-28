@@ -1,0 +1,84 @@
+{
+  "mod_id": "aether",
+  "namespaces": [
+    "aether"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "aether status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocks=131"
+    },
+    {
+      "action": "command",
+      "cmd": "aether eternal_day set 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "eternal_day=false"
+    },
+    {
+      "action": "command",
+      "cmd": "aether time set night"
+    },
+    {
+      "action": "assert_message",
+      "contains": "13000"
+    },
+    {
+      "action": "command",
+      "cmd": "aether time add 500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1350"
+    },
+    {
+      "action": "command",
+      "cmd": "aether sun_altar_whitelist on"
+    },
+    {
+      "action": "assert_message",
+      "contains": "whitelist enabled"
+    },
+    {
+      "action": "command",
+      "cmd": "aether sun_altar_whitelist add aether:tester"
+    },
+    {
+      "action": "assert_message",
+      "contains": "aether:tester"
+    },
+    {
+      "action": "command",
+      "cmd": "aether recipes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "enchanting=10"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p aether:holystone 4"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p aether:ambrosium_shard 2"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p aether:blue_aercloud 2"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p aether:life_shard 1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*aether",
+    "panicked at.*aether"
+  ]
+}

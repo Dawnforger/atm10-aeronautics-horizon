@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "   ",
+    "ha ",
+    "a  "
+  ],
+  "key": {
+    "a": {
+      "tag": "c:ingots/silver"
+    },
+    "h": {
+      "tag": "alltheores:ore_hammers"
+    }
+  },
+  "result": {
+    "id": "alltheores:silver_plate",
+    "count": 1
+  }
+}

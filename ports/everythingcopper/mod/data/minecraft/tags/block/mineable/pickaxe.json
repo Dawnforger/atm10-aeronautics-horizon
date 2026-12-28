@@ -1,0 +1,350 @@
+{
+  "replace": false,
+  "values": [
+    "everythingcopper:copper_bars",
+    "everythingcopper:exposed_copper_bars",
+    {
+      "id": "everythingcopper:weathered_copper_bars",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:oxidized_copper_bars",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_copper_bars",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_exposed_copper_bars",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_weathered_copper_bars",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_oxidized_copper_bars",
+      "required": false
+    },
+    "everythingcopper:copper_pressure_plate",
+    {
+      "id": "everythingcopper:exposed_copper_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:weathered_copper_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:oxidized_copper_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_copper_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_exposed_copper_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_weathered_copper_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_oxidized_copper_pressure_plate",
+      "required": false
+    },
+    "everythingcopper:copper_hopper",
+    {
+      "id": "everythingcopper:exposed_copper_hopper",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:weathered_copper_hopper",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:oxidized_copper_hopper",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_copper_hopper",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_exposed_copper_hopper",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_weathered_copper_hopper",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_oxidized_copper_hopper",
+      "required": false
+    },
+    "everythingcopper:copper_lantern",
+    {
+      "id": "everythingcopper:exposed_copper_lantern",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:weathered_copper_lantern",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:oxidized_copper_lantern",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_copper_lantern",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_exposed_copper_lantern",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_weathered_copper_lantern",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_oxidized_copper_lantern",
+      "required": false
+    },
+    "everythingcopper:copper_soul_lantern",
+    {
+      "id": "everythingcopper:exposed_copper_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:weathered_copper_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:oxidized_copper_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_copper_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_exposed_copper_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_weathered_copper_soul_lantern",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_oxidized_copper_soul_lantern",
+      "required": false
+    },
+    "everythingcopper:copper_anvil",
+    {
+      "id": "everythingcopper:exposed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:weathered_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:oxidized_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_exposed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_weathered_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_oxidized_copper_anvil",
+      "required": false
+    },
+    "everythingcopper:chipped_copper_anvil",
+    {
+      "id": "everythingcopper:chipped_exposed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:chipped_weathered_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:chipped_oxidized_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_chipped_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_chipped_exposed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_chipped_weathered_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_chipped_oxidized_copper_anvil",
+      "required": false
+    },
+    "everythingcopper:damaged_copper_anvil",
+    {
+      "id": "everythingcopper:damaged_exposed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:damaged_weathered_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:damaged_oxidized_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_damaged_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_damaged_exposed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_damaged_weathered_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_damaged_oxidized_copper_anvil",
+      "required": false
+    },
+    "everythingcopper:copper_chain",
+    {
+      "id": "everythingcopper:exposed_copper_chain",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:weathered_copper_chain",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:oxidized_copper_chain",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_copper_chain",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_exposed_copper_chain",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_weathered_copper_chain",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_oxidized_copper_chain",
+      "required": false
+    },
+    "everythingcopper:copper_rail",
+    {
+      "id": "everythingcopper:exposed_copper_rail",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:weathered_copper_rail",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:oxidized_copper_rail",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_copper_rail",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_exposed_copper_rail",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_weathered_copper_rail",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_oxidized_copper_rail",
+      "required": false
+    },
+    "everythingcopper:copper_ladder",
+    {
+      "id": "everythingcopper:exposed_copper_ladder",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:weathered_copper_ladder",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:oxidized_copper_ladder",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_copper_ladder",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_exposed_copper_ladder",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_weathered_copper_ladder",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_oxidized_copper_ladder",
+      "required": false
+    },
+    "everythingcopper:copper_button",
+    {
+      "id": "everythingcopper:exposed_copper_button",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:weathered_copper_button",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:oxidized_copper_button",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_copper_button",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_exposed_copper_button",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_weathered_copper_button",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_oxidized_copper_button",
+      "required": false
+    }
+  ]
+}

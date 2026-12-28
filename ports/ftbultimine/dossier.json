@@ -1,0 +1,103 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ftbultimine",
+    "displayName": "FTB Ultimine",
+    "version": "2101.1.15",
+    "license": "All Rights Reserved",
+    "authors": "FTB Team",
+    "issueTrackerURL": "https://go.ftb.team/support-mod-issues",
+    "description": "Allows you to break multiple blocks at once",
+    "dependencies": [
+      "architectury",
+      "ftbezcrystals",
+      "ftblibrary"
+    ]
+  },
+  "total_classes": 96,
+  "top_packages": {
+    "dev.ftb.mods.ftbultimine.shape": 12,
+    "dev.ftb.mods.ftbultimine": 10,
+    "dev.ftb.mods.ftbultimine.client": 7,
+    "dev.ftb.mods.ftbultimine.net": 6,
+    "dev.ftb.mods.ftbultimine.api.shape": 5,
+    "dev.ftb.mods.ftbultimine.rightclick": 5,
+    "dev.ftb.mods.ftbultimine.api.blockbreaking": 4,
+    "dev.ftb.mods.ftbultimine.api.blockselection": 4,
+    "dev.ftb.mods.ftbultimine.utils": 4,
+    "dev.ftb.mods.ftbultimine.api.crop": 3,
+    "dev.ftb.mods.ftbultimine.api.restriction": 3,
+    "dev.ftb.mods.ftbultimine.api.rightclick": 3,
+    "dev.ftb.mods.ftbultimine.api.util": 3,
+    "dev.ftb.mods.ftbultimine.config": 3,
+    "dev.ftb.mods.ftbultimine.api": 2,
+    "dev.ftb.mods.ftbultimine.client.neoforge": 2,
+    "dev.ftb.mods.ftbultimine.crops": 2,
+    "dev.ftb.mods.ftbultimine.integration.acceldecay": 2,
+    "dev.ftb.mods.ftbultimine.integration.agricraft": 2,
+    "dev.ftb.mods.ftbultimine.integration.ezcrystals.neoforge": 2
+  },
+  "interesting_classes": {
+    "commands": [
+      "dev/ftb/mods/ftbultimine/FTBUltimineCommands"
+    ],
+    "events": [
+      "dev/ftb/mods/ftbultimine/RestrictionHandlerRegistry",
+      "dev/ftb/mods/ftbultimine/api/blockbreaking/BlockBreakHandler",
+      "dev/ftb/mods/ftbultimine/api/blockbreaking/RegisterBlockBreakHandlerEvent",
+      "dev/ftb/mods/ftbultimine/api/blockselection/BlockSelectionHandler",
+      "dev/ftb/mods/ftbultimine/api/blockselection/RegisterBlockSelectionHandlerEvent",
+      "dev/ftb/mods/ftbultimine/api/crop/CropLikeHandler",
+      "dev/ftb/mods/ftbultimine/api/crop/RegisterCropLikeEvent",
+      "dev/ftb/mods/ftbultimine/api/restriction/RegisterRestrictionHandlerEvent",
+      "dev/ftb/mods/ftbultimine/api/restriction/RestrictionHandler",
+      "dev/ftb/mods/ftbultimine/api/rightclick/RegisterRightClickHandlerEvent",
+      "dev/ftb/mods/ftbultimine/api/rightclick/RightClickHandler",
+      "dev/ftb/mods/ftbultimine/api/shape/RegisterShapeEvent",
+      "dev/ftb/mods/ftbultimine/crops/VanillaCropLikeHandler",
+      "dev/ftb/mods/ftbultimine/event/LevelRenderLastEvent",
+      "dev/ftb/mods/ftbultimine/integration/IntegrationHandler",
+      "dev/ftb/mods/ftbultimine/integration/agricraft/AgriCraftCropLikeHandler",
+      "dev/ftb/mods/ftbultimine/integration/ezcrystals/neoforge/EZCrystalsHandler",
+      "dev/ftb/mods/ftbultimine/mixin/BlockMixin"
+    ],
+    "config": [
+      "dev/ftb/mods/ftbultimine/config/FTBUltimineClientConfig",
+      "dev/ftb/mods/ftbultimine/config/FTBUltimineServerConfig"
+    ],
+    "network": [
+      "dev/ftb/mods/ftbultimine/net/KeyPressedPacket",
+      "dev/ftb/mods/ftbultimine/net/ModeChangedPacket",
+      "dev/ftb/mods/ftbultimine/net/SendShapePacket",
+      "dev/ftb/mods/ftbultimine/net/SyncUltimineTimePacket"
+    ]
+  },
+  "assets_by_ns": {
+    "ftbultimine": {
+      "lang": 10,
+      "models": 1,
+      "sidebar_buttons": 1,
+      "textures": 1
+    }
+  },
+  "data_by_ns": {
+    "ftbultimine": {
+      "tags": 8
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 89,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "ftbultimine:ultiminer"
+  ],
+  "item_count": 1,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "ftb-ultimine-neoforge-2101.1.15.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ftb-ultimine-neoforge-2101.1.15.jar",
+  "size_bytes": 177109,
+  "sha512": "5938cf3f58b210769539de86e97769f84fe72d60eec6a6d13ecf9d26da5d24c9863c98b70ae688eea9433aef52d0226fd2c9b6f5196012a3a2cba0792e6e3985",
+  "asset_policy": "ARR_USE_JAR"
+}

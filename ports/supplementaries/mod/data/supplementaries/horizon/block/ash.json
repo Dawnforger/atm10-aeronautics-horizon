@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:sand",
+  "item": true,
+  "properties": {
+    "hardness": 0.2,
+    "explosion_resistance": 0.2,
+    "sounds": "minecraft:sand",
+    "requires_tool": false,
+    "occludes": false
+  }
+}

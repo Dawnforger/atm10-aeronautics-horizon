@@ -1,0 +1,92 @@
+{
+  "mod_id": "ftbessentials",
+  "namespaces": [
+    "ftbessentials"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ftbessentials"
+    },
+    {
+      "action": "assert_message",
+      "contains": "FTB Essentials"
+    },
+    {
+      "action": "command",
+      "cmd": "sethome probe_home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "probe_home"
+    },
+    {
+      "action": "command",
+      "cmd": "listhomes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "probe_home"
+    },
+    {
+      "action": "command",
+      "cmd": "delhome probe_home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "deleted"
+    },
+    {
+      "action": "command",
+      "cmd": "setwarp probe_warp"
+    },
+    {
+      "action": "assert_message",
+      "contains": "probe_warp"
+    },
+    {
+      "action": "command",
+      "cmd": "listwarps"
+    },
+    {
+      "action": "assert_message",
+      "contains": "probe_warp"
+    },
+    {
+      "action": "command",
+      "cmd": "delwarp probe_warp"
+    },
+    {
+      "action": "assert_message",
+      "contains": "deleted"
+    },
+    {
+      "action": "command",
+      "cmd": "heal"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Healed"
+    },
+    {
+      "action": "command",
+      "cmd": "god"
+    },
+    {
+      "action": "assert_message",
+      "contains": "God mode enabled"
+    },
+    {
+      "action": "command",
+      "cmd": "god"
+    },
+    {
+      "action": "assert_message",
+      "contains": "God mode disabled"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ftbessentials",
+    "panicked at.*ftbessentials"
+  ]
+}

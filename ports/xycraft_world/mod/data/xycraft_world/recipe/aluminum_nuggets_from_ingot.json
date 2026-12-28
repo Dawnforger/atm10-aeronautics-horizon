@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:ingots/aluminum"
+  ],
+  "result": {
+    "id": "xycraft_world:aluminum_nugget",
+    "count": 9
+  }
+}

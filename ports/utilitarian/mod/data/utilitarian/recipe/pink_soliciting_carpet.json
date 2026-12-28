@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:pink_carpet",
+    "minecraft:emerald"
+  ],
+  "result": {
+    "id": "utilitarian:pink_soliciting_carpet",
+    "count": 1
+  }
+}

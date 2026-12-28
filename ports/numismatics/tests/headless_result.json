@@ -1,0 +1,97 @@
+{
+  "mod_id": "numismatics",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-f90fcfb02b38/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [Cog] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_inventory",
+      "ok": true,
+      "detail": "numismatics:cog count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"numism"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [White Bank Card] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_inventory",
+      "ok": true,
+      "detail": "numismatics:white_card count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"numism"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 64, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"numismatics:bank_terminal\",\"loaded\":true,\"pos\":[0,64,2],\"state\":\"numismatics:bank_terminal[facing=north]\"}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 64, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"numismatics:andesite_depositor\",\"loaded\":true,\"pos\":[1,64,2],\"state\":\"numismatics:andesite_depositor[facing=north,locked=false]\"}"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Paid 2 Crowns (1,024\u00a4) to Player93151. New balance: 1,024\u00a4\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='1,024' matched=True seen=['Paid 2 Crowns (1,024\u00a4) to Player93151. New balance: 1,024\u00a4', 'Changed the block at 1, 64, 2', 'Changed the block at 0, 64, 2', 'Gave 1 [White Bank Card] to Player93151', 'Gave 2 [Cog] to Player93151']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Balance: 2 Crowns (1,024\u00a4)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='2 Crowns' matched=True seen=['Paid 2 Crowns (1,024\u00a4) to Player93151. New balance: 1,024\u00a4', 'Changed the block at 1, 64, 2', 'Changed the block at 0, 64, 2', 'Gave 1 [White Bank Card] to Player93151', 'Gave 2 [Cog] to Player93151']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Deposited 2 Cogs (128\u00a4). New balance: 1,152\u00a4\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='128' matched=True seen=['Paid 2 Crowns (1,024\u00a4) to Player93151. New balance: 1,024\u00a4', 'Changed the block at 1, 64, 2', 'Changed the block at 0, 64, 2', 'Gave 1 [White Bank Card] to Player93151', 'Gave 2 [Cog] to Player93151']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Numismatics admin mode enabled.\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='enabled' matched=True seen=['Paid 2 Crowns (1,024\u00a4) to Player93151. New balance: 1,024\u00a4', 'Changed the block at 1, 64, 2', 'Changed the block at 0, 64, 2', 'Gave 1 [White Bank Card] to Player93151', 'Gave 2 [Cog] to Player93151']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "recipes: create_dragons_plus:mixing/yellow_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nHorizon: a native mod's command was left out: `/extendedae wireless_calc <distance> [energy_cards]`: `<distance>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae speed <cards>`: `<cards>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae matrix <min_x> <min_y> <min_z> <max_x> <max_y> <max_z>`: `<min_x>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae fixer_check <x> <y> <z>`: `<x>` is not `<name:kind>`\nHorizon: network recipes key: mods=ae15d9 features=901928 packs=122432 resources=df73ae defaults=f5b7b0 recipes=3709a8\nHorizon: the network recipes are built (820 pack files, inert packs: false)\nrecipes: modularbees:bottle/dragon_breath skipped: recipe serializer productivebees:bottler is not registered by any mod\nrecipes: modularbees:centrifuge/honey_jelly skipped: recipe serializer productivebees:centrifuge is not registered by any mod\nrecipes: create_dragons_plus:emptying/dragon_breath skipped: recipe serializer create:emptying is not registered by any mod\nrecipes: create_dragons_plus:filling/dragon_breath skipped: recipe serializer create:filling is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `ae2ct open`: vanilla has /ae2ct\nHorizon: a client command was left out: `ae2ct settings`: vanilla has /ae2ct\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 5.63
+}

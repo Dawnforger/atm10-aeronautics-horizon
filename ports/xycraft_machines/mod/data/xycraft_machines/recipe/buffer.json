@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WPW",
+    "PCP",
+    "WPW"
+  ],
+  "key": {
+    "W": "#minecraft:planks",
+    "P": "xycraft_machines:port_item",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "xycraft_machines:buffer",
+    "count": 1
+  }
+}

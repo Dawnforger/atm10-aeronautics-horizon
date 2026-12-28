@@ -1,0 +1,80 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "enderrf",
+    "displayName": "Ender Storage: Energy",
+    "version": "1.1.3",
+    "license": "MIT",
+    "authors": "benbenlaw, rglKali",
+    "description": "Added additional ender storage items: Ender Battery and Ender Flask",
+    "dependencies": []
+  },
+  "total_classes": 22,
+  "top_packages": {
+    "com.benbenlaw.enderrf.block.entity": 7,
+    "com.benbenlaw.enderrf.util": 5,
+    "com.benbenlaw.enderrf.block": 3,
+    "com.benbenlaw.enderrf.client.render.item": 2,
+    "com.benbenlaw.enderrf.client.render": 2,
+    "com.benbenlaw.enderrf": 2,
+    "com.benbenlaw.enderrf.item": 1
+  },
+  "interesting_classes": {
+    "blocks": [
+      "com/benbenlaw/enderrf/block/BlockEnderBattery",
+      "com/benbenlaw/enderrf/block/BlockEnderFlask",
+      "com/benbenlaw/enderrf/block/EnderRFBlocks",
+      "com/benbenlaw/enderrf/block/entity/EnderRFBlockEntities",
+      "com/benbenlaw/enderrf/block/entity/TileEnderBattery",
+      "com/benbenlaw/enderrf/block/entity/TileEnderFlask"
+    ],
+    "entities": [
+      "com/benbenlaw/enderrf/block/entity/EnderRFBlockEntities",
+      "com/benbenlaw/enderrf/block/entity/TileEnderBattery",
+      "com/benbenlaw/enderrf/block/entity/TileEnderFlask"
+    ],
+    "items": [
+      "com/benbenlaw/enderrf/client/render/item/EnderBatteryItemRenderer",
+      "com/benbenlaw/enderrf/client/render/item/EnderFlaskItemRenderer",
+      "com/benbenlaw/enderrf/item/EnderRFItems"
+    ],
+    "events": []
+  },
+  "assets_by_ns": {
+    "enderrf": {
+      "textures": 4,
+      "models": 3,
+      "blockstates": 2,
+      "lang": 1
+    }
+  },
+  "data_by_ns": {
+    "enderrf": {
+      "recipe": 2
+    },
+    "minecraft": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "enderstorage:create_recipe": 2
+  },
+  "lang_en_us_keys": 2,
+  "blockstate_ids_sample": [
+    "enderrf:ender_battery",
+    "enderrf:ender_flask"
+  ],
+  "blockstate_count": 2,
+  "item_ids_sample": [
+    "enderrf:ender_battery",
+    "enderrf:ender_flask"
+  ],
+  "item_count": 2,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "enderrf-1.21.1-1.1.3.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/enderrf-1.21.1-1.1.3.jar",
+  "size_bytes": 67577,
+  "sha512": "5315c518e8a63655e2231739095cb09fc96a6606048f39a50249fb80f5a2f0c348e4b2801270cb100abe32c053a2855deaa57d4a0832c73e5efc107eefc6069f",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

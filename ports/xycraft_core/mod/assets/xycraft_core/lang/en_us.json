@@ -1,0 +1,6 @@
+{
+  "item.xycraft_core.errored": "Errored Item",
+  "item.xycraft_core.errored_bucket": "Errored Fluid Bucket",
+  "block.xycraft_core.errored": "Errored Fluid",
+  "fluid_type.xycraft_core.errored": "Errored Fluid"
+}

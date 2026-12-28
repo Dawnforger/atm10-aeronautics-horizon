@@ -1,0 +1,83 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "sawmill",
+    "displayName": "Universal Sawmill",
+    "version": "1.21-1.8.1",
+    "license": "Supplementaries Team License v.1.5",
+    "authors": "MehVahdJukaar",
+    "issueTrackerURL": "https://github.com/MehVahdJukaar/sawmill/issues",
+    "description": "Simple, Elegant, Universal Sawmill",
+    "dependencies": [
+      "moonlight"
+    ]
+  },
+  "total_classes": 41,
+  "top_packages": {
+    "net.mehvahdjukaar.sawmill": 21,
+    "net.mehvahdjukaar.sawmill.trades": 6,
+    "net.mehvahdjukaar.sawmill.integration.emi": 4,
+    "net.mehvahdjukaar.sawmill.integration.rei": 4,
+    "net.mehvahdjukaar.sawmill.integration.jei": 2,
+    "net.mehvahdjukaar.sawmill.integration": 1,
+    "net.mehvahdjukaar.sawmill.mixins": 1,
+    "net.mehvahdjukaar.sawmill.mixins.neoforge": 1,
+    "net.mehvahdjukaar.sawmill.platform": 1
+  },
+  "interesting_classes": {
+    "config": [
+      "net/mehvahdjukaar/sawmill/CommonConfigs"
+    ],
+    "events": [
+      "net/mehvahdjukaar/sawmill/mixins/TagManagerHackMixin",
+      "net/mehvahdjukaar/sawmill/mixins/neoforge/RecipeManagerMixin"
+    ]
+  },
+  "assets_by_ns": {
+    "sawmill": {
+      "textures": 20,
+      "lang": 11,
+      "sounds": 6,
+      "models": 3,
+      "sounds.json": 1,
+      "blockstates": 1
+    }
+  },
+  "data_by_ns": {
+    "minecraft": {
+      "tags": 2
+    },
+    "sawmill": {
+      "moonlight": 14,
+      "rs_pieces_spawn_counts": 14,
+      "rs_pool_additions": 14,
+      "structure": 13,
+      "loot_table": 4,
+      "advancement": 1,
+      "kubejs": 1,
+      "recipe": 1,
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 1
+  },
+  "lang_en_us_keys": 8,
+  "blockstate_ids_sample": [
+    "sawmill:sawmill"
+  ],
+  "blockstate_count": 1,
+  "item_ids_sample": [
+    "sawmill:sawmill"
+  ],
+  "item_count": 1,
+  "icon_candidates": [
+    "icon.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "sawmill-1.21-1.8.1-neoforge.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/sawmill-1.21-1.8.1-neoforge.jar",
+  "size_bytes": 455580,
+  "sha512": "8531d70d8d79f975ad772d42cf487f5164584c6cb62c106b136b97c42802d9b00c37a6d70e66e3c035d54320aa6e8178b897aea47e038f578734070a514530ab",
+  "asset_policy": "ARR_USE_JAR"
+}

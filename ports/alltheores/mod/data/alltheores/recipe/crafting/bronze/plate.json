@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "   ",
+    "ha ",
+    "a  "
+  ],
+  "key": {
+    "a": {
+      "tag": "c:ingots/bronze"
+    },
+    "h": {
+      "tag": "alltheores:ore_hammers"
+    }
+  },
+  "result": {
+    "id": "alltheores:bronze_plate",
+    "count": 1
+  }
+}

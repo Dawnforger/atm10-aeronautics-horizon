@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "herbsandharvest:ricotta"
+  ],
+  "result": {
+    "id": "herbsandharvest:ricotta_wedge",
+    "count": 4
+  }
+}

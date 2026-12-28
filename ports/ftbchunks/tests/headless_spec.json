@@ -1,0 +1,68 @@
+{
+  "mod_id": "ftbchunks",
+  "namespaces": [
+    "ftbchunks"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ftbchunks claim"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Claimed"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Force-loaded"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks load"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Force-loaded"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks waypoint add Home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Home"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks waypoint list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Home"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks unload"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unloaded"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbchunks unclaim"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Unclaimed"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ftbchunks",
+    "panicked at.*ftbchunks"
+  ]
+}

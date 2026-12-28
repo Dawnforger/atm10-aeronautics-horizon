@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:saddle",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_ride",
+    "count": 1
+  }
+}

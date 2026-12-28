@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "pylons",
+  "pattern": [
+    "tct",
+    "gdg",
+    "ggg"
+  ],
+  "key": {
+    "t": "minecraft:cyan_terracotta",
+    "c": "minecraft:green_dye",
+    "g": "minecraft:glass",
+    "d": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "id": "pylons:mob_filter",
+    "count": 1
+  }
+}

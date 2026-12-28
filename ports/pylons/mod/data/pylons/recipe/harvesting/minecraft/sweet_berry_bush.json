@@ -1,0 +1,8 @@
+{
+  "type": "pylons:harvesting",
+  "block": "minecraft:sweet_berry_bush",
+  "output": {
+    "id": "minecraft:sweet_berries",
+    "count": 2
+  }
+}

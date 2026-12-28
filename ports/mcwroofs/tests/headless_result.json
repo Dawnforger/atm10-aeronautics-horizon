@@ -1,0 +1,82 @@
+{
+  "mod_id": "mcwroofs",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-549dd42fd274/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Macaw's Roofs (Horizon port): 605 blocks, 607 items (148 furnace-fuel blocks @ 300 ticks)\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='605 blocks' matched=True seen=[\"Macaw's Roofs (Horizon port): 605 blocks, 607 items (148 furnace-fuel blocks @ 300 ticks)\", \"Macaw's Roofs (Horizon port): 605 blocks, 607 items (148 furnace-fuel blocks @ 300 ticks)\"]"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"mcwroofs:oak_roof | kind=base_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='kind=base_roof' matched=True seen=[\"Macaw's Roofs (Horizon port): 605 blocks, 607 items (148 furnace-fuel blocks @ 300 ticks)\", \"Macaw's Roofs (Horizon port): 605 blocks, 607 items (148 furnace-fuel blocks @ 300 ticks)\", 'mcwroofs:oak_roof | kind=base_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks', 'mcwroofs:oak_roof | kind=base_roof | sound=minecraft:oak_planks | hardness=2 | resistance=2.3 | fuel=300 ticks', \"Macaw's Roofs (Horizon port): 605 blocks, 607 items (148 furnace-fuel blocks @ 300 ticks)\"]"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Roofing Hammer] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwroofs:oak_roof\",\"loaded\":true,\"pos\":[0,64,0],\"state\":\"mcwroofs:oak_roof[facing=north,half=bottom,shape=straight,waterlogged=false]\"}"
+    },
+    {
+      "step": "12:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwroofs:gutter_base\",\"loaded\":true,\"pos\":[3,64,0],\"state\":\"mcwroofs:gutter_base[facing=north,shape=straight,water=false]\"}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "mod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_bookshelf_cupboard.json skipped: recipe data/mcwfurnitures/recipe/cherry_bookshelf_cupboard.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_bookshelf_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_bookshelf_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_coffee_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_coffee_table.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_covered_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_covered_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_cupboard_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_cupboard_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_drawer_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_drawer_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_double_wardrobe.json skipped: recipe data/mcwfurnitures/recipe/cherry_double_wardrobe.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_drawer_counter.json skipped: recipe data/mcwfurnitures/recipe/cherry_drawer_counter.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_slab\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_end_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_end_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_glass_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_glass_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_glass_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_glass_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_end_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_kitchen_cabinet.json skipped: recipe data/mcwfurnitures/recipe/cherry_kitchen_cabinet.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_kitchen_sink.json skipped: recipe data/mcwfurnitures/recipe/cherry_kitchen_sink.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_large_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_large_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_lower_bookshelf_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_lower_bookshelf_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_lower_triple_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_lower_triple_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_desk.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_desk.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_modern_wardrobe.json skipped: recipe data/mcwfurnitures/recipe/cherry_modern_wardrobe.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_stool_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_stool_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_striped_chair.json skipped: recipe data/mcwfurnitures/recipe/cherry_striped_chair.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_table.json skipped: recipe data/mcwfurnitures/recipe/cherry_table.json: A: invalid ingredient object {\"item\":\"mcwfurnitures:cherry_coffee_table\"}\nmod mcwfurnitures: invalid data file data/mcwfurnitures/recipe/cherry_triple_drawer.json skipped: recipe data/mcwfurnitures/recipe/cherry_triple_drawer.json: A: invalid ingredient object {\"item\":\"minecraft:cherry_log\"}\nHorizon: resources loaded in 9.2s; 185554 block states, 6575 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mcwroofs-1153553-11500.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=0a976b features=cd21c8 packs=6afffa resources=eb4229 defaults=9fc1d4 recipes=78b9bc\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 1.074540332s\nHorizon: live features ready in 1.194204278s\nHorizon: network recipes key: mods=7207e0 features=2ae3b8 packs=e1325b resources=f69592 defaults=d5b42b recipes=27ca31\nHorizon: the network recipes are built (5242 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 14.72
+}

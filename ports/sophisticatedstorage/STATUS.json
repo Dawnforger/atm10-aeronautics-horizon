@@ -1,0 +1,19 @@
+{
+  "port_id": "sophisticatedstorage",
+  "pkg_id": "sophisticatedstorage",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 58,
+  "tests_summary": "14/14 logic tests, 8/8 FakeHost/SDK tests, content build (59 blocks, 79 items, 120 recipes, 59 loot tables), cargo-horizon-mod build+check PASS (jar ece1736fea39 verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/sophisticatedstorage.hmod",
+  "gaps": [
+    "No sophisticatedcore runtime library in Horizon: custom upgrade GUIs (crafting, stonecutter, smelting/auto-cooking, feeding, jukebox, alchemy, pump, xp_pump) and sophisticatedcore recipe serializers are not ported; items/recipes/classifications exist.",
+    "Custom BlockEntityRenderers/dynamic wood+trim baked models (Decoration Table, Paintbrush visual tinting, in-world item count/tier/lock/upgrade overlays, animated chest lids) are not exposed in Horizon 0342a42; metadata flags and trim accents persist in NBT and inspect cleanly.",
+    "Vanilla ItemStack/MenuSlot limits clamp physical slots to 64/16/1 and menus to 54 slots: Gold (81), Diamond (108), and Netherite (132) storages use paged 9x6 chest menus, and Limited Barrels I-IV use virtual i64 bulk storage in NBT with exact multipliers and stack upgrade math.",
+    "NeoForge IItemHandler multi-block Controller capability proxy is approximated via BFS network scan (controllerRange=15), manual Storage Tool linking, and inspection/deposit commands rather than external pipe-facing Controller item capabilities.",
+    "Packing Tape toggles packed state with exact 8/32 durability math rather than spawning MovingStorage/wrapped drop item NBT entities with custom rendered tape overlays.",
+    "ARR_USE_JAR: ATM10A's local CurseForge jar (d14fc85b37ad, 1933125 bytes) differs by 1 byte from the identical Modrinth 1.21.1-1.6.10.2206 release (ece1736fea39, 1933124 bytes); horizon-mod.toml pins the verifiable Modrinth SHA-512 so cargo-horizon-mod check passes."
+  ]
+}

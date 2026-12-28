@@ -1,0 +1,83 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "atmcompat",
+    "displayName": "ATM: Compat",
+    "version": "1.21.1-1.0.0",
+    "license": "All Rights Reserved",
+    "authors": "AllTheMods, LobsterJonn",
+    "description": "Bridges AllTheModium and AllTheOres with other mods.\nBrought to you by AllTheMods!",
+    "dependencies": [
+      "allthemodium",
+      "alltheores",
+      "ars_nouveau",
+      "enderio"
+    ]
+  },
+  "total_classes": 30,
+  "top_packages": {
+    "net.allthemods.atmcompat.datagen": 9,
+    "net.allthemods.atmcompat.compat.arsnouveau": 6,
+    "net.allthemods.atmcompat.compat.arsnouveau.datagen": 5,
+    "net.allthemods.atmcompat.compat.enderio.datagen": 4,
+    "net.allthemods.atmcompat.compat": 3,
+    "net.allthemods.atmcompat.compat.enderio": 2,
+    "net.allthemods.atmcompat": 1
+  },
+  "interesting_classes": {
+    "blocks": [
+      "net/allthemods/atmcompat/compat/arsnouveau/ArsNouveauBlocks"
+    ],
+    "items": [
+      "net/allthemods/atmcompat/compat/enderio/EnderIOItems"
+    ]
+  },
+  "assets_by_ns": {
+    "allthemodium": {
+      "models": 19,
+      "textures": 14,
+      "lang": 7,
+      "blockstates": 1
+    }
+  },
+  "data_by_ns": {
+    "allthemodium": {
+      "recipe": 10,
+      "advancement": 9,
+      "enderio": 3,
+      "loot_table": 1
+    },
+    "enderio": {
+      "data_maps": 1
+    },
+    "minecraft": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 9,
+    "ars_nouveau:enchanting_apparatus": 1
+  },
+  "lang_en_us_keys": 10,
+  "blockstate_ids_sample": [
+    "allthemodium:allthemodium_source_jar"
+  ],
+  "blockstate_count": 1,
+  "item_ids_sample": [
+    "allthemodium:allthemodium_capacitor",
+    "allthemodium:allthemodium_grinding_ball",
+    "allthemodium:allthemodium_source_jar",
+    "allthemodium:unobtainium_capacitor",
+    "allthemodium:unobtainium_grinding_ball",
+    "allthemodium:vibranium_capacitor",
+    "allthemodium:vibranium_grinding_ball"
+  ],
+  "item_count": 7,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "atmcompat-1.21.1-1.0.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/atmcompat-1.21.1-1.0.0.jar",
+  "size_bytes": 107843,
+  "sha512": "2104dd1a595be0ed3abb70a58cb386d862e363016dd05fef3a5e0b88df6f07b2ad4eb054510b58edac52d44a691c82ea40c57707b0ce36d517938fe8f2281b4e",
+  "asset_policy": "ARR_USE_JAR"
+}

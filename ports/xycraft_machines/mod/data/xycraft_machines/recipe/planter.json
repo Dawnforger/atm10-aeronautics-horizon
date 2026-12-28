@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DDD",
+    "RBR",
+    "III"
+  ],
+  "key": {
+    "D": "minecraft:dirt",
+    "R": "minecraft:bone_meal",
+    "B": "xycraft_machines:machine_base",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "xycraft_machines:planter",
+    "count": 1
+  }
+}

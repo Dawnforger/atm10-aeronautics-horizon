@@ -1,0 +1,60 @@
+{
+  "mod_id": "oritechsablecompat",
+  "namespaces": [
+    "oritechsablecompat"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "oritechsablecompat status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "oritechsablecompat active: plots=0"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechsablecompat plot add osc:ship 1000 0 1000 1100 100 1100 -900 10 -950"
+    },
+    {
+      "action": "assert_message",
+      "contains": "plot added osc:ship"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechsablecompat project 1020.5 64 1050"
+    },
+    {
+      "action": "assert_message",
+      "contains": "projected via osc:ship: (120.50, 74.00, 100.00)"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechsablecompat laser_energy 1000 2 2 1 true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "laser_energy=500"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechsablecompat nuke_plan 1020 64 1050 true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "nuke_plan boring pos=(120.5,74.5,100.5) power=3.0 fire=true"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechsablecompat plot clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "plots cleared: 1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*oritechsablecompat",
+    "panicked at.*oritechsablecompat"
+  ]
+}

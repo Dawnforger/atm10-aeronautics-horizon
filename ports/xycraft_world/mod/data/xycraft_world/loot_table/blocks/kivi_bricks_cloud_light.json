@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xycraft_world:kivi_bricks_cloud_light"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "xycraft_world:blocks/kivi_bricks_cloud_light"
+}

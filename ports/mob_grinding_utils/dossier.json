@@ -1,0 +1,216 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "mob_grinding_utils",
+    "displayName": "Mob Grinding Utils",
+    "version": "${file.jarVersion}",
+    "license": "All rights reserved",
+    "authors": "vadis365, flanks255",
+    "description": "A mod that adds a fun ways to farm mobs",
+    "dependencies": []
+  },
+  "total_classes": 174,
+  "top_packages": {
+    "mob_grinding_utils.blocks": 25,
+    "mob_grinding_utils": 22,
+    "mob_grinding_utils.items": 18,
+    "mob_grinding_utils.events": 14,
+    "mob_grinding_utils.tile": 14,
+    "mob_grinding_utils.client.render": 12,
+    "mob_grinding_utils.recipe": 11,
+    "mob_grinding_utils.datagen": 10,
+    "mob_grinding_utils.inventory.server": 10,
+    "mob_grinding_utils.inventory.client": 9,
+    "mob_grinding_utils.models": 6,
+    "mob_grinding_utils.network": 6,
+    "mob_grinding_utils.util": 5,
+    "mob_grinding_utils.client.jei": 2,
+    "mob_grinding_utils.client.particles": 2,
+    "mob_grinding_utils.components": 2,
+    "mob_grinding_utils.itemblocks": 2,
+    "mob_grinding_utils.client": 1,
+    "mob_grinding_utils.config": 1,
+    "mob_grinding_utils.entity": 1
+  },
+  "interesting_classes": {
+    "block_entities": [
+      "mob_grinding_utils/blocks/BlockEntityConveyor",
+      "mob_grinding_utils/blocks/BlockEntitySpawner",
+      "mob_grinding_utils/client/render/TileEntityAbsorptionRenderer",
+      "mob_grinding_utils/client/render/TileEntityFanRenderer",
+      "mob_grinding_utils/client/render/TileEntityMGUSpawnerRenderer",
+      "mob_grinding_utils/client/render/TileEntitySawRenderer",
+      "mob_grinding_utils/client/render/TileEntityTankRenderer",
+      "mob_grinding_utils/client/render/TileEntityXPSolidifierRenderer",
+      "mob_grinding_utils/tile/TileEntityAbsorptionHopper",
+      "mob_grinding_utils/tile/TileEntityFan",
+      "mob_grinding_utils/tile/TileEntityInventoryHelper",
+      "mob_grinding_utils/tile/TileEntityJumboTank",
+      "mob_grinding_utils/tile/TileEntityMGUSpawner",
+      "mob_grinding_utils/tile/TileEntitySaw",
+      "mob_grinding_utils/tile/TileEntitySinkTank",
+      "mob_grinding_utils/tile/TileEntityTank",
+      "mob_grinding_utils/tile/TileEntityXPSolidifier",
+      "mob_grinding_utils/tile/TileEntityXPTap"
+    ],
+    "config": [
+      "mob_grinding_utils/config/ServerConfig"
+    ],
+    "entities": [
+      "mob_grinding_utils/entity/EntityXPOrbFalling"
+    ],
+    "events": [
+      "mob_grinding_utils/events/BossBarHidingEvent",
+      "mob_grinding_utils/events/ChickenFuseEvent",
+      "mob_grinding_utils/events/DirtSpawnEvent",
+      "mob_grinding_utils/events/EntityHeadDropEvent",
+      "mob_grinding_utils/events/EntityInteractionEvent",
+      "mob_grinding_utils/events/FillXPBottleEvent",
+      "mob_grinding_utils/events/FluidTextureStitchEvent",
+      "mob_grinding_utils/events/GlobalDragonSoundEvent",
+      "mob_grinding_utils/events/GlobalWitherSoundEvent",
+      "mob_grinding_utils/events/LocalDragonSoundEvent",
+      "mob_grinding_utils/events/LocalWitherSoundEvent",
+      "mob_grinding_utils/events/MGUEndermanInhibitEvent",
+      "mob_grinding_utils/events/RenderChickenSwell",
+      "mob_grinding_utils/inventory/server/RestrictedHandlerSlot",
+      "mob_grinding_utils/mixin/ZombieMixin",
+      "mob_grinding_utils/util/FakePlayerHandler"
+    ],
+    "blocks": [
+      "mob_grinding_utils/ModBlocks"
+    ],
+    "items": [
+      "mob_grinding_utils/ModItems"
+    ],
+    "network": [
+      "mob_grinding_utils/network/BEGuiClick",
+      "mob_grinding_utils/network/ChickenSyncPacket",
+      "mob_grinding_utils/network/FlagSyncPacket",
+      "mob_grinding_utils/network/MGUClientPackets",
+      "mob_grinding_utils/network/MGUNetwork",
+      "mob_grinding_utils/network/TapParticlePacket"
+    ],
+    "recipes": [
+      "mob_grinding_utils/recipe/BeheadingRecipe",
+      "mob_grinding_utils/recipe/ChickenFeedRecipe",
+      "mob_grinding_utils/recipe/EmptyInput",
+      "mob_grinding_utils/recipe/FluidIngredient",
+      "mob_grinding_utils/recipe/SolidifyRecipe"
+    ]
+  },
+  "assets_by_ns": {
+    "mob_grinding_utils": {
+      "textures": 101,
+      "models": 79,
+      "blockstates": 21,
+      "sounds": 4,
+      "lang": 3,
+      "particles": 1,
+      "sounds.json": 1
+    }
+  },
+  "data_by_ns": {
+    "c": {
+      "tags": 2
+    },
+    "minecraft": {
+      "tags": 4
+    },
+    "mob_grinding_utils": {
+      "recipe": 47,
+      "loot_table": 20,
+      "recipes": 9,
+      "tags": 7,
+      "damage_type": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 32,
+    "mob_grinding_utils:beheading": 14,
+    "minecraft:crafting_shapeless": 8,
+    "mob_grinding_utils:chicken_feed": 1,
+    "mob_grinding_utils:solidify": 1
+  },
+  "lang_en_us_keys": 146,
+  "blockstate_ids_sample": [
+    "mob_grinding_utils:absorption_hopper",
+    "mob_grinding_utils:dark_oak_stone",
+    "mob_grinding_utils:delightful_dirt",
+    "mob_grinding_utils:dragon_muffler",
+    "mob_grinding_utils:dreadful_dirt",
+    "mob_grinding_utils:ender_inhibitor_off",
+    "mob_grinding_utils:ender_inhibitor_on",
+    "mob_grinding_utils:entity_conveyor",
+    "mob_grinding_utils:entity_spawner",
+    "mob_grinding_utils:fan",
+    "mob_grinding_utils:fluid_xp",
+    "mob_grinding_utils:jumbo_tank",
+    "mob_grinding_utils:saw",
+    "mob_grinding_utils:solid_xp_block",
+    "mob_grinding_utils:spikes",
+    "mob_grinding_utils:tank",
+    "mob_grinding_utils:tank_sink",
+    "mob_grinding_utils:tinted_glass",
+    "mob_grinding_utils:wither_muffler",
+    "mob_grinding_utils:xp_tap",
+    "mob_grinding_utils:xpsolidifier"
+  ],
+  "blockstate_count": 21,
+  "item_ids_sample": [
+    "mob_grinding_utils:absorption_hopper",
+    "mob_grinding_utils:absorption_upgrade",
+    "mob_grinding_utils:dark_oak_stone",
+    "mob_grinding_utils:delightful_dirt",
+    "mob_grinding_utils:dragon_muffler",
+    "mob_grinding_utils:dreadful_dirt",
+    "mob_grinding_utils:ender_inhibitor_off",
+    "mob_grinding_utils:ender_inhibitor_on",
+    "mob_grinding_utils:entity_conveyor",
+    "mob_grinding_utils:entity_spawner",
+    "mob_grinding_utils:fan",
+    "mob_grinding_utils:fan_upgrade_height",
+    "mob_grinding_utils:fan_upgrade_speed",
+    "mob_grinding_utils:fan_upgrade_width",
+    "mob_grinding_utils:fluid_xp_bucket",
+    "mob_grinding_utils:gm_chicken_feed",
+    "mob_grinding_utils:gm_chicken_feed_cursed",
+    "mob_grinding_utils:golden_egg",
+    "mob_grinding_utils:jumbo_tank",
+    "mob_grinding_utils:mob_swab",
+    "mob_grinding_utils:mob_swab_used",
+    "mob_grinding_utils:monocle",
+    "mob_grinding_utils:null_sword",
+    "mob_grinding_utils:nutritious_chicken_feed",
+    "mob_grinding_utils:rotten_egg",
+    "mob_grinding_utils:saw",
+    "mob_grinding_utils:saw_upgrade_arthropod",
+    "mob_grinding_utils:saw_upgrade_beheading",
+    "mob_grinding_utils:saw_upgrade_fire",
+    "mob_grinding_utils:saw_upgrade_looting",
+    "mob_grinding_utils:saw_upgrade_sharpness",
+    "mob_grinding_utils:saw_upgrade_smite",
+    "mob_grinding_utils:solid_xp_baby",
+    "mob_grinding_utils:solid_xp_block",
+    "mob_grinding_utils:solid_xp_mould_baby",
+    "mob_grinding_utils:solid_xp_mould_blank",
+    "mob_grinding_utils:spawner_upgrade_height",
+    "mob_grinding_utils:spawner_upgrade_width",
+    "mob_grinding_utils:spikes",
+    "mob_grinding_utils:tank",
+    "mob_grinding_utils:tank_sink",
+    "mob_grinding_utils:tinted_glass",
+    "mob_grinding_utils:wither_muffler",
+    "mob_grinding_utils:xp_solidifier_upgrade",
+    "mob_grinding_utils:xp_tap",
+    "mob_grinding_utils:xpsolidifier"
+  ],
+  "item_count": 46,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "mob_grinding_utils-1.1.10+mc1.21.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/mob_grinding_utils-1.1.10+mc1.21.1.jar",
+  "size_bytes": 1370085,
+  "sha512": "c26927f18957b270b1135c2121ef818a0b90370c5308d87295c2d69292f63dd467b8703af827df3bbd243c59f0f93ba60c4bae731826df319115326816a56e4f",
+  "asset_policy": "ARR_USE_JAR"
+}

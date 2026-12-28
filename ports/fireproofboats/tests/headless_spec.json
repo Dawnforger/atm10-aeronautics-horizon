@@ -1,0 +1,69 @@
+{
+  "mod_id": "fireproofboats",
+  "namespaces": [
+    "fireproofboats"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "fireproofboats status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "items=4"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fireproofboats:crimson_boat"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats check minecraft:crimson_planks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fireproof=true"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats check minecraft:oak_planks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fireproof=false"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p fireproofboats:crimson_boat 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p fireproofboats:warped_chest_boat 1"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats spawn crimson"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Spawned Crimson Boat"
+    },
+    {
+      "action": "command",
+      "cmd": "fireproofboats status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "tracked_boats=1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*fireproofboats",
+    "panicked at.*fireproofboats",
+    "native blocks and items of fireproofboats"
+  ]
+}

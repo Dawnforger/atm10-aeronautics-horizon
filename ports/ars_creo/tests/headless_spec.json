@@ -1,0 +1,61 @@
+{
+  "mod_id": "ars_creo",
+  "namespaces": [
+    "ars_creo"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ars_creo info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ars Creo: wheel base=16 RPM"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_creo convert potion_to_mb 100"
+    },
+    {
+      "action": "assert_message",
+      "contains": "250 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_creo convert mb_to_potion 251"
+    },
+    {
+      "action": "assert_message",
+      "contains": "101 potion units"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 ars_creo:starbuncle_wheel[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 64 0 minecraft:gold_block"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_creo wheel 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "speed=24 RPM"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ars_creo:starbuncle_wheel 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Starbuncle Wheel"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ars_creo",
+    "panicked at.*ars_creo",
+    "both use the namespace"
+  ]
+}

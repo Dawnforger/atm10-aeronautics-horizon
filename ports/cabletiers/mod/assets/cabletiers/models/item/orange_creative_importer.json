@@ -1,0 +1,6 @@
+{
+  "parent": "cabletiers:item/importer/creative_base",
+  "textures": {
+    "cable": "cabletiers:block/compat/cable/orange"
+  }
+}

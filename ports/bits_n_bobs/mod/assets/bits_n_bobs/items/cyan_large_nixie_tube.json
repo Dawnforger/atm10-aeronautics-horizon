@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "bits_n_bobs:block/large_nixie_tube/large_nixie_tube"
+  }
+}

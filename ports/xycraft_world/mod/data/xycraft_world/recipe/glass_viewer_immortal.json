@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " O ",
+    "OGO",
+    " O "
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "G": "xycraft_world:glass_viewer"
+  },
+  "result": {
+    "id": "xycraft_world:glass_viewer_immortal",
+    "count": 4
+  }
+}

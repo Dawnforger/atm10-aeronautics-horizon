@@ -1,0 +1,48 @@
+{
+  "mod_id": "mcwbridges",
+  "namespaces": [
+    "mcwbridges"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "mcwbridges status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "145 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwbridges count"
+    },
+    {
+      "action": "assert_message",
+      "contains": "69 furnace-fuel"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mcwbridges:pliers 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mcwbridges:oak_log_bridge_middle 4"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 70 0 mcwbridges:iron_bridge[connection=middle_ns]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 70 0 mcwbridges:oak_rail_bridge[facing=east,powered=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 71 0 mcwbridges:bridge_lantern[facing=east,lightstate=bridge]"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*mcwbridges",
+    "panicked at.*mcwbridges"
+  ]
+}

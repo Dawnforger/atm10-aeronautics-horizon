@@ -1,0 +1,123 @@
+{
+  "mod_id": "railcraft",
+  "namespaces": [
+    "railcraft"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "railcraft status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "30 track types"
+    },
+    {
+      "action": "command",
+      "cmd": "railcraft recipes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blasting=25"
+    },
+    {
+      "action": "command",
+      "cmd": "railcraft aspect red"
+    },
+    {
+      "action": "assert_message",
+      "contains": "redstone=15"
+    },
+    {
+      "action": "command",
+      "cmd": "railcraft track railcraft:high_speed_track"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0.60"
+    },
+    {
+      "action": "command",
+      "cmd": "railcraft boiler high"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1000"
+    },
+    {
+      "action": "command",
+      "cmd": "railcraft fuel railcraft:coal_coke"
+    },
+    {
+      "action": "assert_message",
+      "contains": "3200"
+    },
+    {
+      "action": "command",
+      "cmd": "railcraft tank 3 4 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "576000 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s railcraft:iron_crowbar 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "railcraft:iron_crowbar",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 railcraft:block_signal"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 64, 0],
+      "contains": "railcraft:block_signal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 64 0 railcraft:coke_oven_bricks"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 64, 0],
+      "contains": "railcraft:coke_oven_bricks"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 64 0 railcraft:high_speed_track"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 64, 0],
+      "contains": "railcraft:high_speed_track"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 64 0 railcraft:crusher"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 64, 0],
+      "contains": "railcraft:crusher"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 64 0 railcraft:steam_oven"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 64, 0],
+      "contains": "railcraft:steam_oven"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*railcraft",
+    "panicked at.*railcraft",
+    "Part is attached twice"
+  ]
+}

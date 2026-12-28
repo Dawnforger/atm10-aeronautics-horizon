@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "kkk",
+    "oHo",
+    "kkk"
+  ],
+  "key": {
+    "k": "minecraft:dried_kelp",
+    "o": "minecraft:book",
+    "H": "tempad:knowledge_projector"
+  },
+  "result": {
+    "id": "tempad:knowledge_repository_upgrade",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "uranium_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:uranium_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

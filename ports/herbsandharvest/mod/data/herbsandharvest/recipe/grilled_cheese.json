@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": "herbsandharvest:cheddar_wedge",
+  "result": {
+    "id": "herbsandharvest:grilled_cheese"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

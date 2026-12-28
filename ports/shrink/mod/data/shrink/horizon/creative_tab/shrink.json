@@ -1,0 +1,8 @@
+{
+  "title": "itemGroup.shrink",
+  "icon": "shrink:shrinking_device",
+  "items": [
+    "shrink:shrinking_device",
+    "shrink:shrink_bottle"
+  ]
+}

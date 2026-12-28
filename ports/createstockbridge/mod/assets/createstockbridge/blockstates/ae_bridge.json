@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "createstockbridge:block/ae_bridge"
+    },
+    "open=true": {
+      "model": "createstockbridge:block/ae_bridge_powered"
+    }
+  }
+}

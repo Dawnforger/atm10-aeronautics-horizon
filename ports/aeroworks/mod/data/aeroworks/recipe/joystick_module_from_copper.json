@@ -1,0 +1,12 @@
+{
+  "type": "aeroworks:transform_module",
+  "category": "misc",
+  "ingredients": [
+    "aeroworks:copper_joystick_module",
+    "create:andesite_alloy"
+  ],
+  "result": {
+    "id": "aeroworks:joystick_module",
+    "count": 1
+  }
+}

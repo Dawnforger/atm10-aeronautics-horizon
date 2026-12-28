@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#cabletiers:creative_constructors",
+    "minecraft:pink_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cabletiers:pink_creative_constructor"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "port_id": "simple_weather",
+  "pkg_id": "simple_weather",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 85,
+  "tests_summary": "logic: 10/10 passed; FakeHost/SDK: 6/6 passed; check.sh: passed (portable native-1 .hmod, 26834B)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/simple_weather.hmod",
+  "gaps": [
+    "ModParticle/ParticleProvider lacks custom billboard quaternion rotation (orientTowardsVelocity); particles draw as standard camera-facing billboards.",
+    "ParticleProvider::tick has no Host/world access: rain splashes (minecraft:rain) emit from tick_weather_effects at surface height using rain_collision_percent rather than exact droplet impact tick, mid-flight biome color re-sampling (rain_color_blending_frequency) uses spawn-time water tint (age offset still runs), and isFluidAtPosition fluid removal / custom AABB culling (use_cached_aabb) are not exposed on ModParticle.",
+    "ClientHost lacks direct local player velocity read (velocity lead derived from per-tick camera position delta) and NeoForge IConfigScreenFactory config GUI integration (replaced with /simpleweather and /sw live commands).",
+    "ParticleGroup blend mode (Opaque vs Translucent at alpha > 0.95) is fixed once at startup during register_particle_groups; crossing 0.95 takes effect after restart.",
+    "ARR_USE_JAR: clean-room procedural 4x16 rain.png sprite and particle JSONs generated; upstream jar lang file omitted (config labels handled in /simpleweather command output)."
+  ]
+}

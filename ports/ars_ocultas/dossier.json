@@ -1,0 +1,97 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ars_ocultas",
+    "displayName": "Ars Ocultas",
+    "version": "2.6.2",
+    "license": "GNU Lesser General Public License v3.0",
+    "authors": "mystchonky",
+    "issueTrackerURL": "https://github.com/dphaldes/Ars-Ocultas/issues",
+    "description": "Ars Nouveau empowered by Occultism",
+    "dependencies": [
+      "ars_nouveau",
+      "occultism"
+    ]
+  },
+  "total_classes": 46,
+  "top_packages": {
+    "com.mystchonky.arsocultas.init": 8,
+    "com.mystchonky.arsocultas.content.spirit_jar": 7,
+    "com.mystchonky.arsocultas.foundation.network": 6,
+    "com.mystchonky.arsocultas.data": 5,
+    "com.mystchonky.arsocultas.content.altar": 5,
+    "com.mystchonky.arsocultas.data.client": 3,
+    "com.mystchonky.arsocultas": 3,
+    "com.mystchonky.arsocultas.content.familiar": 3,
+    "com.mystchonky.arsocultas.foundation": 2,
+    "com.mystchonky.arsocultas.data.recipe": 2,
+    "com.mystchonky.arsocultas.content": 2
+  },
+  "interesting_classes": {
+    "block_entities": [
+      "com/mystchonky/arsocultas/foundation/TickingBlockEntity",
+      "com/mystchonky/arsocultas/init/BlockEntityRegistrar",
+      "com/mystchonky/arsocultas/content/altar/AltarBlockEntity"
+    ],
+    "network": [
+      "com/mystchonky/arsocultas/foundation/network/MessageHandler",
+      "com/mystchonky/arsocultas/foundation/network/Network",
+      "com/mystchonky/arsocultas/foundation/network/Message"
+    ],
+    "events": [
+      "com/mystchonky/arsocultas/foundation/network/MessageHandler",
+      "com/mystchonky/arsocultas/init/RegisterEvents",
+      "com/mystchonky/arsocultas/content/DocumentationHandler",
+      "com/mystchonky/arsocultas/content/EventHandler"
+    ],
+    "recipes": [
+      "com/mystchonky/arsocultas/data/recipe/ImbuementProvider",
+      "com/mystchonky/arsocultas/data/recipe/EnchantingAppProvider"
+    ],
+    "config": [
+      "com/mystchonky/arsocultas/Config"
+    ]
+  },
+  "assets_by_ns": {
+    "ars_ocultas": {
+      "textures": 6,
+      "models": 2,
+      "lang": 2,
+      "blockstates": 1,
+      "sounds.json": 1
+    }
+  },
+  "data_by_ns": {
+    "ars_ocultas": {
+      "recipe": 4,
+      "recipes": 1,
+      "loot_table": 1
+    },
+    "minecraft": {
+      "tags": 2
+    }
+  },
+  "recipe_types": {
+    "ars_nouveau:imbuement": 2,
+    "ars_nouveau:enchanting_apparatus": 2,
+    "occultism:ritual": 1
+  },
+  "lang_en_us_keys": 10,
+  "blockstate_ids_sample": [
+    "ars_ocultas:altar"
+  ],
+  "blockstate_count": 1,
+  "item_ids_sample": [
+    "ars_ocultas:altar"
+  ],
+  "item_count": 1,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "ars_ocultas-1.21.1-2.6.2.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ars_ocultas-1.21.1-2.6.2.jar",
+  "size_bytes": 82755,
+  "sha512": "4a673096a2d0b9a5a83aca2747a8a08211205ed40875b4c22061f774146d9d4fff9c872e2c1b6b59e5fef2d1bf3b3a08732f22743ade4e0a82ba08636dc701a5",
+  "asset_policy": "ARR_USE_JAR"
+}

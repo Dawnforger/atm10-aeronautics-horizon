@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#cabletiers:creative_autocrafters",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cabletiers:black_creative_autocrafter"
+  }
+}

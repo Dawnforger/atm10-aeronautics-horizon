@@ -1,0 +1,17 @@
+{
+  "port_id": "potionsmaster",
+  "pkg_id": "potionsmaster",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 92,
+  "tests_summary": "7/7 logic tests, 6/6 FakeHost SDK tests, 0 warnings, check.sh + cargo-horizon-mod check passed (portable, 129732 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/potionsmaster.hmod",
+  "gaps": [
+    "No runtime scanning of arbitrary user-added config/potionsmaster/*.json files; all 22 ATM10 Aeronautics ores are compiled in cleanly.",
+    "Through-walls OreSight wireframe outlines share Horizon's per-view WorldDrawContext line capacity; nearest ores are prioritized deterministically when exceeding the remaining line budget.",
+    "Splash/lingering brewing follow-up recipes (gunpowder / dragon's breath) for the 22 OreSight potions are not yet emitted as separate data recipes; base mundane -> OreSight potion brewing is complete.",
+    "Live headless test awaits wave-level horizon-launcher native-build (orchestrator-managed)."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "ATM: Compat",
+  "icon": {
+    "id": "atmcompat:unobtainium_capacitor",
+    "components": {
+      "minecraft:enchantment_glint_override": true
+    }
+  },
+  "items": [
+    "atmcompat:allthemodium_source_jar",
+    "atmcompat:allthemodium_capacitor",
+    "atmcompat:vibranium_capacitor",
+    "atmcompat:unobtainium_capacitor",
+    "atmcompat:allthemodium_grinding_ball",
+    "atmcompat:vibranium_grinding_ball",
+    "atmcompat:unobtainium_grinding_ball"
+  ]
+}

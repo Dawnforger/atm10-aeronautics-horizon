@@ -1,0 +1,52 @@
+{
+  "mod_id": "mob_grinding_utils",
+  "namespaces": [
+    "mob_grinding_utils"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "mgu info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Mob Grinding Utils (mob_grinding_utils): 20 blocks, 26 items"
+    },
+    {
+      "action": "command",
+      "cmd": "mgu xp 500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "10000 mB Fluid XP"
+    },
+    {
+      "action": "command",
+      "cmd": "mgu behead minecraft:wither_skeleton"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:wither_skeleton_skull"
+    },
+    {
+      "action": "command",
+      "cmd": "mgu fill_tank 10 64 10 2000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "2000/32000 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "mgu tank 10 64 10"
+    },
+    {
+      "action": "assert_message",
+      "contains": "100 XP"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*mob_grinding_utils",
+    "panicked at.*mob_grinding_utils"
+  ]
+}

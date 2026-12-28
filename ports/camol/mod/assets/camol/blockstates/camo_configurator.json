@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "camol:block/camo_configurator"
+    }
+  }
+}

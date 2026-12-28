@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mss:taiga",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 336556874,
+    "spacing": 157,
+    "separation": 69,
+    "horizon:min_distance_from_world_origin": 250
+  }
+}

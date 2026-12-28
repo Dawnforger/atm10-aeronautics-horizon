@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "   ",
+    "  a",
+    "ha "
+  ],
+  "key": {
+    "a": {
+      "tag": "c:ingots/platinum"
+    },
+    "h": {
+      "tag": "alltheores:ore_hammers"
+    }
+  },
+  "result": {
+    "id": "alltheores:platinum_rod",
+    "count": 1
+  }
+}

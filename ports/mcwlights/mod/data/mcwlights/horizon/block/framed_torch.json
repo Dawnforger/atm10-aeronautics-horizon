@@ -1,0 +1,36 @@
+{
+  "template": "minecraft:stone",
+  "properties": {
+    "hardness": 0.0,
+    "explosion_resistance": 0.0,
+    "light": 15,
+    "sounds": "minecraft:oak_planks",
+    "occludes": false
+  },
+  "collision_shapes": {
+    "default": []
+  },
+  "state_properties": {
+    "face": {
+      "type": "enum",
+      "values": [
+        "floor",
+        "wall",
+        "ceiling"
+      ]
+    },
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ]
+    }
+  },
+  "default_state": {
+    "face": "floor",
+    "facing": "north"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "mod_id": "xycraft_override",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-15a189b7ed0d/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_override] 132 blocks (28 families): colored=110, pillar=10, magma=5, crying_obsidian=5, connected=2\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='132 blocks (28 families)' matched=True seen=['[xycraft_override] 132 blocks (28 families): colored=110, pillar=10, magma=5, crying_obsidian=5, connected=2', '[xycraft_override] 132 blocks (28 families): colored=110, pillar=10, magma=5, crying_obsidian=5, connected=2']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_override] xycraft_override:magma_blue | kind=magma | template=minecraft:magma_block | color=blue | map_color=12 | spawn_proof=true (allow_spawns=false default) | tags=[mineable/pickaxe, infiniburn_overworld]\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='kind=magma' matched=True seen=['[xycraft_override] 132 blocks (28 families): colored=110, pillar=10, magma=5, crying_obsidian=5, connected=2', '[xycraft_override] 132 blocks (28 families): colored=110, pillar=10, magma=5, crying_obsidian=5, connected=2', '[xycraft_override] xycraft_override:magma_blue | kind=magma | template=minecraft:magma_block | color=blue | map_color=12 | spawn_proof=true (allow_spawns=false default) | tags=[mineable/pickaxe, infiniburn_overworld]', '[xycraft_override] xycraft_override:magma_blue | kind=magma | template=minecraft:magma_block | color=blue | map_color=12 | spawn_proof=true (allow_spawns=false default) | tags=[mineable/pickaxe, infiniburn_overworld]', '[xycraft_override] 132 blocks (28 families): colored=110, pillar=10, magma=5, crying_obsidian=5, connected=2']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[xycraft_override] xycraft_override:crying_obsidian_red | kind=crying_obsidian | template=minecraft:crying_obsidian | color=red | map_color=4 | spawn_proof=true (allow_spawns=false default) | tags=[mineable/pickaxe, needs_diamond_tool, dragon_immune]\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='dragon_immune' matched=True seen=['[xycraft_override] 132 blocks (28 families): colored=110, pillar=10, magma=5, crying_obsidian=5, connected=2', '[xycraft_override] xycraft_override:crying_obsidian_red | kind=crying_obsidian | template=minecraft:crying_obsidian | color=red | map_color=4 | spawn_proof=true (allow_spawns=false default) | tags=[mineable/pickaxe, needs_diamond_tool, dragon_immune]', '[xycraft_override] xycraft_override:crying_obsidian_red | kind=crying_obsidian | template=minecraft:crying_obsidian | color=red | map_color=4 | spawn_proof=true (allow_spawns=false default) | tags=[mineable/pickaxe, needs_diamond_tool, dragon_immune]', '[xycraft_override] xycraft_override:magma_blue | kind=magma | template=minecraft:magma_block | color=blue | map_color=12 | spawn_proof=true (allow_spawns=false default) | tags=[mineable/pickaxe, infiniburn_overworld]', '[xycraft_override] 132 blocks (28 families): colored=110, pillar=10, magma=5, crying_obsidian=5, connected=2']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.xycraft_override.smooth_smooth_stone] to Player93151\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 908.953991ms\nHorizon: live features ready in 1.069637222s\nmod productivetrees: invalid data file data/productivetrees/loot_table/blocks/firecracker_fruit.json skipped: .pools[1].entries[0].name: Unknown minecraft:item minecraft:firework\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json: P: unknown item refinedstorage:improved_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json: P: unknown item refinedstorage:basic_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json: P: unknown item refinedstorage:advanced_processor\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nHorizon: network recipes key: mods=8ced1e features=c8104d packs=e61948 resources=990ce6 defaults=7382db recipes=bc000f\nHorizon: the network recipes are built (4605 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.77
+}

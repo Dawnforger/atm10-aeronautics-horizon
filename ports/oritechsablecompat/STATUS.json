@@ -1,0 +1,18 @@
+{
+  "port_id": "oritechsablecompat",
+  "pkg_id": "oritechsablecompat",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 70,
+  "tests_summary": "10/10 logic unit tests pass (0 warnings), 4/4 FakeHost SDK tests pass (0 warnings), content build clean (assets/oritechsablecompat/lang/en_us.json), cargo-horizon-mod build+check pass (27850 bytes, portable, SHA-256 8257d3b57a93c89f6a11718e53fc280b7a89327ac259d4d63eed409e9d1498f7)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/oritechsablecompat.hmod",
+  "gaps": [
+    "No Oritech or Sable Java classes/mixins in Horizon 0342a42: all 9 upstream mixins (EndericLaserBlockEntityMixin, GenericPipeBlockMixin, LaserArmRendererMixin, NukeBlockMixin, NuclearExplosionEntityMixin, DirectionExplosionWaveMixin, SubLevelAssemblyHelperMixin, AutoPlayingSoundKeyFrameHandlerMixin, BlockOutlineRendererMixin) are ported as clean-room Rust rules + Horizon CompatRegistry/hooks/commands rather than bytecode injections.",
+    "Client-side sound relocation gap: PlayLevelSoundAtPositionEvent::position is immutable and LevelRef::play_sound is server-only, so only HostSide::Server sounds are cancelled and replayed at projected world coordinates (client-side sounds are only counted/recorded).",
+    "ExplosionPrimeEvent exposes no cancel or mutable center in Horizon 0342a42; explosion relocation executes in explosion_start via Flow::Cancel + LevelRef::explode instead.",
+    "Client-side custom rendering gaps: BlockOutlineRendererMixin multiblock placement outlines (LevelRenderer.renderShape) and LaserArmRendererMixin beam rendering (BeamRenderer.renderStraightBeam) have no equivalent Horizon 0342a42 renderer hooks.",
+    "Horizon 0342a42 FakeHost does not implement BackendMut::level_explode (test harness only; real server runtime implements it). Production code uses ReentryGuard (Drop) so recursion flags reset even on unwind."
+  ]
+}

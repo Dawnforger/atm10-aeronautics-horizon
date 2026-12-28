@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "FBI",
+    " S "
+  ],
+  "key": {
+    "B": "minecraft:gold_ingot",
+    "F": "minecraft:feather",
+    "I": "minecraft:ink_sac",
+    "P": "minecraft:paper",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "createdeliveryrequired:delivery_marker",
+    "count": 1
+  }
+}

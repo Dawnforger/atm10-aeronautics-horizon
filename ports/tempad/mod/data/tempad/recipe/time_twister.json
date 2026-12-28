@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TG ",
+    "BEG",
+    "TG "
+  ],
+  "key": {
+    "T": "tempad:time_steel",
+    "G": "minecraft:tinted_glass",
+    "B": "tempad:chronon_battery",
+    "E": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "tempad:time_twister",
+    "count": 1
+  }
+}

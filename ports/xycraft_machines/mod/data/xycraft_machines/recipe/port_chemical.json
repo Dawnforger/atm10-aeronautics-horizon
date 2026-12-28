@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "xycraft_machines:port_chemical",
+    "count": 4
+  }
+}

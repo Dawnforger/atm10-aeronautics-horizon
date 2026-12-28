@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "carpet",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": "dyenamics:peach_wool"
+  },
+  "result": {
+    "id": "dyenamics:peach_carpet",
+    "count": 3
+  }
+}

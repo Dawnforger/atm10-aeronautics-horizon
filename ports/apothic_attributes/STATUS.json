@@ -1,0 +1,23 @@
+{
+  "port_id": "apothic_attributes",
+  "pkg_id": "apothic_attributes",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 68,
+  "tests_summary": "logic: 11/11 passed; FakeHost/unit: 4/4 passed; content: 26 assets, 7 mob_effects, 31 potions, 99 brewing recipes, 5 damage_types, 2 tags; cargo-horizon-mod build+check: OK (portable, 134,037 bytes, 0 warnings)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/apothic_attributes.hmod",
+  "gaps": [
+    "CombatRulesMixin: armor_shred, armor_pierce, prot_shred, prot_pierce, and negative_armor_factor formulas are implemented & unit-tested in rules.rs, but Horizon 0342a42 lacks an armor/protection formula replacement hook without a mixin.",
+    "FlyingEffect / elytra_flight: attribute and mob effect are registered, but Horizon 0342a42 does not expose a creative-flight or elytra-flight toggle in read-only apply_effect_tick.",
+    "DetonationEffect: ApplyEffectTickEvent does not expose getRemainingFireTicks/setRemainingFireTicks; currently deals a baseline detonation burst scaled by (1 + amp) * 20 / 14.0.",
+    "Auxiliary fire_damage (burn ticks) & cold_damage (Slowness): formulas implemented & tested in rules.rs; fire-tick mutation and separate aux damage dispatch are not yet wired due to missing fire-ticks API on LivingRef.",
+    "KnowledgeEffect amplifier scaling: Horizon multiplies attribute_modifiers[].amount linearly by (amp + 1) instead of upstream's 4.0*(amp+1)-1.0 lambda (+3.0 gives exact 4x at amp 0, 7x at amp 1 vs upstream 8x).",
+    "arrow_damage & arrow_velocity spawn scaling / ThrownTridentMixin: projectile_damage is live in living_incoming_damage, while arrow spawn base-damage/velocity scaling is pending entity arrow mutators.",
+    "AttributesGui screen/button, AbstractContainerScreenMixin, potion description tooltips, and apoth_crit particle payload are not yet ported.",
+    "Compat namespaces (neoforge, curios, patchouli_books, jei) are intentionally omitted to prevent namespace collisions.",
+    "add_bonus_modifier applies ModifierLifetime::Permanent entity modifiers rather than mutating held ItemStack StackAttributeModifiers.",
+    "Upstream jar contains no LICENSE file at root or META-INF/; MIT attribution is recorded in NOTICE and mod/horizon-mod.toml."
+  ]
+}

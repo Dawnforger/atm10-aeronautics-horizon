@@ -1,0 +1,97 @@
+{
+  "mod_id": "ftbquests",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-495c55a1dafc/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.ftbquests.book] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_inventory",
+      "ok": true,
+      "detail": "ftbquests:book count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ftbque"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.ftbquests.screen_1] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_inventory",
+      "ok": true,
+      "detail": "ftbquests:screen_1 count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ftbque"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"ftbquests:detector\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"ftbquests:detector\"}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FTB Quests] Horizon Quests \u2014 1/8 quests complete, 1 claimable rewards (locked=false, editing=false, blocked=false)\\n  [0000000000002001] Getting Started (1/5)\\n  [0000000000002002] Exploration & Combat (0/3)\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='Horizon Quests' matched=True seen=['Gave 1 [block.ftbquests.screen_1] to Player93151', 'Gave 1 [item.ftbquests.book] to Player93151', '[FTB Quests] Quest complete: Task Automation', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FTB Quests] Checked task 0000000000004001.\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Checked task 0000000000004001' matched=True seen=['Gave 1 [block.ftbquests.screen_1] to Player93151', 'Gave 1 [item.ftbquests.book] to Player93151', '[FTB Quests] Quest complete: Task Automation', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FTB Quests] Claimed 2 reward(s).\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Claimed ' matched=True seen=['Gave 1 [block.ftbquests.screen_1] to Player93151', 'Gave 1 [item.ftbquests.book] to Player93151', '[FTB Quests] Quest complete: Task Automation', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FTB Quests] Added stage 'horizon_alpha'.\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle=\"Added stage 'horizon_alpha'\" matched=True seen=['Gave 1 [block.ftbquests.screen_1] to Player93151', 'Gave 1 [item.ftbquests.book] to Player93151', '[FTB Quests] Quest complete: Task Automation', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[FTB Quests] Gave 1x 'starter' loot crate.\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_inventory",
+      "ok": true,
+      "detail": "ftbquests:lootcrate count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"ftbque"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 11 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/5afd135c63e49b50\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5239 images in 5048 places (191 repeats share one)\nHorizon: block sprites: 1477 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.58s\nload pack tables: 0.71s\nload items: 0.93s\nHorizon: resources loaded in 1.0s; 40124 block states, 2350 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ftbquests-1121909-2051.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 161.951827ms\nHorizon: live features ready in 224.099839ms\nHorizon: network recipes key: mods=548839 features=09a702 packs=be70ca resources=6eeb45 defaults=8db4b7 recipes=348076\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=481eae features=f85c2d packs=7be6e5 resources=64021c defaults=7dfdf6 recipes=82f313\nHorizon: the network recipes are built (165 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.77
+}

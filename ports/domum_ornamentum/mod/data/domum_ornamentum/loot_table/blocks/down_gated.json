@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "domum_ornamentum:down_gated"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "domum_ornamentum:blocks/down_gated"
+}

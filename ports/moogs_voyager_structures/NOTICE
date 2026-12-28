@@ -1,0 +1,12 @@
+Moog's Voyager Structures Horizon Port
+Original mod: MoogsVoyagerStructures (mvs 5.1.3)
+Authors: FinnDog (credits: Built by Phantax)
+Upstream license (declared in jar metadata): LGPL-3.0-only (GNU Lesser General Public License v3.0)
+URL: https://www.curseforge.com/minecraft/mc-mods/moogs-voyager-structures
+Source: https://github.com/Moog-s-Mods/MoogsVoyagerStructures
+Asset policy: ARR_USE_JAR
+
+Notes:
+- No upstream files from `assets/` (icon.png, lang/en_us.json) are included in `mod/assets/` or the `.hmod`.
+- No upstream binary structure templates (`data/mvs/structure/*.nbt`, 355 files) or biome tags (`data/mvs/tags/**/*.json`, 4 files) are included in `mod/data/` or the `.hmod`; they are loaded from the player's local jar via `[[jar]]` (`cargo horizon-mod use-jar`).
+- Only Horizon 26.4.1 schema-converted worldgen descriptors (`data/mvs/worldgen/*.json`, 429 files) and loot tables (`data/mvs/loot_table/*.json`, 32 files, vanilla items only) are emitted by `tools/build_content.py`, along with 16 clean-room `#mvs:c/*` vanilla biome tag definitions.

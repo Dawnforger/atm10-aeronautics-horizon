@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:snowy_taiga"
+  ],
+  "spawners": {
+    "type": "livingthings:penguin",
+    "weight": 15,
+    "minCount": 3,
+    "maxCount": 6
+  }
+}

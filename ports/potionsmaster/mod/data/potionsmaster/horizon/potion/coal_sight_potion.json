@@ -1,0 +1,10 @@
+{
+  "name": "coal_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:coal_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

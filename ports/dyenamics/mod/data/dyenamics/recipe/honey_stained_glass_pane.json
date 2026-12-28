@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "stained_glass",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "dyenamics:honey_stained_glass"
+  },
+  "result": {
+    "id": "dyenamics:honey_stained_glass_pane",
+    "count": 16
+  }
+}

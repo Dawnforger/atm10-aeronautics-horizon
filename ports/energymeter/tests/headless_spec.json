@@ -1,0 +1,105 @@
+{
+  "mod_id": "energymeter",
+  "namespaces": [
+    "energymeter"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p energymeter:meter 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "energymeter:meter",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "give @p energymeter:monitor 4"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "energymeter:monitor",
+      "min": 4
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 energymeter:meter[facing=north]"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 64,
+      "z": 0,
+      "contains": "energymeter:meter"
+    },
+    {
+      "action": "command",
+      "cmd": "energymeter io 0 64 0 south in"
+    },
+    {
+      "action": "assert_message",
+      "contains": "IN"
+    },
+    {
+      "action": "command",
+      "cmd": "energymeter io 0 64 0 east out 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "prio 4"
+    },
+    {
+      "action": "command",
+      "cmd": "energymeter set 0 64 0 limit 1000*2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "transfer_limit=2000"
+    },
+    {
+      "action": "command",
+      "cmd": "energymeter inject 0 64 0 5000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Injected 2000 FE"
+    },
+    {
+      "action": "command",
+      "cmd": "energymeter status 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "400.0 FE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "energymeter calc (10+5)*100"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1500"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 64 0 energymeter:monitor[facing=north,bottom=down,multiblock_type=normal,controller=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 64 0 energymeter:monitor[facing=north,bottom=down,multiblock_type=normal,controller=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "energymeter monitor 1 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "2x1 monitor"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*energymeter",
+    "panicked at.*energymeter"
+  ]
+}

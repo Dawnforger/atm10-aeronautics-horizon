@@ -1,0 +1,67 @@
+{
+  "values": [
+    "alltheores:deepslate_iridium_ore",
+    {
+      "id": "alltheores:deepslate_osmium_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:deepslate_platinum_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:end_iridium_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:end_osmium_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:end_platinum_ore",
+      "required": false
+    },
+    "alltheores:iridium_ore",
+    {
+      "id": "alltheores:nether_iridium_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:nether_osmium_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:nether_platinum_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:osmium_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:other_iridium_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:other_osmium_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:other_platinum_ore",
+      "required": false
+    },
+    "alltheores:platinum_ore",
+    {
+      "id": "alltheores:raw_iridium_block",
+      "required": false
+    },
+    {
+      "id": "alltheores:raw_osmium_block",
+      "required": false
+    },
+    {
+      "id": "alltheores:raw_platinum_block",
+      "required": false
+    }
+  ]
+}

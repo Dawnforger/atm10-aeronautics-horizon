@@ -1,0 +1,126 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "sophisticateditemactions",
+    "displayName": "Sophisticated Item Actions",
+    "version": "0.5.18",
+    "license": "All Rights Reserved",
+    "authors": "P3pp3rF1y",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-item-actions",
+    "issueTrackerURL": "https://github.com/P3pp3rF1y/SophisticatedItemActions/issues",
+    "description": "Highlight nearby inventories containing an item, and restock items from or deposit items to them directly from your inventory.",
+    "dependencies": [
+      "ae2",
+      "jei",
+      "refinedstorage",
+      "sophisticatedbackpacks",
+      "sophisticatedcore",
+      "sophisticatedstorageinmotion"
+    ]
+  },
+  "total_classes": 176,
+  "top_packages": {
+    "net.p3pp3rf1y.sophisticateditemactions.common": 36,
+    "net.p3pp3rf1y.sophisticateditemactions.client": 13,
+    "net.p3pp3rf1y.sophisticateditemactions.network": 12,
+    "net.p3pp3rf1y.sophisticateditemactions.compat.create": 12,
+    "net.p3pp3rf1y.sophisticateditemactions.client.discovery": 11,
+    "net.p3pp3rf1y.sophisticateditemactions.compat.refinedstorage": 10,
+    "net.p3pp3rf1y.sophisticateditemactions.compat.ae2": 9,
+    "net.p3pp3rf1y.sophisticateditemactions.compat.sophisticatedstorage": 8,
+    "net.p3pp3rf1y.sophisticateditemactions.compat.recipeviewers.rei": 7,
+    "net.p3pp3rf1y.sophisticateditemactions.compat.recipeviewers.jei": 7,
+    "net.p3pp3rf1y.sophisticateditemactions": 6,
+    "net.p3pp3rf1y.sophisticateditemactions.client.render": 6,
+    "net.p3pp3rf1y.sophisticateditemactions.client.gui": 6,
+    "net.p3pp3rf1y.sophisticateditemactions.compat.recipeviewers.emi": 6,
+    "net.p3pp3rf1y.sophisticateditemactions.compat.sophisticatedbackpacks": 6,
+    "net.p3pp3rf1y.sophisticateditemactions.compat.sable": 5,
+    "net.p3pp3rf1y.sophisticateditemactions.compat.sophisticatedstorageinmotion": 5,
+    "net.p3pp3rf1y.sophisticateditemactions.init": 3,
+    "net.p3pp3rf1y.sophisticateditemactions.mixin": 3,
+    "net.p3pp3rf1y.sophisticateditemactions.compat.ftblibrary": 3
+  },
+  "interesting_classes": {
+    "network": [
+      "net/p3pp3rf1y/sophisticateditemactions/network/SyncRenderedBlockHighlightsPayload",
+      "net/p3pp3rf1y/sophisticateditemactions/network/RequestItemHighlightsPayload",
+      "net/p3pp3rf1y/sophisticateditemactions/network/SyncItemTransfersPayload",
+      "net/p3pp3rf1y/sophisticateditemactions/network/RestockRegisteredRecipePayload",
+      "net/p3pp3rf1y/sophisticateditemactions/network/RestockAlternativeItemsPayload",
+      "net/p3pp3rf1y/sophisticateditemactions/network/DepositItemsPayload",
+      "net/p3pp3rf1y/sophisticateditemactions/network/SyncHighlightDirectionsPayload",
+      "net/p3pp3rf1y/sophisticateditemactions/network/RestockItemsPayload",
+      "net/p3pp3rf1y/sophisticateditemactions/network/RestockRecipeItemsPayload",
+      "net/p3pp3rf1y/sophisticateditemactions/network/SyncRenderedEntityBlockHighlightsPayload",
+      "net/p3pp3rf1y/sophisticateditemactions/network/SyncEntityHighlightsPayload",
+      "net/p3pp3rf1y/sophisticateditemactions/network/package-info",
+      "net/p3pp3rf1y/sophisticateditemactions/init/ModPayloads",
+      "net/p3pp3rf1y/sophisticateditemactions/common/IItemActionPayloadHandler"
+    ],
+    "config": [
+      "net/p3pp3rf1y/sophisticateditemactions/Config"
+    ],
+    "events": [
+      "net/p3pp3rf1y/sophisticateditemactions/client/ClientEventHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/mixin/AccessorAbstractPortableGridBlockEntity",
+      "net/p3pp3rf1y/sophisticateditemactions/mixin/AccessorAbstractGridBlockEntity",
+      "net/p3pp3rf1y/sophisticateditemactions/mixin/package-info",
+      "net/p3pp3rf1y/sophisticateditemactions/compat/create/ContraptionStorageItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/compat/create/ItemVaultItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/compat/refinedstorage/RefinedStoragePortableGridItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/compat/refinedstorage/RefinedStorageTerminalItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/compat/ae2/AppliedEnergistics2TerminalItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/compat/ae2/AppliedEnergistics2MEChestItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/compat/sophisticatedstorageinmotion/MovingStorageItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/compat/sophisticatedstorage/StorageIOItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/compat/sophisticatedstorage/ControllableStorageItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/compat/sophisticatedbackpacks/BackpackItemTransferHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/common/IBlockItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/common/IRestockHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/common/ItemTransferHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/common/IEntityItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/common/ControllerItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/common/IDepositHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/common/IBlockEntityItemActionHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/common/ItemActionHandlerRegistry",
+      "net/p3pp3rf1y/sophisticateditemactions/common/HighlightHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/common/IItemActionPayloadHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/common/StorageItemHandlerTarget",
+      "net/p3pp3rf1y/sophisticateditemactions/common/CommonEventHandler",
+      "net/p3pp3rf1y/sophisticateditemactions/common/StandardStorageActionHandler"
+    ],
+    "menus_screens": [
+      "net/p3pp3rf1y/sophisticateditemactions/client/gui/ItemActionsTranslationHelper",
+      "net/p3pp3rf1y/sophisticateditemactions/client/gui/HighlightDirectionOverlay",
+      "net/p3pp3rf1y/sophisticateditemactions/client/gui/package-info"
+    ],
+    "block_entities": [
+      "net/p3pp3rf1y/sophisticateditemactions/mixin/AccessorAbstractPortableGridBlockEntity",
+      "net/p3pp3rf1y/sophisticateditemactions/mixin/AccessorAbstractGridBlockEntity",
+      "net/p3pp3rf1y/sophisticateditemactions/common/IBlockEntityItemActionHandler"
+    ]
+  },
+  "assets_by_ns": {
+    "sophisticateditemactions": {
+      "lang": 6,
+      "textures": 3
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 48,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "sophisticateditemactions-1.21.1-0.5.18.441.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/sophisticateditemactions-1.21.1-0.5.18.441.jar",
+  "size_bytes": 423059,
+  "sha512": "d9b4e07e82b5213c5a9ca65704e43b2b1c9a2aac8daf31cb518cd687adc6ab07a09600adefa773f53f9d2c926b9a59682a0c9b480621828175f63887d312c8b0",
+  "asset_policy": "ARR_USE_JAR"
+}

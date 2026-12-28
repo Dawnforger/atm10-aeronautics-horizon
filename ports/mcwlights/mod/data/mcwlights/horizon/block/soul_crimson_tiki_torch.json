@@ -1,0 +1,46 @@
+{
+  "template": "minecraft:stone",
+  "properties": {
+    "hardness": 1.5,
+    "explosion_resistance": 2.5,
+    "sounds": "minecraft:oak_planks",
+    "occludes": false
+  },
+  "state_properties": {
+    "part": {
+      "type": "enum",
+      "values": [
+        "base",
+        "bottom",
+        "middle",
+        "top"
+      ]
+    },
+    "lit": {
+      "type": "boolean"
+    },
+    "powered": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "part": "base",
+    "lit": "true",
+    "powered": "false"
+  },
+  "state_light": {
+    "properties": [
+      "lit"
+    ],
+    "values": {
+      "true": 10
+    },
+    "default": 0
+  },
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": 300,
+      "speed_multiplier": 1.0
+    }
+  }
+}

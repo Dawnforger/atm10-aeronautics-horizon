@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "shrink:has_power",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "shrink:item/shrinking_device_powered"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "shrink:item/shrinking_device_unpowered"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": "minecraft:tool/can_silk_touch",
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "connectedglass:borderless_glass_green"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "connectedglass:blocks/borderless_glass_green"
+}

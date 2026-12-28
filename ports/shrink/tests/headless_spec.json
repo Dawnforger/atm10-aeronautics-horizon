@@ -1,0 +1,78 @@
+{
+  "mod_id": "shrink",
+  "namespaces": [
+    "shrink"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p shrink:shrinking_device"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "shrink:shrinking_device",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "shrink status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "shrink: scale="
+    },
+    {
+      "action": "command",
+      "cmd": "shrink charge"
+    },
+    {
+      "action": "assert_message",
+      "contains": "100000 / 100000 RF"
+    },
+    {
+      "action": "command",
+      "cmd": "shrink device -0.5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "-0.50"
+    },
+    {
+      "action": "command",
+      "cmd": "shrink toggle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "applied modifier -0.50"
+    },
+    {
+      "action": "command",
+      "cmd": "shrink status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "shrunk=true"
+    },
+    {
+      "action": "command",
+      "cmd": "shrink toggle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "restored normal scale"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p shrink:shrink_bottle"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "shrink:shrink_bottle",
+      "min": 1
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*shrink",
+    "panicked at.*shrink"
+  ]
+}

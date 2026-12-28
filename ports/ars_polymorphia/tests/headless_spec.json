@@ -1,0 +1,53 @@
+{
+  "mod_id": "ars_polymorphia",
+  "namespaces": [
+    "ars_polymorphia"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ars_polymorphia status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ars_polymorphia:"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_polymorphia list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ars_polymorphia:"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_polymorphia select minecraft:oak_planks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_polymorphia reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_polymorphia clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cleared"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ars_polymorphia",
+    "panicked at.*ars_polymorphia",
+    "refused.*ars_polymorphia"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:jack_o_lantern",
+  "properties": {
+    "hardness": 1.0,
+    "explosion_resistance": 1.0,
+    "sounds": "minecraft:oak_planks",
+    "light": 15
+  },
+  "item": true
+}

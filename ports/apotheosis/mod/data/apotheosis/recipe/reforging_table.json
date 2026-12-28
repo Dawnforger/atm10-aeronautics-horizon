@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "ASA",
+    "NNN"
+  ],
+  "key": {
+    "A": "apotheosis:arcane_sands",
+    "I": "minecraft:netherite_ingot",
+    "N": "minecraft:nether_bricks",
+    "S": "apotheosis:simple_reforging_table"
+  },
+  "result": {
+    "id": "apotheosis:reforging_table",
+    "count": 1
+  }
+}

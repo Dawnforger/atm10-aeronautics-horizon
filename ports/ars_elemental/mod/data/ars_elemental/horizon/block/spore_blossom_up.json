@@ -1,0 +1,8 @@
+{
+  "template": "minecraft:spore_blossom",
+  "properties": {
+    "hardness": 0.0,
+    "sounds": "minecraft:moss_block"
+  },
+  "item": true
+}

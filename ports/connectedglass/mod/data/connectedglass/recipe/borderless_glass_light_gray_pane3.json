@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "AAA"
+  ],
+  "key": {
+    "A": "connectedglass:borderless_glass_light_gray"
+  },
+  "result": {
+    "id": "connectedglass:borderless_glass_light_gray_pane",
+    "count": 16
+  }
+}

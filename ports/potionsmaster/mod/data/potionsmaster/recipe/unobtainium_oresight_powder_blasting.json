@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": "potionsmaster:unobtainium_oresight_powder",
+  "result": {
+    "id": "potionsmaster:calcinated_unobtainium_oresight_powder",
+    "count": 1
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

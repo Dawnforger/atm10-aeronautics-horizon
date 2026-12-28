@@ -1,0 +1,352 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "not_enough_glyphs",
+    "displayName": "Not Enough Glyphs",
+    "version": "${file.jarVersion}",
+    "license": "LGPL v2.1+",
+    "authors": "Alexthw",
+    "issueTrackerURL": "https://github.com/Alexthw46/NotEnoughGlyphs/issues",
+    "description": "A mixed bag of add-ons to make Ars Nouveau spells more flexible, more intelligent, or maybe in a few cases just crazy convoluted combos.\nAlso includes the spellbinder and its focus threads.",
+    "dependencies": [
+      "ars_elemental",
+      "ars_nouveau"
+    ]
+  },
+  "total_classes": 129,
+  "top_packages": {
+    "alexthw.not_enough_glyphs.common.glyphs.filters": 19,
+    "alexthw.not_enough_glyphs.common.glyphs.propagators": 18,
+    "alexthw.not_enough_glyphs.common.glyphs.contingency": 15,
+    "alexthw.not_enough_glyphs.common.glyphs.effects": 14,
+    "alexthw.not_enough_glyphs.common.spell": 12,
+    "alexthw.not_enough_glyphs.common.glyphs.forms": 12,
+    "alexthw.not_enough_glyphs.init": 9,
+    "alexthw.not_enough_glyphs.datagen": 6,
+    "alexthw.not_enough_glyphs.common.spellbinder": 6,
+    "alexthw.not_enough_glyphs.api.spell_style": 4,
+    "alexthw.not_enough_glyphs": 3,
+    "alexthw.not_enough_glyphs.client": 3,
+    "alexthw.not_enough_glyphs.common.mixin": 3,
+    "alexthw.not_enough_glyphs.api": 2,
+    "alexthw.not_enough_glyphs.common.network": 2,
+    "alexthw.not_enough_glyphs.common.glyphs": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "alexthw/not_enough_glyphs/Events",
+      "alexthw/not_enough_glyphs/common/mixin/MixinPlugin",
+      "alexthw/not_enough_glyphs/common/mixin/SummoningFocusMixin",
+      "alexthw/not_enough_glyphs/common/mixin/ScribesBlockMixin"
+    ],
+    "network": [
+      "alexthw/not_enough_glyphs/common/network/OpenSpellBinderPacket",
+      "alexthw/not_enough_glyphs/common/network/PacketSetBinderSlot"
+    ]
+  },
+  "assets_by_ns": {
+    "ars_controle": {
+      "models": 1
+    },
+    "ars_elemental": {
+      "models": 4
+    },
+    "ars_nouveau": {
+      "textures": 54,
+      "models": 13
+    },
+    "ars_scalaes": {
+      "models": 1
+    },
+    "ars_trinkets": {
+      "models": 2
+    },
+    "arsomega": {
+      "models": 8
+    },
+    "not_enough_glyphs": {
+      "models": 45,
+      "textures": 22,
+      "lang": 3,
+      "geo": 2
+    },
+    "toomanyglyphs": {
+      "models": 14
+    }
+  },
+  "data_by_ns": {
+    "ars_controle": {
+      "recipe": 1
+    },
+    "ars_elemental": {
+      "recipe": 4
+    },
+    "ars_nouveau": {
+      "recipe": 13,
+      "tags": 1
+    },
+    "ars_scalaes": {
+      "recipe": 1
+    },
+    "ars_trinkets": {
+      "recipe": 2
+    },
+    "arsomega": {
+      "recipe": 8
+    },
+    "not_enough_glyphs": {
+      "recipe": 16,
+      "tags": 1
+    },
+    "toomanyglyphs": {
+      "recipe": 14
+    }
+  },
+  "recipe_types": {
+    "ars_nouveau:glyph": 44,
+    "ars_nouveau:enchanting_apparatus": 14,
+    "ars_nouveau:dye": 1
+  },
+  "lang_en_us_keys": 249,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "ars_controle:glyph_filter_random",
+    "ars_elemental:glyph_arc_projectile",
+    "ars_elemental:glyph_homing_projectile",
+    "ars_elemental:glyph_propagator_arc",
+    "ars_elemental:glyph_propagator_homing",
+    "ars_nouveau:thread_air_focus",
+    "ars_nouveau:thread_cheap_damage",
+    "ars_nouveau:thread_earth_focus",
+    "ars_nouveau:thread_fire_focus",
+    "ars_nouveau:thread_knockback",
+    "ars_nouveau:thread_scritchance",
+    "ars_nouveau:thread_scritdamage",
+    "ars_nouveau:thread_shaper_focus",
+    "ars_nouveau:thread_sharp_paper",
+    "ars_nouveau:thread_slow_power",
+    "ars_nouveau:thread_summon_focus",
+    "ars_nouveau:thread_water_focus",
+    "ars_nouveau:thread_wild_magic",
+    "ars_scalaes:glyph_resize",
+    "ars_trinkets:glyph_filter_not_self",
+    "ars_trinkets:glyph_filter_self",
+    "arsomega:glyph_flatten",
+    "arsomega:glyph_missile",
+    "arsomega:glyph_overhead",
+    "arsomega:glyph_propagate_missile",
+    "arsomega:glyph_propagate_overhead",
+    "arsomega:glyph_propagate_projectile",
+    "arsomega:glyph_propagate_self",
+    "arsomega:glyph_propagate_underfoot",
+    "not_enough_glyphs:glyph_contingency_blink",
+    "not_enough_glyphs:glyph_contingency_death",
+    "not_enough_glyphs:glyph_contingency_fall",
+    "not_enough_glyphs:glyph_contingency_fire",
+    "not_enough_glyphs:glyph_contingency_heal",
+    "not_enough_glyphs:glyph_contingency_health",
+    "not_enough_glyphs:glyph_contingency_time",
+    "not_enough_glyphs:glyph_feed",
+    "not_enough_glyphs:glyph_filter_dark",
+    "not_enough_glyphs:glyph_filter_light",
+    "not_enough_glyphs:glyph_momentum",
+    "not_enough_glyphs:glyph_plow",
+    "not_enough_glyphs:glyph_propagate_orbit",
+    "not_enough_glyphs:glyph_propagate_plane",
+    "not_enough_glyphs:glyph_ride",
+    "not_enough_glyphs:glyph_trail",
+    "not_enough_glyphs:spell_binder",
+    "not_enough_glyphs:thread_air_focus",
+    "not_enough_glyphs:thread_air_focus_icon",
+    "not_enough_glyphs:thread_cheap_damage",
+    "not_enough_glyphs:thread_cheap_damage_icon",
+    "not_enough_glyphs:thread_earth_focus",
+    "not_enough_glyphs:thread_earth_focus_icon",
+    "not_enough_glyphs:thread_fire_focus",
+    "not_enough_glyphs:thread_fire_focus_icon",
+    "not_enough_glyphs:thread_knockback",
+    "not_enough_glyphs:thread_knockback_icon",
+    "not_enough_glyphs:thread_scritchance",
+    "not_enough_glyphs:thread_scritchance_icon",
+    "not_enough_glyphs:thread_scritdamage",
+    "not_enough_glyphs:thread_scritdamage_icon",
+    "not_enough_glyphs:thread_shaper_focus",
+    "not_enough_glyphs:thread_shaper_focus_icon",
+    "not_enough_glyphs:thread_sharp_paper",
+    "not_enough_glyphs:thread_sharp_paper_icon",
+    "not_enough_glyphs:thread_slow_power",
+    "not_enough_glyphs:thread_slow_power_icon",
+    "not_enough_glyphs:thread_summon_focus",
+    "not_enough_glyphs:thread_summon_focus_icon",
+    "not_enough_glyphs:thread_water_focus",
+    "not_enough_glyphs:thread_water_focus_icon",
+    "not_enough_glyphs:thread_wild_magic",
+    "not_enough_glyphs:thread_wild_magic_icon",
+    "toomanyglyphs:glyph_chaining",
+    "toomanyglyphs:glyph_filter_animal",
+    "toomanyglyphs:glyph_filter_block",
+    "toomanyglyphs:glyph_filter_entity",
+    "toomanyglyphs:glyph_filter_is_baby",
+    "toomanyglyphs:glyph_filter_is_mature",
+    "toomanyglyphs:glyph_filter_item",
+    "toomanyglyphs:glyph_filter_living",
+    "toomanyglyphs:glyph_filter_living_not_monster",
+    "toomanyglyphs:glyph_filter_living_not_player",
+    "toomanyglyphs:glyph_filter_monster",
+    "toomanyglyphs:glyph_filter_player",
+    "toomanyglyphs:glyph_ray",
+    "toomanyglyphs:glyph_reverse_direction"
+  ],
+  "item_count": 86,
+  "icon_candidates": [],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/sauce-1.21.1-0.0.50.97.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "sauce",
+        "displayName": "Sauce Library",
+        "version": "${file.jarVersion}",
+        "license": "GNU Lesser General Public License v3.0",
+        "authors": "Alexthw.",
+        "issueTrackerURL": "http://my.issue.tracker/",
+        "description": "Library mod for Ars Nouveau addons, adding common code and functionality as well as liquified source for Ars Nouveau.\n\nGoes well with nuggets!",
+        "dependencies": [
+          "ars_nouveau"
+        ]
+      },
+      "total_classes": 104,
+      "top_packages": {
+        "com.alexthw.sauce.mixin": 15,
+        "com.alexthw.sauce.datagen": 14,
+        "com.alexthw.sauce.util": 14,
+        "com.alexthw.sauce.common.block": 11,
+        "com.alexthw.sauce": 6,
+        "com.alexthw.sauce.api.item": 6,
+        "com.alexthw.sauce.common.fluid": 5,
+        "com.alexthw.sauce.event": 4,
+        "com.alexthw.sauce.common.recipe": 4,
+        "com.alexthw.sauce.common.item": 4,
+        "com.alexthw.sauce.client": 3,
+        "com.alexthw.sauce.common.recipe.jei": 3,
+        "com.alexthw.sauce.common.entity": 3,
+        "com.alexthw.sauce.api": 3,
+        "com.alexthw.sauce.common.mob_effect": 2,
+        "com.alexthw.sauce.api.item.components": 2,
+        "com.alexthw.sauce.registry": 2,
+        "com.alexthw.sauce.documentation": 1,
+        "com.alexthw.sauce.common.glyphs": 1,
+        "com.alexthw.sauce.api.spell_style": 1
+      },
+      "interesting_classes": {
+        "config": [
+          "com/alexthw/sauce/SauceConfig"
+        ],
+        "events": [
+          "com/alexthw/sauce/mixin/TurretTileMixin",
+          "com/alexthw/sauce/mixin/SourcelinkTileMixin",
+          "com/alexthw/sauce/mixin/SpellSchoolAccessor",
+          "com/alexthw/sauce/mixin/BetterFilters",
+          "com/alexthw/sauce/mixin/LivingEntityMixin",
+          "com/alexthw/sauce/mixin/JarTileMixin",
+          "com/alexthw/sauce/mixin/AliasSpellMap",
+          "com/alexthw/sauce/mixin/TurretAccessor",
+          "com/alexthw/sauce/mixin/EntityMixin",
+          "com/alexthw/sauce/mixin/SplitterRelayTileMixin",
+          "com/alexthw/sauce/mixin/ManaDiscountMixin",
+          "com/alexthw/sauce/mixin/EntityOrbitMixin",
+          "com/alexthw/sauce/mixin/ImbuementChamberTileMixin",
+          "com/alexthw/sauce/mixin/RelayTileMixin",
+          "com/alexthw/sauce/mixin/DocumentationMixin",
+          "com/alexthw/sauce/event/GenericEventHandler",
+          "com/alexthw/sauce/event/AttributeEventHandler",
+          "com/alexthw/sauce/event/ClientEventHandler",
+          "com/alexthw/sauce/event/DamageEventHandler",
+          "com/alexthw/sauce/api/WrappedExtractedItemHandler"
+        ],
+        "recipes": [
+          "com/alexthw/sauce/common/recipe/jei/JeiSaucePlugin",
+          "com/alexthw/sauce/common/recipe/jei/ElementalUpgradeRecipeCategory",
+          "com/alexthw/sauce/common/recipe/jei/CharmChargingRecipeCategory",
+          "com/alexthw/sauce/common/recipe/CharmChargingRecipe",
+          "com/alexthw/sauce/common/recipe/ElementalArmorRecipe"
+        ],
+        "blocks": [
+          "com/alexthw/sauce/common/block/DynamicSourceJarTileValve",
+          "com/alexthw/sauce/common/block/DynamicSourceJarTile",
+          "com/alexthw/sauce/common/block/FocusEnhancedSpellTurret",
+          "com/alexthw/sauce/common/block/SourceJarValve",
+          "com/alexthw/sauce/common/block/SourceJarFrame",
+          "com/alexthw/sauce/common/block/FocusEnhancedSpellTurretTile",
+          "com/alexthw/sauce/common/block/SourceJarCore"
+        ],
+        "entities": [
+          "com/alexthw/sauce/common/entity/FollowOwnerGoal",
+          "com/alexthw/sauce/common/entity/ThrallTargetGoal",
+          "com/alexthw/sauce/common/entity/EnthrallUtil"
+        ],
+        "items": [
+          "com/alexthw/sauce/common/item/SchoolCasterTome",
+          "com/alexthw/sauce/common/item/ExampleCosmetic",
+          "com/alexthw/sauce/common/item/NecroEssence",
+          "com/alexthw/sauce/api/item/AbstractCharm",
+          "com/alexthw/sauce/api/item/ISchoolProvider",
+          "com/alexthw/sauce/api/item/ISchoolFocus",
+          "com/alexthw/sauce/api/item/IElementalArmor",
+          "com/alexthw/sauce/api/item/ISchoolBangle",
+          "com/alexthw/sauce/api/item/components/SchoolCasterTomeData",
+          "com/alexthw/sauce/api/item/components/CharmData",
+          "com/alexthw/sauce/api/item/SpellPrismLens"
+        ]
+      },
+      "assets_by_ns": {
+        "ars_nouveau": {
+          "textures": 5
+        },
+        "sauce": {
+          "textures": 18,
+          "models": 10,
+          "blockstates": 4,
+          "lang": 2,
+          "sounds.json": 1
+        }
+      },
+      "data_by_ns": {
+        "ars_nouveau": {
+          "tags": 2
+        },
+        "sauce": {
+          "tags": 5,
+          "banner_pattern": 1
+        }
+      },
+      "recipe_types": {},
+      "lang_en_us_keys": 96,
+      "blockstate_ids_sample": [
+        "sauce:source_fluid_block",
+        "sauce:source_jar_core",
+        "sauce:source_jar_frame",
+        "sauce:source_jar_valve"
+      ],
+      "blockstate_count": 4,
+      "item_ids_sample": [
+        "sauce:anima_essence",
+        "sauce:glyph_test",
+        "sauce:source_fluid_bucket",
+        "sauce:source_jar_core",
+        "sauce:source_jar_frame",
+        "sauce:source_jar_valve",
+        "sauce:star_hat"
+      ],
+      "item_count": 7,
+      "icon_candidates": [],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "not_enough_glyphs-1.21.1-4.6.2.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/not_enough_glyphs-1.21.1-4.6.2.jar",
+  "size_bytes": 637382,
+  "sha512": "5e91115ba3144f90b5e7d55d75d6fc175d0d6c3a9cc36a53b8989a48fa13532d0efa60952edecb52d5fac3f7b5f1d183cba13f56a2b35cef453b68bd116d021b",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

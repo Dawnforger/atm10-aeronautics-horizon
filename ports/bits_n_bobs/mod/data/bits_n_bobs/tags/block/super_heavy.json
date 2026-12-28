@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:storage_blocks",
+      "required": false
+    },
+    {
+      "id": "create:industrial_iron_block",
+      "required": false
+    }
+  ]
+}

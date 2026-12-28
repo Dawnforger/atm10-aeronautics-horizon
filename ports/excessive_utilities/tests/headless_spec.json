@@ -1,0 +1,62 @@
+{
+  "mod_id": "excessive_utilities",
+  "namespaces": [
+    "excessive_utilities"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "excessive-utilities info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Excessive Utilities"
+    },
+    {
+      "action": "command",
+      "cmd": "excessive-utilities grid"
+    },
+    {
+      "action": "assert_message",
+      "contains": "GP:"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p excessive_utilities:power_manager 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p excessive_utilities:unstable_ingot 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 excessive_utilities:redstone_clock"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 64 0 excessive_utilities:solar_panel"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 64 0 excessive_utilities:diamond_spike"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 64 0 excessive_utilities:magnum_torch"
+    },
+    {
+      "action": "command",
+      "cmd": "excessive-utilities set-cursed true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cursed state set to true"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*excessive_utilities",
+    "panicked at.*excessive_utilities",
+    "Part is attached twice",
+    "namespace excessive_utilities is listed twice"
+  ]
+}

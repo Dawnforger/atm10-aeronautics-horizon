@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "connectedglass:clear_glass",
+    "B": "#c:dyes/light_blue"
+  },
+  "result": {
+    "id": "connectedglass:clear_glass_light_blue",
+    "count": 8
+  }
+}

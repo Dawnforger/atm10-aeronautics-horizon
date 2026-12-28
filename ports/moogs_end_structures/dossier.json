@@ -1,0 +1,38 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "moogs_structures",
+    "dependencies": []
+  },
+  "total_classes": 0,
+  "top_packages": {},
+  "interesting_classes": {},
+  "assets_by_ns": {
+    "mes": {
+      "icon.png": 1,
+      "lang": 1
+    }
+  },
+  "data_by_ns": {
+    "mes": {
+      "structure": 115,
+      "worldgen": 110,
+      "loot_table": 9,
+      "tags": 1,
+      "moogs_structures": 1
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 7,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/MoogsEndStructures-universal-1.21-2.1.1.jar",
+  "size_bytes": 2285901,
+  "sha512": "5732c98bf3d1e6aa3c76cf23db77301065dd96f060fb9bf85e8af00769bc6a93e213aad7ff79a3116b3cfd5015fe98437bdadf9fdc0dd829eae1759e3c1fee96",
+  "asset_policy": "ARR_USE_JAR"
+}

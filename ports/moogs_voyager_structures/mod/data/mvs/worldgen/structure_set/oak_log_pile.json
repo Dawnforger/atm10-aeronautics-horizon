@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:oak_log_pile",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 398653245,
+    "spacing": 43,
+    "separation": 26,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "title": "itemGroup.arseng",
+  "icon": "arseng:me_source_jar",
+  "items": [
+    "arseng:me_source_jar",
+    "arseng:source_acceptor",
+    "arseng:cable_source_acceptor",
+    "arseng:source_cell_housing",
+    "arseng:source_storage_cell_1k",
+    "arseng:source_storage_cell_4k",
+    "arseng:source_storage_cell_16k",
+    "arseng:source_storage_cell_64k",
+    "arseng:source_storage_cell_256k",
+    "arseng:portable_source_cell_1k",
+    "arseng:portable_source_cell_4k",
+    "arseng:portable_source_cell_16k",
+    "arseng:portable_source_cell_64k",
+    "arseng:portable_source_cell_256k",
+    "arseng:source_p2p_tunnel",
+    "arseng:spell_p2p_tunnel"
+  ]
+}

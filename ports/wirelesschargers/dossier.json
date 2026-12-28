@@ -1,0 +1,95 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "wirelesschargers",
+    "displayName": "Wireless Chargers",
+    "version": "1.0.9+a",
+    "license": "All rights reserved",
+    "authors": "SuperMartijn642",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/wireless-chargers",
+    "issueTrackerURL": "https://github.com/SuperMartijn642/WirelessChargers/issues",
+    "description": "Wireless Chargers adds chargers which can charge nearby blocks and players!",
+    "dependencies": [
+      "supermartijn642configlib",
+      "supermartijn642corelib"
+    ]
+  },
+  "total_classes": 27,
+  "top_packages": {
+    "com.supermartijn642.wirelesschargers": 10,
+    "com.supermartijn642.wirelesschargers.generators": 7,
+    "com.supermartijn642.wirelesschargers.screen": 4,
+    "com.supermartijn642.wirelesschargers.compat.curios": 3,
+    "com.supermartijn642.wirelesschargers.packets": 2,
+    "com.supermartijn642.wirelesschargers.compat": 1
+  },
+  "interesting_classes": {
+    "block_entities": [
+      "com/supermartijn642/wirelesschargers/ChargerBlockEntity"
+    ],
+    "events": [
+      "com/supermartijn642/wirelesschargers/compat/curios/CuriosHandler",
+      "com/supermartijn642/wirelesschargers/compat/curios/DummyCuriosHandler",
+      "com/supermartijn642/wirelesschargers/compat/curios/ICuriosHandler"
+    ],
+    "network": [
+      "com/supermartijn642/wirelesschargers/packets/CycleRedstoneModePacket",
+      "com/supermartijn642/wirelesschargers/packets/ToggleHighlightAreaPacket"
+    ],
+    "menus_screens": [
+      "com/supermartijn642/wirelesschargers/screen/ChargerScreen",
+      "com/supermartijn642/wirelesschargers/screen/EnergyBarWidget",
+      "com/supermartijn642/wirelesschargers/screen/HighlightAreaButton",
+      "com/supermartijn642/wirelesschargers/screen/RedstoneModeButton"
+    ],
+    "config": [
+      "com/supermartijn642/wirelesschargers/WirelessChargersConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "minecraft": {
+      "atlases": 1
+    },
+    "wirelesschargers": {
+      "models": 12,
+      "textures": 9,
+      "blockstates": 4,
+      "lang": 4
+    }
+  },
+  "data_by_ns": {
+    "minecraft": {
+      "tags": 2
+    },
+    "wirelesschargers": {
+      "advancement": 7,
+      "loot_table": 4,
+      "recipe": 4
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 4
+  },
+  "lang_en_us_keys": 23,
+  "blockstate_ids_sample": [
+    "wirelesschargers:advanced_wireless_block_charger",
+    "wirelesschargers:advanced_wireless_player_charger",
+    "wirelesschargers:basic_wireless_block_charger",
+    "wirelesschargers:basic_wireless_player_charger"
+  ],
+  "blockstate_count": 4,
+  "item_ids_sample": [
+    "wirelesschargers:advanced_wireless_block_charger",
+    "wirelesschargers:advanced_wireless_player_charger",
+    "wirelesschargers:basic_wireless_block_charger",
+    "wirelesschargers:basic_wireless_player_charger"
+  ],
+  "item_count": 4,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "wirelesschargers-1.0.9a-neoforge-mc1.21.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/wirelesschargers-1.0.9a-neoforge-mc1.21.jar",
+  "size_bytes": 315836,
+  "sha512": "00d14ed0e63c18ea5566cc691efe2a49f9eb024701251f212a78541b545926a72d3d6f85ef0c578117150a445f9b95944569094e899110daa8e5aac3d6dddffb",
+  "asset_policy": "ARR_USE_JAR"
+}

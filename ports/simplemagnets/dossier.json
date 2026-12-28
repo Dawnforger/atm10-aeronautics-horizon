@@ -1,0 +1,127 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "simplemagnets",
+    "displayName": "Simple Magnets",
+    "version": "1.1.12+c",
+    "license": "All rights reserved",
+    "authors": "SuperMartijn642",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/simple-magnets",
+    "issueTrackerURL": "https://github.com/SuperMartijn642/SimpleMagnets/issues",
+    "description": "Simple Magnets adds Magnets that pickup items around the player!",
+    "dependencies": [
+      "supermartijn642configlib",
+      "supermartijn642corelib"
+    ]
+  },
+  "total_classes": 61,
+  "top_packages": {
+    "com.supermartijn642.simplemagnets.gui": 19,
+    "com.supermartijn642.simplemagnets": 15,
+    "com.supermartijn642.simplemagnets.packets.magnet": 11,
+    "com.supermartijn642.simplemagnets.packets.demagnetization_coil": 9,
+    "com.supermartijn642.simplemagnets.generators": 7
+  },
+  "interesting_classes": {
+    "block_entities": [
+      "com/supermartijn642/simplemagnets/DemagnetizationCoilBlockEntity",
+      "com/supermartijn642/simplemagnets/DemagnetizationCoilBlockEntityRenderer"
+    ],
+    "menus_screens": [
+      "com/supermartijn642/simplemagnets/gui/BaseDemagnetizationCoilContainer",
+      "com/supermartijn642/simplemagnets/gui/BaseDemagnetizationCoilContainerScreen",
+      "com/supermartijn642/simplemagnets/gui/CheckBox",
+      "com/supermartijn642/simplemagnets/gui/DemagnetizationCoilContainer",
+      "com/supermartijn642/simplemagnets/gui/DemagnetizationCoilContainerScreen",
+      "com/supermartijn642/simplemagnets/gui/DummySlot",
+      "com/supermartijn642/simplemagnets/gui/DurabilityButton",
+      "com/supermartijn642/simplemagnets/gui/FilteredDemagnetizationCoilContainer",
+      "com/supermartijn642/simplemagnets/gui/FilteredDemagnetizationCoilContainerScreen",
+      "com/supermartijn642/simplemagnets/gui/MagnetContainer",
+      "com/supermartijn642/simplemagnets/gui/MagnetContainerScreen",
+      "com/supermartijn642/simplemagnets/gui/PlusMinusButton",
+      "com/supermartijn642/simplemagnets/gui/ShowRangeButton",
+      "com/supermartijn642/simplemagnets/gui/UpDownArrowButton",
+      "com/supermartijn642/simplemagnets/gui/WhitelistButton"
+    ],
+    "events": [
+      "com/supermartijn642/simplemagnets/ItemSpawnHandler"
+    ],
+    "network": [
+      "com/supermartijn642/simplemagnets/packets/demagnetization_coil/PacketDecreaseXRange",
+      "com/supermartijn642/simplemagnets/packets/demagnetization_coil/PacketDecreaseYRange",
+      "com/supermartijn642/simplemagnets/packets/demagnetization_coil/PacketDecreaseZRange",
+      "com/supermartijn642/simplemagnets/packets/demagnetization_coil/PacketIncreaseXRange",
+      "com/supermartijn642/simplemagnets/packets/demagnetization_coil/PacketIncreaseYRange",
+      "com/supermartijn642/simplemagnets/packets/demagnetization_coil/PacketIncreaseZRange",
+      "com/supermartijn642/simplemagnets/packets/demagnetization_coil/PacketToggleDurability",
+      "com/supermartijn642/simplemagnets/packets/demagnetization_coil/PacketToggleShowRange",
+      "com/supermartijn642/simplemagnets/packets/demagnetization_coil/PacketToggleWhitelist",
+      "com/supermartijn642/simplemagnets/packets/magnet/PacketDecreaseItemRange",
+      "com/supermartijn642/simplemagnets/packets/magnet/PacketDecreaseXpRange",
+      "com/supermartijn642/simplemagnets/packets/magnet/PacketIncreaseItemRange",
+      "com/supermartijn642/simplemagnets/packets/magnet/PacketIncreaseXpRange",
+      "com/supermartijn642/simplemagnets/packets/magnet/PacketItemInfo",
+      "com/supermartijn642/simplemagnets/packets/magnet/PacketToggleItems",
+      "com/supermartijn642/simplemagnets/packets/magnet/PacketToggleMagnet",
+      "com/supermartijn642/simplemagnets/packets/magnet/PacketToggleMagnetDurability",
+      "com/supermartijn642/simplemagnets/packets/magnet/PacketToggleMagnetMessage",
+      "com/supermartijn642/simplemagnets/packets/magnet/PacketToggleMagnetWhitelist",
+      "com/supermartijn642/simplemagnets/packets/magnet/PacketToggleXp"
+    ],
+    "items": [
+      "com/supermartijn642/simplemagnets/packets/magnet/PacketToggleItems"
+    ],
+    "config": [
+      "com/supermartijn642/simplemagnets/SMConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "minecraft": {
+      "atlases": 1
+    },
+    "simplemagnets": {
+      "textures": 16,
+      "lang": 6,
+      "models": 6,
+      "blockstates": 2
+    }
+  },
+  "data_by_ns": {
+    "curios": {
+      "tags": 1
+    },
+    "minecraft": {
+      "tags": 1
+    },
+    "simplemagnets": {
+      "advancement": 4,
+      "recipe": 4,
+      "curios": 2,
+      "loot_table": 2
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 4
+  },
+  "lang_en_us_keys": 38,
+  "blockstate_ids_sample": [
+    "simplemagnets:advanced_demagnetization_coil",
+    "simplemagnets:basic_demagnetization_coil"
+  ],
+  "blockstate_count": 2,
+  "item_ids_sample": [
+    "simplemagnets:advanced_demagnetization_coil",
+    "simplemagnets:advancedmagnet",
+    "simplemagnets:basic_demagnetization_coil",
+    "simplemagnets:basicmagnet"
+  ],
+  "item_count": 4,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "simplemagnets-1.1.12c-neoforge-mc1.21.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/simplemagnets-1.1.12c-neoforge-mc1.21.jar",
+  "size_bytes": 146262,
+  "sha512": "8bf6f1928aef3ccbd0289f24397655b38c4e07f1d261a4e6d94057ef982705227df947b021981e26249d21d1f734507a792c94270a3ee065530d598a5d261c00",
+  "asset_policy": "ARR_USE_JAR"
+}

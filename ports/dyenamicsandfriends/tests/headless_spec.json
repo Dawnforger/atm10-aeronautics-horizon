@@ -1,0 +1,54 @@
+{
+  "mod_id": "dyenamicsandfriends",
+  "namespaces": [
+    "dyenamicsandfriends"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "dyenamicsandfriends info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "936 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "dyenamicsandfriends color cherenkov"
+    },
+    {
+      "action": "assert_message",
+      "contains": "light=8"
+    },
+    {
+      "action": "command",
+      "cmd": "dyenamicsandfriends blend amber navy"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Blend(amber + navy) = #"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p dyenamicsandfriends:luminax_amber_luminax_block 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 dyenamicsandfriends:elevatorid_amber_elevator"
+    },
+    {
+      "action": "command",
+      "cmd": "say headless_probe_dyenamicsandfriends"
+    },
+    {
+      "action": "assert_message",
+      "contains": "headless_probe_dyenamicsandfriends"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*dyenamicsandfriends",
+    "panicked at.*dyenamicsandfriends",
+    "Part is attached twice",
+    "unowned namespace"
+  ]
+}

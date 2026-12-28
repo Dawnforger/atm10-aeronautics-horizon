@@ -1,0 +1,101 @@
+{
+  "mod_id": "createpropulsion",
+  "namespaces": [],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "propulsion status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocks=30"
+    },
+    {
+      "action": "command",
+      "cmd": "propulsion fuel createpropulsion:turpentine"
+    },
+    {
+      "action": "assert_message",
+      "contains": "thrust=1x"
+    },
+    {
+      "action": "command",
+      "cmd": "propulsion thrust 533.33 15 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "266.6"
+    },
+    {
+      "action": "command",
+      "cmd": "propulsion coral"
+    },
+    {
+      "action": "assert_message",
+      "contains": "16 FE/mB"
+    },
+    {
+      "action": "command",
+      "cmd": "propulsion solidfuel minecraft:coal"
+    },
+    {
+      "action": "assert_message",
+      "contains": "burn_ticks=4000"
+    },
+    {
+      "action": "command",
+      "cmd": "propulsion atmosphere minecraft:overworld 63"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1.2250"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s createpropulsion:thruster 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createpropulsion:thruster",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 createpropulsion:thruster[facing=north,multi=false]"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 100,
+      "z": 0,
+      "contains": "createpropulsion:thruster"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 createpropulsion:coral_generator[facing=north]"
+    },
+    {
+      "action": "assert_block",
+      "x": 1,
+      "y": 100,
+      "z": 0,
+      "contains": "createpropulsion:coral_generator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 createpropulsion:platinum_ore"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 100,
+      "z": 0,
+      "contains": "createpropulsion:platinum_ore"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*createpropulsion",
+    "panicked at.*createpropulsion",
+    "Unknown sound.*createpropulsion"
+  ]
+}

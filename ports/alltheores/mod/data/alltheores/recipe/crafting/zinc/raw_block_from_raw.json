@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "tag": "c:raw_materials/zinc"
+    }
+  },
+  "result": {
+    "id": "alltheores:raw_zinc_block",
+    "count": 1
+  }
+}

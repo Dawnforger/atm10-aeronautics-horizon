@@ -1,0 +1,97 @@
+{
+  "mod_id": "relics",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5625925da015/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_tim"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='Relics (20):' matched=True seen=['Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='Leafy Mantle' matched=True seen=['Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='Level 0/20' matched=True seen=['Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Leafy Mantle level set to 5/20 (points: 5).\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='level set to 5/20' matched=True seen=['Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Leafy Mantle gained 1000 XP (+1 levels -> L6 XP 400).\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='gained 1000 XP' matched=True seen=['Leafy Mantle gained 1000 XP (+1 levels -> L6 XP 400).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Rerolled Leafy Mantle stats \u2014 new quality 5/10.\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Rerolled Leafy Mantle stats' matched=True seen=['Leafy Mantle gained 1000 XP (+1 levels -> L6 XP 400).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Reset Leafy Mantle abilities (refunded 0 points; total points: 6).\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Reset Leafy Mantle abilities' matched=True seen=['Leafy Mantle gained 1000 XP (+1 levels -> L6 XP 400).', 'Leafy Mantle level set to 5/20 (points: 5).', 'Leafy Mantle [back] \u2014 Level 0/20 | XP 0/100 | Rank 0/5 | Quality 6/10 | Points 0', 'Gave Leafy Mantle (relics:leafy_mantle, quality 6/10).', 'Relics (20): leafy_mantle, midnight_mantle, glitchy_mantle, ghostly_mantle, kinetic_belt, hunting_belt, experience_disperser, springy_boot, roller_skate, cut_glass_boot, piglin_mask, chef_hat, reflective_necklace, jellyfish_necklace, ring_of_the_seven_deadly_sins, chorus_staff, clot_of_time, rider_flute, shield_of_retaliation, sphere_of_self_sacrifice']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [Cooked Meatball] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Relic Experience Bottle] to Player93151\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "recipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nHorizon: network recipes key: mods=b37596 features=8b5e4a packs=0c35cd resources=41c571 defaults=6d7c7f recipes=c3efe7\nHorizon: the network recipes are built (274 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/allthemodium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/aluminum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/lead\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/nickel\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/platinum\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/silver\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/tin\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/unobtainium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/uranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/vibranium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ores/zinc\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod potionsmaster: invalid data file data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/allthemodium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/aluminum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/aluminum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/coal_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/coal_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/copper_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/copper_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/diamond_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/diamond_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/emerald_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/emerald_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/gold_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/gold_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/iron_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/iron_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lapis_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lapis_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/lead_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/lead_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/netherite_scrap_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/nickel_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/nickel_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/osmium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/osmium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/platinum_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/platinum_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/quartz_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/quartz_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/redstone_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/redstone_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/silver_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/silver_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/tin_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/tin_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/unobtainium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/uranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/uranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/vibranium_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/vibranium_sight_potion_brewing.json: reagent: invalid ingredient null\nmod potionsmaster: invalid data file data/potionsmaster/recipe/zinc_sight_potion_brewing.json skipped: recipe data/potionsmaster/recipe/zinc_sight_potion_brewing.json: reagent: invalid ingredient null\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.8
+}

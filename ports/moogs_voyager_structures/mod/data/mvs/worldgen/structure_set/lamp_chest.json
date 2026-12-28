@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:lamp_chest",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 643656895,
+    "spacing": 74,
+    "separation": 23,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

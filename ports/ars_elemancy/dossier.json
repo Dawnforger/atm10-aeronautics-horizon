@@ -1,0 +1,332 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ars_elemancy",
+    "displayName": "Ars Elemancy",
+    "version": "${file.jarVersion}",
+    "license": "GNU Lesser General Public License v3.0",
+    "authors": "Lyrellion",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/ars-elemancy",
+    "issueTrackerURL": "https://github.com/Lyrellion/Ars-Elemancy/issues",
+    "description": "This Ars Nouveau add-on expands on Ars Elemental, adding new dual- and quad- elemental gear.",
+    "dependencies": [
+      "ars_elemental",
+      "ars_nouveau"
+    ]
+  },
+  "total_classes": 67,
+  "top_packages": {
+    "lyrellion.ars_elemancy.datagen": 22,
+    "lyrellion.ars_elemancy.common.items.armor": 12,
+    "lyrellion.ars_elemancy.common.items": 8,
+    "lyrellion.ars_elemancy": 5,
+    "lyrellion.ars_elemancy.api": 3,
+    "lyrellion.ars_elemancy.api.item": 3,
+    "lyrellion.ars_elemancy.util": 3,
+    "lyrellion.ars_elemancy.client.armor": 2,
+    "lyrellion.ars_elemancy.client": 2,
+    "lyrellion.ars_elemancy.network": 2,
+    "lyrellion.ars_elemancy.registry": 2,
+    "lyrellion.ars_elemancy.common.items.bangles": 1,
+    "lyrellion.ars_elemancy.common.items.foci": 1,
+    "lyrellion.ars_elemancy.mixin": 1
+  },
+  "interesting_classes": {
+    "items": [
+      "lyrellion/ars_elemancy/api/item/IElemancyArmor",
+      "lyrellion/ars_elemancy/api/item/ISchoolProvider",
+      "lyrellion/ars_elemancy/api/item/SpellPrismLens",
+      "lyrellion/ars_elemancy/registry/ModItems"
+    ],
+    "events": [
+      "lyrellion/ars_elemancy/ConfigHandler",
+      "lyrellion/ars_elemancy/mixin/SchoolFocusMixin"
+    ],
+    "config": [
+      "lyrellion/ars_elemancy/ConfigHandler"
+    ],
+    "network": [
+      "lyrellion/ars_elemancy/network/NetworkManager"
+    ]
+  },
+  "assets_by_ns": {
+    "ars_elemancy": {
+      "textures": 142,
+      "models": 107,
+      "geo": 16,
+      "lang": 15,
+      "animations": 1
+    },
+    "ars_nouveau": {
+      "patchouli_books": 1
+    }
+  },
+  "data_by_ns": {
+    "ars_elemancy": {
+      "recipe": 250
+    },
+    "curios": {
+      "tags": 2
+    },
+    "minecraft": {
+      "tags": 11
+    }
+  },
+  "recipe_types": {
+    "sauce:armor_upgrade": 215,
+    "ars_nouveau:enchanting_apparatus": 27,
+    "ars_nouveau:imbuement": 7,
+    "ars_elemancy:armor_upgrade": 1
+  },
+  "lang_en_us_keys": 195,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "ars_elemancy:cinder_bangle",
+    "ars_elemancy:cinder_boots",
+    "ars_elemancy:cinder_boots_heavy",
+    "ars_elemancy:cinder_chestplate",
+    "ars_elemancy:cinder_essence",
+    "ars_elemancy:cinder_focus",
+    "ars_elemancy:cinder_hat",
+    "ars_elemancy:cinder_helmet",
+    "ars_elemancy:cinder_hood",
+    "ars_elemancy:cinder_leggings",
+    "ars_elemancy:cinder_leggings_heavy",
+    "ars_elemancy:cinder_pants",
+    "ars_elemancy:cinder_robes",
+    "ars_elemancy:cinder_shoes",
+    "ars_elemancy:cinder_tunic",
+    "ars_elemancy:elemancer_bangle",
+    "ars_elemancy:elemancer_boots",
+    "ars_elemancy:elemancer_boots_heavy",
+    "ars_elemancy:elemancer_chestplate",
+    "ars_elemancy:elemancer_essence",
+    "ars_elemancy:elemancer_focus",
+    "ars_elemancy:elemancer_hat",
+    "ars_elemancy:elemancer_helmet",
+    "ars_elemancy:elemancer_hood",
+    "ars_elemancy:elemancer_leggings",
+    "ars_elemancy:elemancer_leggings_heavy",
+    "ars_elemancy:elemancer_pants",
+    "ars_elemancy:elemancer_robes",
+    "ars_elemancy:elemancer_shard",
+    "ars_elemancy:elemancer_shoes",
+    "ars_elemancy:elemancer_tunic",
+    "ars_elemancy:lava_bangle",
+    "ars_elemancy:lava_boots",
+    "ars_elemancy:lava_boots_heavy",
+    "ars_elemancy:lava_chestplate",
+    "ars_elemancy:lava_essence",
+    "ars_elemancy:lava_focus",
+    "ars_elemancy:lava_hat",
+    "ars_elemancy:lava_helmet",
+    "ars_elemancy:lava_hood",
+    "ars_elemancy:lava_leggings",
+    "ars_elemancy:lava_leggings_heavy",
+    "ars_elemancy:lava_pants",
+    "ars_elemancy:lava_robes",
+    "ars_elemancy:lava_shoes",
+    "ars_elemancy:lava_tunic",
+    "ars_elemancy:mire_bangle",
+    "ars_elemancy:mire_boots",
+    "ars_elemancy:mire_boots_heavy",
+    "ars_elemancy:mire_chestplate",
+    "ars_elemancy:mire_essence",
+    "ars_elemancy:mire_focus",
+    "ars_elemancy:mire_hat",
+    "ars_elemancy:mire_helmet",
+    "ars_elemancy:mire_hood",
+    "ars_elemancy:mire_leggings",
+    "ars_elemancy:mire_leggings_heavy",
+    "ars_elemancy:mire_pants",
+    "ars_elemancy:mire_robes",
+    "ars_elemancy:mire_shoes",
+    "ars_elemancy:mire_tunic",
+    "ars_elemancy:ritual_aquatic_summon",
+    "ars_elemancy:silt_bangle",
+    "ars_elemancy:silt_boots",
+    "ars_elemancy:silt_boots_heavy",
+    "ars_elemancy:silt_chestplate",
+    "ars_elemancy:silt_essence",
+    "ars_elemancy:silt_focus",
+    "ars_elemancy:silt_hat",
+    "ars_elemancy:silt_helmet",
+    "ars_elemancy:silt_hood",
+    "ars_elemancy:silt_leggings",
+    "ars_elemancy:silt_leggings_heavy",
+    "ars_elemancy:silt_pants",
+    "ars_elemancy:silt_robes",
+    "ars_elemancy:silt_shoes",
+    "ars_elemancy:silt_tunic",
+    "ars_elemancy:tempest_bangle",
+    "ars_elemancy:tempest_boots",
+    "ars_elemancy:tempest_boots_heavy",
+    "ars_elemancy:tempest_chestplate",
+    "ars_elemancy:tempest_essence",
+    "ars_elemancy:tempest_focus",
+    "ars_elemancy:tempest_hat",
+    "ars_elemancy:tempest_helmet",
+    "ars_elemancy:tempest_hood",
+    "ars_elemancy:tempest_leggings",
+    "ars_elemancy:tempest_leggings_heavy",
+    "ars_elemancy:tempest_pants",
+    "ars_elemancy:tempest_robes",
+    "ars_elemancy:tempest_shoes",
+    "ars_elemancy:tempest_tunic",
+    "ars_elemancy:vapor_bangle",
+    "ars_elemancy:vapor_boots",
+    "ars_elemancy:vapor_boots_heavy",
+    "ars_elemancy:vapor_chestplate",
+    "ars_elemancy:vapor_essence",
+    "ars_elemancy:vapor_focus",
+    "ars_elemancy:vapor_hat",
+    "ars_elemancy:vapor_helmet"
+  ],
+  "item_count": 107,
+  "icon_candidates": [
+    "ars_elemental_logo.png"
+  ],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/sauce-1.21.1-0.0.29.73.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "sauce",
+        "displayName": "Sauce Library",
+        "version": "${file.jarVersion}",
+        "license": "GNU Lesser General Public License v3.0",
+        "authors": "Alexthw.",
+        "issueTrackerURL": "http://my.issue.tracker/",
+        "description": "Library mod for Ars Nouveau addons, adding common code and functionality as well as liquified source for Ars Nouveau.\n\nGoes well with nuggets!",
+        "dependencies": [
+          "ars_nouveau"
+        ]
+      },
+      "total_classes": 98,
+      "top_packages": {
+        "com.alexthw.sauce.util": 13,
+        "com.alexthw.sauce.datagen": 12,
+        "com.alexthw.sauce.mixin": 12,
+        "com.alexthw.sauce.common.block": 11,
+        "com.alexthw.sauce": 6,
+        "com.alexthw.sauce.api.item": 6,
+        "com.alexthw.sauce.common.fluid": 5,
+        "com.alexthw.sauce.event": 4,
+        "com.alexthw.sauce.common.recipe": 4,
+        "com.alexthw.sauce.common.item": 4,
+        "com.alexthw.sauce.client": 3,
+        "com.alexthw.sauce.common.recipe.jei": 3,
+        "com.alexthw.sauce.common.entity": 3,
+        "com.alexthw.sauce.api": 3,
+        "com.alexthw.sauce.common.mob_effect": 2,
+        "com.alexthw.sauce.api.item.components": 2,
+        "com.alexthw.sauce.registry": 2,
+        "com.alexthw.sauce.documentation": 1,
+        "com.alexthw.sauce.common.glyphs": 1,
+        "com.alexthw.sauce.api.spell_style": 1
+      },
+      "interesting_classes": {
+        "config": [
+          "com/alexthw/sauce/SauceConfig"
+        ],
+        "events": [
+          "com/alexthw/sauce/mixin/TurretTileMixin",
+          "com/alexthw/sauce/mixin/SourcelinkTileMixin",
+          "com/alexthw/sauce/mixin/SpellSchoolAccessor",
+          "com/alexthw/sauce/mixin/LivingEntityMixin",
+          "com/alexthw/sauce/mixin/JarTileMixin",
+          "com/alexthw/sauce/mixin/TurretAccessor",
+          "com/alexthw/sauce/mixin/EntityMixin",
+          "com/alexthw/sauce/mixin/SplitterRelayTileMixin",
+          "com/alexthw/sauce/mixin/EntityOrbitMixin",
+          "com/alexthw/sauce/mixin/ImbuementChamberTileMixin",
+          "com/alexthw/sauce/mixin/RelayTileMixin",
+          "com/alexthw/sauce/mixin/DocumentationMixin",
+          "com/alexthw/sauce/event/GenericEventHandler",
+          "com/alexthw/sauce/event/AttributeEventHandler",
+          "com/alexthw/sauce/event/ClientEventHandler",
+          "com/alexthw/sauce/event/DamageEventHandler",
+          "com/alexthw/sauce/api/WrappedExtractedItemHandler"
+        ],
+        "recipes": [
+          "com/alexthw/sauce/common/recipe/jei/JeiSaucePlugin",
+          "com/alexthw/sauce/common/recipe/jei/ElementalUpgradeRecipeCategory",
+          "com/alexthw/sauce/common/recipe/jei/CharmChargingRecipeCategory",
+          "com/alexthw/sauce/common/recipe/CharmChargingRecipe",
+          "com/alexthw/sauce/common/recipe/ElementalArmorRecipe"
+        ],
+        "blocks": [
+          "com/alexthw/sauce/common/block/DynamicSourceJarTileValve",
+          "com/alexthw/sauce/common/block/DynamicSourceJarTile",
+          "com/alexthw/sauce/common/block/FocusEnhancedSpellTurret",
+          "com/alexthw/sauce/common/block/SourceJarValve",
+          "com/alexthw/sauce/common/block/SourceJarFrame",
+          "com/alexthw/sauce/common/block/FocusEnhancedSpellTurretTile",
+          "com/alexthw/sauce/common/block/SourceJarCore"
+        ],
+        "entities": [
+          "com/alexthw/sauce/common/entity/FollowOwnerGoal",
+          "com/alexthw/sauce/common/entity/ThrallTargetGoal",
+          "com/alexthw/sauce/common/entity/EnthrallUtil"
+        ],
+        "items": [
+          "com/alexthw/sauce/common/item/SchoolCasterTome",
+          "com/alexthw/sauce/common/item/ExampleCosmetic",
+          "com/alexthw/sauce/common/item/NecroEssence",
+          "com/alexthw/sauce/api/item/AbstractCharm",
+          "com/alexthw/sauce/api/item/ISchoolProvider",
+          "com/alexthw/sauce/api/item/ISchoolFocus",
+          "com/alexthw/sauce/api/item/IElementalArmor",
+          "com/alexthw/sauce/api/item/ISchoolBangle",
+          "com/alexthw/sauce/api/item/components/SchoolCasterTomeData",
+          "com/alexthw/sauce/api/item/components/CharmData",
+          "com/alexthw/sauce/api/item/SpellPrismLens"
+        ]
+      },
+      "assets_by_ns": {
+        "ars_nouveau": {
+          "textures": 5
+        },
+        "sauce": {
+          "textures": 15,
+          "models": 4,
+          "blockstates": 3,
+          "lang": 2,
+          "sounds.json": 1
+        }
+      },
+      "data_by_ns": {
+        "ars_nouveau": {
+          "tags": 2
+        },
+        "sauce": {
+          "tags": 5,
+          "banner_pattern": 1
+        }
+      },
+      "recipe_types": {},
+      "lang_en_us_keys": 73,
+      "blockstate_ids_sample": [
+        "sauce:source_fluid_block",
+        "sauce:source_jar_core",
+        "sauce:source_jar_frame"
+      ],
+      "blockstate_count": 3,
+      "item_ids_sample": [
+        "sauce:anima_essence",
+        "sauce:glyph_test",
+        "sauce:source_fluid_bucket",
+        "sauce:star_hat"
+      ],
+      "item_count": 4,
+      "icon_candidates": [],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "ars_elemancy-1.21.1-1.18.3.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ars_elemancy-1.21.1-1.18.3.jar",
+  "size_bytes": 792016,
+  "sha512": "e2c545433d6f2ec1473ed6873f8ca352c1fa4824bd3e27f1100a82a2bc495f361faacf181a1624ba9e9ee463b19afece5f46fc958dd088808418a86be0e4f146",
+  "asset_policy": "ARR_USE_JAR"
+}

@@ -1,0 +1,237 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "integratedterminals",
+    "displayName": "IntegratedTerminals",
+    "version": "1.11.1",
+    "license": "MIT",
+    "authors": "rubensworks (aka kroeser)",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/integrated-terminals",
+    "issueTrackerURL": "https://github.com/CyclopsMC/IntegratedTerminals/issues",
+    "description": "Terminals for managing and overviewing Integrated Dynamics networks.",
+    "dependencies": [
+      "commoncapabilities",
+      "cyclopscore",
+      "integrateddynamics",
+      "integratedterminalscompat"
+    ]
+  },
+  "total_classes": 305,
+  "top_packages": {
+    "org.cyclops.integratedterminals.inventory.container": 30,
+    "org.cyclops.integratedterminals.core.terminalstorage": 27,
+    "org.cyclops.integratedterminals.network.packet": 26,
+    "org.cyclops.integratedterminals.client.gui.container.component": 22,
+    "org.cyclops.integratedterminals.gametest": 20,
+    "org.cyclops.integratedterminals.api.terminalstorage.crafting": 14,
+    "org.cyclops.integratedterminals.api.terminalstorage": 13,
+    "org.cyclops.integratedterminals.modcompat.integratedcrafting": 9,
+    "org.cyclops.integratedterminals.client.gui.container": 9,
+    "org.cyclops.integratedterminals.core.terminalstorage.button": 9,
+    "org.cyclops.integratedterminals.capability.ingredient": 9,
+    "org.cyclops.integratedterminals.core.terminalstorage.location": 8,
+    "org.cyclops.integratedterminals.core.terminalstorage.crafting": 8,
+    "org.cyclops.integratedterminals.capability.ingredient.sorter": 7,
+    "org.cyclops.integratedterminals.part": 7,
+    "org.cyclops.integratedterminalscompat.modcompat.common": 7,
+    "org.cyclops.integratedterminals": 6,
+    "org.cyclops.integratedterminals.client.gui.tooltip": 6,
+    "org.cyclops.integratedterminals.core.terminalstorage.query": 6,
+    "org.cyclops.integratedterminals.api.terminalstorage.event": 5
+  },
+  "interesting_classes": {
+    "events": [
+      "org/cyclops/integratedterminals/gametest/GameTestTerminalCraftingJobFinishedEvent",
+      "org/cyclops/integratedterminals/modcompat/integratedcrafting/CraftingJobFinishedEventForwarder",
+      "org/cyclops/integratedterminals/modcompat/integratedcrafting/TerminalStorageTabIngredientCraftingHandlerCraftingNetwork",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientChangeEventPacket",
+      "org/cyclops/integratedterminals/core/terminalstorage/crafting/TerminalStorageTabIngredientCraftingHandlers",
+      "org/cyclops/integratedterminals/core/terminalstorage/crafting/HandlerWrappedTerminalCraftingOption",
+      "org/cyclops/integratedterminals/core/terminalstorage/crafting/TerminalStorageTabIngredientCraftingHandlerRegistry",
+      "org/cyclops/integratedterminals/core/terminalstorage/crafting/HandlerWrappedTerminalCraftingPlan",
+      "org/cyclops/integratedterminals/capability/ingredient/IngredientComponentTerminalStorageHandlerItemStack",
+      "org/cyclops/integratedterminals/capability/ingredient/IngredientComponentTerminalStorageHandlerEnergy",
+      "org/cyclops/integratedterminals/capability/ingredient/IngredientComponentTerminalStorageHandlerFluidStack",
+      "org/cyclops/integratedterminals/api/terminalstorage/event/TerminalStorageTabClientSearchFieldUpdateEvent",
+      "org/cyclops/integratedterminals/api/terminalstorage/event/TerminalStorageTabCommonLoadSlotsEvent",
+      "org/cyclops/integratedterminals/api/terminalstorage/event/TerminalCraftingJobFinishedEvent",
+      "org/cyclops/integratedterminals/api/terminalstorage/event/TerminalStorageScreenSizeEvent",
+      "org/cyclops/integratedterminals/api/terminalstorage/event/TerminalStorageTabClientLoadButtonsEvent",
+      "org/cyclops/integratedterminals/api/terminalstorage/crafting/ITerminalStorageTabIngredientCraftingHandler",
+      "org/cyclops/integratedterminals/api/terminalstorage/crafting/ITerminalStorageTabIngredientCraftingHandlerRegistry",
+      "org/cyclops/integratedterminals/api/ingredient/IIngredientComponentTerminalStorageHandler",
+      "org/cyclops/integratedterminalscompat/modcompat/rei/terminalstorage/TerminalStorageReiTransferHandler",
+      "org/cyclops/integratedterminalscompat/modcompat/jei/terminalstorage/TerminalStorageRecipeTransferHandler",
+      "org/cyclops/integratedterminalscompat/modcompat/jei/terminalstorage/TerminalStorageGuiHandler",
+      "org/cyclops/integratedterminalscompat/modcompat/emi/terminalstorage/TerminalStorageEmiRecipeHandler"
+    ],
+    "network": [
+      "org/cyclops/integratedterminals/network/packet/CancelCraftingJobPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientSlotClickPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientItemStackCraftingGridSetAutoRefill",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientItemOpenPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientCraftingOptionDataPacketAbstract",
+      "org/cyclops/integratedterminals/network/packet/OpenCraftingJobsGuiPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientItemStackCraftingGridClear",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientSlotClickResultPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientItemStackCraftingGridSetResult",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientItemStackCraftingGridShiftClickOutput",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientCraftingOptionsPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientItemStackCraftingGridBalance",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientUpdateActiveStorageIngredientPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientPartOpenPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientMaxQuantityPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientOpenCraftingJobAmountGuiPacket",
+      "org/cyclops/integratedterminals/network/packet/OpenCraftingJobsPlanGuiPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientCraftingJobsPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientChangeEventPacket",
+      "org/cyclops/integratedterminals/network/packet/CraftingJobFinishedToastPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientItemOpenGenericPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageIngredientOpenCraftingPlanGuiPacket",
+      "org/cyclops/integratedterminals/network/packet/TerminalStorageChangeGuiState",
+      "org/cyclops/integratedterminalscompat/network/packet/TerminalStorageIngredientItemStackCraftingGridSetRecipe",
+      "org/cyclops/integratedterminalscompat/network/packet/TerminalStorageIngredientCraftingJobErrorToastPacket"
+    ],
+    "config": [
+      "org/cyclops/integratedterminals/advancement/criterion/TerminalStorageEnderUpgradedTriggerConfig",
+      "org/cyclops/integratedterminals/item/ItemTerminalStoragePortableConfig",
+      "org/cyclops/integratedterminals/component/DataComponentTerminalStorageInventoriesConfig",
+      "org/cyclops/integratedterminals/component/DataComponentTerminalStorageStateConfig",
+      "org/cyclops/integratedterminals/component/DataComponentEnderUpgradedConfig",
+      "org/cyclops/integratedterminals/recipe/RecipeTerminalStoragePortableEnderUpgradeConfig",
+      "org/cyclops/integratedterminals/GeneralConfig",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageCraftingPlanPartConfig",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStoragePartConfig",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageItemConfig",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageCraftingPlanItemConfig",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalCraftingJobsConfig",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalCraftingJobsPlanConfig",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageCraftingOptionAmountItemConfig",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageCraftingOptionAmountPartConfig",
+      "org/cyclops/integratedterminals/block/BlockChorusGlassConfig",
+      "org/cyclops/integratedterminals/block/BlockMenrilGlassConfig",
+      "org/cyclops/integratedterminalscompat/modcompat/rei/ReiIntegratedTerminalsConfig",
+      "org/cyclops/integratedterminalscompat/modcompat/jei/JEIIntegratedTerminalsConfig",
+      "org/cyclops/integratedterminalscompat/modcompat/emi/EmiIntegratedTerminalsConfig",
+      "org/cyclops/integratedterminalscompat/GeneralConfig"
+    ],
+    "items": [
+      "org/cyclops/integratedterminals/item/ItemTerminalStoragePortable",
+      "org/cyclops/integratedterminals/item/ItemTerminalStoragePortableConfig"
+    ],
+    "menus_screens": [
+      "org/cyclops/integratedterminals/client/gui/ButtonSort",
+      "org/cyclops/integratedterminals/client/gui/image/Images",
+      "org/cyclops/integratedterminals/client/gui/tooltip/ClientCraftingOptionSlotsTooltip",
+      "org/cyclops/integratedterminals/client/gui/tooltip/ClientCraftingOptionIngredientsTooltip",
+      "org/cyclops/integratedterminals/client/gui/tooltip/CraftingOptionMachinesTooltip",
+      "org/cyclops/integratedterminals/client/gui/tooltip/CraftingOptionIngredientsTooltip",
+      "org/cyclops/integratedterminals/client/gui/tooltip/ClientCraftingOptionMachinesTooltip",
+      "org/cyclops/integratedterminals/client/gui/tooltip/TooltipRenderHelpers",
+      "org/cyclops/integratedterminals/client/gui/container/ContainerScreenTerminalStorageCraftingOptionAmount",
+      "org/cyclops/integratedterminals/client/gui/container/ContainerScreenTerminalCraftingJobs",
+      "org/cyclops/integratedterminals/client/gui/container/ContainerScreenTerminalCraftingJobsPlan",
+      "org/cyclops/integratedterminals/client/gui/container/component/GuiCraftingPlanFlat",
+      "org/cyclops/integratedterminals/client/gui/container/component/CraftingPlanGraphCamera",
+      "org/cyclops/integratedterminals/client/gui/container/component/IGuiCraftingPlanView",
+      "org/cyclops/integratedterminals/client/gui/container/component/GuiCraftingPlanButtons",
+      "org/cyclops/integratedterminals/client/gui/container/component/GuiCraftingPlan",
+      "org/cyclops/integratedterminals/client/gui/container/component/GuiCraftingPlanProgressBar",
+      "org/cyclops/integratedterminals/client/gui/container/component/CraftingPlanGraphLayout",
+      "org/cyclops/integratedterminals/client/gui/container/component/GuiCraftingPlanGraph",
+      "org/cyclops/integratedterminals/client/gui/container/component/GuiCraftingPlanHeader",
+      "org/cyclops/integratedterminals/client/gui/container/component/GuiCraftingPlanToggler",
+      "org/cyclops/integratedterminals/client/gui/container/ContainerScreenTerminalStorage",
+      "org/cyclops/integratedterminals/client/gui/container/ContainerScreenTerminalCraftingPlanBase",
+      "org/cyclops/integratedterminals/client/gui/container/ContainerScreenTerminalStorageCraftingPlan",
+      "org/cyclops/integratedterminals/client/gui/toast/CraftingJobToastHelpers",
+      "org/cyclops/integratedterminals/client/gui/toast/CraftingJobToast",
+      "org/cyclops/integratedterminals/core/client/gui/CraftingJobGuiData",
+      "org/cyclops/integratedterminals/core/client/gui/CraftingOptionGuiData",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageCraftingPlanItem",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageBase",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageCraftingPlanPartConfig",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageCraftingOptionAmountPart",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalCraftingJobsPlan",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStoragePartConfig",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageItemConfig",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageCraftingPlanBase",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageCraftingPlanItemConfig",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageCraftingOptionAmountBase",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStorageCraftingPlanPart",
+      "org/cyclops/integratedterminals/inventory/container/ContainerTerminalStoragePart"
+    ],
+    "recipes": [
+      "org/cyclops/integratedterminals/recipe/RecipeTerminalStoragePortableEnderUpgradeConfig"
+    ],
+    "blocks": [
+      "org/cyclops/integratedterminals/block/BlockChorusGlassConfig",
+      "org/cyclops/integratedterminals/block/BlockMenrilGlassConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "cyclopscore": {
+      "integratedterminals": 29
+    },
+    "integratedterminals": {
+      "textures": 13,
+      "models": 10,
+      "blockstates": 4,
+      "lang": 4,
+      ".gitkeep": 1
+    },
+    "integratedterminalscompat": {
+      "lang": 30,
+      ".gitkeep": 1
+    },
+    "minecraft": {
+      "atlases": 1
+    }
+  },
+  "data_by_ns": {
+    "curios": {
+      "tags": 1
+    },
+    "integrateddynamics": {
+      "tags": 1
+    },
+    "integratedterminals": {
+      "recipe": 8,
+      "advancement": 6,
+      "c": 2,
+      "info": 2,
+      "structure": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 3,
+    "integrateddynamics:drying_basin": 2,
+    "integrateddynamics:mechanical_drying_basin": 2,
+    "integratedterminals:crafting_special_terminal_storage_portable_ender_upgrade": 1
+  },
+  "lang_en_us_keys": 255,
+  "blockstate_ids_sample": [
+    "integratedterminals:chorus_glass",
+    "integratedterminals:menril_glass",
+    "integratedterminals:part_terminal_crafting_job",
+    "integratedterminals:part_terminal_storage"
+  ],
+  "blockstate_count": 4,
+  "item_ids_sample": [
+    "integratedterminals:chorus_glass",
+    "integratedterminals:menril_glass",
+    "integratedterminals:part_terminal_crafting_job",
+    "integratedterminals:part_terminal_storage",
+    "integratedterminals:terminal_storage_portable"
+  ],
+  "item_count": 5,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "integratedterminals-1.21.1-neoforge-1.11.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/integratedterminals-1.21.1-neoforge-1.11.1.jar",
+  "size_bytes": 878291,
+  "sha512": "3d93c3e600f71a514aab09d3b8e97dfbfb405e1e761b16b08cab91c10792df6482fcad095fe95bfd3277d0b56f68c2415f5eeabd4d61566d6ea50a8edfef7d11",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

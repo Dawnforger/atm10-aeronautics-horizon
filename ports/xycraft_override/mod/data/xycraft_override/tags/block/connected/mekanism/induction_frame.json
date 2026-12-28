@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "mekanism:induction_casing",
+      "required": false
+    },
+    {
+      "id": "mekanism:induction_port",
+      "required": false
+    }
+  ]
+}

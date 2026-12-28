@@ -1,0 +1,10 @@
+{
+  "name": "iron_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:iron_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

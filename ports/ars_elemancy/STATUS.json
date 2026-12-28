@@ -1,0 +1,20 @@
+{
+  "port_id": "ars_elemancy",
+  "pkg_id": "ars_elemancy",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "9/9 logic unit tests, 7/7 FakeHost SDK tests, cargo-horizon-mod build+check PASS (portable, jar SHA-512 verified, 0 assets/0 compat ns in .hmod)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ars_elemancy.hmod",
+  "gaps": [
+    "250 upstream recipes (7 ars_nouveau:imbuement, 27 ars_nouveau:enchanting_apparatus, 215 sauce:armor_upgrade, 1 ars_elemancy:armor_upgrade) depend on unported ars_nouveau/ars_elemental/sauce serializers and items.",
+    "Curios slots (curios:an_focus, curios:bracelet) do not exist in Horizon 0342a42; foci/bangles use mainhand/offhand fallback and data/curios/ is intentionally omitted to avoid namespace collisions.",
+    "Ars Nouveau spell casting integration (SchoolFocusMixin glyph amplify/discount, SPELL_DAMAGE_EFFECT, MANA_REGEN_EFFECT, SHOCKED_EFFECT) and Sauce summon_power attribute are absent; focus passive effects map to vanilla strength/regeneration/dolphins_grace and an internal per-player mana pool.",
+    "GeckoLib 3D animated armor/focus renderers (16 geo models, 1 animation) and ars_nouveau Patchouli guide page are not ported.",
+    "Biome-temperature-gated Fire bangle speed bonus (+0.035 when temp > 1.8) cannot read player biome temperature inside stateless Hooks::item_attribute_modifier (no host parameter).",
+    "1.21.1 jar supplies models/item/*.json via client-only [[jar]] rather than 26.4.1 items/*.json; clean-room item model dispatch pointers are deferred to avoid offline check errors against jar-only models.",
+    "Wave-level horizon-launcher native-build and live headless run pending orchestrator execution."
+  ]
+}

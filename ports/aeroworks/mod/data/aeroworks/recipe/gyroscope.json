@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "create:flywheel",
+    "simulated:gimbal_sensor"
+  ],
+  "result": {
+    "id": "aeroworks:gyroscope",
+    "count": 1
+  }
+}

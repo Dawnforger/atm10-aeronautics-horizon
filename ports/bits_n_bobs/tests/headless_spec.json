@@ -1,0 +1,57 @@
+{
+  "mod_id": "bits_n_bobs",
+  "namespaces": [
+    "bits_n_bobs",
+    "create",
+    "create_connected",
+    "create_hypertube",
+    "railways",
+    "sable"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "bitsnbobs status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "148 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "bitsnbobs flywheel 10 64"
+    },
+    {
+      "action": "assert_message",
+      "contains": "transfer_cap=50.0 SU/t"
+    },
+    {
+      "action": "command",
+      "cmd": "bitsnbobs chain_cost 25"
+    },
+    {
+      "action": "assert_message",
+      "contains": "5 chain(s)"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s bits_n_bobs:brass_lamp 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s bits_n_bobs:andesite_tiles 4"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 bits_n_bobs:brass_lamp[forced_on=true]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 bits_n_bobs:andesite_tiles"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*bits_n_bobs",
+    "panicked at.*bits_n_bobs"
+  ]
+}

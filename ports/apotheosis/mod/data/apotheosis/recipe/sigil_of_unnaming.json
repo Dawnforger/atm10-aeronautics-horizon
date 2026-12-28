@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "FFF",
+    "GGG"
+  ],
+  "key": {
+    "F": "minecraft:flint",
+    "G": "apotheosis:gem_fused_slate"
+  },
+  "result": {
+    "id": "apotheosis:sigil_of_unnaming",
+    "count": 6
+  }
+}

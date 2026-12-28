@@ -1,0 +1,67 @@
+{
+  "mod_id": "dyenamicsandfriends",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-bf4c0fe72551/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dyenamics and Friends: 18 colors, 12 active ATM10A compat modules, 936 blocks, 18 items (elevator range: 20).\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='936 blocks' matched=True seen=['Dyenamics and Friends: 18 colors, 12 active ATM10A compat modules, 936 blocks, 18 items (elevator range: 20).', 'Dyenamics and Friends: 18 colors, 12 active ATM10A compat modules, 936 blocks, 18 items (elevator range: 20).', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Color cherenkov (id 24): rgb=#0198CF, firework=#0198CF, text=#0088BA, light=8, vanilla=light_blue\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='light=8' matched=True seen=['Color cherenkov (id 24): rgb=#0198CF, firework=#0198CF, text=#0088BA, light=8, vanilla=light_blue', 'Color cherenkov (id 24): rgb=#0198CF, firework=#0198CF, text=#0088BA, light=8, vanilla=light_blue', 'Dyenamics and Friends: 18 colors, 12 active ATM10A compat modules, 936 blocks, 18 items (elevator range: 20).', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Blend(amber + navy) = #A2685D\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='Blend(amber + navy) = #' matched=True seen=['Blend(amber + navy) = #A2685D', 'Color cherenkov (id 24): rgb=#0198CF, firework=#0198CF, text=#0088BA, light=8, vanilla=light_blue', 'Dyenamics and Friends: 18 colors, 12 active ATM10A compat modules, 936 blocks, 18 items (elevator range: 20).', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.dyenamicsandfriends.luminax_amber_luminax_block] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Player93151] headless_probe_dyenamicsandfriends\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='headless_probe_dyenamicsandfriends' matched=True seen=['Blend(amber + navy) = #A2685D', 'Color cherenkov (id 24): rgb=#0198CF, firework=#0198CF, text=#0088BA, light=8, vanilla=light_blue', 'Dyenamics and Friends: 18 colors, 12 active ATM10A compat modules, 936 blocks, 18 items (elevator range: 20).', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nDetected unexpected shutdown during last game startup: resetting fullscreen mode and MSAA\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/7a3810ad6f819fcf\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5218 images in 5027 places (191 repeats share one)\nHorizon: block models incomplete (assets/minecraft/models/block/template_farmland.json); using the missing model\nHorizon: missing block model minecraft:block/template_farmland: assets/minecraft/models/block/template_farmland.json\nHorizon: block sprites: 1471 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 4.09s\nload pack tables: 4.24s\nload items: 4.47s\nHorizon: resources loaded in 4.5s; 59698 block states, 3172 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-dyenamicsandfriends-1076199-2716.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=6e1604 features=5fbd4b packs=606443 resources=b9b787 defaults=d09451 recipes=47f9b3\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 922.017104ms\nHorizon: live features ready in 1.00453538s\nHorizon: network recipes key: mods=e1aea0 features=77444e packs=42dfed resources=ac4e03 defaults=91365a recipes=f6b13f\nHorizon: the network recipes are built (313 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 7.96
+}

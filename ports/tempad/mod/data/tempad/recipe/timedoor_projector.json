@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cc ",
+    "gEC",
+    "III"
+  ],
+  "key": {
+    "c": "minecraft:copper_ingot",
+    "g": "minecraft:glass",
+    "E": "minecraft:ender_pearl",
+    "C": "tempad:chronon_cell",
+    "I": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "tempad:timedoor_projector",
+    "count": 1
+  }
+}

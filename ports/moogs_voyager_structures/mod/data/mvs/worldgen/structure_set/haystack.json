@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:haystack",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 287746539,
+    "spacing": 26,
+    "separation": 12,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

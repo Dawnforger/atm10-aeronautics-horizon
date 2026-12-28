@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tempad:location_card"
+  ],
+  "result": {
+    "id": "tempad:location_card",
+    "count": 1
+  }
+}

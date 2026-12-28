@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GG ",
+    "ccc",
+    "TQT"
+  ],
+  "key": {
+    "G": "minecraft:tinted_glass",
+    "c": "minecraft:copper_ingot",
+    "T": "tempad:time_steel",
+    "Q": "minecraft:quartz"
+  },
+  "result": {
+    "id": "tempad:workstation",
+    "count": 1
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "mod_id": "ftbranks",
+  "namespaces": [
+    "ftbranks"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ftbranks list_all_ranks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "admin"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks create helper 25"
+    },
+    {
+      "action": "assert_message",
+      "contains": "helper"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks node add helper ftbranks.name_format \"&e[Helper] {name}\""
+    },
+    {
+      "action": "assert_message",
+      "contains": "ftbranks.name_format"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks condition helper always_active"
+    },
+    {
+      "action": "assert_message",
+      "contains": "always_active"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks show_rank helper"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Power: 25"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbranks delete helper"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Deleted rank 'helper'"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ftbranks",
+    "panicked at.*ftbranks"
+  ]
+}

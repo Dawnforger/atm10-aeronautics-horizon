@@ -1,0 +1,20 @@
+{
+  "port_id": "tempad",
+  "pkg_id": "tempad",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 68,
+  "tests_summary": "10/10 logic tests, 5/5 FakeHost SDK tests, 0 warnings, tempad.hmod built & checked (56882 bytes, portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/tempad.hmod",
+  "gaps": [
+    "Custom Timedoor entity (tempad:timedoor), shaders (assets/minecraft/shaders), and block-entity renderers replaced by server-side paired portal zones with minecraft:portal ring particles and sound cues",
+    "Custom GUI screens/menus (Tempad apps, Wallet, Metronome, Marker/Chronomark, Time Twister, Knowledge Projector) replaced by /tempad commands and right-click/sneak-click interactions",
+    "Curios slots (belt, bracelet, charm) not available on Horizon 0342a42; passive generators/chronometers run from standard player inventory",
+    "World-save NBT/attachment persistence not yet wired: locations, history, markers, projectors, metronomes, workstations, and item chronons live in session WorldState",
+    "create:mixing alternate Time Steel recipe, neoforge:loot_modifiers global loot modifier, and advancements omitted; 3 tempad:upgrade recipes are implemented in Rust on Workstation",
+    "Custom per-state collision shapes use minecraft:iron_block template collision (with occludes:false for non-full blocks) while matching upstream state_properties for [[jar]] blockstates",
+    "Live headless run awaits orchestrator wave-level horizon-launcher native-build"
+  ]
+}

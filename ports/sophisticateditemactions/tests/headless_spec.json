@@ -1,0 +1,84 @@
+{
+  "mod_id": "sophisticateditemactions",
+  "namespaces": [
+    "sophisticateditemactions"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "sia status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "highlight_range=32"
+    },
+    {
+      "action": "assert_message",
+      "contains": "interaction_range=10"
+    },
+    {
+      "action": "command",
+      "cmd": "sia config recipe_restock false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "recipe_restock set to false"
+    },
+    {
+      "action": "command",
+      "cmd": "sia config recipe_restock true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "recipe_restock set to true"
+    },
+    {
+      "action": "command",
+      "cmd": "sia nudges"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Nudges shown="
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~2 ~ ~ minecraft:chest"
+    },
+    {
+      "action": "command",
+      "cmd": "item replace entity @s container.0 with minecraft:cobblestone 32"
+    },
+    {
+      "action": "command",
+      "cmd": "data merge block ~2 ~ ~ {Items:[{Slot:0b,id:\"minecraft:cobblestone\",count:16}]}"
+    },
+    {
+      "action": "command",
+      "cmd": "sia highlight minecraft:cobblestone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Highlighted 1 storage(s)"
+    },
+    {
+      "action": "command",
+      "cmd": "sia deposit hotbar"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Deposited 32 item(s)"
+    },
+    {
+      "action": "command",
+      "cmd": "sia restock_item minecraft:cobblestone 20"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Restocked 20x minecraft:cobblestone"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*sophisticateditemactions",
+    "panicked at.*sophisticateditemactions"
+  ]
+}

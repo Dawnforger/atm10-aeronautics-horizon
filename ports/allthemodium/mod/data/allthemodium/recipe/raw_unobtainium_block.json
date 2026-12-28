@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "allthemodium:raw_unobtainium"
+  },
+  "result": {
+    "id": "allthemodium:raw_unobtainium_block",
+    "count": 1
+  }
+}

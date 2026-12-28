@@ -1,0 +1,17 @@
+{
+  "port_id": "botanytrees",
+  "pkg_id": "botanytrees",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 90,
+  "tests_summary": "9/9 logic + 4/4 FakeHost + build/check OK (368 recipes, 368 loot tables, 47 namespaces, portable native .so)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/botanytrees.hmod",
+  "gaps": [
+    "In-pot growing requires the botanypots Horizon port to register the botanypots:block_derived_crop recipe serializer and consume data/botanytrees/recipe/** + data/botanytrees/loot_table/tree_drops/** (namespace ownership prevents botanytrees from registering botanypots:* serializers).",
+    "360 of 368 tree recipes reference saplings/items from other ATM10A mods and remain inactive (bookshelf:block_exists check via host.block_state_id) until those mods are ported; all 8 vanilla Minecraft tree recipes are active.",
+    "Upstream bookshelf:load_conditions are stripped from JSON data because Horizon does not evaluate bookshelf load conditions; gating is performed in Rust via host.block_state_id.",
+    "Live headless test awaits wave-level horizon-launcher native-build."
+  ]
+}

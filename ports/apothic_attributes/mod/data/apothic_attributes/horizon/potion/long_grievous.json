@@ -1,0 +1,9 @@
+{
+  "name": "apothic_attributes.grievous",
+  "effects": [
+    {
+      "id": "apothic_attributes:grievous",
+      "duration": 14400
+    }
+  ]
+}

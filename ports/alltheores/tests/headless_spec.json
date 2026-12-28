@@ -1,0 +1,45 @@
+{
+  "mod_id": "alltheores",
+  "namespaces": [
+    "alltheores"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "alltheores info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "AllTheOres: 144 blocks (85 ores, 36 storage, 23 molten), 358 items"
+    },
+    {
+      "action": "command",
+      "cmd": "alltheores hammers"
+    },
+    {
+      "action": "assert_message",
+      "contains": "platinum_ore_hammer (256 uses)"
+    },
+    {
+      "action": "command",
+      "cmd": "alltheores ore uranium"
+    },
+    {
+      "action": "assert_message",
+      "contains": "tier=iron, Y=-64..=16, vein=24, count=2/chunk"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p alltheores:copper_ore_hammer 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 alltheores:aluminum_ore"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*alltheores",
+    "panicked at.*alltheores",
+    "native blocks and items of alltheores:"
+  ]
+}

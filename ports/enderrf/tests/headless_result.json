@@ -1,0 +1,102 @@
+{
+  "mod_id": "enderrf",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-85c806496db8/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='enderrf:' matched=True seen=['enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"red/green/blue energy set to 50000/100000 FE\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='50000/100000 FE' matched=True seen=['enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'red/green/blue energy set to 50000/100000 FE', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"red/green/blue energy: 50000/100000 FE (cmp=8)\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='cmp=8' matched=True seen=['enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)', 'red/green/blue energy: 50000/100000 FE (cmp=8)', 'red/green/blue energy: 50000/100000 FE (cmp=8)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='16000/64000 mB' matched=True seen=['cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'red/green/blue energy: 50000/100000 FE (cmp=8)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Ender Battery] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Ender Flask] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ender Battery [white/white/white] mode=Input rot=0 0/100000 FE (cmp=0)\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='Ender Battery' matched=True seen=['Gave 1 [Ender Battery] to Player93151', 'cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'red/green/blue energy: 50000/100000 FE (cmp=8)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ender Battery: Mode set to: Output\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='Output' matched=True seen=['Gave 1 [Ender Battery] to Player93151', 'cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'red/green/blue energy: 50000/100000 FE (cmp=8)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ender Battery: Frequency set to: red/green/blue\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='red/green/blue' matched=True seen=['Gave 1 [Ender Battery] to Player93151', 'cyan/cyan/cyan chemical set to mekanism:steam 16000/64000 mB', 'red/green/blue energy: 50000/100000 FE (cmp=8)', 'red/green/blue energy set to 50000/100000 FE', 'enderrf: 0 energy ch (0 FE), 0 chemical ch (0 mB)']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/c9bf5acb2595f166\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4717 images in 4526 places (191 repeats share one)\nHorizon: block sprites: 1327 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.46s\nload pack tables: 0.55s\nload items: 0.70s\nHorizon: resources loaded in 0.7s; 37880 block states, 1842 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-enderrf-794198-51770.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 341.903812ms\nHorizon: network recipes key: mods=bb2953 features=56d864 packs=11fd20 resources=9809af defaults=5bf3d9 recipes=24d260\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 401.213644ms\nHorizon: network recipes key: mods=fdc9cf features=21a526 packs=917c3e resources=a6e490 defaults=c7114c recipes=3517cc\nHorizon: the network recipes are built (33 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.89
+}

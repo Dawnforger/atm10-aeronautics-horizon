@@ -1,0 +1,37 @@
+{
+  "template": "minecraft:oak_planks",
+  "item": true,
+  "properties": {
+    "hardness": 2.5,
+    "explosion_resistance": 6.0,
+    "sounds": "minecraft:oak_planks",
+    "requires_tool": false,
+    "occludes": false
+  },
+  "state_properties": {
+    "ceiling": {
+      "type": "boolean"
+    },
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ]
+    },
+    "open_east": {
+      "type": "boolean"
+    },
+    "open_west": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "ceiling": "false",
+    "facing": "north",
+    "open_east": "false",
+    "open_west": "false"
+  }
+}

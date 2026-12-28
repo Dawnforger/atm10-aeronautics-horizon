@@ -1,0 +1,19 @@
+{
+  "title": "itemGroup.ftbquests.ftbquests",
+  "icon": "ftbquests:book",
+  "items": [
+    "ftbquests:book",
+    "ftbquests:lootcrate",
+    "ftbquests:task_screen_configurator",
+    "ftbquests:missing_item",
+    "ftbquests:custom_icon",
+    "ftbquests:barrier",
+    "ftbquests:stage_barrier",
+    "ftbquests:detector",
+    "ftbquests:loot_crate_opener",
+    "ftbquests:screen_1",
+    "ftbquests:screen_3",
+    "ftbquests:screen_5",
+    "ftbquests:screen_7"
+  ]
+}

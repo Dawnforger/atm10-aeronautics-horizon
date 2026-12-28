@@ -1,0 +1,88 @@
+{
+  "mod_id": "trashslot",
+  "namespaces": [
+    "trashslot"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "clear @p"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:cobblestone 16"
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[TrashSlot]"
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot trash 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Destroyed 16x cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot restore"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Restore is disabled"
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot deny add minecraft:cobblestone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added minecraft:cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:cobblestone 16"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot trash 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cannot be trashed"
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot deny remove minecraft:cobblestone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Removed minecraft:cobblestone"
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot instant true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Instant deletion set to true"
+    },
+    {
+      "action": "command",
+      "cmd": "trashslot instant false"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*trashslot",
+    "panicked at.*trashslot"
+  ]
+}

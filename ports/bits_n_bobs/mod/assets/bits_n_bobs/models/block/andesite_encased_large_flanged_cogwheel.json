@@ -1,0 +1,10 @@
+{
+  "parent": "bits_n_bobs:block/encased_large_cogwheel/block",
+  "textures": {
+    "1": "minecraft:block/stripped_spruce_log_top",
+    "4": "minecraft:block/andesite",
+    "casing": "minecraft:block/andesite",
+    "particle": "minecraft:block/andesite",
+    "side": "minecraft:block/polished_andesite"
+  }
+}

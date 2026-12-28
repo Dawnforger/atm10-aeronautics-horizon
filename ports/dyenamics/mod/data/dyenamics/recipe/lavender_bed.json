@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "bed",
+  "pattern": [
+    "###",
+    "XXX"
+  ],
+  "key": {
+    "#": "dyenamics:lavender_wool",
+    "X": "#minecraft:planks"
+  },
+  "result": {
+    "id": "dyenamics:lavender_bed",
+    "count": 1
+  }
+}

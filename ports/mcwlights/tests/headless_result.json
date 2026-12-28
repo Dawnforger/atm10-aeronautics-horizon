@@ -1,0 +1,67 @@
+{
+  "mod_id": "mcwlights",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-8aae5d1e798b/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Macaw's Lights and Lamps: 140 blocks, 114 toggleable, 93 redstone-capable, 38 fuel items (300t), 2 dyeable\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='140 blocks' matched=True seen=[\"Macaw's Lights and Lamps: 140 blocks, 114 toggleable, 93 redstone-capable, 38 fuel items (300t), 2 dyeable\", \"Macaw's Lights and Lamps: 140 blocks, 114 toggleable, 93 redstone-capable, 38 fuel items (300t), 2 dyeable\"]"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"mcwlights:soul_oak_tiki_torch | kind=SoulTikiTorch | max_light=10 | tall=true | redstone=true | dyeable=false | fuel=Some(300)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='max_light=10' matched=True seen=[\"Macaw's Lights and Lamps: 140 blocks, 114 toggleable, 93 redstone-capable, 38 fuel items (300t), 2 dyeable\", \"Macaw's Lights and Lamps: 140 blocks, 114 toggleable, 93 redstone-capable, 38 fuel items (300t), 2 dyeable\", 'mcwlights:soul_oak_tiki_torch | kind=SoulTikiTorch | max_light=10 | tall=true | redstone=true | dyeable=false | fuel=Some(300)', 'mcwlights:soul_oak_tiki_torch | kind=SoulTikiTorch | max_light=10 | tall=true | redstone=true | dyeable=false | fuel=Some(300)', \"Macaw's Lights and Lamps: 140 blocks, 114 toggleable, 93 redstone-capable, 38 fuel items (300t), 2 dyeable\"]"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [White Lamp] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "6:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:white_lamp\",\"loaded\":true,\"pos\":[0,65,0],\"state\":\"mcwlights:white_lamp[lit=true,part=base,powered=false]\"}"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 65, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "8:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mcwlights:wall_lamp\",\"loaded\":true,\"pos\":[1,65,0],\"state\":\"mcwlights:wall_lamp[dye_color=cyan,facing=north,lit=true,powered=false]\"}"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [Glowstone Slab] to Player93151\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "mod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_pier.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:deepslate_tile_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_stair.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:deepslate_tile_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:deepslate_tile_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge.json skipped: recipe data/mcwbridges/recipe/diorite_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:diorite_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_pier.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:diorite_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_stair.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:diorite_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:diorite_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:string\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_pier.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:string\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_stair.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:dry_bamboo_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:dry_bamboo_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:end_stone_brick_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_pier.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:end_stone_brick_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_stair.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:end_stone_bricks_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:end_stone_bricks_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge.json skipped: recipe data/mcwbridges/recipe/glass_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:glass_pane\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge_pier.json skipped: recipe data/mcwbridges/recipe/glass_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:glass_pane\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge_stair.json skipped: recipe data/mcwbridges/recipe/glass_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:glass_bridge\"}\nHorizon: resources loaded in 5.2s; 103164 block states, 3101 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mcwlights-1162395-97980.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: network recipes key: mods=9f12ae features=1f7d0d packs=a47598 resources=d3cfad defaults=eec4e0 recipes=052856\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 610.492259ms\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: live features ready in 720.529824ms\nHorizon: network recipes key: mods=9e52e6 features=d80165 packs=842f88 resources=0e8746 defaults=176e33 recipes=0479df\nHorizon: the network recipes are built (2265 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 9.44
+}

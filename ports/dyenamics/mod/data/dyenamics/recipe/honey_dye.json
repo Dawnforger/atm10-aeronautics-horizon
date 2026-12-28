@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "honey_dye",
+  "ingredients": [
+    "minecraft:orange_dye",
+    "minecraft:yellow_dye",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "dyenamics:honey_dye",
+    "count": 2
+  }
+}

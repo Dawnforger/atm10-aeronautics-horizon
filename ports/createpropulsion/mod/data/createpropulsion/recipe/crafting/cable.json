@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PR",
+    "DN"
+  ],
+  "key": {
+    "P": "createpropulsion:platinum_sheet",
+    "R": "minecraft:redstone",
+    "D": "minecraft:black_dye",
+    "N": "createpropulsion:platinum_nugget"
+  },
+  "result": {
+    "id": "createpropulsion:cable",
+    "count": 4
+  }
+}

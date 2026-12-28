@@ -1,0 +1,77 @@
+{
+  "mod_id": "stevescarts",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-8e0d2ea0f240/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"StevesCarts2 active: 7 hulls, 76 modules, 20 upgrades | assemblers=0, carts=0, active_detectors=0, chunk_tickets=0\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='7 hulls, 76 modules, 20 upgrades' matched=True seen=['StevesCarts2 active: 7 hulls, 76 modules, 20 upgrades | assemblers=0, carts=0, active_detectors=0, chunk_tickets=0', 'StevesCarts2 active: 7 hulls, 76 modules, 20 upgrades | assemblers=0, carts=0, active_detectors=0, chunk_tickets=0']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Modules (76): addon=39, attachment=8, engine=8, storage=10, tool=11\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='Modules (76):' matched=True seen=['StevesCarts2 active: 7 hulls, 76 modules, 20 upgrades | assemblers=0, carts=0, active_detectors=0, chunk_tickets=0', 'StevesCarts2 active: 7 hulls, 76 modules, 20 upgrades | assemblers=0, carts=0, active_detectors=0, chunk_tickets=0', 'Modules (76): addon=39, attachment=8, engine=8, storage=10, tool=11', 'Modules (76): addon=39, attachment=8, engine=8, storage=10, tool=11', 'StevesCarts2 active: 7 hulls, 76 modules, 20 upgrades | assemblers=0, carts=0, active_detectors=0, chunk_tickets=0']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Upgrades (20): upgrade_batteries, upgrade_power_crystal, upgrade_module_knowledge, upgrade_industrial_espionage, upgrade_experienced_assembler, upgrade_new_era, upgrade_cotwo_friendly, upgrade_generic_engine, upgrade_module_input, upgrade_production_line, upgrade_cart_deployer, upgrade_car"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='Upgrades (20):' matched=True seen=['StevesCarts2 active: 7 hulls, 76 modules, 20 upgrades | assemblers=0, carts=0, active_detectors=0, chunk_tickets=0', 'Upgrades (20): upgrade_batteries, upgrade_power_crystal, upgrade_module_knowledge, upgrade_industrial_espionage, upgrade_experienced_assembler, upgrade_new_era, upgrade_cotwo_friendly, upgrade_generic_engine, upgrade_module_input, upgrade_production_line, upgrade_cart_deployer, upgrade_cart_modifier, upgrade_cart_crane, upgrade_redstone_control, upgrade_creative_mode, upgrade_quick_demolisher, upgrade_entropy, upgrade_manager_bridge, upgrade_thermal_engine, upgrade_solar_panel', 'Upgrades (20): upgrade_batteries, upgrade_power_crystal, upgrade_module_knowledge, upgrade_industrial_espionage, upgrade_experienced_assembler, upgrade_new_era, upgrade_cotwo_friendly, upgrade_generic_engine, upgrade_module_input, upgrade_production_line, upgrade_cart_deployer, upgrade_cart_modifier, upgrade_cart_crane, upgrade_redstone_control, upgrade_creative_mode, upgrade_quick_demolisher, upgrade_entropy, upgrade_manager_bridge, upgrade_thermal_engine, upgrade_solar_panel', 'Modules (76): addon=39, attachment=8, engine=8, storage=10, tool=11', 'StevesCarts2 active: 7 hulls, 76 modules, 20 upgrades | assemblers=0, carts=0, active_detectors=0, chunk_tickets=0']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Sim hull=standard_hull cap=200 max_fuel=14000 eff=1.00x fuel_cost=1.00 sample_time=2825t (cost10=792t)\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='max_fuel=14000' matched=True seen=['Sim hull=standard_hull cap=200 max_fuel=14000 eff=1.00x fuel_cost=1.00 sample_time=2825t (cost10=792t)', 'Sim hull=standard_hull cap=200 max_fuel=14000 eff=1.00x fuel_cost=1.00 sample_time=2825t (cost10=792t)', 'Upgrades (20): upgrade_batteries, upgrade_power_crystal, upgrade_module_knowledge, upgrade_industrial_espionage, upgrade_experienced_assembler, upgrade_new_era, upgrade_cotwo_friendly, upgrade_generic_engine, upgrade_module_input, upgrade_production_line, upgrade_cart_deployer, upgrade_cart_modifier, upgrade_cart_crane, upgrade_redstone_control, upgrade_creative_mode, upgrade_quick_demolisher, upgrade_entropy, upgrade_manager_bridge, upgrade_thermal_engine, upgrade_solar_panel', 'Modules (76): addon=39, attachment=8, engine=8, storage=10, tool=11', 'StevesCarts2 active: 7 hulls, 76 modules, 20 upgrades | assemblers=0, carts=0, active_detectors=0, chunk_tickets=0']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No active Cart Assemblers tracked yet.\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Assembler' matched=True seen=['No active Cart Assemblers tracked yet.', 'Sim hull=standard_hull cap=200 max_fuel=14000 eff=1.00x fuel_cost=1.00 sample_time=2825t (cost10=792t)', 'Upgrades (20): upgrade_batteries, upgrade_power_crystal, upgrade_module_knowledge, upgrade_industrial_espionage, upgrade_experienced_assembler, upgrade_new_era, upgrade_cotwo_friendly, upgrade_generic_engine, upgrade_module_input, upgrade_production_line, upgrade_cart_deployer, upgrade_cart_modifier, upgrade_cart_crane, upgrade_redstone_control, upgrade_creative_mode, upgrade_quick_demolisher, upgrade_entropy, upgrade_manager_bridge, upgrade_thermal_engine, upgrade_solar_panel', 'Modules (76): addon=39, attachment=8, engine=8, storage=10, tool=11', 'StevesCarts2 active: 7 hulls, 76 modules, 20 upgrades | assemblers=0, carts=0, active_detectors=0, chunk_tickets=0']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.stevescarts.blockcartassembler] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.stevescarts.modularcart] to Player93151\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 5 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/567ac4eaae009fa0\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4719 images in 4528 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.54s\nload pack tables: 0.64s\nload items: 0.79s\nHorizon: resources loaded in 0.9s; 38653 block states, 2051 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-stevescarts-1143996-11040.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 357.269674ms\nHorizon: network recipes key: mods=bcd8f7 features=118389 packs=af34c5 resources=9035e8 defaults=312be4 recipes=6b7bfb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 417.126951ms\nHorizon: network recipes key: mods=d6c50b features=5ff995 packs=75dad9 resources=b43edb defaults=0a18c0 recipes=443905\nHorizon: the network recipes are built (229 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 4.22
+}

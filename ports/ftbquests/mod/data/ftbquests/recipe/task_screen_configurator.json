@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "ftbquests:screen",
+  "category": "misc",
+  "pattern": [
+    " S",
+    "T "
+  ],
+  "key": {
+    "S": "ftbquests:screen_1",
+    "T": "minecraft:stick"
+  },
+  "result": {
+    "id": "ftbquests:task_screen_configurator",
+    "count": 1
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "mod_id": "rechiseled",
+  "namespaces": [
+    "rechiseled"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "clear @s"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s rechiseled:chisel 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "rechiseled:chisel",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 70 0 rechiseled:oak_planks_bricks"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 70, 0],
+      "contains": "rechiseled:oak_planks_bricks"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 70 0 rechiseled:oak_planks_bricks_slab[type=double]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 70, 0],
+      "contains": "rechiseled:oak_planks_bricks_slab"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 70 0 rechiseled:glowstone_tiles"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 70, 0],
+      "contains": "rechiseled:glowstone_tiles"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "44 families, 708 entries"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled families"
+    },
+    {
+      "action": "assert_message",
+      "contains": "oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "item replace entity @s weapon.mainhand with minecraft:oak_planks 8"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled convert rechiseled:oak_planks_bricks_slab"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "rechiseled:oak_planks_bricks_slab",
+      "min": 16
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled cycle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cycled to"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*rechiseled",
+    "panicked at.*rechiseled",
+    "Part is attached twice",
+    "unknown sound"
+  ]
+}

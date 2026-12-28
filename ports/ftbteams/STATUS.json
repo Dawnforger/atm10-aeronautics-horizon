@@ -1,0 +1,18 @@
+{
+  "port_id": "ftbteams",
+  "pkg_id": "ftbteams",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 75,
+  "tests_summary": "12/12 logic + 4/4 FakeHost SDK passed; check.sh green (portable native .hmod, 36000 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ftbteams.hmod",
+  "gaps": [
+    "Client GUI screens (MyTeamScreen, CreatePartyScreen, InviteScreen, AllyScreen, sidebar buttons; depends on ftblibrary) are not ported; all features are available via /ftbteams commands.",
+    "Client-server team sync packets (SyncTeamsMessage, SyncMessageHistoryMessage, etc.) are not needed/implemented without the client GUI.",
+    "Cross-mod FTBTeamsAPI / Architectury TeamEvent bus bridge is not implemented yet for other Horizon ports (e.g. ftbquests, ftbchunks); would require a Horizon cross-mod contract or shared service.",
+    "Operator debug commands `nbtedit` and `ftbteams_add_fake_player` are omitted (no NBT editor UI or fake GameProfile spawner in Horizon 0342a42).",
+    "FakeHost in Horizon 0342a42 does not override player_tell, profile_by_uuid, or console_log; #[cfg(test)] routes tell() to action_bar and skips console_log while production builds use real ServerHost APIs."
+  ]
+}

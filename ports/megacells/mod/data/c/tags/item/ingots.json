@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:ingots/sky_steel",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/sky_bronze",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/sky_osmium",
+      "required": false
+    }
+  ]
+}

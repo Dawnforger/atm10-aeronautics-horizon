@@ -1,0 +1,61 @@
+{
+  "mod_id": "productivetrees",
+  "namespaces": [
+    "productivetrees"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ptree list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "163 species"
+    },
+    {
+      "action": "command",
+      "cmd": "ptree info productivetrees:beech"
+    },
+    {
+      "action": "assert_message",
+      "contains": "copper_beech"
+    },
+    {
+      "action": "command",
+      "cmd": "ptree pollinate productivetrees:beech_leaves minecraft:birch_leaves"
+    },
+    {
+      "action": "assert_message",
+      "contains": "alder_sapling"
+    },
+    {
+      "action": "command",
+      "cmd": "ptree sawmill productivetrees:logwood_log"
+    },
+    {
+      "action": "assert_message",
+      "contains": "haematoxylin"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p productivetrees:sawmill 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 80 0 productivetrees:sawmill replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        80,
+        0
+      ],
+      "block": "productivetrees:sawmill"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*productivetrees",
+    "panicked at.*productivetrees"
+  ]
+}

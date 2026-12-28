@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "xycraft_world:glass_viewer",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "xycraft_world:glass_viewer_rgb_yellow",
+    "count": 1
+  }
+}

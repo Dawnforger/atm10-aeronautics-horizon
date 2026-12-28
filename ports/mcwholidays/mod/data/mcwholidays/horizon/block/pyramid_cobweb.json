@@ -1,0 +1,32 @@
+{
+  "template": "minecraft:cobweb",
+  "properties": {
+    "hardness": 0.3,
+    "explosion_resistance": 1.2,
+    "occludes": false
+  },
+  "state_properties": {
+    "face": {
+      "type": "enum",
+      "values": [
+        "floor",
+        "wall",
+        "ceiling"
+      ]
+    },
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ]
+    }
+  },
+  "default_state": {
+    "face": "wall",
+    "facing": "north"
+  },
+  "item": true
+}

@@ -1,0 +1,18 @@
+{
+  "port_id": "trashslot",
+  "pkg_id": "trashslot",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 88,
+  "tests_summary": "logic: 13/13 passed; FakeHost SDK: 5/5 passed; horizon-mod build+check: OK (35510 bytes, portable, 0 warnings)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/trashslot.hmod",
+  "gaps": [
+    "Horizon 0342a42 ClientHost::screen_menu() returns None on the creative screen, so Delete/Shift+Delete keybinds do not delete individual creative inventory slots (clicking the trash slot itself falls back to server cursor clear).",
+    "Horizon 0342a42 PlayerRef::player_container_menu() excludes crafting tables, merchants, workstations, lecterns, and mounts, so server-side click/delete payload handling covers the player inventory and standard container menus.",
+    "Per-container layout positions/visibility/lock state are stored in memory for the client session (no filesystem capability declared); boolean settings persist via register_setting in horizon-mods.txt and the server trash slot item persists in player_persistent_data.",
+    "Dynamic server deletion_deny_list is enforced authoritatively on the server (with action-bar feedback and re-sync); client hover preview checks the #trashslot:cannot_delete tag only.",
+    "Upstream Java API events (ItemTrashedEvent, ItemUntrashedEvent, TrashSlotEmptiedEvent), TrashSlotSaveState.default.json presets, and ARR textures/lang are intentionally excluded."
+  ]
+}

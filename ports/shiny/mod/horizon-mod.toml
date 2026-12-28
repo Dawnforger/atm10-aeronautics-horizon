@@ -1,0 +1,19 @@
+id = "shiny"
+name = "Shiny!"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Shiny! (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["LobsterJonn", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "shiny"
+version = "1.21.1-1.3.0"
+sha512 = "d5143ad5b88ce5202fd67e63c00953cbd735ce2aa4f88646cc2cec2f9497abd48e67958e8f31d8ec4ee5dd2711f95b6b26c082bbd893fd4e153604184668e513"
+take = ["assets/shiny"]

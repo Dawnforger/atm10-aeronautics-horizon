@@ -1,0 +1,9 @@
+{
+  "name": "minecraft.levitation",
+  "effects": [
+    {
+      "id": "minecraft:levitation",
+      "duration": 2400
+    }
+  ]
+}

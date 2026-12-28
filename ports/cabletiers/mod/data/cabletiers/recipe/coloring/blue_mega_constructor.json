@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#cabletiers:mega_constructors",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cabletiers:blue_mega_constructor"
+  }
+}

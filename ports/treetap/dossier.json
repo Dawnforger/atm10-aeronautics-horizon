@@ -1,0 +1,100 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "treetap",
+    "displayName": "Tree Tap",
+    "version": "1.21.1-0.4.6",
+    "license": "All Rights Reserved",
+    "authors": "LobsterJonn",
+    "description": "Extract stuff from tree trunks.",
+    "dependencies": []
+  },
+  "total_classes": 29,
+  "top_packages": {
+    "cy.jdkdigital.treetap.common.block": 5,
+    "cy.jdkdigital.treetap.client.particle": 3,
+    "cy.jdkdigital.treetap.common.block.entity": 3,
+    "cy.jdkdigital.treetap.event": 3,
+    "cy.jdkdigital.treetap.util": 3,
+    "cy.jdkdigital.treetap.client.render.block": 2,
+    "cy.jdkdigital.treetap.common.recipe": 2,
+    "cy.jdkdigital.treetap.compat.jade": 2,
+    "cy.jdkdigital.treetap.compat.jei": 2,
+    "cy.jdkdigital.treetap": 2,
+    "cy.jdkdigital.treetap.common.item": 1,
+    "cy.jdkdigital.treetap.compat": 1
+  },
+  "interesting_classes": {
+    "blocks": [
+      "cy/jdkdigital/treetap/client/render/block/SapCollectorBlockEntityRenderer",
+      "cy/jdkdigital/treetap/common/block/entity/SapCollectorBlockEntity",
+      "cy/jdkdigital/treetap/common/block/entity/TapBlockEntity",
+      "cy/jdkdigital/treetap/common/block/SapCollectorBlock",
+      "cy/jdkdigital/treetap/common/block/TapBlock"
+    ],
+    "block_entities": [
+      "cy/jdkdigital/treetap/client/render/block/SapCollectorBlockEntityRenderer",
+      "cy/jdkdigital/treetap/common/block/entity/SapCollectorBlockEntity",
+      "cy/jdkdigital/treetap/common/block/entity/TapBlockEntity",
+      "cy/jdkdigital/treetap/compat/jade/TapBlockEntityProvider"
+    ],
+    "entities": [
+      "cy/jdkdigital/treetap/common/block/entity/SapCollectorBlockEntity",
+      "cy/jdkdigital/treetap/common/block/entity/TapBlockEntity"
+    ],
+    "items": [
+      "cy/jdkdigital/treetap/common/item/TapItem"
+    ],
+    "recipes": [
+      "cy/jdkdigital/treetap/common/recipe/TapExtractRecipe"
+    ],
+    "events": [
+      "cy/jdkdigital/treetap/compat/CompatHandler",
+      "cy/jdkdigital/treetap/event/ClientSetup",
+      "cy/jdkdigital/treetap/event/EventHandler",
+      "cy/jdkdigital/treetap/event/ModEventHandler"
+    ]
+  },
+  "assets_by_ns": {
+    "treetap": {
+      "textures": 11,
+      "models": 5,
+      "blockstates": 4,
+      "lang": 2,
+      "particles": 1
+    }
+  },
+  "data_by_ns": {
+    "minecraft": {
+      "tags": 2
+    },
+    "treetap": {
+      "recipe": 10,
+      "tags": 5,
+      "loot_table": 3
+    }
+  },
+  "recipe_types": {
+    "treetap:tap_extract": 9,
+    "minecraft:crafting_shaped": 1
+  },
+  "lang_en_us_keys": 8,
+  "blockstate_ids_sample": [
+    "treetap:ceramic_sap_collector",
+    "treetap:sap_collector",
+    "treetap:tap",
+    "treetap:wooden_sap_collector"
+  ],
+  "blockstate_count": 4,
+  "item_ids_sample": [
+    "treetap:tap"
+  ],
+  "item_count": 1,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "treetap-1.21.1-0.4.6.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/treetap-1.21.1-0.4.6.jar",
+  "size_bytes": 83361,
+  "sha512": "1cbe5140866c676317c2aa2604878ccbf39b92266a2a0d2fd53579571d49ea4c4e337b42d3d4e424df50e8256ac2c14b3721e91c12d056d1ac2b6b9e4139ea91",
+  "asset_policy": "ARR_USE_JAR"
+}

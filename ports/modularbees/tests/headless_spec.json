@@ -1,0 +1,55 @@
+{
+  "mod_id": "modularbees",
+  "namespaces": [
+    "modularbees",
+    "industrialforegoingsouls",
+    "justdirethings",
+    "tiab"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "modularbees status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ModularBees:"
+    },
+    {
+      "action": "command",
+      "cmd": "modularbees electrodes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Netherite Electrode: x5.0"
+    },
+    {
+      "action": "command",
+      "cmd": "modularbees treats"
+    },
+    {
+      "action": "assert_message",
+      "contains": "modularbees:soul_treat"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s modularbees:electrode_netherite 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 modularbees:modular_beehive_core"
+    },
+    {
+      "action": "command",
+      "cmd": "modularbees check 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Modular Beehive unformed"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*modularbees",
+    "panicked at.*modularbees"
+  ]
+}

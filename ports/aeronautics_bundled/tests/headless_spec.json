@@ -1,0 +1,88 @@
+{
+  "mod_id": "aeronautics_bundled",
+  "namespaces": [
+    "aeronautics",
+    "offroad",
+    "simulated"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "aero status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocks=141"
+    },
+    {
+      "action": "command",
+      "cmd": "aero catalog"
+    },
+    {
+      "action": "assert_message",
+      "contains": "aeronautics (43 blocks, 4 items)"
+    },
+    {
+      "action": "command",
+      "cmd": "aero simulate 10 2 2 64"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ASCENDING"
+    },
+    {
+      "action": "command",
+      "cmd": "aero tire offroad:monstrous_tire"
+    },
+    {
+      "action": "assert_message",
+      "contains": "radius=2.00000m"
+    },
+    {
+      "action": "command",
+      "cmd": "aero freq 3 15"
+    },
+    {
+      "action": "assert_message",
+      "contains": "power 15"
+    },
+    {
+      "action": "command",
+      "cmd": "aero levitite -50"
+    },
+    {
+      "action": "assert_message",
+      "contains": "end_sea_buoyancy=10.0"
+    },
+    {
+      "action": "command",
+      "cmd": "aero nav 0 64 100"
+    },
+    {
+      "action": "assert_message",
+      "contains": "dist=100.0m"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s aeronautics:adjustable_burner 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s offroad:monstrous_tire 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s simulated:physics_assembler 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 aeronautics:propeller_bearing"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*aeronautics_bundled",
+    "panicked at.*aeronautics_bundled",
+    "unknown sound",
+    "unknown block.*(aeronautics|offroad|simulated):"
+  ]
+}

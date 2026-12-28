@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "simulated:handle_variants",
+  "ingredients": [
+    "simulated:iron_handle",
+    "minecraft:lime_dye"
+  ],
+  "result": {
+    "id": "simulated:lime_handle"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "mod_id": "shiny",
+  "namespaces": [
+    "shiny"
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "command",
+      "cmd": "shiny status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "eligible_mobs=82"
+    },
+    {
+      "action": "command",
+      "cmd": "shiny list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "shiny_axolotl_bucket"
+    },
+    {
+      "action": "command",
+      "cmd": "shiny chance 10000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "100.00%"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p shiny:shiny_axolotl_bucket 1"
+    },
+    {
+      "action": "command",
+      "cmd": "shiny spawn minecraft:pig"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Shiny Pig"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*shiny",
+    "panicked at.*shiny"
+  ]
+}

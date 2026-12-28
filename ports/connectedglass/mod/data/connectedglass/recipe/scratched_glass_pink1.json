@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": "connectedglass:clear_glass_pink"
+  },
+  "result": {
+    "id": "connectedglass:scratched_glass_pink",
+    "count": 4
+  }
+}

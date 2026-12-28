@@ -1,0 +1,19 @@
+id = "sophisticatedstorage"
+name = "Sophisticated Storage"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Sophisticated Storage (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["P3pp3rF1y, Ridanisaurus", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "sophisticatedstorage"
+version = "1.6.10"
+sha512 = "d14fc85b37adcbed18ca6ed0bb15cf6914c40b7b13104864de8e9504c1539fceee7888186c951d78b2245a8c4b1a0ff9329ea7964a96ce51d070e7ffb313b090"
+take = ["assets/sophisticatedstorage", "assets/minecraft/atlases"]

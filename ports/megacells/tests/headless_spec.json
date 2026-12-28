@@ -1,0 +1,74 @@
+{
+  "mod_id": "megacells",
+  "namespaces": [
+    "megacells"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "megacells info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "MEGA Cells"
+    },
+    {
+      "action": "command",
+      "cmd": "megacells energy"
+    },
+    {
+      "action": "assert_message",
+      "contains": "12,800,000 AE"
+    },
+    {
+      "action": "command",
+      "cmd": "megacells cells"
+    },
+    {
+      "action": "assert_message",
+      "contains": "256M: 268,435,456 B"
+    },
+    {
+      "action": "command",
+      "cmd": "megacells compress minecraft:amethyst_shard"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:amethyst_block"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s megacells:bulk_item_cell 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s megacells:item_storage_cell_1m 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 90 0 megacells:mega_energy_cell replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 90 0 megacells:sky_steel_block replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 90 0 megacells:mega_crafting_accelerator replace"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 90,
+      "z": 0,
+      "contains": "megacells:mega_energy_cell"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*megacells",
+    "panicked at.*megacells",
+    "duplicate namespace",
+    "unknown sound",
+    "missing sound"
+  ]
+}

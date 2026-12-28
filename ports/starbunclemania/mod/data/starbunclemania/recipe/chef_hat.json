@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "WHW",
+    " W "
+  ],
+  "key": {
+    "W": "minecraft:white_wool",
+    "H": "starbunclemania:star_hat"
+  },
+  "result": {
+    "id": "starbunclemania:chef_hat",
+    "count": 1
+  }
+}

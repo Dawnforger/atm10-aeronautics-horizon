@@ -1,0 +1,79 @@
+{
+  "mod_id": "moogs_voyager_structures",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [
+    "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/moogs_voyager_structures.hmod"
+  ],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Could not find a structure of type \\\"mvs:cathedral\\\" nearby\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='Could not find a structure of type \"mvs:cathedral\" nearby' matched=True seen=['Could not find a structure of type \"mvs:cathedral\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Could not find a structure of type \\\"mvs:ocean_tower\\\" nearby\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='Could not find a structure of type \"mvs:ocean_tower\" nearby' matched=True seen=['Could not find a structure of type \"mvs:cathedral\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Could not find a structure of type \\\"mvs:crimson_enchanting_table\\\" nearby\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby' matched=True seen=['Could not find a structure of type \"mvs:cathedral\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 10 items\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Dropped 10 items', 'Dropped 10 items', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 7 items\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Dropped 7 items', 'Dropped 10 items', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 4 items\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Dropped' matched=True seen=['Dropped 7 items', 'Dropped 10 items', 'Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby', 'Could not find a structure of type \"mvs:ocean_tower\" nearby', 'Could not find a structure of type \"mvs:cathedral\" nearby']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon Nightly 2026-12-25 \u00b7 0342a42\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /tmp/hzn-hl-moogs_voyager_structures-i64_yfad/game/.horizon-cache/mod-content/9d5d6e7067a216d4\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 4.02s\nload pack tables: 4.10s\nload items: 4.30s\nHorizon: resources loaded in 4.4s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-moogs_voyager_structures-212822-47673.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=d9891a features=5a36f6 packs=039bc7 resources=7d30e6 defaults=e38283 recipes=f94f01\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 244.434948ms\nHorizon: live features ready in 281.956406ms\nHorizon: network recipes key: mods=a00462 features=3306ee packs=ee3727 resources=274f56 defaults=853291 recipes=87066d\nHorizon: the network recipes are built (52 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[12:59:16] [Server thread/INFO]: System chat: Player48608 has made the advancement [Acquire Hardware]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.8
+}

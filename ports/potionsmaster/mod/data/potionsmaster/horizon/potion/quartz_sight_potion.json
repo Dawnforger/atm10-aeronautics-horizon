@@ -1,0 +1,10 @@
+{
+  "name": "quartz_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:quartz_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

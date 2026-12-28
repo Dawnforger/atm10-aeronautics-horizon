@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:campsite",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 818985846,
+    "spacing": 61,
+    "separation": 50,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

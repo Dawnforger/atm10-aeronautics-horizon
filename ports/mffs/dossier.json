@@ -1,0 +1,275 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "mffs",
+    "displayName": "Modular Force Field System",
+    "version": "${file.jarVersion}",
+    "license": "Code: MIT, Assets: All Rights Reserved",
+    "authors": "Su5eD, Built Broken Modding",
+    "displayURL": "https://github.com/BuiltBrokenModding/MFFS_Classic",
+    "issueTrackerURL": "https://github.com/BuiltBrokenModding/MFFS_Classic/issues",
+    "description": "Modular Force Field System is a mod that adds force fields, high tech machinery and defensive measures to Minecraft.\nEver tired of nuclear explosions blowing up your house or want to keep people out of your secret bases? May the force (fields) be with you!",
+    "dependencies": [
+      "theoneprobe"
+    ]
+  },
+  "total_classes": 245,
+  "top_packages": {
+    "dev.su5ed.mffs.render": 25,
+    "dev.su5ed.mffs.util": 22,
+    "dev.su5ed.mffs.network": 18,
+    "dev.su5ed.mffs.blockentity": 16,
+    "dev.su5ed.mffs.item": 16,
+    "dev.su5ed.mffs.screen": 16,
+    "dev.su5ed.mffs.setup": 14,
+    "dev.su5ed.mffs.util.module": 12,
+    "dev.su5ed.mffs.datagen": 12,
+    "dev.su5ed.mffs.util.inventory": 9,
+    "dev.su5ed.mffs.render.model": 9,
+    "dev.su5ed.mffs.render.particle": 9,
+    "dev.su5ed.mffs.util.projector": 8,
+    "dev.su5ed.mffs.util.loot": 8,
+    "dev.su5ed.mffs.menu": 7,
+    "dev.su5ed.mffs.api": 7,
+    "dev.su5ed.mffs.api.module": 7,
+    "dev.su5ed.mffs.block": 6,
+    "dev.su5ed.mffs": 5,
+    "dev.su5ed.mffs.compat": 5
+  },
+  "interesting_classes": {
+    "config": [
+      "dev/su5ed/mffs/MFFSConfig"
+    ],
+    "events": [
+      "dev/su5ed/mffs/compat/BasicGhostIngredientHandler",
+      "dev/su5ed/mffs/util/SetBlockEvent",
+      "dev/su5ed/mffs/util/inventory/InventorySlotItemHandler",
+      "dev/su5ed/mffs/network/ClientPacketHandler",
+      "dev/su5ed/mffs/mixin/MinecraftMixin",
+      "dev/su5ed/mffs/mixin/ExplosionMixin",
+      "dev/su5ed/mffs/mixin/LevelChunkMixin",
+      "dev/su5ed/mffs/mixin/LevelMixin",
+      "dev/su5ed/mffs/render/CustomProjectorModeClientHandler",
+      "dev/su5ed/mffs/render/RenderTickHandler",
+      "dev/su5ed/mffs/api/EventForceManipulate",
+      "dev/su5ed/mffs/ForgeEventHandler"
+    ],
+    "network": [
+      "dev/su5ed/mffs/network/DrawBeamPacket",
+      "dev/su5ed/mffs/network/InitialDataRequestPacket",
+      "dev/su5ed/mffs/network/StructureDataRequestPacket",
+      "dev/su5ed/mffs/network/UpdateBlockEntityPacket",
+      "dev/su5ed/mffs/network/SwitchConfiscationModePacket",
+      "dev/su5ed/mffs/network/Network",
+      "dev/su5ed/mffs/network/SetBlocktItemInSlotPacket",
+      "dev/su5ed/mffs/network/SetStructureShapePacket",
+      "dev/su5ed/mffs/network/SetItemInSlotPacket",
+      "dev/su5ed/mffs/network/SwitchTransferModePacket",
+      "dev/su5ed/mffs/network/ClientPacketHandler",
+      "dev/su5ed/mffs/network/UpdateFrequencyPacket",
+      "dev/su5ed/mffs/network/ToggleFieldPermissionPacket",
+      "dev/su5ed/mffs/network/UpdateAnimationSpeed",
+      "dev/su5ed/mffs/network/DrawHologramPacket",
+      "dev/su5ed/mffs/network/SwitchEnergyModePacket",
+      "dev/su5ed/mffs/network/ToggleModePacket"
+    ],
+    "block_entities": [
+      "dev/su5ed/mffs/network/UpdateBlockEntityPacket",
+      "dev/su5ed/mffs/render/BlockEntityRenderDelegate",
+      "dev/su5ed/mffs/render/ForceFieldBlockEntityRenderer",
+      "dev/su5ed/mffs/blockentity/ProjectorBlockEntity",
+      "dev/su5ed/mffs/blockentity/FortronCapacitorBlockEntity",
+      "dev/su5ed/mffs/blockentity/ElectricTileEntity",
+      "dev/su5ed/mffs/blockentity/InventoryBlockEntity",
+      "dev/su5ed/mffs/blockentity/ForceFieldBlockEntity",
+      "dev/su5ed/mffs/blockentity/FortronBlockEntity",
+      "dev/su5ed/mffs/blockentity/ModularBlockEntity",
+      "dev/su5ed/mffs/blockentity/InterdictionMatrixBlockEntity",
+      "dev/su5ed/mffs/blockentity/BaseBlockEntity",
+      "dev/su5ed/mffs/blockentity/BiometricIdentifierBlockEntity",
+      "dev/su5ed/mffs/blockentity/CoercionDeriverBlockEntity"
+    ],
+    "items": [
+      "dev/su5ed/mffs/setup/ModItems",
+      "dev/su5ed/mffs/item/FrequencyCardItem",
+      "dev/su5ed/mffs/item/BatteryItem",
+      "dev/su5ed/mffs/item/RemoteControllerItem",
+      "dev/su5ed/mffs/item/IdentificationCardItem",
+      "dev/su5ed/mffs/item/CustomProjectorModeItem",
+      "dev/su5ed/mffs/item/InterdictionMatrixModuleItem",
+      "dev/su5ed/mffs/item/ProjectorModeItem",
+      "dev/su5ed/mffs/item/BaseItem",
+      "dev/su5ed/mffs/item/ModuleItem"
+    ],
+    "blocks": [
+      "dev/su5ed/mffs/setup/ModBlocks",
+      "dev/su5ed/mffs/block/BaseEntityBlock",
+      "dev/su5ed/mffs/block/CoercionDeriverBlock",
+      "dev/su5ed/mffs/block/BiometricIdentifierBlock",
+      "dev/su5ed/mffs/block/ForceFieldBlockImpl",
+      "dev/su5ed/mffs/block/FortronCapacitorBlock",
+      "dev/su5ed/mffs/block/ProjectorBlock"
+    ],
+    "menus_screens": [
+      "dev/su5ed/mffs/screen/GuiColors",
+      "dev/su5ed/mffs/screen/CoercionDeriverScreen",
+      "dev/su5ed/mffs/screen/BiometricIdentifierScreen",
+      "dev/su5ed/mffs/screen/ProjectorScreen",
+      "dev/su5ed/mffs/screen/BaseScreen",
+      "dev/su5ed/mffs/screen/IconToggleButton",
+      "dev/su5ed/mffs/screen/InterdictionMatrixScreen",
+      "dev/su5ed/mffs/screen/IconCycleButton",
+      "dev/su5ed/mffs/screen/ToggleButton",
+      "dev/su5ed/mffs/screen/TextButton",
+      "dev/su5ed/mffs/screen/FortronScreen",
+      "dev/su5ed/mffs/screen/BaseButton",
+      "dev/su5ed/mffs/screen/FortronCapacitorScreen",
+      "dev/su5ed/mffs/screen/NumericEditBox",
+      "dev/su5ed/mffs/screen/FortronChargeWidget",
+      "dev/su5ed/mffs/menu/FortronMenu",
+      "dev/su5ed/mffs/menu/FortronCapacitorMenu",
+      "dev/su5ed/mffs/menu/CoercionDeriverMenu",
+      "dev/su5ed/mffs/menu/BiometricIdentifierMenu",
+      "dev/su5ed/mffs/menu/InterdictionMatrixMenu",
+      "dev/su5ed/mffs/menu/ProjectorMenu"
+    ]
+  },
+  "assets_by_ns": {
+    "mffs": {
+      "textures": 84,
+      "models": 61,
+      "patchouli_books": 49,
+      "blockstates": 6,
+      "sounds": 5,
+      "lang": 4,
+      "particles": 2,
+      "shaders": 2,
+      "sounds.json": 1
+    },
+    "minecraft": {
+      "atlases": 1
+    },
+    "oracle_index": {
+      "books": 147
+    }
+  },
+  "data_by_ns": {
+    "c": {
+      "tags": 1
+    },
+    "mffs": {
+      "advancement": 55,
+      "recipe": 45,
+      "loot_table": 5,
+      "tags": 2,
+      "damage_type": 1,
+      "patchouli_books": 1,
+      "recipes": 1
+    },
+    "minecraft": {
+      "tags": 3
+    },
+    "neoforge": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 43,
+    "minecraft:crafting_shapeless": 1,
+    "minecraft:smelting": 1,
+    "patchouli:shapeless_book_recipe": 1
+  },
+  "lang_en_us_keys": 186,
+  "blockstate_ids_sample": [
+    "mffs:biometric_identifier",
+    "mffs:coercion_deriver",
+    "mffs:force_field",
+    "mffs:fortron_capacitor",
+    "mffs:interdiction_matrix",
+    "mffs:projector"
+  ],
+  "blockstate_count": 6,
+  "item_ids_sample": [
+    "mffs:anti_friendly_module",
+    "mffs:anti_hostile_module",
+    "mffs:anti_personnel_module",
+    "mffs:anti_spawn_module",
+    "mffs:battery",
+    "mffs:biometric_identifier",
+    "mffs:blank_card",
+    "mffs:block_access_module",
+    "mffs:block_alter_module",
+    "mffs:camouflage_module",
+    "mffs:capacity_module",
+    "mffs:coercion_deriver",
+    "mffs:collection_module",
+    "mffs:confiscation_module",
+    "mffs:cube_mode",
+    "mffs:custom_mode",
+    "mffs:cylinder_mode",
+    "mffs:disintegration_module",
+    "mffs:dome_module",
+    "mffs:focus_matrix",
+    "mffs:fortron_capacitor",
+    "mffs:frequency_card",
+    "mffs:fusion_module",
+    "mffs:glow_module",
+    "mffs:handbook",
+    "mffs:id_card",
+    "mffs:infinite_power_card",
+    "mffs:interdiction_matrix",
+    "mffs:inverter_module",
+    "mffs:projector",
+    "mffs:pyramid_mode",
+    "mffs:redstone_torch_off",
+    "mffs:reinforcement_module",
+    "mffs:remote_controller",
+    "mffs:rotation_module",
+    "mffs:scale_module",
+    "mffs:shock_module",
+    "mffs:silence_module",
+    "mffs:speed_module",
+    "mffs:sphere_mode",
+    "mffs:sponge_module",
+    "mffs:stabilization_module",
+    "mffs:steel_compound",
+    "mffs:steel_ingot",
+    "mffs:translation_module",
+    "mffs:tube_mode",
+    "mffs:warn_module"
+  ],
+  "item_count": 47,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/streamex-0.8.4.jar",
+      "loader": "unknown",
+      "meta": {},
+      "total_classes": 137,
+      "top_packages": {
+        "one.util.streamex": 132,
+        "META-INF.versions.16.one.util.streamex": 2,
+        "META-INF.versions.9.one.util.streamex": 2,
+        "META-INF.versions.9": 1
+      },
+      "interesting_classes": {},
+      "assets_by_ns": {},
+      "data_by_ns": {},
+      "recipe_types": {},
+      "lang_en_us_keys": 0,
+      "blockstate_ids_sample": [],
+      "blockstate_count": 0,
+      "item_ids_sample": [],
+      "item_count": 0,
+      "icon_candidates": [],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "mffs-5.4.44.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/mffs-5.4.44.jar",
+  "size_bytes": 3328937,
+  "sha512": "a63689819b43d8a73a76ed6bf341cfbf4183841e3165969ba7c1cd6b7f83b5a0205f68075cf2edb48d826e75d1172f51413a580d1287f4130ba05bd1093df70b",
+  "asset_policy": "ARR_USE_JAR"
+}

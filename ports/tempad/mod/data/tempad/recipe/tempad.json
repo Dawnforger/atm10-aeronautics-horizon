@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "QER",
+    "TBT"
+  ],
+  "key": {
+    "G": "minecraft:tinted_glass",
+    "Q": "minecraft:quartz",
+    "E": "minecraft:ender_pearl",
+    "R": "minecraft:redstone_lamp",
+    "T": "tempad:time_steel",
+    "B": "tempad:chronon_battery"
+  },
+  "result": {
+    "id": "tempad:tempad",
+    "count": 1
+  }
+}

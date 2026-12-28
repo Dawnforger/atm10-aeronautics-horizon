@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:paper",
+    "minecraft:iron_sword"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:thread_sharp_paper",
+    "count": 1
+  }
+}

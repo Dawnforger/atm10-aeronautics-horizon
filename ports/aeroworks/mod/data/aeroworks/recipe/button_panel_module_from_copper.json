@@ -1,0 +1,12 @@
+{
+  "type": "aeroworks:transform_module",
+  "category": "misc",
+  "ingredients": [
+    "aeroworks:copper_button_panel_module",
+    "create:andesite_alloy"
+  ],
+  "result": {
+    "id": "aeroworks:button_panel_module",
+    "count": 1
+  }
+}

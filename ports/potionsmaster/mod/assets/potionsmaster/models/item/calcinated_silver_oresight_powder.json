@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "potionsmaster:item/calcinated_silver_oresight_powder"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:repeater",
+    "minecraft:clock"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_contingency_time",
+    "count": 1
+  }
+}

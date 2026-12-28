@@ -1,0 +1,10 @@
+{
+  "name": "minecraft.resistance",
+  "effects": [
+    {
+      "id": "minecraft:resistance",
+      "duration": 1800,
+      "amplifier": 1
+    }
+  ]
+}

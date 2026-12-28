@@ -1,0 +1,76 @@
+{
+  "mod_id": "forbidden_arcanus",
+  "namespaces": [
+    "forbidden_arcanus"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "fa status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Forbidden Arcanus:"
+    },
+    {
+      "action": "command",
+      "cmd": "fa forge tiers"
+    },
+    {
+      "action": "assert_message",
+      "contains": "T1(A:1000,S:10,B:10000,XP:900)"
+    },
+    {
+      "action": "command",
+      "cmd": "fa forge rituals"
+    },
+    {
+      "action": "assert_message",
+      "contains": "eternal_stella"
+    },
+    {
+      "action": "command",
+      "cmd": "fa clibano recipes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "obsidiansteel_ingot"
+    },
+    {
+      "action": "command",
+      "cmd": "fa residues"
+    },
+    {
+      "action": "assert_message",
+      "contains": "deorum:1->2xforbidden_arcanus:deorum_nugget"
+    },
+    {
+      "action": "command",
+      "cmd": "fa modifier list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "soulbound"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s forbidden_arcanus:eternal_stella 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "eternal_stella"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s forbidden_arcanus:arcane_crystal 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "arcane_crystal"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*forbidden_arcanus",
+    "panicked at.*forbidden_arcanus"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "mod_id": "struts",
+  "namespaces": [
+    "struts"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "struts info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_span=30"
+    },
+    {
+      "action": "command",
+      "cmd": "struts stats"
+    },
+    {
+      "action": "assert_message",
+      "contains": "connections=0"
+    },
+    {
+      "action": "command",
+      "cmd": "struts validate 0 64 0 10 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "VALID"
+    },
+    {
+      "action": "command",
+      "cmd": "struts validate 0 64 0 0 70 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "PurelyVertical"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 66 0 struts:girder_strut_structure"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 66, 0],
+      "block": "struts:girder_strut_structure"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*struts",
+    "panicked at.*struts"
+  ]
+}

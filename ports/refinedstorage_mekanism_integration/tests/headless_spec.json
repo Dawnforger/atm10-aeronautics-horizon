@@ -1,0 +1,84 @@
+{
+  "mod_id": "refinedstorage_mekanism_integration",
+  "namespaces": [
+    "refinedstorage_mekanism_integration"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "rs_mek info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "64b | 64B (64000 mB) | 2 FE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "rs_mek tier refinedstorage_mekanism_integration:8192b"
+    },
+    {
+      "action": "assert_message",
+      "contains": "8192B (8192000 mB)"
+    },
+    {
+      "action": "command",
+      "cmd": "rs_mek quota 5000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "5000 mB (with Stack Upgrade)"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s refinedstorage_mekanism_integration:64b_chemical_storage_disk 1"
+    },
+    {
+      "action": "command",
+      "cmd": "rs_mek insert mekanism:oxygen 4000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Inserted 4000 mB of mekanism:oxygen"
+    },
+    {
+      "action": "command",
+      "cmd": "rs_mek inspect"
+    },
+    {
+      "action": "assert_message",
+      "contains": "4000 / 64000 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "rs_mek extract mekanism:oxygen 1500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Extracted 1500 mB of mekanism:oxygen"
+    },
+    {
+      "action": "command",
+      "cmd": "rs_mek clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared 2500 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~ ~ ~ refinedstorage_mekanism_integration:256b_chemical_storage_block"
+    },
+    {
+      "action": "command",
+      "cmd": "rs_mek status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Tracked chemical storage blocks:"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*refinedstorage_mekanism_integration",
+    "panicked at.*refinedstorage_mekanism_integration"
+  ]
+}

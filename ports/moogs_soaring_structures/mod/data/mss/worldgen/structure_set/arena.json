@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mss:arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 982034754,
+    "spacing": 261,
+    "separation": 152,
+    "horizon:min_distance_from_world_origin": 1000
+  }
+}

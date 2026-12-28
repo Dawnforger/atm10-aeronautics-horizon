@@ -1,0 +1,46 @@
+{
+  "mod_id": "herbsandharvest",
+  "namespaces": [
+    "herbsandharvest"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "herbsandharvest status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "143 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "herbsandharvest cheese herbsandharvest:parmesan"
+    },
+    {
+      "action": "assert_message",
+      "contains": "aged_parmesan"
+    },
+    {
+      "action": "command",
+      "cmd": "herbsandharvest guide"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Butter Churn"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p herbsandharvest:salt 4"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 herbsandharvest:butter_churn[churning=false]"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*herbsandharvest",
+    "panicked at.*herbsandharvest",
+    "Part is attached twice",
+    "unknown state property"
+  ]
+}

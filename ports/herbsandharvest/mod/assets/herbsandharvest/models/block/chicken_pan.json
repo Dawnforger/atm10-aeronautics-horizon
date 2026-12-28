@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "herbsandharvest:block/chicken_pan"
+  }
+}

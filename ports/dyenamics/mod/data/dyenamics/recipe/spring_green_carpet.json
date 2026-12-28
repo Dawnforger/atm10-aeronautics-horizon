@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "carpet",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": "dyenamics:spring_green_wool"
+  },
+  "result": {
+    "id": "dyenamics:spring_green_carpet",
+    "count": 3
+  }
+}

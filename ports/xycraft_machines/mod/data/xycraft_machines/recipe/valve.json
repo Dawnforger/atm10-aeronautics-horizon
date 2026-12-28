@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FPF",
+    "PBP",
+    "FPF"
+  ],
+  "key": {
+    "F": "xycraft_machines:port_fluid",
+    "P": "minecraft:glass",
+    "B": "xycraft_machines:machine_base"
+  },
+  "result": {
+    "id": "xycraft_machines:valve",
+    "count": 1
+  }
+}

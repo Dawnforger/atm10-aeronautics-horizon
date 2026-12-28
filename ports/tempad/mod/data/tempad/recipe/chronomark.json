@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iGi",
+    "TET",
+    "iIi"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "G": "minecraft:tinted_glass",
+    "T": "tempad:time_steel",
+    "E": "minecraft:ender_pearl",
+    "I": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "tempad:chronomark",
+    "count": 1
+  }
+}

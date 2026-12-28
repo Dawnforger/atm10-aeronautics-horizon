@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "aeronautics:block/magenta_envelope_encased_shaft"
+  }
+}

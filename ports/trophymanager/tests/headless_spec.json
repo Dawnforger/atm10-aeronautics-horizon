@@ -1,0 +1,52 @@
+{
+  "mod_id": "trophymanager",
+  "namespaces": [
+    "trophymanager"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "trophymanager info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "78 vanilla trophies"
+    },
+    {
+      "action": "command",
+      "cmd": "trophymanager droprate minecraft:ender_dragon"
+    },
+    {
+      "action": "assert_message",
+      "contains": "100.00%"
+    },
+    {
+      "action": "command",
+      "cmd": "trophymanager give entity minecraft:creeper"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave Creeper Trophy"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p trophymanager:trophy"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 trophymanager:trophy"
+    },
+    {
+      "action": "command",
+      "cmd": "trophymanager setblock 0 64 0 scale 2.5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Scale = 2.50"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*trophymanager",
+    "panicked at.*trophymanager"
+  ]
+}

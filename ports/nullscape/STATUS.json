@@ -1,0 +1,21 @@
+{
+  "port_id": "nullscape",
+  "pkg_id": "nullscape",
+  "mode": "content",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 15,
+  "tests_summary": "4/4 logic tests, cargo-horizon-mod check ok (659 B .hmod, jar SHA-512 verified), 12/12 headless steps ok (0 log errors)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/nullscape.hmod",
+  "gaps": [
+    "Horizon mod_content.rs explicitly refuses vanilla dimension/terrain overrides from mods (data/minecraft/{dimension,dimension_type,worldgen/biome,worldgen/noise_settings,worldgen/density_function}): 'a mod may not change vanilla's terrain; a world's data pack may'.",
+    "Horizon [[jar]] layers ignore pack.mcmeta version overlays (1-21-2-overlay, 1-21-4-overlay, 1-21-9-overlay) and do not run horizon-port-pack::upgrade at load time.",
+    "data/nullscape/worldgen/biome/*.json (3 biomes: crystal_peaks, shadowlands, void_barrens) use 1.21.0 biome schema (carvers dict vs 26.4.1 list/attributes), causing `invalid world generation field: type` and blocking `minecraft:the_end` from opening \u2014 excluded from take prefixes.",
+    "data/nullscape/worldgen/noise/*.json (61 files) fail Horizon 26.4.1 validation (`invalid world generation field: base_octave`) \u2014 excluded from take prefixes.",
+    "data/nullscape/worldgen/density_function/*.json (91 files) fail Horizon 26.4.1 validation (`invalid world generation field: left`) \u2014 excluded from take prefixes.",
+    "data/nullscape/worldgen/configured_feature (98 files) and configured_carver (9 files) use pre-26.3 folder names and are ignored by Horizon 0342a42 (expects feature/ and carver/).",
+    "data/nullscape/advancement/root.json is skipped by Horizon 0342a42 (`No key type in minecraft:loot_condition_type`) \u2014 excluded from take prefixes.",
+    "Natural generation of nullscape:dragon_skeleton and nullscape:rift depends on nullscape:shadowlands biome (currently excluded), and `/place structure nullscape:rift` / `dragon_skeleton` return an unexpected error due to 1.21 processor_list block-state schema (`Name` vs 26.4.1). All 21 `.nbt` templates load and place cleanly via `/place template`."
+  ]
+}

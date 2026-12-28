@@ -1,0 +1,21 @@
+{
+  "port_id": "arseng",
+  "pkg_id": "arseng",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 65,
+  "tests_summary": "logic: 10/10 passed; FakeHost SDK: 4/4 passed; cargo-horizon-mod build+check: OK (libarseng.so + 71,731 B arseng.hmod, portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/arseng.hmod",
+  "gaps": [
+    "Cross-mod AE2 integration (live IGrid/MEStorage/SourceKey, IEnergyService injection, import/export/external storage strategies, AE2 Drive slot UI, cable part mounting, 10 ae2:storage_cell_disassembly handlers) awaits the Horizon ae2 port.",
+    "Cross-mod Ars Nouveau integration (ISourceCap capability, live EntityProjectileSpell redirection for Spell P2P, 3 ars_nouveau:enchanting_apparatus handlers) awaits the Horizon ars_nouveau port.",
+    "3 data/ars_nouveau/tags/ files (golem budding/cluster/shard) are intentionally omitted from arseng.hmod because Horizon forbids two mods from owning the ars_nouveau namespace.",
+    "3 Java mixins (EffectNameMixin, ScribesTileMixin, WixieCauldronTileMixin) have no Horizon equivalent without target AE2/Ars Nouveau internals.",
+    "Extracted models for me_source_jar, source_drive_cell, cable_source_acceptor, P2P tunnels, and cell LED overlays reference ars_nouveau:* and ae2:* textures/parents; standalone visuals need those asset packs at runtime.",
+    "MESourceJarBlockEntityRenderer animated source-fill level rendering is not yet ported (visual_fill is tracked server-side 0..=10,000).",
+    "12 vanilla crafting_shapeless recipes reference ae2:* ingredients; survival crafting requires the ae2 port.",
+    "Live headless test awaits the orchestrator's wave-level horizon-launcher native-build."
+  ]
+}

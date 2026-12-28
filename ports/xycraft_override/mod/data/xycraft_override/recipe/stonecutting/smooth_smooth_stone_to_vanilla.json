@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "xycraft_override:smooth_smooth_stone",
+  "result": {
+    "count": 1,
+    "id": "minecraft:smooth_stone"
+  }
+}

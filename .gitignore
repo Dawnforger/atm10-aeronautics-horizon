@@ -1,0 +1,25 @@
+# Build & tool work directories
+/.work/
+ports/*/.work/
+target/
+ports/*/mod/target/
+ports/*/tests/logic/target/
+
+# Pinned Horizon SDK (fetched by cargo-horizon-mod)
+ports/*/mod/.horizon/
+
+# Cargo lockfiles (launcher resolves against pinned game)
+**/Cargo.lock
+
+# Packaged binaries & cached third-party downloads
+/dist/
+/registry-cache/
+*.hmod
+*.so
+*.jar
+
+# Python / OS / logs
+__pycache__/
+*.pyc
+*.log
+.DS_Store

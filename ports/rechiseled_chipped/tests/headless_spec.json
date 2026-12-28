@@ -1,0 +1,28 @@
+{
+  "mod_id": "rechiseled_chipped",
+  "namespaces": [
+    "rechiseled_chipped"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "rechiseled_chipped status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "rechiseled_chipped: jar_layer=data/rechiseled_chipped/chiseling_recipes"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseled_chipped list 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "rechiseled_chipped:"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*rechiseled_chipped",
+    "panicked at.*rechiseled_chipped"
+  ]
+}

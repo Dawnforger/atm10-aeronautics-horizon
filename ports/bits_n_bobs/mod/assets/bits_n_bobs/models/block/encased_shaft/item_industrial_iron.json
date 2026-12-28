@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "casing": "minecraft:block/iron_block",
+    "opening": "bits_n_bobs:block/industrial_iron_gearbox"
+  }
+}

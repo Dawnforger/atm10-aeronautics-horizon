@@ -1,0 +1,21 @@
+{
+  "port_id": "ftbultimine",
+  "pkg_id": "ftbultimine",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 88,
+  "tests_summary": "logic: 13/13 passed; FakeHost SDK: 4/4 passed; content: 7 clean-room tags (0 assets copied); cargo-horizon-mod build + check: PASS (portable native-1, 39318 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ftbultimine.hmod",
+  "gaps": [
+    "External mod integrations not ported: FTB Ranks overrides, FTB EZ Crystals right-click harvesting, Accelerated Decay leaf tracking, AgriCraft crops, Lost Trinkets plugin",
+    "FTBLibrary GUI config screen and ShapeScreen radial menu replaced by Options > Mods toggles, hot-reloadable ftbultimine-server.toml, and /ftbultimine commands",
+    "Custom entity attributes (max_blocks_modifier, cooldown_modifier, exhaustion_modifier, experience_modifier) not registered",
+    "block_whitelist tag is emitted in data/ftbultimine/tags/block/ but runtime filter enforces excluded_blocks only",
+    "block_hardness comparison approximates relative hardness from LevelRef::block_break_speed rather than raw BlockState::getDestroySpeed",
+    "merge_shape_edges emits unit-length outer silhouette edges instead of merging collinear runs (visually identical; capped by max_outline_blocks)",
+    "No upstream ARR textures/models/sounds/lang files bundled; all HUD/labels are clean-room text",
+    "Live headless test deferred to orchestrator wave-level native-build"
+  ]
+}

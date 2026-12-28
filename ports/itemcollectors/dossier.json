@@ -1,0 +1,96 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "itemcollectors",
+    "displayName": "Item Collectors",
+    "version": "1.1.10",
+    "license": "All rights reserved",
+    "authors": "SuperMartijn642",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/item-collectors",
+    "issueTrackerURL": "https://github.com/SuperMartijn642/ItemCollectors/issues",
+    "description": "Item Collectors adds Collectors which collect items in a specified range! Item Collectors range can be changed and items can be whitelisted or blacklisted!",
+    "dependencies": [
+      "supermartijn642configlib",
+      "supermartijn642corelib"
+    ]
+  },
+  "total_classes": 31,
+  "top_packages": {
+    "com.supermartijn642.itemcollectors.screen": 10,
+    "com.supermartijn642.itemcollectors.packet": 9,
+    "com.supermartijn642.itemcollectors": 6,
+    "com.supermartijn642.itemcollectors.generators": 6
+  },
+  "interesting_classes": {
+    "block_entities": [
+      "com/supermartijn642/itemcollectors/CollectorBlockEntity",
+      "com/supermartijn642/itemcollectors/CollectorBlockEntityRenderer"
+    ],
+    "config": [
+      "com/supermartijn642/itemcollectors/ItemCollectorsConfig"
+    ],
+    "network": [
+      "com/supermartijn642/itemcollectors/packet/PacketDecreaseXRange",
+      "com/supermartijn642/itemcollectors/packet/PacketDecreaseYRange",
+      "com/supermartijn642/itemcollectors/packet/PacketDecreaseZRange",
+      "com/supermartijn642/itemcollectors/packet/PacketIncreaseXRange",
+      "com/supermartijn642/itemcollectors/packet/PacketIncreaseYRange",
+      "com/supermartijn642/itemcollectors/packet/PacketIncreaseZRange",
+      "com/supermartijn642/itemcollectors/packet/PacketToggleDurability",
+      "com/supermartijn642/itemcollectors/packet/PacketToggleShowArea",
+      "com/supermartijn642/itemcollectors/packet/PacketToggleWhitelist"
+    ],
+    "menus_screens": [
+      "com/supermartijn642/itemcollectors/screen/AdvancedCollectorContainer",
+      "com/supermartijn642/itemcollectors/screen/AdvancedCollectorScreen",
+      "com/supermartijn642/itemcollectors/screen/ArrowButton",
+      "com/supermartijn642/itemcollectors/screen/BasicCollectorScreen",
+      "com/supermartijn642/itemcollectors/screen/DummySlot",
+      "com/supermartijn642/itemcollectors/screen/DurabilityButton",
+      "com/supermartijn642/itemcollectors/screen/ShowAreaButton",
+      "com/supermartijn642/itemcollectors/screen/WhitelistButton"
+    ]
+  },
+  "assets_by_ns": {
+    "itemcollectors": {
+      "textures": 7,
+      "lang": 6,
+      "models": 5,
+      "blockstates": 2
+    },
+    "minecraft": {
+      "atlases": 1
+    }
+  },
+  "data_by_ns": {
+    "itemcollectors": {
+      "advancement": 2,
+      "loot_table": 2,
+      "recipe": 2
+    },
+    "minecraft": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 2
+  },
+  "lang_en_us_keys": 15,
+  "blockstate_ids_sample": [
+    "itemcollectors:advanced_collector",
+    "itemcollectors:basic_collector"
+  ],
+  "blockstate_count": 2,
+  "item_ids_sample": [
+    "itemcollectors:advanced_collector",
+    "itemcollectors:basic_collector"
+  ],
+  "item_count": 2,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "itemcollectors-1.1.10-neoforge-mc1.21.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/itemcollectors-1.1.10-neoforge-mc1.21.jar",
+  "size_bytes": 100837,
+  "sha512": "b461d38d4ed846ca2755d33d4d51ce7a58aa30370a175acf65dcaa1226f6faf6c8e724012a42dd58c4f2bd75b7051c09425a0bf52423ccd9424af1eb8e3fb3a6",
+  "asset_policy": "ARR_USE_JAR"
+}

@@ -1,0 +1,47 @@
+{
+  "mod_id": "apothic_attributes",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6cabd8196cb4/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":15,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100."
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='Apothic Attributes (22 registered)' matched=True seen=['Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='apothic_attributes:crit_chance' matched=True seen=['Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'apothic_attributes:crit_chance (default=5.0%, min=0, max=10, syncable=true), current=5.0%', 'Apothic Attributes (22 registered):\\n  armor_pierce: 0.00\\n  armor_shred: 0.0%\\n  arrow_damage: 100.0%\\n  arrow_velocity: 100.0%\\n  cold_damage: 0.00\\n  cooldown_reduction: 0.0%\\n  crit_chance: 5.0%\\n  crit_damage: 150.0%\\n  current_hp_damage: 0.0%\\n  dodge_chance: 0.0%\\n  draw_speed: 100.0%\\n  elytra_flight: disabled\\n  experience_gained: 100.0%\\n  fire_damage: 0.00\\n  ghost_health: 0.00\\n  healing_received: 100.0%\\n  life_steal: 0.0%\\n  mining_speed: 100.0%\\n  overheal: 0.0%\\n  projectile_damage: 100.0%\\n  prot_pierce: 0.00\\n  prot_shred: 0.0%']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Potion of Flying] to Player93151\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "recipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nHorizon: a native mod's command was left out: `enderrf battery set <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf battery add <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf flask set <freq:text> <chemical:word> <amount:integer>`: a text argument must be last\nHorizon: network recipes key: mods=d7d8ca features=8722b2 packs=329b70 resources=200aab defaults=240202 recipes=47189f\nHorizon: the network recipes are built (10690 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 6.96
+}

@@ -1,0 +1,80 @@
+{
+  "mod_id": "integratedscripting",
+  "namespaces": [
+    "integratedscripting"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p integratedscripting:mendesite 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p integratedscripting:scripting_disk 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p integratedscripting:scripting_drive 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p integratedscripting:part_terminal_scripting 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 integratedscripting:mendesite"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 integratedscripting:scripting_drive[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 integratedscripting:part_terminal_scripting[facing=south]"
+    },
+    {
+      "action": "command",
+      "cmd": "testscript"
+    },
+    {
+      "action": "assert_message",
+      "contains": "testscript => 10"
+    },
+    {
+      "action": "command",
+      "cmd": "iscript new 0 demo.js"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Created \"demo.js\" on disk #0"
+    },
+    {
+      "action": "command",
+      "cmd": "iscript set 0 demo.js function triple(x) { return x * 3; }"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Saved \"demo.js\""
+    },
+    {
+      "action": "command",
+      "cmd": "iscript eval 0 demo.js triple 14"
+    },
+    {
+      "action": "assert_message",
+      "contains": "demo.js::triple => 42"
+    },
+    {
+      "action": "command",
+      "cmd": "iscript status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "scripts=1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*integratedscripting",
+    "panicked at.*integratedscripting"
+  ]
+}

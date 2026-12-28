@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "rechiseledcreate:blocks/deepslate_cut_small_brick_stairs_connecting",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rechiseledcreate:deepslate_cut_small_brick_stairs_connecting"
+        }
+      ]
+    }
+  ]
+}

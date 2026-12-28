@@ -1,0 +1,19 @@
+id = "productivetrees"
+name = "Productive Trees"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Productive Trees (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["LobsterJonn", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "productivetrees"
+version = "1.21.1-1.1.1"
+sha512 = "6cbc5ca7bcc5a98568b0855253fb6d71adeb84622463425267d8bb576694bc62a30de988af54c048ec2d942de0899359b2580db11720f38f006106d9a60393a3"
+take = ["assets/productivetrees"]

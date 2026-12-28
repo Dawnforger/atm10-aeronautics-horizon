@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "rechiseledcreate:blocks/calcite_cut_small_brick_slab_connecting",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rechiseledcreate:calcite_cut_small_brick_slab_connecting",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": 2,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "rechiseledcreate:calcite_cut_small_brick_slab_connecting",
+                "state": {
+                  "type": "double"
+                }
+              }
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

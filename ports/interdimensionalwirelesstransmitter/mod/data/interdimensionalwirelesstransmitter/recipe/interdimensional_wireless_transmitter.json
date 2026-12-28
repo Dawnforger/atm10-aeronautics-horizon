@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WNW",
+    "NEN",
+    "WNW"
+  ],
+  "key": {
+    "W": "refinedstorage:wireless_transmitter",
+    "N": "minecraft:nether_star",
+    "E": "minecraft:elytra"
+  },
+  "result": {
+    "id": "interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:stick",
+    {
+      "id": "#c:tools/wrench",
+      "required": false
+    }
+  ]
+}

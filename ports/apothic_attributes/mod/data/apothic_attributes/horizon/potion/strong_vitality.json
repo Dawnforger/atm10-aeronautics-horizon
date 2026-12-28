@@ -1,0 +1,10 @@
+{
+  "name": "apothic_attributes.vitality",
+  "effects": [
+    {
+      "id": "apothic_attributes:vitality",
+      "duration": 3600,
+      "amplifier": 1
+    }
+  ]
+}

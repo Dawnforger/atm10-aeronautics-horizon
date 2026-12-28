@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " g ",
+    "iKi",
+    " C "
+  ],
+  "key": {
+    "g": "minecraft:glass",
+    "i": "minecraft:iron_ingot",
+    "K": "minecraft:clock",
+    "C": "tempad:chronon_cell"
+  },
+  "result": {
+    "id": "tempad:chronon_generator",
+    "count": 1
+  }
+}

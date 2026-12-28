@@ -1,0 +1,64 @@
+{
+  "mod_id": "moogs_end_structures",
+  "namespaces": [
+    "mes"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "place template mes:1_21_0/astral_hideaway 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mes:1_21_0/astral_hideaway\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template mes:1_21_9/monolith/monolith_1 0 100 16"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mes:1_21_9/monolith/monolith_1\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template mes:1_21_5/mega_ship/mega_ship_middle -16 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"mes:1_21_5/mega_ship/mega_ship_middle\""
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mes:mega_ship_treasure"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mes:end_rare"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mes:archaeology/end_sand"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*moogs_end_structures",
+    "panicked at.*moogs_end_structures",
+    "panicked at",
+    "Missing.*mes:",
+    "unknown structure.*mes:",
+    "cannot load.*mes:"
+  ]
+}

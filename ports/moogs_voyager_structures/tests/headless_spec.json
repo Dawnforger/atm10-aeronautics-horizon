@@ -1,0 +1,62 @@
+{
+  "mod_id": "moogs_voyager_structures",
+  "namespaces": [
+    "mvs"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "locate structure mvs:cathedral"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Could not find a structure of type \"mvs:cathedral\" nearby"
+    },
+    {
+      "action": "command",
+      "cmd": "locate structure mvs:ocean_tower"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Could not find a structure of type \"mvs:ocean_tower\" nearby"
+    },
+    {
+      "action": "command",
+      "cmd": "locate structure mvs:crimson_enchanting_table"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Could not find a structure of type \"mvs:crimson_enchanting_table\" nearby"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mvs:cart"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mvs:cathedral_rare"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mvs:jungle_tower"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*moogs_voyager_structures",
+    "invalid data file.*mvs/",
+    "panicked at.*moogs_voyager_structures",
+    "panicked at"
+  ]
+}

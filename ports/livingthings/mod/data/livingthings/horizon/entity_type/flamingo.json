@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:parrot",
+  "width": 0.6,
+  "height": 1.25,
+  "allowed_in_peaceful": true,
+  "attributes": {
+    "minecraft:max_health": 10.0,
+    "minecraft:movement_speed": 0.25
+  }
+}

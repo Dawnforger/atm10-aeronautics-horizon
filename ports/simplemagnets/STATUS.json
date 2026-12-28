@@ -1,0 +1,18 @@
+{
+  "port_id": "simplemagnets",
+  "pkg_id": "simplemagnets",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 82,
+  "tests_summary": "12/12 logic tests passed; 6/6 FakeHost SDK tests passed; cargo-horizon-mod build + check passed (portable, [[jar]] verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/simplemagnets.hmod",
+  "gaps": [
+    "Curios charm slot: Horizon 0342a42 has no Curios accessory slot API; magnets operate from main hand, offhand, or regular inventory slots (0..35).",
+    "Custom GUI widget screens (MagnetContainerScreen, DemagnetizationCoilContainerScreen, FilteredDemagnetizationCoilContainerScreen): replaced with complete /simplemagnets command suite covering all settings and 9-slot filters.",
+    "Demagnetization Coil client range wireframe renderer (DemagnetizationCoilAreaHighlighter / BlockEntityRenderer) and custom 12-box VoxelShape selection box: show_range flag is persisted and toggleable, and COIL_BASE_SHAPE_16 rotation math is implemented in rules.rs, but the wireframe overlay is not yet rendered.",
+    "TOML config file loading (SMConfig): exact upstream defaults are enforced in rules::Config, not yet loaded from a runtime TOML config file.",
+    "ItemPhysic soft-dep compat (PacketItemInfo / playerTouch fallback): omitted since itemphysic is absent."
+  ]
+}

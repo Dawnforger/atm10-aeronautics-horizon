@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "BCB",
+    "BBB"
+  ],
+  "key": {
+    "A": "#c:stones",
+    "B": "#c:cobblestones",
+    "C": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "trashcans:energy_trash_can"
+  }
+}

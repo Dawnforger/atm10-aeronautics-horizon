@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "---",
+    "|E|",
+    "###"
+  ],
+  "key": {
+    "-": "minecraft:stick",
+    "|": "#minecraft:wooden_fences",
+    "E": "minecraft:iron_ingot",
+    "#": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "sawmill:sawmill",
+    "count": 1
+  },
+  "show_notification": true
+}

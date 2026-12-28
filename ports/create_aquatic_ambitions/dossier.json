@@ -1,0 +1,146 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "create_aquatic_ambitions",
+    "displayName": "Create Aquatic Ambitions",
+    "version": "2.0.4",
+    "license": "MIT",
+    "authors": "Davi Oliva",
+    "issueTrackerURL": "https://github.com/davioliva16/create-aquatic-ambitions/issues",
+    "description": "Create Mod Addon that adds new, unique bulk processing along with fun recipes.",
+    "dependencies": [
+      "create",
+      "jei",
+      "kubejs"
+    ]
+  },
+  "total_classes": 81,
+  "top_packages": {
+    "net.davio.aquaticambitions.infrastructure.data.recipe": 17,
+    "net.davio.aquaticambitions.registry": 16,
+    "net.davio.aquaticambitions.content.processing.conduit": 12,
+    "net.davio.aquaticambitions.infrastructure.config": 5,
+    "net.davio.aquaticambitions.ponder.util.fakeConduitEntity": 3,
+    "net.davio.aquaticambitions.content.kinetics.fan.processing": 2,
+    "net.davio.aquaticambitions": 2,
+    "net.davio.aquaticambitions.events": 2,
+    "net.davio.aquaticambitions.infrastructure.data": 2,
+    "net.davio.aquaticambitions.infrastructure.loot": 2,
+    "net.davio.aquaticambitions.ponder": 2,
+    "net.davio.aquaticambitions.ponder.scenes": 2,
+    "net.davio.aquaticambitions.util": 2,
+    "net.davio.aquaticambitions.api.data.recipe": 1,
+    "net.davio.aquaticambitions.compat.JEI": 1,
+    "net.davio.aquaticambitions.compat.JEI.category.animations": 1,
+    "net.davio.aquaticambitions.compat.JEI.category": 1,
+    "net.davio.aquaticambitions.compat.KubeJS": 1,
+    "net.davio.aquaticambitions.compat.KubeJS.create": 1,
+    "net.davio.aquaticambitions.compat.KubeJS.schemas": 1
+  },
+  "interesting_classes": {
+    "recipes": [
+      "net/davio/aquaticambitions/api/data/recipe/ChannelingRecipeGen",
+      "net/davio/aquaticambitions/infrastructure/data/recipe/CAAChannelingRecipeGen",
+      "net/davio/aquaticambitions/infrastructure/data/recipe/CAACompactingRecipeGen",
+      "net/davio/aquaticambitions/infrastructure/data/recipe/CAACrushingRecipeGen",
+      "net/davio/aquaticambitions/infrastructure/data/recipe/CAAMillingRecipeGen",
+      "net/davio/aquaticambitions/infrastructure/data/recipe/CAAMixingRecipeGen",
+      "net/davio/aquaticambitions/infrastructure/data/recipe/CAARecipeProvider",
+      "net/davio/aquaticambitions/infrastructure/data/recipe/CAAStandardRecipeGen",
+      "net/davio/aquaticambitions/infrastructure/data/recipe/CAAWashingDataGen"
+    ],
+    "block_entities": [
+      "net/davio/aquaticambitions/content/processing/conduit/MechanicalConduitBlockEntity",
+      "net/davio/aquaticambitions/ponder/util/fakeConduitEntity/FakeActiveConduitBlockEntity",
+      "net/davio/aquaticambitions/registry/CAABlockEntityTypes"
+    ],
+    "events": [
+      "net/davio/aquaticambitions/events/CAACommonEvents",
+      "net/davio/aquaticambitions/infrastructure/data/recipe/CAAMixingRecipeGen"
+    ],
+    "config": [
+      "net/davio/aquaticambitions/infrastructure/config/CAAConduitCageConfig",
+      "net/davio/aquaticambitions/infrastructure/config/CAAConfig",
+      "net/davio/aquaticambitions/infrastructure/config/CAAServerConfig"
+    ],
+    "blocks": [
+      "net/davio/aquaticambitions/registry/CAABlocks"
+    ],
+    "items": [
+      "net/davio/aquaticambitions/registry/CAAItems"
+    ]
+  },
+  "assets_by_ns": {
+    "create_aquatic_ambitions": {
+      "models": 18,
+      "textures": 13,
+      "lang": 8,
+      "ponder": 4,
+      "blockstates": 3
+    }
+  },
+  "data_by_ns": {
+    "c": {
+      "tags": 4
+    },
+    "create": {
+      "recipe": 1,
+      "tags": 1
+    },
+    "create_aquatic_ambitions": {
+      "recipe": 95,
+      "loot_modifiers": 60,
+      "tags": 26,
+      "create_aquatic_ambitions": 24,
+      "advancement": 12,
+      "loot_table": 3
+    },
+    "minecraft": {
+      "tags": 3
+    },
+    "neoforge": {
+      "loot_modifiers": 1
+    }
+  },
+  "recipe_types": {
+    "create_aquatic_ambitions:channeling": 77,
+    "minecraft:crafting_shaped": 10,
+    "create:crushing": 3,
+    "create:milling": 1,
+    "create:compacting": 1,
+    "minecraft:crafting_shapeless": 1,
+    "create:mixing": 1,
+    "minecraft:smelting": 1,
+    "create:splashing": 1
+  },
+  "lang_en_us_keys": 39,
+  "blockstate_ids_sample": [
+    "create_aquatic_ambitions:fake_active_conduit",
+    "create_aquatic_ambitions:mechanical_conduit",
+    "create_aquatic_ambitions:prismarine_alloy_block"
+  ],
+  "blockstate_count": 3,
+  "item_ids_sample": [
+    "create_aquatic_ambitions:calcium_rich_powder",
+    "create_aquatic_ambitions:flint_shard",
+    "create_aquatic_ambitions:mechanical_conduit",
+    "create_aquatic_ambitions:polished_quartz_tine",
+    "create_aquatic_ambitions:prismarine_alloy",
+    "create_aquatic_ambitions:prismarine_alloy_block",
+    "create_aquatic_ambitions:prismarine_alloy_rod",
+    "create_aquatic_ambitions:prismarine_rod",
+    "create_aquatic_ambitions:spiky_shell",
+    "create_aquatic_ambitions:suspicious_rock"
+  ],
+  "item_count": 10,
+  "icon_candidates": [
+    "icon.png",
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "create_aquatic_ambitions-1.21.1-2.0.4.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/create_aquatic_ambitions-1.21.1-2.0.4.jar",
+  "size_bytes": 1074131,
+  "sha512": "2150402262c8aefed2e4ce2dbf193fddcac61837983ebb7fe0a78d035c33229015033a63ff568fc1cfcf3914b4c5a3b511ebd8b1a8dc6e824a7a1d1639166c12",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

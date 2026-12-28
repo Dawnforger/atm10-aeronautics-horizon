@@ -1,0 +1,92 @@
+{
+  "mod_id": "sophisticatedstorage",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-04869aed7596/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='59 blocks' matched=True seen=['Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='netherite=132(5u)' matched=True seen=['Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='x160' matched=True seen=['Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Storage Tool mode set to lock (Locking/Unlocking)\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='mode set to lock' matched=True seen=['Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.', 'Storage Tool mode set to lock (Locking/Unlocking)', 'Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Deposited minecraft:cobblestone accepted=500 voided=0 remainder=0 fill=12% comp=2\"],\"ok\":true}"
+    },
+    {
+      "step": "10:assert_message",
+      "ok": true,
+      "detail": "needle='accepted=500' matched=True seen=['Changed the block at 0, 100, 0', 'Storage Tool mode set to lock (Locking/Unlocking)', 'Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Upgraded sophisticatedstorage:limited_iron_barrel_1 -> sophisticatedstorage:limited_diamond_barrel_1\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='limited_diamond_barrel_1' matched=True seen=['Changed the block at 0, 100, 0', 'Storage Tool mode set to lock (Locking/Unlocking)', 'Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"sophisticatedstorage:limited_diamond_barrel_1 (limited, 1 slots, 0/4, fill=6%, comp=1, packed=false, locked=false, upgs=[]) [0: minecraft:cobblestone x500/8192]\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:cobblestone x500' matched=True seen=['Changed the block at 0, 100, 0', 'Storage Tool mode set to lock (Locking/Unlocking)', 'Tier netherite Limited Barrel 1: base_mult=x160 (10240 items/slot at 64 stack, 132 inventory slots standard)', 'Tiers: wood=27(1u), copper=45(1u), iron=54(2u), gold=81(3u), diamond=108(4u), netherite=132(5u)', 'Sophisticated Storage (Horizon port): 59 blocks, 6 tiers, controller range 15, 7 tool modes, clean-room Rust rules.']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/551ab0713c869155\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5096 images in 4892 places (204 repeats share one)\nHorizon: block sprites: 1355 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.52s\nload pack tables: 0.62s\nload items: 0.80s\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: resources loaded in 0.9s; 47142 block states, 2460 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sophisticatedstorage-1239044-91553.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=0a89fb features=2dffdb packs=28817c resources=fdc2f1 defaults=327ce0 recipes=ea8c8f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 390.952954ms\nHorizon: live features ready in 457.505155ms\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: network recipes key: mods=b22bf6 features=f45370 packs=ccb5bb resources=cedb24 defaults=9f3df0 recipes=674b52\nHorizon: the network recipes are built (1625 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.22
+}

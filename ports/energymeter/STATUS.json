@@ -1,0 +1,18 @@
+{
+  "port_id": "energymeter",
+  "pkg_id": "energymeter",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 70,
+  "tests_summary": "16 logic tests passed; 5 FakeHost SDK tests passed; cargo-horizon-mod build+check passed (37452 bytes, portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/energymeter.hmod",
+  "gaps": [
+    "No standardized cross-mod FE/RF IEnergyStorage capability ecosystem on Horizon 0342a42 yet; full forwarding/split/transfer/consume engine is implemented in rules.rs and exercised via /energymeter inject",
+    "Custom 3-tab animated GUI screens (MeterScreen / MonitorScreen) and front digital display BlockEntityRenderer are deferred; right-click displays live status and /energymeter configures all settings",
+    "Optional ComputerCraft peripheral (MeterPeripheral) and GuideME book are absent (no Horizon ports yet); all 11 MeterPeripheral.getData() fields are exposed via rules::MeterSnapshot and /energymeter status",
+    "Upstream WidgetTooltipMixin is not applicable without vanilla widget screens",
+    "ARR_USE_JAR: upstream textures/models/blockstates/lang are wired via [[jar]] (take = [\"assets/energymeter\"], client-only layer); zero upstream ARR bytes bundled in .hmod"
+  ]
+}

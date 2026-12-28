@@ -1,0 +1,17 @@
+{
+  "port_id": "fireproofboats",
+  "pkg_id": "fireproofboats",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 85,
+  "tests_summary": "11/11 logic tests, 6/6 FakeHost SDK tests, check.sh green (build + check + jar SHA-512 verified, portable native-1)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/fireproofboats.hmod",
+  "gaps": [
+    "No custom Boat$Type enum / boat wood variant API in Horizon 0342a42: spawned fireproof boats use tagged minecraft:oak_boat / minecraft:oak_chest_boat backing entities and render with oak wood hull textures (entity textures are wired via [[jar]]).",
+    "No client fluid render-layer hook (ItemBlockRenderTypes.setRenderLayer): Config.CLIENT.changeLavaRenderType is tracked and toggleable via /fireproofboats config, but cannot switch lava's render layer to translucent in Horizon 0342a42.",
+    "No IBoatExtension.canBoatInFluid hook: Horizon's boats/mod.rs::fluid_height() checks Fluid::Water only, so lava buoyancy is driven authoritatively via entity_tick_post rather than native boat fluid prediction.",
+    "Chest boat recipes reference minecraft:chest instead of NeoForge's #c:chests/wooden common tag so they load cleanly without a separate common-tag mod."
+  ]
+}

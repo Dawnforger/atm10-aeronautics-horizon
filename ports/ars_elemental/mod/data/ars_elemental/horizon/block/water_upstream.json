@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:prismarine",
+  "properties": {
+    "hardness": 2.0,
+    "light": 2,
+    "sounds": "minecraft:prismarine"
+  },
+  "item": true
+}

@@ -1,0 +1,21 @@
+{
+  "values": [
+    {
+      "id": "alltheores:deepslate_platinum_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:end_platinum_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:nether_platinum_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:other_platinum_ore",
+      "required": false
+    },
+    "alltheores:platinum_ore"
+  ]
+}

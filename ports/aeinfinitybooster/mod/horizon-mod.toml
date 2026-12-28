@@ -1,0 +1,20 @@
+id = "aeinfinitybooster"
+name = "AEInfinityBooster"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of AEInfinityBooster (LGPL). Clean-room Rust rewrite with Infinity Range Booster and Dimension Card items, config, rules, and diagnostic commands; AE2 mixin integration pending ae2 port."
+authors = ["Hexeption", "Dawnforger (Horizon port)"]
+license = "LGPL-2.1-or-later"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "aeinfinitybooster"
+version = "1.21.1-1.0.0.58"
+sha512 = "3e09e02562d4764829f9bd106367e550b847407e1edadb9f88cb7f1bf62c3cb2c19ded43aaf3f67a8dfd833b44eb80e34ca06c0d7871e9a9ad1d67ea608057ce"
+take = ["assets/aeinfinitybooster"]

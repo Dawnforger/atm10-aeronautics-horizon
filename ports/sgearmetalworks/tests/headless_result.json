@@ -1,0 +1,117 @@
+{
+  "mod_id": "sgearmetalworks",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-15a189b7ed0d/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":95,\"creative\":true,\"day_time\":3,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":0"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Uru Metal Ingot] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_inventory",
+      "ok": true,
+      "detail": "sgearmetalworks:uru_metal_ingot count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sgearm"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Sword Cast] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_inventory",
+      "ok": true,
+      "detail": "sgearmetalworks:sword_cast count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sgearm"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Bucket of Molten Uru Metal] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_inventory",
+      "ok": true,
+      "detail": "sgearmetalworks:molten_uru_metal_bucket count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"sgearm"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"sgearmetalworks:uru_metal_block\",\"loaded\":true,\"pos\":[0,65,0],\"state\":\"sgearmetalworks:uru_metal_block\"}"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='28 molten fluids' matched=True seen=['Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories', 'Changed the block at 0, 65, 0', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"sgearmetalworks:molten_uru_metal (Molten Uru Metal) | kind=metal | color=#FF0B2037 | temp=3000-30000 C | nugget=10 mB unit=90 mB block=810 mB | infusing_only=true\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='3000-30000 C' matched=True seen=['Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories', 'Changed the block at 0, 65, 0', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"sgearmetalworks:pickaxe_cast -> silentgear:pickaxe_head | count=3 (270 mB metal / 300 mB gem) | gear=silentgear:tool | part=silentgear:main | consume_cast=false | uru_override=true\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='silentgear:pickaxe_head' matched=True seen=['Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories', 'Changed the block at 0, 65, 0', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"molten_tyrian_steel: 90 mB c:molten_crimson_steel + 90 mB c:molten_azure_electrum + 100 mB c:molten_shulker_shell + 100 mB c:molten_ancient_debris -> 360 mB sgearmetalworks:molten_tyrian_steel (speed=1, always)\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='360 mB sgearmetalworks:molten_tyrian_steel' matched=True seen=['Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories', 'Changed the block at 0, 65, 0', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"MATCH: silentgear:sword_blade (consumes 180 mB, 2x units, consume_cast=false)\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='MATCH: silentgear:sword_blade' matched=True seen=['Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories', 'Changed the block at 0, 65, 0', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Material sgearmetalworks:uru_metal: category=infusing (requires foundry infusing onto Tyrian Steel cast)\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='category=infusing' matched=True seen=['Silent Gear Metalworks 0.1.0-alpha.1 | 28 molten fluids (7 metals + 21 gems), 34 casts, 6 alloys, 35 blueprint overrides, 62 material categories', 'Changed the block at 0, 65, 0', 'Gave 1 [Bucket of Molten Uru Metal] to Player93151', 'Gave 1 [Sword Cast] to Player93151', 'Gave 1 [Uru Metal Ingot] to Player93151']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 930.99975ms\nHorizon: live features ready in 1.084290859s\nmod productivetrees: invalid data file data/productivetrees/loot_table/blocks/firecracker_fruit.json skipped: .pools[1].entries[0].name: Unknown minecraft:item minecraft:firework\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json: P: unknown item refinedstorage:improved_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json: P: unknown item refinedstorage:basic_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json: P: unknown item refinedstorage:advanced_processor\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nHorizon: network recipes key: mods=8ced1e features=c8104d packs=e61948 resources=990ce6 defaults=7382db recipes=bc000f\nHorizon: the network recipes are built (4605 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.09
+}

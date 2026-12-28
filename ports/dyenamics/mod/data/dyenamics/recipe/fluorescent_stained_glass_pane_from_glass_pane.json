@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "stained_glass_pane",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:glass_pane",
+    "D": "dyenamics:fluorescent_dye"
+  },
+  "result": {
+    "id": "dyenamics:fluorescent_stained_glass_pane",
+    "count": 8
+  }
+}

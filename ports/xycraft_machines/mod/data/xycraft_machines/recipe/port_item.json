@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:hopper"
+  ],
+  "result": {
+    "id": "xycraft_machines:port_item",
+    "count": 4
+  }
+}

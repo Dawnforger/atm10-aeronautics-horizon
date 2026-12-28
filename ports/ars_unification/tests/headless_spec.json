@@ -1,0 +1,76 @@
+{
+  "mod_id": "ars_unification",
+  "namespaces": [
+    "ars_unification"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ars_unification status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "16 processors"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification processors"
+    },
+    {
+      "action": "assert_message",
+      "contains": "integrateddynamics.squeezer"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification preview cut 1 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_items=16"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification tier 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "multiplier=3.0x"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification unify"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ars_unification unify:"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification lookup cut minecraft:oak_log"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ars_unification lookup [cut] minecraft:oak_log:"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification cache"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cut=1/8"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_unification cache clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cleared crush, cut and press caches"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ars_unification",
+    "panicked at.*ars_unification"
+  ]
+}

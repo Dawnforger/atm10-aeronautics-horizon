@@ -1,0 +1,73 @@
+{
+  "mod_id": "illagerwarship",
+  "namespaces": [
+    "illagerwarship"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "tp @s 0 100 0"
+    },
+    {
+      "action": "command",
+      "cmd": "place template illagerwarship:warshipfix 0 80 0"
+    },
+    {
+      "action": "wait",
+      "seconds": 1.0
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"illagerwarship:warshipfix\""
+    },
+    {
+      "action": "assert_block",
+      "x": 9,
+      "y": 90,
+      "z": 21,
+      "contains": "iron_chain"
+    },
+    {
+      "action": "assert_block",
+      "x": 11,
+      "y": 83,
+      "z": 25,
+      "contains": "spawner"
+    },
+    {
+      "action": "assert_block",
+      "x": 11,
+      "y": 83,
+      "z": 29,
+      "contains": "decorated_pot"
+    },
+    {
+      "action": "assert_block",
+      "x": 14,
+      "y": 84,
+      "z": 37,
+      "contains": "chest"
+    },
+    {
+      "action": "assert_block",
+      "x": 11,
+      "y": 88,
+      "z": 43,
+      "contains": "lectern"
+    },
+    {
+      "action": "command",
+      "cmd": "illagerwarship info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "illagerwarship:warship"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*illagerwarship",
+    "panicked at.*illagerwarship",
+    "missing block identifier",
+    "refused.*warshipfix"
+  ]
+}

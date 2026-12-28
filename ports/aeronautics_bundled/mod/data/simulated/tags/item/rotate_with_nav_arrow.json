@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "simulated:redstone_magnet",
+      "required": false
+    },
+    "minecraft:compass",
+    "minecraft:recovery_compass"
+  ]
+}

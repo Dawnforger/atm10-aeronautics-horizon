@@ -1,0 +1,97 @@
+{
+  "mod_id": "cosmeticarmorreworked",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='Cosmetic armor:' matched=True seen=['Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Hidden head armor slot (showing skin).\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='Hidden head armor slot' matched=True seen=['Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)', 'Hidden head armor slot (showing skin).', 'Hidden head armor slot (showing skin).', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (hidden)\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='head=empty (hidden)' matched=True seen=['Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (hidden)', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (hidden)', 'Hidden head armor slot (showing skin).', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Showing head armor slot.\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='Showing head armor slot' matched=True seen=['Showing head armor slot.', 'Showing head armor slot.', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (hidden)', 'Hidden head armor slot (showing skin).', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set hidden flag curios:ring = true (changed=true).\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Set hidden flag curios:ring = true' matched=True seen=['Set hidden flag curios:ring = true (changed=true).', 'Showing head armor slot.', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (hidden)', 'Hidden head armor slot (showing skin).', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cosmetic armor rendering disabled locally.\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='disabled locally' matched=True seen=['Set hidden flag curios:ring = true (changed=true).', 'Showing head armor slot.', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (hidden)', 'Hidden head armor slot (showing skin).', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cosmetic armor rendering enabled locally.\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='enabled locally' matched=True seen=['Set hidden flag curios:ring = true (changed=true).', 'Showing head armor slot.', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (hidden)', 'Hidden head armor slot (showing skin).', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed 0 items in cosmetic armor inventory from player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Removed 0 items in cosmetic armor inventory' matched=True seen=['Set hidden flag curios:ring = true (changed=true).', 'Showing head armor slot.', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (hidden)', 'Hidden head armor slot (showing skin).', 'Cosmetic armor: feet=empty (shown), legs=empty (shown), chest=empty (shown), head=empty (shown)']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/91494e3782073f4e\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 5.93s\nload pack tables: 6.21s\nload items: 6.67s\nHorizon: resources loaded in 6.8s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-cosmeticarmorreworked-935597-74920.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=1e1505 defaults=1cf67a recipes=441e8a\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 770.685375ms\nHorizon: live features ready in 942.859109ms\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=c20af0 defaults=8f5c0b recipes=210302\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 11.85
+}

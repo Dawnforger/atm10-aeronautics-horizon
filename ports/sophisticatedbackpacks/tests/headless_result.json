@@ -1,0 +1,47 @@
+{
+  "mod_id": "sophisticatedbackpacks",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-04869aed7596/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 s"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='sophisticatedbackpacks:netherite_backpack' matched=True seen=['Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1x sophisticatedbackpacks:iron_backpack.\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='Gave 1x sophisticatedbackpacks:iron_backpack' matched=True seen=['Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)', 'Gave 1x sophisticatedbackpacks:iron_backpack.', 'Gave 1x sophisticatedbackpacks:iron_backpack.', 'Sophisticated Backpacks \u2014 6 tiers, 65 upgrade items: sophisticatedbackpacks:backpack: 27 slots, 1 upgrade slots | sophisticatedbackpacks:copper_backpack: 45 slots, 1 upgrade slots | sophisticatedbackpacks:iron_backpack: 54 slots, 2 upgrade slots | sophisticatedbackpacks:gold_backpack: 81 slots, 3 upgrade slots | sophisticatedbackpacks:diamond_backpack: 108 slots, 5 upgrade slots | sophisticatedbackpacks:netherite_backpack: 120 slots, 7 upgrade slots (fireproof)']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Installed magnet_upgrade in upgrade slot 0 (1/2).\"],\"ok\":true}"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Iron Backpack | 54 slots (0 filled) | Upgrades: 1/2 | Stack mult: 1x | [0] magnet_upgrade (ON)\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/551ab0713c869155\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5096 images in 4892 places (204 repeats share one)\nHorizon: block sprites: 1355 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.53s\nload pack tables: 0.64s\nload items: 0.81s\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: resources loaded in 0.9s; 47142 block states, 2460 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-sophisticatedbackpacks-1239044-83977.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 318.317043ms\nHorizon: live features ready in 385.807957ms\nHorizon: network recipes key: mods=0a89fb features=2dffdb packs=28817c resources=fdc2f1 defaults=327ce0 recipes=ea8c8f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: network recipes key: mods=b22bf6 features=f45370 packs=ccb5bb resources=cedb24 defaults=9f3df0 recipes=674b52\nHorizon: the network recipes are built (1625 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.65
+}

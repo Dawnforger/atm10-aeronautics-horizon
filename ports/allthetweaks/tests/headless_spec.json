@@ -1,0 +1,63 @@
+{
+  "mod_id": "allthetweaks",
+  "namespaces": [
+    "allthetweaks"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "allthetweaks info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "8 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "allthetweaks items"
+    },
+    {
+      "action": "assert_message",
+      "contains": "withers_compass"
+    },
+    {
+      "action": "command",
+      "cmd": "allthetweaks packmode 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ATM10: To The Sky"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p allthetweaks:atm_star 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthetweaks:atm_star",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 allthetweaks:atm_star_block"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 64, 0],
+      "block": "allthetweaks:atm_star_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 64 0 allthetweaks:mini_nether[facing=south]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 64, 0],
+      "block": "allthetweaks:mini_nether"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*allthetweaks",
+    "panicked at.*allthetweaks"
+  ]
+}

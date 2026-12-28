@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "ILI",
+    "GGG"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather_helmet",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "starbunclemania:star_miner",
+    "count": 1
+  }
+}

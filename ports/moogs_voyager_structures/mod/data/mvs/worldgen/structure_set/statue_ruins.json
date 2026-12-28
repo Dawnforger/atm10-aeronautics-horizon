@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:statue_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 696985421,
+    "spacing": 63,
+    "separation": 50,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "cleanswing",
+    "displayName": "Clean Swing",
+    "version": "1.10",
+    "license": "All Rights Reserved",
+    "authors": "Raycoms",
+    "description": "Stop hitting Grass instead of Creepers",
+    "dependencies": []
+  },
+  "total_classes": 1,
+  "top_packages": {
+    "com.ldtteam.cleanswing": 1
+  },
+  "interesting_classes": {},
+  "assets_by_ns": {},
+  "data_by_ns": {
+    "cleanswing": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "cleanswing-1.10-1.21.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/cleanswing-1.10-1.21.jar",
+  "size_bytes": 9477,
+  "sha512": "73b9ceb4e16d81c9a121271b7c8bebaf25750cedee953a0d2faed43fdf21f2206031691fecfa06807e9e28f8e401c590febfaff71c51a3f73bd3e574dbe861d2",
+  "asset_policy": "ARR_USE_JAR"
+}

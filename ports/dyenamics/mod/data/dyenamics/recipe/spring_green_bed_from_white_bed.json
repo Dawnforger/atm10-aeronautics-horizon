@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "dyed_bed",
+  "ingredients": [
+    "#minecraft:beds",
+    "dyenamics:spring_green_dye"
+  ],
+  "result": {
+    "id": "dyenamics:spring_green_bed",
+    "count": 1
+  }
+}

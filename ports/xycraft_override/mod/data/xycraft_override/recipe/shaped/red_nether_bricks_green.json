@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "1": "xycraft_world:xychorium_gem_green",
+    "2": "minecraft:red_nether_bricks"
+  },
+  "pattern": [
+    "12",
+    "21"
+  ],
+  "result": {
+    "count": 2,
+    "id": "xycraft_override:red_nether_bricks_green"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "mod_id": "ae2netanalyser",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-f90fcfb02b38/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"AE2NetworkAnalyzer | Mode: Full | Size: 0.40 | Channel Mode: Default | Nodes: 0 | Profiler: 60s (<5us:ON 5-100us:ON 100-500us:ON >500us:ON, running=false)\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='AE2NetworkAnalyzer' matched=True seen=['AE2NetworkAnalyzer | Mode: Full | Size: 0.40 | Channel Mode: Default | Nodes: 0 | Profiler: 60s (<5us:ON 5-100us:ON 100-500us:ON >500us:ON, running=false)', 'AE2NetworkAnalyzer | Mode: Full | Size: 0.40 | Channel Mode: Default | Nodes: 0 | Profiler: 60s (<5us:ON 5-100us:ON 100-500us:ON >500us:ON, running=false)']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Mode set to P2P (P2P)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='P2P' matched=True seen=['AE2NetworkAnalyzer | Mode: Full | Size: 0.40 | Channel Mode: Default | Nodes: 0 | Profiler: 60s (<5us:ON 5-100us:ON 100-500us:ON >500us:ON, running=false)', 'AE2NetworkAnalyzer | Mode: Full | Size: 0.40 | Channel Mode: Default | Nodes: 0 | Profiler: 60s (<5us:ON 5-100us:ON 100-500us:ON >500us:ON, running=false)', 'Mode set to P2P (P2P)', 'Mode set to P2P (P2P)', 'AE2NetworkAnalyzer | Mode: Full | Size: 0.40 | Channel Mode: Default | Nodes: 0 | Profiler: 60s (<5us:ON 5-100us:ON 100-500us:ON >500us:ON, running=false)']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Node size set to 0.60\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='0.60' matched=True seen=['AE2NetworkAnalyzer | Mode: Full | Size: 0.40 | Channel Mode: Default | Nodes: 0 | Profiler: 60s (<5us:ON 5-100us:ON 100-500us:ON >500us:ON, running=false)', 'Node size set to 0.60', 'Node size set to 0.60', 'Mode set to P2P (P2P)', 'AE2NetworkAnalyzer | Mode: Full | Size: 0.40 | Channel Mode: Default | Nodes: 0 | Profiler: 60s (<5us:ON 5-100us:ON 100-500us:ON >500us:ON, running=false)']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Channel Mode: x2 Channels\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='x2 Channels' matched=True seen=['Channel Mode: x2 Channels', 'Channel Mode: x2 Channels', 'Node size set to 0.60', 'Mode set to P2P (P2P)', 'AE2NetworkAnalyzer | Mode: Full | Size: 0.40 | Channel Mode: Default | Nodes: 0 | Profiler: 60s (<5us:ON 5-100us:ON 100-500us:ON >500us:ON, running=false)']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Run profile for 10 seconds.\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Run profile for 10 seconds.' matched=True seen=['Run profile for 10 seconds.', 'Channel Mode: x2 Channels', 'Node size set to 0.60', 'Mode set to P2P (P2P)', 'AE2NetworkAnalyzer | Mode: Full | Size: 0.40 | Channel Mode: Default | Nodes: 0 | Profiler: 60s (<5us:ON 5-100us:ON 100-500us:ON >500us:ON, running=false)']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Profile cancelled.\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Profile cancelled.' matched=True seen=['Run profile for 10 seconds.', 'Channel Mode: x2 Channels', 'Node size set to 0.60', 'Mode set to P2P (P2P)', 'AE2NetworkAnalyzer | Mode: Full | Size: 0.40 | Channel Mode: Default | Nodes: 0 | Profiler: 60s (<5us:ON 5-100us:ON 100-500us:ON >500us:ON, running=false)']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [ME Network Analyzer] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [ME Tick Profiler] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Reset Color complete.\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Reset Color complete.' matched=True seen=['Run profile for 10 seconds.', 'Channel Mode: x2 Channels', 'Node size set to 0.60', 'Mode set to P2P (P2P)', 'AE2NetworkAnalyzer | Mode: Full | Size: 0.40 | Channel Mode: Default | Nodes: 0 | Profiler: 60s (<5us:ON 5-100us:ON 100-500us:ON >500us:ON, running=false)']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "recipes: create_dragons_plus:mixing/yellow_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nHorizon: a native mod's command was left out: `/extendedae wireless_calc <distance> [energy_cards]`: `<distance>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae speed <cards>`: `<cards>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae matrix <min_x> <min_y> <min_z> <max_x> <max_y> <max_z>`: `<min_x>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae fixer_check <x> <y> <z>`: `<x>` is not `<name:kind>`\nHorizon: network recipes key: mods=ae15d9 features=901928 packs=122432 resources=df73ae defaults=f5b7b0 recipes=3709a8\nHorizon: the network recipes are built (820 pack files, inert packs: false)\nrecipes: modularbees:bottle/dragon_breath skipped: recipe serializer productivebees:bottler is not registered by any mod\nrecipes: modularbees:centrifuge/honey_jelly skipped: recipe serializer productivebees:centrifuge is not registered by any mod\nrecipes: create_dragons_plus:emptying/dragon_breath skipped: recipe serializer create:emptying is not registered by any mod\nrecipes: create_dragons_plus:filling/dragon_breath skipped: recipe serializer create:filling is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `ae2ct open`: vanilla has /ae2ct\nHorizon: a client command was left out: `ae2ct settings`: vanilla has /ae2ct\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.19
+}

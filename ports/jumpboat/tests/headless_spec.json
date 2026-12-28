@@ -1,0 +1,56 @@
+{
+  "mod_id": "jumpboat",
+  "namespaces": [
+    "jumpboat"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "jumpboat status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "jumpHeightInWater=0.4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "jumpHeightOnLand=0.3"
+    },
+    {
+      "action": "command",
+      "cmd": "jumpboat config water 0.6"
+    },
+    {
+      "action": "assert_message",
+      "contains": "jumpHeightInWater=0.6"
+    },
+    {
+      "action": "command",
+      "cmd": "jumpboat config land 0.5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "jumpHeightOnLand=0.5"
+    },
+    {
+      "action": "command",
+      "cmd": "jumpboat config reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "jumpHeightInWater=0.4"
+    },
+    {
+      "action": "command",
+      "cmd": "jumpboat jump"
+    },
+    {
+      "action": "assert_message",
+      "contains": "steering a boat"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*jumpboat",
+    "panicked at.*jumpboat"
+  ]
+}

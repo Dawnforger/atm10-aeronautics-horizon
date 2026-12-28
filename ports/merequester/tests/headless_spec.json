@@ -1,0 +1,58 @@
+{
+  "mod_id": "merequester",
+  "namespaces": [
+    "merequester"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p merequester:requester 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p merequester:requester_terminal 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 merequester:requester"
+    },
+    {
+      "action": "command",
+      "cmd": "merequester set 0 100 0 0 minecraft:glass 32 16"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:glass"
+    },
+    {
+      "action": "command",
+      "cmd": "merequester pattern minecraft:glass true"
+    },
+    {
+      "action": "command",
+      "cmd": "merequester tick"
+    },
+    {
+      "action": "command",
+      "cmd": "merequester status 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1/5 configured"
+    },
+    {
+      "action": "command",
+      "cmd": "merequester list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ME Requester Terminal"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*merequester",
+    "panicked at.*merequester",
+    "unknown block.*merequester",
+    "unknown item.*merequester"
+  ]
+}

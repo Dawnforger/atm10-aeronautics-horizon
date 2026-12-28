@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "modularbees:block/beehive_end",
+    "bottom": "modularbees:block/beehive_end",
+    "side": "modularbees:block/beehive_dragon",
+    "particle": "modularbees:block/beehive_dragon"
+  }
+}

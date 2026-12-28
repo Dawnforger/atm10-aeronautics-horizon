@@ -1,0 +1,75 @@
+{
+  "mod_id": "everythingcopper",
+  "namespaces": [
+    "everythingcopper"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "everythingcopper status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocks=97"
+    },
+    {
+      "action": "command",
+      "cmd": "everythingcopper inspect everythingcopper:copper_lantern"
+    },
+    {
+      "action": "assert_message",
+      "contains": "exposed_copper_lantern"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p everythingcopper:copper_pickaxe 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "everythingcopper:copper_pickaxe",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 everythingcopper:copper_lantern"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "block": "everythingcopper:copper_lantern"
+    },
+    {
+      "action": "command",
+      "cmd": "everythingcopper weather 0 100 0"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "block": "everythingcopper:exposed_copper_lantern"
+    },
+    {
+      "action": "command",
+      "cmd": "everythingcopper wax 0 100 0"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "block": "everythingcopper:waxed_exposed_copper_lantern"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 101 0 everythingcopper:weathering_station"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 101, 0],
+      "block": "everythingcopper:weathering_station"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*everythingcopper",
+    "panicked at.*everythingcopper",
+    "Part is attached twice",
+    "native blocks and items of everythingcopper"
+  ]
+}

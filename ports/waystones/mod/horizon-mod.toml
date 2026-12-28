@@ -1,0 +1,19 @@
+id = "waystones"
+name = "Waystones"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Waystones (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["BlayTheNinth", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "waystones"
+version = "21.1.46"
+sha512 = "ca90b58d884d4bc2b08a870484ae7ede397e71d31eaaf01ff2603ad498d584763e099c2094e57031522385339705d2c011ed4910bf36efae688e64935b49ece9"
+take = ["assets/waystones"]

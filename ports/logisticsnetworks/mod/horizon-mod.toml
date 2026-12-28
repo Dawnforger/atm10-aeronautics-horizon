@@ -1,0 +1,19 @@
+id = "logisticsnetworks"
+name = "LogisticsNetworks"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of LogisticsNetworks (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["AlmanX21", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "logisticsnetworks"
+version = "1.17.2"
+sha512 = "4ec995478936b4b18ba29e0624be74d2d20f7f12d29d56b762216447e3ac67d7ab9f4b45c16641302c4f94eed4bf72266b8b7206e2e17a4b07ff78d98efef6e2"
+take = ["assets/logisticsnetworks"]

@@ -1,0 +1,57 @@
+{
+  "mod_id": "createthrusters_bundled",
+  "namespaces": [
+    "createthrusters_bundled"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p createthrusters_bundled:thruster 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p createthrusters_bundled:diagnostic_tablet 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~ ~ ~1 createthrusters_bundled:thruster"
+    },
+    {
+      "action": "command",
+      "cmd": "createthrusters info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "51 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "createthrusters thruster 100 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "thrust=14400.0"
+    },
+    {
+      "action": "command",
+      "cmd": "createthrusters battery 81"
+    },
+    {
+      "action": "assert_message",
+      "contains": "capacity=5000000000FE"
+    },
+    {
+      "action": "command",
+      "cmd": "createthrusters fuel createthrusters_bundled:oxidized_solid_fuel"
+    },
+    {
+      "action": "assert_message",
+      "contains": "burn=3200t"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*createthrusters_bundled",
+    "panicked at.*createthrusters_bundled",
+    "Part is attached twice"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "port_id": "ftbfiltersystem",
+  "pkg_id": "ftbfiltersystem",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 78,
+  "tests_summary": "logic 9/9 passed; FakeHost SDK 8/8 passed; check.sh .hmod build + SHA-512 jar check passed (29563 bytes, portable native)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ftbfiltersystem.hmod",
+  "gaps": [
+    "Interactive client GUI screens (FilterScreen + 12 sub-config screens) and JEI ghost-handler integration: Horizon 0342a42 lacks an arbitrary interactive client screen widget framework and JEI API. Standing right-click prints the current filter and /ftbfiltersystem set_filter usage hint; crouch right-click matches offhand item.",
+    "Custom DataComponentType registration (ftbfiltersystem:filter): Horizon 0342a42 does not expose custom data component registration; filter strings persist in minecraft:custom_data[\"ftbfiltersystem:filter\"] (with read fallback for raw ftbfiltersystem:filter components).",
+    "Strict component filter default-component iteration: Horizon's ItemStack exposes the patch map directly without enumerating every default prototype component; fuzzy: queries ItemResource::value per requested key (patch over default), while strict: compares the stack's patch map, and dump_components all checks a fixed list of core components.",
+    "Cross-mod Java event bus (FilterRegistrationEvent, CustomFilterEvent): replaced with Rust register_custom_matcher(event_id, fn) callback API inside the native mod."
+  ]
+}

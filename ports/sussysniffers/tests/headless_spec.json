@@ -1,0 +1,44 @@
+{
+  "mod_id": "sussysniffers",
+  "namespaces": [
+    "sussysniffers"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "sussysniffers info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "sussysniffers: 9 variants"
+    },
+    {
+      "action": "command",
+      "cmd": "sussysniffers variant sculk"
+    },
+    {
+      "action": "assert_message",
+      "contains": "variant=sussysniffers:sculk scale=1.10"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 minecraft:suspicious_sand"
+    },
+    {
+      "action": "command",
+      "cmd": "summon minecraft:sniffer 0 65 0"
+    },
+    {
+      "action": "command",
+      "cmd": "sussysniffers info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "tracked="
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*sussysniffers",
+    "panicked at.*sussysniffers"
+  ]
+}

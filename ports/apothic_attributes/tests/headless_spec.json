@@ -1,0 +1,36 @@
+{
+  "mod_id": "apothic_attributes",
+  "namespaces": [
+    "apothic_attributes"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "apoth_attrs"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Apothic Attributes (22 registered)"
+    },
+    {
+      "action": "command",
+      "cmd": "apoth_attr_info crit_chance"
+    },
+    {
+      "action": "assert_message",
+      "contains": "apothic_attributes:crit_chance"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @p apothic_attributes:sundering 10 0"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:potion[minecraft:potion_contents={potion:\"apothic_attributes:flying\"}] 1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*apothic_attributes",
+    "panicked at.*apothic_attributes"
+  ]
+}

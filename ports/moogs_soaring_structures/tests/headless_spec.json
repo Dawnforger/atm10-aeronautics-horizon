@@ -1,0 +1,61 @@
+{
+  "mod_id": "moogs_soaring_structures",
+  "namespaces": [
+    "mss"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "place template mss:1_21_9/castle_tower ~20 ~20 ~"
+    },
+    {
+      "action": "assert_message",
+      "contains": "castle_tower"
+    },
+    {
+      "action": "command",
+      "cmd": "place template mss:1_21_9/arena/arena_2 ~-20 ~20 ~"
+    },
+    {
+      "action": "assert_message",
+      "contains": "arena/arena_2"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mss:arena_dungeon_chest"
+    },
+    {
+      "action": "assert_message",
+      "contains": "item"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mss:general"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mss:arena_amethyst_cove"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot mss:arena_mossy_hallway_chest"
+    },
+    {
+      "action": "command",
+      "cmd": "say headless_probe_moogs_soaring_structures"
+    },
+    {
+      "action": "assert_message",
+      "contains": "headless_probe_moogs_soaring_structures"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*moogs_soaring_structures",
+    "panicked at.*moogs_soaring_structures",
+    "invalid data file data/mss/",
+    "mss:.*refused",
+    "mss:.*unknown processor",
+    "mss:.*decode error",
+    "moogs_structures:"
+  ]
+}

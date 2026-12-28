@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:glow_ink_sac",
+    "xycraft_world:aurey_block_fx_green"
+  ],
+  "result": {
+    "id": "xycraft_world:aurey_block_fx_glowing_green",
+    "count": 1
+  }
+}

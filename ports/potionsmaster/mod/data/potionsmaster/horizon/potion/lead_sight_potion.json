@@ -1,0 +1,10 @@
+{
+  "name": "lead_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:lead_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

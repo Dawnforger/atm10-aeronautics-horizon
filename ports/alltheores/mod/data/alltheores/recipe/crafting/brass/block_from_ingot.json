@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "tag": "c:ingots/brass"
+    }
+  },
+  "result": {
+    "id": "alltheores:brass_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:yellow_dye",
+    "O": "minecraft:obsidian",
+    "S": "minecraft:stone_bricks",
+    "W": "waystones:warp_stone"
+  },
+  "pattern": [
+    "SSS",
+    "DWD",
+    "OOO"
+  ],
+  "result": {
+    "id": "waystones:yellow_sharestone",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "xycraft_world:lamp_rgb_glowing_white",
+    "minecraft:redstone_torch"
+  ],
+  "result": {
+    "id": "xycraft_world:lamp_rgb_glowing_inverted_white",
+    "count": 1
+  }
+}

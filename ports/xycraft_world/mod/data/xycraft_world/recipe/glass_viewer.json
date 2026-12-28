@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GXG",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "X": "xycraft_world:xychorium_gem_dark"
+  },
+  "result": {
+    "id": "xycraft_world:glass_viewer",
+    "count": 4
+  }
+}

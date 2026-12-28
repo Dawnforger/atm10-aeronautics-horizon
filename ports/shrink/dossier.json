@@ -1,0 +1,77 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "shrink",
+    "displayName": "Shrink",
+    "version": "2.0.1.47",
+    "license": "LGPL-3.0",
+    "authors": "Gigabit101",
+    "issueTrackerURL": "https://github.com/gigabit101/Shrink/issues",
+    "description": "Honey I shrunk the children",
+    "dependencies": [
+      "architectury",
+      "polylib"
+    ]
+  },
+  "total_classes": 22,
+  "top_packages": {
+    "net.gigabit101.shrink": 5,
+    "net.gigabit101.shrink.init": 5,
+    "net.gigabit101.shrink.neoforge": 3,
+    "net.gigabit101.shrink.items": 2,
+    "architectury_inject_shrink_common_9ca1d58198594d21a4497e994e0fa922_4694be2d19760811b1371115f668d56359b00c76d591eaf34d56fcd38b1205cbshrink20147devjar": 1,
+    "net.gigabit101.shrink.api": 1,
+    "net.gigabit101.shrink.client": 1,
+    "net.gigabit101.shrink.client.widgets": 1,
+    "net.gigabit101.shrink.items.components": 1,
+    "net.gigabit101.shrink.network": 1,
+    "net.gigabit101.shrink.network.packets": 1
+  },
+  "interesting_classes": {
+    "config": [
+      "net/gigabit101/shrink/ShrinkConfig"
+    ],
+    "items": [
+      "net/gigabit101/shrink/init/ModItems"
+    ],
+    "network": [
+      "net/gigabit101/shrink/network/PacketHandler",
+      "net/gigabit101/shrink/network/packets/PacketShrinkDevice"
+    ],
+    "events": [
+      "net/gigabit101/shrink/network/PacketHandler"
+    ]
+  },
+  "assets_by_ns": {
+    "shrink": {
+      "models": 4,
+      "textures": 3,
+      "lang": 1
+    }
+  },
+  "data_by_ns": {
+    "shrink": {
+      "recipe": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 1
+  },
+  "lang_en_us_keys": 12,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "shrink:shrink_bottle",
+    "shrink:shrinking_device",
+    "shrink:shrinking_device_powered",
+    "shrink:shrinking_device_unpowered"
+  ],
+  "item_count": 4,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "shrink-2.0.1.47-neoforge.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/shrink-2.0.1.47-neoforge.jar",
+  "size_bytes": 46062,
+  "sha512": "3707a9f7d8c810a10fb7a0f09c52cf06699637d5ea872ec1aa67bbfb44619611cb0895b19d3869c2f52a178fe88486f74ade05ca1cd07f98ffbb3c2e057ff35a",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

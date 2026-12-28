@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "createpropulsion:wing",
+  "result": {
+    "id": "createpropulsion:tempered_wing"
+  },
+  "experience": 0.0,
+  "cookingtime": 200
+}

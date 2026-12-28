@@ -1,0 +1,20 @@
+{
+  "port_id": "modularbees",
+  "pkg_id": "modularbees",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 50,
+  "tests_summary": "14/14 logic unit tests passed; 5/5 FakeHost SDK tests passed; cargo-horizon-mod build & check passed (portable, 163733 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/modularbees.hmod",
+  "gaps": [
+    "Custom container GUIs (MBModularBeehiveGui, MBModularCentrifugeGui, overclocker/treater/feeder/gearbox/heater/extractor screens) and BlockEntity capability transfer hatches are not yet wired.",
+    "Live ProductiveBees entity/bee NBT integration (BeeDataMixin, gene sampling, alveary flower lookup, comb centrifuge recipe resolution) awaits the productivebees Horizon port.",
+    "WorldMachines runtime state is held in memory and not yet persisted to world SavedData / BlockEntity NBT across restarts.",
+    "Custom NeoForge model loader modularbees:connect_model is converted to standard minecraft:block/cube and cube_bottom_top models without dynamic connected-texture borders.",
+    "dragon_breath fluid is declared as an invisible water-template block plus bucket item without custom flowing fluid physics/rendering.",
+    "Optional cross-mod integrations (AE2 ME hatch recipes, Patchouli guide book, CC:Tweaked peripheral, KubeJS recipe schemas, Mekanism Cardboard Box mixin) are omitted.",
+    "Potion ingredients using neoforge:components in royal_treat, ender_treat, and soul_treat recipes are simplified to plain minecraft:potion."
+  ]
+}

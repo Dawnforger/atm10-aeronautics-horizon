@@ -1,0 +1,111 @@
+{
+  "mod_id": "pipez",
+  "namespaces": [
+    "pipez"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s pipez:item_pipe 4"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pipez:item_pipe",
+      "min": 4
+    },
+    {
+      "action": "command",
+      "cmd": "give @s pipez:wrench 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pipez:wrench",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s pipez:advanced_upgrade 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pipez:advanced_upgrade",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "pipez status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "5 blocks, 7 items"
+    },
+    {
+      "action": "command",
+      "cmd": "pipez rates item"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ultimate: 64 items/1t"
+    },
+    {
+      "action": "command",
+      "cmd": "pipez rates energy"
+    },
+    {
+      "action": "assert_message",
+      "contains": "131072 FE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "forceload add 0 0"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 pipez:item_pipe"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 100,
+      "z": 0,
+      "contains": "pipez:item_pipe"
+    },
+    {
+      "action": "command",
+      "cmd": "pipez extract 0 100 0 west true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "west extracting=true"
+    },
+    {
+      "action": "command",
+      "cmd": "pipez upgrade 0 100 0 advanced"
+    },
+    {
+      "action": "assert_message",
+      "contains": "upgrade=advanced"
+    },
+    {
+      "action": "command",
+      "cmd": "pipez mode 0 100 0 west filter_mode blacklist"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blacklist"
+    },
+    {
+      "action": "command",
+      "cmd": "pipez inspect 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "upgrade=advanced | extracting=[west]"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*pipez",
+    "panicked at.*pipez",
+    "ERROR.*pipez"
+  ]
+}

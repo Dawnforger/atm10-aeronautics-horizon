@@ -1,0 +1,19 @@
+{
+  "port_id": "mffs",
+  "pkg_id": "mffs",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "built_jar_check_gap",
+  "parity_pct": 62,
+  "tests_summary": "logic: 12/12 passed; FakeHost: 2/2 passed; content: 6 blocks, 40 items, 45 item pointers, 44 recipes; horizon-mod build: OK (portable, libmffs.so + dist/mffs.hmod); horizon-mod check --uses: OK (469 API items, 0 warnings); horizon-mod check .hmod: CurseForge jar SHA-512 a63689819b43... differs from Modrinth SHA-512 a62f9d295829a59c...",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mffs.hmod",
+  "gaps": [
+    "cargo-horizon-mod check <file.hmod> queries Modrinth by SHA-512 for [[jar]] entries without a pinned url; the ATM10A CurseForge mffs-5.4.44.jar (a63689819b43...) is already staged in ~/.local/share/horizon/jars/ via use-jar, while Modrinth hosts SHA-512 a62f9d295829a59c... (different repack hash). No url is spoofed.",
+    "Upstream NeoForge GUI menus/screens (ProjectorScreen, CoercionDeriverScreen, FortronCapacitorScreen, BiometricIdentifierScreen, InterdictionMatrixScreen) are replaced with right-click/sneak-right-click interactions and /mffs commands.",
+    "External FE energy transport (NeoForge IEnergyStorage capability) has no shared Horizon cross-mod energy capability; Coercion Deriver supports internal FE buffers plus standalone catalyst-only derivation.",
+    "Custom shaders, hologram beam packets (DrawBeamPacket, DrawHologramPacket), force-field camouflage block rendering, and Patchouli guidebook recipes (patchouli:shapeless_book_recipe) are not ported.",
+    "Force field EntityInside shock uses InsideEffect::Extinguish + EntityWrite::Hurt (Horizon 0342a42 InsideEffects requires one of the 5 vanilla InsideEffect slots for run_after).",
+    "Interdiction Matrix confiscation module currently evaluates blacklist/whitelist and warns intruders; full inventory stripping and item storage chest output are deferred."
+  ]
+}

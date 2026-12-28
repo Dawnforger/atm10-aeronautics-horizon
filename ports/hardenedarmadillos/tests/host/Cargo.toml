@@ -1,0 +1,12 @@
+[package]
+name = "hardenedarmadillos-host-tests"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dev-dependencies]
+hardenedarmadillos = { path = "../../mod" }
+horizon-mod-api = { path = "../../mod/.horizon/sdk/api/crates/horizon-mod-api", features = ["testing"] }

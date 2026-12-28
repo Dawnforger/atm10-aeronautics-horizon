@@ -1,0 +1,19 @@
+id = "dyenamicsandfriends"
+name = "Dyenamics and Friends"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Dyenamics and Friends (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["LobsterJonn", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "dyenamicsandfriends"
+version = "1.21.1-2.2.2"
+sha512 = "0b215893d6695b3eac98fbfd9909ca3725f30aacdf574f8f4eff016bc44948da85d2b161c56e5b4e29f19764a662357217a3f2583c2b8b689a7fa7a22e472ce9"
+take = ["assets/dyenamicsandfriends", "assets/minecraft/atlases"]

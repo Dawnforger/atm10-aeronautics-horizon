@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "#c:ingots/iron",
+    "b": "#refinedstorage:autocrafters",
+    "c": "#c:chests/wooden"
+  },
+  "pattern": [
+    "aca",
+    " b ",
+    "a a"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extrastorage:iron_crafter"
+  }
+}

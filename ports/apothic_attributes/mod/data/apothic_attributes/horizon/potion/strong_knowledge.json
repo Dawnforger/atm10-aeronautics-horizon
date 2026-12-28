@@ -1,0 +1,10 @@
+{
+  "name": "apothic_attributes.knowledge",
+  "effects": [
+    {
+      "id": "apothic_attributes:knowledge",
+      "duration": 1200,
+      "amplifier": 3
+    }
+  ]
+}

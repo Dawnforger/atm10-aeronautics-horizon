@@ -1,0 +1,10 @@
+{
+  "name": "diamond_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:diamond_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

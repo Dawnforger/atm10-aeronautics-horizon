@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GRG",
+    "RPR",
+    "EEE"
+  ],
+  "key": {
+    "G": "#c:glass_blocks",
+    "R": "#c:dusts/redstone",
+    "P": "refinedstorage_mekanism_integration:1024b_chemical_storage_part",
+    "E": "#c:ingots/osmium"
+  },
+  "result": {
+    "id": "refinedstorage_mekanism_integration:1024b_chemical_storage_disk"
+  }
+}

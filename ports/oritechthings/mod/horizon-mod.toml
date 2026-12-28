@@ -1,0 +1,19 @@
+id = "oritechthings"
+name = "Oritech Things"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Oritech Things (CC4.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["Lumengrid,muroalparco,MtcLeo05,DevDyna,Sirios_dev", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "oritechthings"
+version = "0.0.48"
+sha512 = "a6276ba6e9e57c63d97ba520f37e798cf3c32e08ecbf418c27dc26c2a9b4b0cdc90302244a4ead09d81c56ca65946ca0a69a527c6d571cd63c63c201b881544f"
+take = ["assets/oritechthings"]

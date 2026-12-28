@@ -1,0 +1,19 @@
+{
+  "port_id": "createstockbridge",
+  "pkg_id": "createstockbridge",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "11/11 logic tests, 3/3 FakeHost SDK tests, cargo-horizon-mod build+check OK (portable native .hmod, 41044 bytes, 0 warnings)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/createstockbridge.hmod",
+  "gaps": [
+    "Cross-mod Create integration absent standalone: LogisticallyLinkedBehaviour, GlobalLogisticsManager, PackagerBlockEntity, and PackagerBlockEntityMixin (getLinkPos/attemptToSend) cannot target an unported Create mod; exact preparePackages batching, redstone==15 cutoff, and maxStackSize*9 request clamping are implemented in pure-Rust BridgeNetwork/BridgeState for future cross-mod wiring.",
+    "Cross-mod AE2 integration absent standalone: IManagedGridNode (4.0 AE/t), MEStorage, ICraftingProvider, ICraftingRequester, MultiCraftingTracker (8 slots), and AERemoteItemKey (appeng:keytypes) are modeled via an in-mod simulated local_stock buffer and BridgeNetwork registry instead of live AE2 grid calls.",
+    "AEStockBridgeMenu / AEStockBridgeScreen depend on AE2's AEBaseMenu and assets/ae2/screens/csb_bridge.json widget engine; standalone Horizon exposes configuration via /stockbridge status|links|info|address|priority|bind|request|stock and right-click status readout (use_without_item).",
+    "Upstream assets/createstockbridge/models/block/ae_bridge*.json use neoforge:composite referencing create:/ae2: textures; replaced with standard vanilla JSON models and clean-room procedural 16x16 PNG textures under createstockbridge:textures/block/ and item/.",
+    "data/createstockbridge/recipe/ae_bridge.json references create:stock_link, create:stock_ticker, ae2:interface, and ae2:engineering_processor, which require those mods to be craftable in survival.",
+    "assets/createstockbridge/ponder/ae_stockbridge.nbt is extracted but requires Create's Ponder runtime."
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "xycraft_world:item/inverted_tiles_cloud_light"
+  }
+}

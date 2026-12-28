@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "GEG",
+    "SSS"
+  ],
+  "key": {
+    "E": "minecraft:enchanting_table",
+    "G": "apotheosis:gem_dust",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:smooth_stone"
+  },
+  "result": {
+    "id": "apotheosis:simple_reforging_table",
+    "count": 1
+  }
+}

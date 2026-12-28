@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "create:precision_mechanism",
+    "B": "create:sequenced_gearshift",
+    "C": "create:electron_tube",
+    "D": "#c:ingots/brass"
+  },
+  "pattern": [
+    " A ",
+    "DBD",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aeroworks:mechanical_servo"
+  }
+}

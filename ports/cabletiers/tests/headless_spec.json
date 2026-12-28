@@ -1,0 +1,79 @@
+{
+  "mod_id": "cabletiers",
+  "namespaces": [
+    "cabletiers"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s cabletiers:mega_exporter 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cabletiers:mega_exporter",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s cabletiers:elite_interface 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cabletiers:elite_interface",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 70 0 cabletiers:mega_exporter[direction=east]"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 70,
+      "z": 0,
+      "contains": "cabletiers:mega_exporter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 70 0 cabletiers:creative_autocrafter[active=true,direction=up]"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 70,
+      "z": 0,
+      "contains": "cabletiers:creative_autocrafter"
+    },
+    {
+      "action": "command",
+      "cmd": "cabletiers info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocks=388"
+    },
+    {
+      "action": "command",
+      "cmd": "cabletiers stats mega interface"
+    },
+    {
+      "action": "assert_message",
+      "contains": "quota=200x"
+    },
+    {
+      "action": "command",
+      "cmd": "cabletiers recolor 0 70 0 red"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 70,
+      "z": 0,
+      "contains": "cabletiers:red_mega_exporter"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*cabletiers",
+    "panicked at.*cabletiers"
+  ]
+}

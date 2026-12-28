@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "xycraft_world:xychorium_storage_light"
+  ],
+  "result": {
+    "id": "xycraft_world:xychorium_gem_light",
+    "count": 9
+  }
+}

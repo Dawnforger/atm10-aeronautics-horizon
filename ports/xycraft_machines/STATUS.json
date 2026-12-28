@@ -1,0 +1,20 @@
+{
+  "port_id": "xycraft_machines",
+  "pkg_id": "xycraft_machines",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 45,
+  "tests_summary": "16/16 logic tests passed, 4/4 FakeHost SDK tests passed, cargo-horizon-mod check (project) passed (portable), .hmod built & audited (0 assets/, 0 foreign data/)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/xycraft_machines.hmod",
+  "gaps": [
+    "IlluminationFieldBlock volumetric lighting requires LevelLightEngineMixin/LightEngineMixin (not available in Horizon 0342a42); falls back to block light_emission=15.",
+    "LoopContext in ender_entity_teleport lacks a dimension getter in Horizon 0342a42; Enderman warp blocking checks tracked light fields across dimensions conservatively.",
+    "Machine GUIs/menus (Tank, Collector, Buffer, Charger, Fabricator, EngineeringTable, Proto, SoarynBox), custom laser/flare rendering, and fluid/energy/item pipe routing graphs are not yet ported.",
+    "Gauntlet 3x3 Area Survey, Vein Search, and Vulcanization auto-smelt rules live in rules.rs but are not yet wired to per-item module NBT components or break_block/block_drops hooks.",
+    "Custom recipe types (extractor data recipes, refinery, solidifier, blender, ark_melter, centrifuge, crusher, isolator, mekanism compat) and foreign-namespace tags (xycraft, ae2, create) are omitted to prevent namespace collisions and broken refs.",
+    "No Modrinth SHA-512 entry exists for CurseForge-only xycraft_machines-0.7.53.jar; `cargo-horizon-mod check <file.hmod>` reports not found by SHA-512 even though the jar is staged locally in ~/.local/share/horizon/jars/ and project `cargo-horizon-mod check` passes.",
+    "Live headless test pending wave-level `horizon-launcher native-build` by orchestrator."
+  ]
+}

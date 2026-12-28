@@ -1,0 +1,57 @@
+{
+  "mod_id": "createstockbridge",
+  "namespaces": [
+    "createstockbridge",
+    "ae2"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p createstockbridge:ae_bridge 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p createstockbridge:request_pattern 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 createstockbridge:ae_bridge replace"
+    },
+    {
+      "action": "command",
+      "cmd": "stockbridge status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Create Stock Bridge:"
+    },
+    {
+      "action": "command",
+      "cmd": "stockbridge address 0 65 0 frogport_test"
+    },
+    {
+      "action": "assert_message",
+      "contains": "frogport_test"
+    },
+    {
+      "action": "command",
+      "cmd": "stockbridge bind 0 65 0 new"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Bound AE Stock Bridge"
+    },
+    {
+      "action": "command",
+      "cmd": "stockbridge request 0 65 0 minecraft:iron_ingot 16"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Queued virtual pattern request"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*createstockbridge",
+    "panicked at.*createstockbridge"
+  ]
+}

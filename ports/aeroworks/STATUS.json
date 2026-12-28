@@ -1,0 +1,20 @@
+{
+  "port_id": "aeroworks",
+  "pkg_id": "aeroworks",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 52,
+  "tests_summary": "14/14 logic unit tests (0 warnings) + 4/4 FakeHost SDK tests (0 warnings) + portable native .hmod/.so build + horizon-mod fits 0342a42 + compliance audit passed",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/aeroworks.hmod",
+  "gaps": [
+    "cargo-horizon-mod check fails solely in verify_jars() because aeroworks-1.5.0.jar (CurseForge) is not indexed on Modrinth CDN by SHA-512 (bundle/manifest/data/uses.json/license checks all pass)",
+    "joystick.json (create:mechanical_crafting) skipped because Horizon refuses unregistered foreign recipe serializers",
+    "Recipes referencing create:*/simulated:* items (and the 8 create:andesite_alloy transform_module recipes) require companion mods to match in-game",
+    "Create kinetic network (RPM/SU supply), Sable physics torque integration, and Drive-By-Wire / Drive-By-Sable / Simulated compat mixins require parent mods and Mixin bytecode",
+    "Client-side Flywheel visuals, custom renderers, custom GUIs (ConsoleScreen/ModuleConfigScreen/MechanicalServoScreen), core shaders, 3D raycasting, and Ponder scenes lack Horizon 0342a42 equivalents",
+    "26.4.1 assets/aeroworks/items/*.json definitions are omitted to keep mod/assets/ strictly empty under ARR_USE_JAR",
+    "ResetModuleKind clears top-level aeroworks:module_config; recursive clearing inside aeroworks:submodules heads is deferred"
+  ]
+}

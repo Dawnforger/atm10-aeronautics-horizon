@@ -1,0 +1,81 @@
+{
+  "mod_id": "ars_technica",
+  "namespaces": [
+    "ars_technica"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ars_technica status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocks=3 items=22 glyphs=11"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_technica glyphs"
+    },
+    {
+      "action": "assert_message",
+      "contains": "glyph_obliterate"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_technica motor 32 50"
+    },
+    {
+      "action": "assert_message",
+      "contains": "128 SU capacity"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_technica obliterate 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1.263x"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_technica relay 25"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1s 5t"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_technica damage 4 10"
+    },
+    {
+      "action": "assert_message",
+      "contains": "final=2.00"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ars_technica:source_motor 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ars_technica:giant_experience_gem 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ars_technica:runic_spanner 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 ars_technica:source_motor"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 64, 0],
+      "block": "ars_technica:source_motor"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ars_technica",
+    "panicked at.*ars_technica"
+  ]
+}

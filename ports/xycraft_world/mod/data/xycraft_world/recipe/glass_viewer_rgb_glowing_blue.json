@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "xycraft_world:glass_viewer_rgb_blue",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "xycraft_world:glass_viewer_rgb_glowing_blue",
+    "count": 1
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "hardenedarmadillos",
+    "displayName": "Hardened Armadillos",
+    "version": "1.21.1-0.2.0",
+    "license": "All Rights Reserved",
+    "authors": "LobsterJonn",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/jumpy-boats",
+    "issueTrackerURL": "https://github.com/JDKDigital/hardenedarmadillos/issues",
+    "description": "Makes the armadillos as hard as it's supposed to be by removing the option to brush off its armor.",
+    "dependencies": []
+  },
+  "total_classes": 4,
+  "top_packages": {
+    "cy.jdkdigital.hardenedarmadillos.compat": 1,
+    "cy.jdkdigital.hardenedarmadillos": 1,
+    "cy.jdkdigital.hardenedarmadillos.loot": 1,
+    "cy.jdkdigital.hardenedarmadillos.mixin": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "cy/jdkdigital/hardenedarmadillos/mixin/MixinArmadillo"
+    ]
+  },
+  "assets_by_ns": {
+    "hardenedarmadillos": {
+      "lang": 1
+    }
+  },
+  "data_by_ns": {
+    "hardenedarmadillos": {
+      "loot_modifiers": 1
+    },
+    "neoforge": {
+      "loot_modifiers": 1
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 1,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "hardenedarmadillos-1.21.1-0.2.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/hardenedarmadillos-1.21.1-0.2.0.jar",
+  "size_bytes": 10389,
+  "sha512": "a9215451dcbf424ec7fb1c2a13bbc327bd627f5b889aa001746953d6ce92b1f9ec25c18af160c487c84ce60df58ba433994b37b5084ea24dccd53cdff3600efe",
+  "asset_policy": "ARR_USE_JAR"
+}

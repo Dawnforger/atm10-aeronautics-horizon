@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "pylons",
+  "pattern": [
+    "qqq",
+    "idi",
+    "bbb"
+  ],
+  "key": {
+    "q": "minecraft:quartz_slab",
+    "i": "minecraft:iron_bars",
+    "d": "minecraft:netherite_block",
+    "b": "minecraft:polished_blackstone"
+  },
+  "result": {
+    "id": "pylons:interdiction_pylon",
+    "count": 1
+  }
+}

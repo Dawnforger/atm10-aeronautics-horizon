@@ -1,0 +1,40 @@
+{
+  "mod_id": "fuelgoeshere",
+  "namespaces": [
+    "fuelgoeshere"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "fuelgoeshere"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Fuel Goes Here active"
+    },
+    {
+      "action": "assert_message",
+      "contains": "#fuelgoeshere:forced_fuels"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:coal"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:charcoal"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s minecraft:coal 16"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~ ~ ~2 minecraft:furnace"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*fuelgoeshere",
+    "panicked at.*fuelgoeshere"
+  ]
+}

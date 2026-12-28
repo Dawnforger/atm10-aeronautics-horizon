@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "RBR",
+    "GGG"
+  ],
+  "key": {
+    "S": "minecraft:brewing_stand",
+    "R": "minecraft:redstone",
+    "B": "sophisticatedbackpacks:upgrade_base",
+    "G": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "sophisticatedbackpacks:alchemy_upgrade",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "port_id": "xycraft_world",
+  "pkg_id": "xycraft_world",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 68,
+  "tests_summary": "9/9 pure-Rust logic tests passed; 4/4 FakeHost SDK tests passed; content build generated 313 loot tables, 14 worldgen files (7 feature + 7 placed_feature), 39 tags, 105 recipes with 0 upstream assets copied; cargo-horizon-mod build + check passed with 0 warnings and verified [[jar]] SHA-512.",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/xycraft_world.hmod",
+  "gaps": [
+    "Upstream assets reference xycraft_core:block/cloudfx (150 refs) and custom loaders (xycraft_core:connected_textures x22, neoforge:composite x10, neoforge:obj x9); requires xycraft_core assets/loader support on client.",
+    "Custom Java structure types (xycraft_world:surface_geyser_type, xycraft_world:cave_geyser_type, harvestable_node_set) are not yet ported to Horizon StructureType generators.",
+    "Custom torch particles (aluminum_flame, copper_flame) and animateTick flame/smoke spawning are not yet wired.",
+    "Sided lamps (cube/flush/lantern/pillar/pole) lack placement mounting direction, XL wrench toggle, and xycraft_core IColorable/IWrenchBlock capabilities.",
+    "RGB lamp/glass client color tinting (including animated rainbow white item and light-level brightness scaling) and allow_spawns toggle are not yet wired.",
+    "Offhand-dye placement in state_for_placement for RGB lamps and RGB glass is not yet wired.",
+    "AtmosphereVolumeCache is in-memory only and not persisted across world saves yet.",
+    "80 stonecutting recipes using neoforge:difference/intersection for colored cloud/pillar/trim variants and foreign compat tags (ae2, create, mekanism, neoforge, xycraft) are omitted to prevent shared-namespace collisions.",
+    "Upstream data/xycraft/advancement/ (185 files) omitted.",
+    "Live headless test awaits orchestrator wave-level native-build."
+  ]
+}

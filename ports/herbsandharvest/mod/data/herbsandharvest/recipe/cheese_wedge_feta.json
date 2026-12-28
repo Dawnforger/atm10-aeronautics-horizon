@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "herbsandharvest:feta"
+  ],
+  "result": {
+    "id": "herbsandharvest:feta_wedge",
+    "count": 4
+  }
+}

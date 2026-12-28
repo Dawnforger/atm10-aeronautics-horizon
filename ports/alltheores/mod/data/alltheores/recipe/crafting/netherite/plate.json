@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "   ",
+    "ha ",
+    "a  "
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "h": {
+      "tag": "alltheores:ore_hammers"
+    }
+  },
+  "result": {
+    "id": "alltheores:netherite_plate",
+    "count": 1
+  }
+}

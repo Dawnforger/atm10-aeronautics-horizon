@@ -1,0 +1,8 @@
+{
+  "ae2ct.setting.use_compact_tree": "Compact Tree Layout",
+  "ae2ct.setting.use_compact_tree.tooltip": "Pack sibling recipe branches tightly instead of spacing each leaf column apart.",
+  "ae2ct.setting.screenshot_show_count": "Include Counts in Export",
+  "ae2ct.setting.screenshot_show_count.tooltip": "Overlay item and fluid quantities onto exported crafting tree PNG diagrams.",
+  "ae2ct.setting.show_missing_only_by_default": "Filter Missing Only by Default",
+  "ae2ct.setting.show_missing_only_by_default.tooltip": "Open the crafting tree showing only branches that have missing ingredients."
+}

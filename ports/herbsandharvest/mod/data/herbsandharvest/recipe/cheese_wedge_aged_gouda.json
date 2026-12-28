@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "herbsandharvest:aged_gouda"
+  ],
+  "result": {
+    "id": "herbsandharvest:gouda_wedge",
+    "count": 4
+  }
+}

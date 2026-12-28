@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "livingthings:elephant",
+  "result": {
+    "id": "livingthings:cooked_elephant"
+  },
+  "experience": 0.3,
+  "cookingtime": 150
+}

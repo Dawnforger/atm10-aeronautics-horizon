@@ -1,0 +1,19 @@
+id = "rechiseled"
+name = "Rechiseled"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Rechiseled (All rights reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["SuperMartijn642", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "rechiseled"
+version = "1.2.6"
+sha512 = "fc7556e42439e526edddafdbde108cd1326fd5742d75ae73fe9519f57af18b75cd2861053247b65fa3acd9c58e186bc540496d1e7095a3206b401d9459958e34"
+take = ["assets/rechiseled", "assets/minecraft/atlases"]

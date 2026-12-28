@@ -1,0 +1,21 @@
+{
+  "port_id": "cabletiers",
+  "pkg_id": "cabletiers",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 58,
+  "tests_summary": "13/13 logic tests pass; 3/3 FakeHost SDK tests pass; cargo-horizon-mod build + check pass (1,253,659 B .hmod, native libcabletiers.so built, portable nightly compat)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/cabletiers.hmod",
+  "sha256": "ce3c57b7a23feb3d473cc224c65400b761a087207beafe939078ebb09d5acc1a",
+  "gaps": [
+    "Refined Storage network graph, disk storage I/O, and autocrafting job scheduler require the refinedstorage Horizon port; standalone transfers operate between adjacent Horizon ITEMS containers.",
+    "Upstream custom GUI screens (advanced filter, sided input, tiered autocrafter/interface/disk interface) and 18 NeoForge mixins into RS PatternGridScreen/AutocrafterBlockEntity/ExternalStorageBlockEntity are not available; replaced by /cabletiers commands, empty-hand inspect, sneak+click mode cycling, and ModContainer backing inventories.",
+    "In-world Constructor/Destructor block placement and breaking are not yet wired to server_tick world edits (rules, speed, energy, and filters are implemented).",
+    "7 elite_* shaped recipes reference refinedstorage:* items (advanced_processor, importer, exporter, constructor, destructor, disk_interface, autocrafter, interface) and require refinedstorage loaded alongside cabletiers to craft in survival; all 14 upgrade recipes and 384 dye-recolor recipes use only cabletiers/minecraft IDs.",
+    "Optional refinedtypes chemical/fluid capability adapters are omitted.",
+    "NodeState filter/mode/upgrade metadata is held in memory (ModContainer contents persist natively via block_container_keeps_contents); NBT persistence of NodeState is not yet wired.",
+    "Custom Disk Interface block entity renderer (per-disk LEDs) and fluid/energy transfer adapters are not yet ported."
+  ]
+}

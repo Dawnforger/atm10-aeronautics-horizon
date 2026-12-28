@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "attached=false,facing=north": {
+      "model": "treetap:block/tap"
+    },
+    "attached=true,facing=north": {
+      "model": "treetap:block/tap"
+    },
+    "attached=false,facing=east": {
+      "model": "treetap:block/tap",
+      "y": 90
+    },
+    "attached=true,facing=east": {
+      "model": "treetap:block/tap",
+      "y": 90
+    },
+    "attached=false,facing=south": {
+      "model": "treetap:block/tap",
+      "y": 180
+    },
+    "attached=true,facing=south": {
+      "model": "treetap:block/tap",
+      "y": 180
+    },
+    "attached=false,facing=west": {
+      "model": "treetap:block/tap",
+      "y": 270
+    },
+    "attached=true,facing=west": {
+      "model": "treetap:block/tap",
+      "y": 270
+    }
+  }
+}

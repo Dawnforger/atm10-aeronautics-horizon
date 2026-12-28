@@ -1,0 +1,60 @@
+{
+  "mod_id": "ae2ct",
+  "namespaces": [
+    "ae2ct"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ae2ct info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "AE2:Crafting Tree"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2ct tree loose"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:iron_pickaxe"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2ct config set use_compact_tree true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "use_compact_tree = true"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2ct tree missing"
+    },
+    {
+      "action": "assert_message",
+      "contains": "MISSING 3"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2ct tooltip 1 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:iron_pickaxe"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2ct screenshot"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ae2ct screenshot saved:"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ae2ct",
+    "panicked at.*ae2ct"
+  ]
+}

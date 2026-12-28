@@ -1,0 +1,76 @@
+{
+  "mod_id": "hellish_trials",
+  "namespaces": [
+    "hellish_trials"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "hellish_trials info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "hellish_trials:nether_trial"
+    },
+    {
+      "action": "command",
+      "cmd": "hellish_trials pools"
+    },
+    {
+      "action": "assert_message",
+      "contains": "nether_trial_chambers(29e/80w)"
+    },
+    {
+      "action": "command",
+      "cmd": "hellish_trials loot"
+    },
+    {
+      "action": "assert_message",
+      "contains": "nether_trial_vault_ominous"
+    },
+    {
+      "action": "command",
+      "cmd": "hellish_trials spawners"
+    },
+    {
+      "action": "assert_message",
+      "contains": "wither_skeleton"
+    },
+    {
+      "action": "command",
+      "cmd": "hellish_trials vaults"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Nether Trial Ominous Key"
+    },
+    {
+      "action": "command",
+      "cmd": "hellish_trials region 0 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "salt=666888666"
+    },
+    {
+      "action": "command",
+      "cmd": "hellish_trials compat"
+    },
+    {
+      "action": "assert_message",
+      "contains": "dv=3955->26.4.1"
+    },
+    {
+      "action": "command",
+      "cmd": "hellish_trials status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "loot_seen=9"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*hellish_trials",
+    "panicked at.*hellish_trials"
+  ]
+}

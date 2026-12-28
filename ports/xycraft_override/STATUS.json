@@ -1,0 +1,18 @@
+{
+  "port_id": "xycraft_override",
+  "pkg_id": "xycraft_override",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 82,
+  "tests_summary": "9 logic tests passed; 5 FakeHost SDK tests passed; cargo-horizon-mod build + check passed (jar SHA-512 verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/xycraft_override.hmod",
+  "gaps": [
+    "Top-level optional resource packs (OverridesStone, OverridesMetal, OverridesGlass, OverridesMekanism, OverridesAE2, OverridesOptionalMC) cannot be mounted via [[jar]] take (Horizon requires assets/ or data/ prefixes) and AddPackFindersEvent has no Horizon equivalent; Observer powered tint handler in XyOverrideClient applies only to OverridesStone.",
+    "NeoForge custom model loader xycraft_core:connected_textures (smooth_smooth_stone, smooth_polished_tuff) and neoforge_data emissive cloud-overlay tinting referencing xycraft_core:block/cloudfx depend on xycraft_core assets/renderer support not in standalone Horizon 0342a42.",
+    "Foreign namespace tag data/create/tags/block/passive_boiler_heaters.json (5 colored magma blocks) omitted to avoid declaring shared compat namespace 'create'.",
+    "135 shaped recipes reference xycraft_world:xychorium_gem_{blue,green,red,dark,light} and require xycraft_world at runtime to craft; the 4 stonecutting recipes (smooth_smooth_stone, smooth_polished_tuff) were ported under xycraft_override with vanilla ingredients.",
+    "ClientHost in block_animate_tick lacks neighbor face-sturdiness/occlusion queries, so crying obsidian tear particles do not cull against adjacent sturdy block faces."
+  ]
+}

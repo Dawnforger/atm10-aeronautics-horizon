@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:bread",
+    "minecraft:golden_carrot"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_feed",
+    "count": 1
+  }
+}

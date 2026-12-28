@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "aeroworks:control_desk",
+    "aeroworks:control_stand",
+    "aeroworks:copycat_control_desk",
+    "aeroworks:copycat_control_stand",
+    "aeroworks:gyroscope",
+    "aeroworks:joystick",
+    "aeroworks:mechanical_servo",
+    "aeroworks:stepper_servo"
+  ]
+}

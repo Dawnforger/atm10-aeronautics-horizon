@@ -1,0 +1,137 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ae2importexportcard",
+    "displayName": "AE2 Import Export Card",
+    "version": "1.21.1-1.9.1",
+    "license": "MIT",
+    "authors": "Ultramega",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/ae2-import-export-card",
+    "issueTrackerURL": "https://github.com/starforcraft/AE2-Import-Export-Card/issues/new/choose",
+    "description": "This mod adds an import, export and block picker card to wireless terminals from Applied Energistics 2.",
+    "dependencies": [
+      "ae2",
+      "ae2wtlib",
+      "curios"
+    ]
+  },
+  "total_classes": 45,
+  "top_packages": {
+    "com.ultramega.ae2importexportcard.util": 8,
+    "com.ultramega.ae2importexportcard.screen": 7,
+    "com.ultramega.ae2importexportcard.mixin": 6,
+    "com.ultramega.ae2importexportcard.compat.curios": 4,
+    "com.ultramega.ae2importexportcard.registry": 4,
+    "com.ultramega.ae2importexportcard.compat.appflux": 3,
+    "com.ultramega.ae2importexportcard.compat.mekanism": 3,
+    "com.ultramega.ae2importexportcard.container": 3,
+    "com.ultramega.ae2importexportcard.network": 3,
+    "com.ultramega.ae2importexportcard": 1,
+    "com.ultramega.ae2importexportcard.compat.ae2wtlib": 1,
+    "com.ultramega.ae2importexportcard.config": 1,
+    "com.ultramega.ae2importexportcard.item": 1
+  },
+  "interesting_classes": {
+    "config": [
+      "com/ultramega/ae2importexportcard/config/ServerConfig",
+      "com/ultramega/ae2importexportcard/util/BlockPickerCardConfig",
+      "com/ultramega/ae2importexportcard/util/CardConfigManager"
+    ],
+    "menus_screens": [
+      "com/ultramega/ae2importexportcard/container/ArmorSlot",
+      "com/ultramega/ae2importexportcard/container/CardPlayerSlot",
+      "com/ultramega/ae2importexportcard/container/UpgradeContainerMenu",
+      "com/ultramega/ae2importexportcard/screen/BlockPickerAmountScreen",
+      "com/ultramega/ae2importexportcard/screen/CuriosSlotPanel",
+      "com/ultramega/ae2importexportcard/screen/UpgradeItemButton",
+      "com/ultramega/ae2importexportcard/screen/UpgradeScreen"
+    ],
+    "items": [
+      "com/ultramega/ae2importexportcard/item/UpgradeHost",
+      "com/ultramega/ae2importexportcard/registry/ModItems"
+    ],
+    "events": [
+      "com/ultramega/ae2importexportcard/mixin/AbstractContainerScreenAccessor",
+      "com/ultramega/ae2importexportcard/mixin/MEStorageMenuMixin",
+      "com/ultramega/ae2importexportcard/mixin/MEStorageScreenMixin",
+      "com/ultramega/ae2importexportcard/mixin/MinecraftMixin",
+      "com/ultramega/ae2importexportcard/mixin/SlotAccessor",
+      "com/ultramega/ae2importexportcard/mixin/WirelessTerminalItemMixin",
+      "com/ultramega/ae2importexportcard/util/BlockPickerHandler"
+    ],
+    "network": [
+      "com/ultramega/ae2importexportcard/network/BlockPickerData",
+      "com/ultramega/ae2importexportcard/network/CurioSlotUpdateData",
+      "com/ultramega/ae2importexportcard/network/UpgradeUpdateData"
+    ]
+  },
+  "assets_by_ns": {
+    "ae2": {
+      "ae2guide": 9,
+      "screens": 4
+    },
+    "ae2importexportcard": {
+      "textures": 15,
+      "lang": 9,
+      "models": 3
+    }
+  },
+  "data_by_ns": {
+    "ae2importexportcard": {
+      "recipe": 3
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 3
+  },
+  "lang_en_us_keys": 8,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "ae2importexportcard:block_picker_card",
+    "ae2importexportcard:export_card",
+    "ae2importexportcard:import_card"
+  ],
+  "item_count": 3,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/GrandPower-3.0.2.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "grandpower",
+        "displayName": "Grand Power",
+        "version": "3.0.2",
+        "license": "MIT",
+        "authors": "Technici4n",
+        "description": "Simple Energy API with support for long amounts, and full interoperability with Forge Energy.",
+        "dependencies": []
+      },
+      "total_classes": 8,
+      "top_packages": {
+        "dev.technici4n.grandpower.api": 5,
+        "dev.technici4n.grandpower.impl": 3
+      },
+      "interesting_classes": {},
+      "assets_by_ns": {},
+      "data_by_ns": {},
+      "recipe_types": {},
+      "lang_en_us_keys": 0,
+      "blockstate_ids_sample": [],
+      "blockstate_count": 0,
+      "item_ids_sample": [],
+      "item_count": 0,
+      "icon_candidates": [
+        "logo.png"
+      ],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "ae2importexportcard-1.21.1-1.9.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ae2importexportcard-1.21.1-1.9.1.jar",
+  "size_bytes": 688670,
+  "sha512": "1129b0ae543a19d1bfee1ed589ab8603ff0435077e7c2566585edb71e2cd4775e908cb5ec0736c73888ddffc7984a9eddb691ce6edbf1da4756d56bd7cb0f728",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

@@ -1,0 +1,203 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "energymeter",
+    "displayName": "Energy Meter",
+    "version": "1.21.1-0.5.3",
+    "license": "All Rights Reserved",
+    "authors": "Almost Reliable",
+    "issueTrackerURL": "https://github.com/AlmostReliable/energymeter/issues",
+    "description": "Easily measure your energy rates.",
+    "dependencies": [
+      "computercraft",
+      "guideme"
+    ]
+  },
+  "total_classes": 130,
+  "top_packages": {
+    "com.almostreliable.energymeter.block.component": 13,
+    "com.almostreliable.energymeter.util": 11,
+    "com.almostreliable.energymeter.data": 10,
+    "com.almostreliable.energymeter.client.screen.widget": 10,
+    "com.almostreliable.energymeter.network.action": 9,
+    "com.almostreliable.energymeter.block.entity": 8,
+    "com.almostreliable.energymeter.network.menu.handler": 7,
+    "com.almostreliable.energymeter.client.screen": 6,
+    "com.almostreliable.energymeter.client.screen.widget.base": 6,
+    "com.almostreliable.energymeter.core": 6,
+    "com.almostreliable.energymeter.block": 6,
+    "com.almostreliable.energymeter.block.multiblock": 5,
+    "com.almostreliable.energymeter": 4,
+    "com.almostreliable.energymeter.network.menu": 4,
+    "com.almostreliable.energymeter.network.packet": 4,
+    "com.almostreliable.energymeter.menu": 4,
+    "com.almostreliable.energymeter.compat.cct": 4,
+    "com.almostreliable.energymeter.compat": 4,
+    "com.almostreliable.energymeter.client": 3,
+    "com.almostreliable.energymeter.network": 2
+  },
+  "interesting_classes": {
+    "network": [
+      "com/almostreliable/energymeter/network/action/EnumClientAction",
+      "com/almostreliable/energymeter/network/action/IoSettingClientAction",
+      "com/almostreliable/energymeter/network/action/TextValueClientAction",
+      "com/almostreliable/energymeter/network/action/ClientAction",
+      "com/almostreliable/energymeter/network/action/SimpleClientAction",
+      "com/almostreliable/energymeter/network/action/ClientActionRegistry",
+      "com/almostreliable/energymeter/network/action/package-info",
+      "com/almostreliable/energymeter/network/menu/DataHandler",
+      "com/almostreliable/energymeter/network/menu/MenuSynchronizer",
+      "com/almostreliable/energymeter/network/menu/handler/BooleanDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/LongDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/DelegateDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/IntegerDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/FloatDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/package-info",
+      "com/almostreliable/energymeter/network/menu/handler/EnumDataHandler",
+      "com/almostreliable/energymeter/network/menu/AbstractDataHandler",
+      "com/almostreliable/energymeter/network/menu/package-info",
+      "com/almostreliable/energymeter/network/packet/ClientActionPacket",
+      "com/almostreliable/energymeter/network/packet/MenuSyncPacket",
+      "com/almostreliable/energymeter/network/packet/package-info",
+      "com/almostreliable/energymeter/network/packet/EnergyRateUpdatePacket",
+      "com/almostreliable/energymeter/network/PacketHandler",
+      "com/almostreliable/energymeter/network/package-info"
+    ],
+    "menus_screens": [
+      "com/almostreliable/energymeter/network/menu/DataHandler",
+      "com/almostreliable/energymeter/network/menu/MenuSynchronizer",
+      "com/almostreliable/energymeter/network/menu/handler/BooleanDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/LongDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/DelegateDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/IntegerDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/FloatDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/package-info",
+      "com/almostreliable/energymeter/network/menu/handler/EnumDataHandler",
+      "com/almostreliable/energymeter/network/menu/AbstractDataHandler",
+      "com/almostreliable/energymeter/network/menu/package-info",
+      "com/almostreliable/energymeter/client/screen/MonitorScreen",
+      "com/almostreliable/energymeter/client/screen/MeterTextBoxType",
+      "com/almostreliable/energymeter/client/screen/SynchronizedContainerScreen",
+      "com/almostreliable/energymeter/client/screen/widget/base/LayoutPositionedButton",
+      "com/almostreliable/energymeter/client/screen/widget/base/ClickedOutsideListener",
+      "com/almostreliable/energymeter/client/screen/widget/base/OutlinedCompositeWidget",
+      "com/almostreliable/energymeter/client/screen/widget/base/LayoutPositionedWidget",
+      "com/almostreliable/energymeter/client/screen/widget/base/package-info",
+      "com/almostreliable/energymeter/client/screen/widget/RadioButton",
+      "com/almostreliable/energymeter/client/screen/widget/DynamicMarqueeStringWidget",
+      "com/almostreliable/energymeter/client/screen/widget/GuideButton",
+      "com/almostreliable/energymeter/client/screen/widget/TabButton",
+      "com/almostreliable/energymeter/client/screen/widget/IoConfigButton",
+      "com/almostreliable/energymeter/client/screen/widget/NumberEditBox",
+      "com/almostreliable/energymeter/client/screen/widget/package-info",
+      "com/almostreliable/energymeter/client/screen/widget/MarqueeStringWidget",
+      "com/almostreliable/energymeter/client/screen/MeterScreen",
+      "com/almostreliable/energymeter/client/screen/layout/InputLayoutElement",
+      "com/almostreliable/energymeter/client/screen/layout/package-info",
+      "com/almostreliable/energymeter/client/screen/package-info",
+      "com/almostreliable/energymeter/menu/MonitorMenu",
+      "com/almostreliable/energymeter/menu/MeterMenu",
+      "com/almostreliable/energymeter/menu/SynchronizedContainerMenu",
+      "com/almostreliable/energymeter/menu/package-info"
+    ],
+    "events": [
+      "com/almostreliable/energymeter/network/menu/DataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/BooleanDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/LongDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/DelegateDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/IntegerDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/FloatDataHandler",
+      "com/almostreliable/energymeter/network/menu/handler/package-info",
+      "com/almostreliable/energymeter/network/menu/handler/EnumDataHandler",
+      "com/almostreliable/energymeter/network/menu/AbstractDataHandler",
+      "com/almostreliable/energymeter/network/PacketHandler",
+      "com/almostreliable/energymeter/mixin/WidgetTooltipMixin",
+      "com/almostreliable/energymeter/mixin/package-info",
+      "com/almostreliable/energymeter/block/component/GraphHandler",
+      "com/almostreliable/energymeter/block/component/EnergyHandlerHost",
+      "com/almostreliable/energymeter/block/component/EnergyHandler"
+    ],
+    "config": [
+      "com/almostreliable/energymeter/client/screen/widget/IoConfigButton",
+      "com/almostreliable/energymeter/core/Config",
+      "com/almostreliable/energymeter/block/component/IoConfig"
+    ],
+    "blocks": [
+      "com/almostreliable/energymeter/block/MonitorBlock",
+      "com/almostreliable/energymeter/block/entity/TickableMenuBlock",
+      "com/almostreliable/energymeter/block/entity/MeterBlockEntity",
+      "com/almostreliable/energymeter/block/entity/MonitorBlockEntity",
+      "com/almostreliable/energymeter/block/entity/TickableMenuBlockEntity",
+      "com/almostreliable/energymeter/block/entity/package-info",
+      "com/almostreliable/energymeter/block/MeterBlock",
+      "com/almostreliable/energymeter/block/multiblock/MultiblockType",
+      "com/almostreliable/energymeter/block/multiblock/MultiblockTypeProperty",
+      "com/almostreliable/energymeter/block/multiblock/OptionalDirectionProperty",
+      "com/almostreliable/energymeter/block/multiblock/package-info",
+      "com/almostreliable/energymeter/block/multiblock/OptionalDirection",
+      "com/almostreliable/energymeter/block/component/GraphHandler",
+      "com/almostreliable/energymeter/block/component/IoConfig",
+      "com/almostreliable/energymeter/block/component/EnergyHandlerHost",
+      "com/almostreliable/energymeter/block/component/EnergyHandler",
+      "com/almostreliable/energymeter/block/component/ForwardingEnergyStorage",
+      "com/almostreliable/energymeter/block/component/package-info",
+      "com/almostreliable/energymeter/block/FacingEntityBlock",
+      "com/almostreliable/energymeter/block/package-info"
+    ],
+    "entities": [
+      "com/almostreliable/energymeter/block/entity/TickableMenuBlock",
+      "com/almostreliable/energymeter/block/entity/MeterBlockEntity",
+      "com/almostreliable/energymeter/block/entity/MonitorBlockEntity",
+      "com/almostreliable/energymeter/block/entity/TickableMenuBlockEntity",
+      "com/almostreliable/energymeter/block/entity/package-info"
+    ],
+    "block_entities": [
+      "com/almostreliable/energymeter/block/entity/MeterBlockEntity",
+      "com/almostreliable/energymeter/block/entity/MonitorBlockEntity",
+      "com/almostreliable/energymeter/block/entity/TickableMenuBlockEntity"
+    ]
+  },
+  "assets_by_ns": {
+    "energymeter": {
+      "textures": 37,
+      "models": 21,
+      "guides": 7,
+      "lang": 4,
+      "blockstates": 2,
+      "guideme_guides": 1
+    }
+  },
+  "data_by_ns": {
+    "energymeter": {
+      "advancement": 2,
+      "recipe": 2,
+      "loot_table": 2
+    },
+    "minecraft": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 2
+  },
+  "lang_en_us_keys": 64,
+  "blockstate_ids_sample": [
+    "energymeter:meter",
+    "energymeter:monitor"
+  ],
+  "blockstate_count": 2,
+  "item_ids_sample": [
+    "energymeter:meter",
+    "energymeter:normal"
+  ],
+  "item_count": 2,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "energymeter-neoforge-1.21.1-0.5.3.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/energymeter-neoforge-1.21.1-0.5.3.jar",
+  "size_bytes": 398419,
+  "sha512": "1fc6c79a0ec35c3847aab7511b97f52c8bb4c1ba7171ae70162f1ef57ab0b412fc80f5bbeab90dd07b31ee27175bd084173952acb7153303bf11799cf0b955ca",
+  "asset_policy": "ARR_USE_JAR"
+}

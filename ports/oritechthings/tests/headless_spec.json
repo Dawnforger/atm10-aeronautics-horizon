@@ -1,0 +1,54 @@
+{
+  "mod_id": "oritechthings",
+  "namespaces": [
+    "oritechthings"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p oritechthings:addon_block_speed_tier_5"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 oritechthings:accelerator_magnetic_field"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechthings info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocks=52"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechthings addon speed 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "speed tier 5"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechthings magcost 100 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "10225 RF"
+    },
+    {
+      "action": "command",
+      "cmd": "oritechthings frame 5 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "14 frame blocks"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*oritechthings",
+    "panicked at.*oritechthings",
+    "unknown block.*oritechthings",
+    "unknown item.*oritechthings"
+  ]
+}

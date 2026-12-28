@@ -1,0 +1,68 @@
+{
+  "mod_id": "waystonessable",
+  "namespaces": [
+    "waystonessable"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "waystonessable status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "waystonessable:sable"
+    },
+    {
+      "action": "command",
+      "cmd": "waystonessable snapshot set ship_probe 12.5 70.0 -3.25"
+    },
+    {
+      "action": "assert_message",
+      "contains": "saved snapshot"
+    },
+    {
+      "action": "command",
+      "cmd": "waystonessable snapshot list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "snapshots (1)"
+    },
+    {
+      "action": "command",
+      "cmd": "waystonessable snapshot get ship_probe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "12.500"
+    },
+    {
+      "action": "command",
+      "cmd": "waystonessable project 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "63.500"
+    },
+    {
+      "action": "command",
+      "cmd": "waystonessable guard 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Armed teleport guard for 5s"
+    },
+    {
+      "action": "command",
+      "cmd": "waystonessable snapshot clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cleared 1 snapshot(s)"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*waystonessable",
+    "panicked at.*waystonessable"
+  ]
+}

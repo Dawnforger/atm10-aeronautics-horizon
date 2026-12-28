@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ThT",
+    "TBT",
+    "TBT"
+  ],
+  "key": {
+    "T": "tempad:time_steel",
+    "h": "minecraft:ender_chest",
+    "B": "tempad:chronon_battery"
+  },
+  "result": {
+    "id": "tempad:metronome",
+    "count": 1
+  }
+}

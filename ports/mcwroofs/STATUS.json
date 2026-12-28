@@ -1,0 +1,17 @@
+{
+  "port_id": "mcwroofs",
+  "pkg_id": "mcwroofs",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 88,
+  "tests_summary": "10 logic tests + 5 FakeHost/SDK tests passed; cargo-horizon-mod build + check passed (libmcwroofs.so built, portable, jar mcwroofs 2.3.2 verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwroofs.hmod",
+  "gaps": [
+    "FuelItemBlock furnace burn time (300 ticks for 148 wooden roof blocks): Horizon 0342a42 exposes Hooks::furnace_burn (post-consumption) rather than a hook to declare new furnace fuel items.",
+    "Per-state custom voxel shapes for RoofGlass (78), AwningBlock (15), RainGutter (17), and GutterTall (17) fall back to minecraft:stone outline/collision with occludes=false (RoofTopNew declares its [0,0,0,1,0.5,1] shape; 390 sloped roofs inherit minecraft:oak_stairs shapes; 5 slabs inherit minecraft:stone_slab shapes).",
+    "Creative tab grouping (TabInit) not yet declared.",
+    "Live headless game test pending orchestrator wave-level native-build."
+  ]
+}

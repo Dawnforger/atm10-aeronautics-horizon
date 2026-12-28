@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "not_enough_glyphs:item/blank_book_thread",
+    "layer1": "not_enough_glyphs:item/thread_scritdamage"
+  }
+}

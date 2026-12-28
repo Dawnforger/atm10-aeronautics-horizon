@@ -1,0 +1,60 @@
+{
+  "mod_id": "mcwstairs",
+  "namespaces": [
+    "mcwstairs"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "mcwstairs info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "224 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwstairs block mcwstairs:oak_terrace_stairs"
+    },
+    {
+      "action": "assert_message",
+      "contains": "burn_time=Some(300)"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s mcwstairs:oak_balcony 4"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 mcwstairs:oak_terrace_stairs[facing=east]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 65, 0],
+      "is": "mcwstairs:oak_terrace_stairs"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 65 0 mcwstairs:stone_brick_railing[facing=north,toggle=true,style=harp]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 65, 0],
+      "is": "mcwstairs:stone_brick_railing"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 65 0 mcwstairs:quartz_platform"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 65, 0],
+      "is": "mcwstairs:quartz_platform"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*mcwstairs",
+    "panicked at.*mcwstairs",
+    "native blocks and items of mcwstairs:"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ars_polymorphia",
+    "displayName": "Ars Polymorphia",
+    "version": "1.0.3",
+    "license": "GNU LGPL 3.0",
+    "authors": "Qther",
+    "displayURL": "https://github.com/Vonr/Ars-Polymorphia",
+    "issueTrackerURL": "https://github.com/Vonr/Ars-Polymorphia/issues",
+    "description": "Adds Polymorph support for Ars Nouveau's Storage Lecterns.",
+    "dependencies": [
+      "ars_nouveau",
+      "polymorph"
+    ]
+  },
+  "total_classes": 11,
+  "top_packages": {
+    "dev.qther.ars_polymorphia.mixin": 5,
+    "dev.qther.ars_polymorphia.polymorph": 2,
+    "dev.qther.ars_polymorphia.packets": 2,
+    "dev.qther.ars_polymorphia.packets.serverbound": 1,
+    "dev.qther.ars_polymorphia": 1
+  },
+  "interesting_classes": {
+    "network": [
+      "dev/qther/ars_polymorphia/packets/serverbound/PacketResetCraftingResult",
+      "dev/qther/ars_polymorphia/packets/APNetworking"
+    ],
+    "events": [
+      "dev/qther/ars_polymorphia/mixin/CraftingLecternTileAccessor",
+      "dev/qther/ars_polymorphia/mixin/StorageTerminalMenuAccessor",
+      "dev/qther/ars_polymorphia/mixin/CraftingTerminalMenuAccessor",
+      "dev/qther/ars_polymorphia/mixin/CraftingLecternTileMixin",
+      "dev/qther/ars_polymorphia/mixin/CraftingTerminalScreenMixin"
+    ]
+  },
+  "assets_by_ns": {
+    "ars_polymorphia": {
+      "textures": 6
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "ars_polymorphia-1.0.3.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ars_polymorphia-1.0.3.jar",
+  "size_bytes": 20201,
+  "sha512": "5b49c363403efdb2759daed8bc000e33e5c56abbe7ed34acca5c3327504e28628314fd4cd5b04bee6cec6811a44ffac748c69762068c5a76e39f312671ed2de4",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

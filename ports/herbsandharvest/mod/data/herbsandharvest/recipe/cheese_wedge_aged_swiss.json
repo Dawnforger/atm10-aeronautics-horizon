@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "herbsandharvest:aged_swiss"
+  ],
+  "result": {
+    "id": "herbsandharvest:swiss_wedge",
+    "count": 4
+  }
+}

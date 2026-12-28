@@ -1,0 +1,53 @@
+{
+  "mod_id": "aeinfinitybooster",
+  "namespaces": [
+    "aeinfinitybooster"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "aeinfinitybooster status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "infinityCardDrain=50 (50 AE/t)"
+    },
+    {
+      "action": "command",
+      "cmd": "aeinfinitybooster check aeinfinitybooster:dimension_card"
+    },
+    {
+      "action": "assert_message",
+      "contains": "foil=true"
+    },
+    {
+      "action": "command",
+      "cmd": "aeinfinitybooster signal other aeinfinitybooster:dimension_card"
+    },
+    {
+      "action": "assert_message",
+      "contains": "result=connected distance=1024"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p aeinfinitybooster:infinity_card 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Infinity Range Booster"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p aeinfinitybooster:dimension_card 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dimension Card"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*aeinfinitybooster",
+    "panicked at.*aeinfinitybooster",
+    "refused.*aeinfinitybooster"
+  ]
+}

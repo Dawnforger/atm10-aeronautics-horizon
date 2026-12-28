@@ -1,0 +1,27 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:red_stall",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:orange_stall",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:pink_stall",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:blue_stall",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 298643200,
+    "spacing": 53,
+    "separation": 26,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

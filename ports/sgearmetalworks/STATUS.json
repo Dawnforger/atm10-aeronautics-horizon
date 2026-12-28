@@ -1,0 +1,20 @@
+{
+  "port_id": "sgearmetalworks",
+  "pkg_id": "sgearmetalworks",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "13 logic tests passed, 7 FakeHost/SDK unit tests passed, clean-room content build passed (265 entries), .hmod check passed (portable, 98845 bytes, 0 warnings)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/sgearmetalworks.hmod",
+  "gaps": [
+    "Productive Metalworks runtime integration (CastingRecipeEvent, item_melting, item_casting, block_casting, fluid_alloying) awaits productivemetalworks port; no data/productivemetalworks/ files emitted to avoid namespace collisions",
+    "Silent Gear runtime integration (compound_part crafting override, PartMaterialIngredient, GearComponentIngredient, 62 silentgear_materials, silentgear:sting_resist trait JSON) awaits silentgear/silentgems ports; no data/silentgear/ or data/silentgems/ files emitted",
+    "Productive Bees uru_metal bee entity, comb melting, and bee spawn egg casting recipes await productivebees port; no data/productivebees/ files emitted",
+    "JEI SilentGearCastingRecipeCategory plugin not applicable; casting/alloy/material recipes are inspectable via /sgmw command",
+    "HotLiquidBlock contact burn damage and 0.7f speed factor on custom molten fluids are not built into Horizon 0342a42 water-copy world fluids",
+    "Single-player host player armor tracking via on_equip lacks an entity id in OnEquipEvent; living_equipment_change covers mobs and connected players for sgearmetalworks:sting_resist_level / sgearmetalworks:fireproof custom_data tags",
+    "ARR asset policy: 100% clean-room procedural PNG textures, models, blockstates, item definitions, and lang file generated instead of bundling upstream ARR assets (no [[jar]] dependency required to launch)"
+  ]
+}

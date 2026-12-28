@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BWB",
+    "OCO",
+    "BPB"
+  ],
+  "key": {
+    "B": "minecraft:blaze_rod",
+    "W": [
+      "minecraft:white_wool",
+      "minecraft:orange_wool",
+      "minecraft:magenta_wool",
+      "minecraft:light_blue_wool",
+      "minecraft:yellow_wool",
+      "minecraft:lime_wool",
+      "minecraft:pink_wool",
+      "minecraft:gray_wool",
+      "minecraft:light_gray_wool",
+      "minecraft:cyan_wool",
+      "minecraft:purple_wool",
+      "minecraft:blue_wool",
+      "minecraft:brown_wool",
+      "minecraft:green_wool",
+      "minecraft:red_wool",
+      "minecraft:black_wool"
+    ],
+    "O": [
+      "minecraft:obsidian",
+      "minecraft:crying_obsidian"
+    ],
+    "C": "minecraft:redstone_block",
+    "P": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "enderrf:ender_battery",
+    "count": 1
+  }
+}

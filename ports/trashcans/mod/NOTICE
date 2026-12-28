@@ -1,0 +1,11 @@
+Trash Cans Horizon Port
+Original mod: Trash Cans (trashcans) 1.1.2
+Authors: SuperMartijn642
+Upstream license: All rights reserved
+URL: https://www.curseforge.com/minecraft/mc-mods/trash-cans
+Asset policy: ARR_USE_JAR
+
+No upstream textures, models, sounds, lang files, or Java bytecode are bundled
+in this package. All Rust code and Horizon 26.4.1 data schemas are clean-room
+implementations; original client assets are layered externally from the
+player's verified jar via [[jar]] in horizon-mod.toml.

@@ -1,0 +1,19 @@
+id = "ars_technica"
+name = "Ars Technica"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Ars Technica (LGPL-3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior with clean-room procedural assets."
+authors = ["zeroregard", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "ars_technica"
+version = "2.7.6"
+sha512 = "5b2e8f46fde75912e5e83fd1871b4d7fad1b020794939b1f564e3d55bc11593074a362d34866be71788524d8fe544b4fb39bd92eab5da1bf9f55c8f517dcc281"
+take = ["assets/ars_technica"]

@@ -1,0 +1,134 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "epitaphs",
+    "displayName": "Epitaphs",
+    "version": "2.2.0",
+    "license": "LGPL3.0",
+    "authors": "Satherov",
+    "issueTrackerURL": "https://github.com/SathLabs/Epitaphs/issues",
+    "description": "A simple grave mod that does just that",
+    "dependencies": []
+  },
+  "total_classes": 85,
+  "top_packages": {
+    "dev.satherov.epitaphs.config": 12,
+    "dev.satherov.epitaphs.common.container": 9,
+    "dev.satherov.epitaphs.common.command": 8,
+    "dev.satherov.epitaphs.config.data": 8,
+    "dev.satherov.epitaphs": 6,
+    "dev.satherov.epitaphs.common.component": 6,
+    "dev.satherov.epitaphs.data": 6,
+    "dev.satherov.epitaphs.common.data": 5,
+    "dev.satherov.epitaphs.compat": 4,
+    "dev.satherov.epitaphs.core.event": 3,
+    "dev.satherov.epitaphs.data.provider": 3,
+    "dev.satherov.epitaphs.data.provider.tags": 3,
+    "dev.satherov.epitaphs.util": 3,
+    "dev.satherov.epitaphs.client.lang": 2,
+    "dev.satherov.epitaphs.common.block": 2,
+    "dev.satherov.epitaphs.core.mixin": 2,
+    "dev.satherov.epitaphs.core": 1,
+    "dev.satherov.epitaphs.core.annotations": 1,
+    "dev.satherov.epitaphs.data.pack": 1
+  },
+  "interesting_classes": {
+    "config": [
+      "dev/satherov/epitaphs/EPConfig",
+      "dev/satherov/epitaphs/config/ConfigHandlers",
+      "dev/satherov/epitaphs/config/ConfigLoader",
+      "dev/satherov/epitaphs/config/data/Comment",
+      "dev/satherov/epitaphs/config/data/Comments",
+      "dev/satherov/epitaphs/config/data/Config",
+      "dev/satherov/epitaphs/config/data/ConfigEntry",
+      "dev/satherov/epitaphs/config/data/ConfigEnum",
+      "dev/satherov/epitaphs/config/data/ConfigHolder",
+      "dev/satherov/epitaphs/config/data/Group",
+      "dev/satherov/epitaphs/config/data/Range",
+      "dev/satherov/epitaphs/core/mixin/ModConfigSpecEnumValueAccessor"
+    ],
+    "blocks": [
+      "dev/satherov/epitaphs/common/block/GraveBlock",
+      "dev/satherov/epitaphs/common/block/GraveBlockEntity"
+    ],
+    "block_entities": [
+      "dev/satherov/epitaphs/common/block/GraveBlockEntity"
+    ],
+    "commands": [
+      "dev/satherov/epitaphs/common/command/EPCommands",
+      "dev/satherov/epitaphs/common/command/FilesCommand",
+      "dev/satherov/epitaphs/common/command/HighlightCommand",
+      "dev/satherov/epitaphs/common/command/ListCommand",
+      "dev/satherov/epitaphs/common/command/RecoverCommand",
+      "dev/satherov/epitaphs/common/command/ResetCommand",
+      "dev/satherov/epitaphs/common/command/SaveCommand",
+      "dev/satherov/epitaphs/common/command/UUIDCommand"
+    ],
+    "menus_screens": [
+      "dev/satherov/epitaphs/common/container/AccessoriesContainer",
+      "dev/satherov/epitaphs/common/container/CosmeticArmorContainer",
+      "dev/satherov/epitaphs/common/container/CuriosContainer",
+      "dev/satherov/epitaphs/common/container/InventoryContainer",
+      "dev/satherov/epitaphs/common/container/PlayerContainer",
+      "dev/satherov/epitaphs/common/container/SaveContainer",
+      "dev/satherov/epitaphs/common/container/ToolBeltContainer"
+    ],
+    "events": [
+      "dev/satherov/epitaphs/common/data/DataHandler",
+      "dev/satherov/epitaphs/common/data/OfflineHandler",
+      "dev/satherov/epitaphs/common/data/OnlineHandler",
+      "dev/satherov/epitaphs/common/data/SoulboundHandler",
+      "dev/satherov/epitaphs/compat/AccessoriesHandler",
+      "dev/satherov/epitaphs/compat/CosmeticArmorHandler",
+      "dev/satherov/epitaphs/compat/CuriosHandler",
+      "dev/satherov/epitaphs/compat/ToolbeltHandler",
+      "dev/satherov/epitaphs/config/ConfigHandlers",
+      "dev/satherov/epitaphs/core/event/GraveEvents",
+      "dev/satherov/epitaphs/core/mixin/ModConfigSpecEnumValueAccessor",
+      "dev/satherov/epitaphs/core/mixin/ServerLevelMixin"
+    ]
+  },
+  "assets_by_ns": {
+    "epitaphs": {
+      "lang": 3,
+      "models": 2,
+      "blockstates": 1
+    }
+  },
+  "data_by_ns": {
+    "c": {
+      "tags": 3
+    },
+    "cataclysm": {
+      "tags": 9
+    },
+    "epitaphs": {
+      "enchantment": 2
+    },
+    "ftbchunks": {
+      "tags": 1
+    },
+    "minecraft": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 31,
+  "blockstate_ids_sample": [
+    "epitaphs:grave"
+  ],
+  "blockstate_count": 1,
+  "item_ids_sample": [
+    "epitaphs:grave"
+  ],
+  "item_count": 1,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "epitaphs-2.2.0_neoforge_1.21.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/epitaphs-2.2.0_neoforge_1.21.1.jar",
+  "size_bytes": 233390,
+  "sha512": "a40c9c7dffcc3e895c9f94a043170ada56428753afbce04a66298a66820f5248dd7427ddba5d2082587deb8c3266fecbe32b5845b3b53bbd4eebeed389766688",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

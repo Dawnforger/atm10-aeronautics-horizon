@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tempad:time_steel",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "tempad:location_card",
+    "count": 16
+  }
+}

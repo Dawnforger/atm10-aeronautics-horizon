@@ -1,0 +1,48 @@
+{
+  "mod_id": "xycraft_override",
+  "namespaces": [
+    "xycraft_override"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "xycraft_override info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "132 blocks (28 families)"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_override check xycraft_override:magma_blue"
+    },
+    {
+      "action": "assert_message",
+      "contains": "kind=magma"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_override check xycraft_override:crying_obsidian_red"
+    },
+    {
+      "action": "assert_message",
+      "contains": "dragon_immune"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 xycraft_override:purpur_pillar_green[axis=x]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 xycraft_override:magma_blue"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p xycraft_override:smooth_smooth_stone 1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*xycraft_override",
+    "panicked at.*xycraft_override"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "GEG",
+    "PPP"
+  ],
+  "key": {
+    "E": "minecraft:enchanting_table",
+    "G": "apotheosis:godforged_pearl",
+    "N": "minecraft:nether_star",
+    "P": "minecraft:polished_blackstone"
+  },
+  "result": {
+    "id": "apotheosis:augmenting_table",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "port_id": "mekanisticrouters",
+  "pkg_id": "mekanisticrouters",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 70,
+  "tests_summary": "13/13 logic tests, 4/4 FakeHost SDK tests, cargo-horizon-mod build+check OK (portable, 36381 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mekanisticrouters.hmod",
+  "gaps": [
+    "modularrouters parent mod absent in Horizon 0342a42: no ModularRouterBlockEntity, ModuleMenu GUI screens, dimension blacklist config, or FilterAccess mixin; module/refill execution runs via pure-Rust rules API and /mekrouters simulate",
+    "mekanism parent mod absent in Horizon 0342a42: no mekanism:chemical_handler block/item capability or chemical registry/tags",
+    "Upstream recipes for chemical_module_mk1 and chemical_upgrade reference modularrouters:blank_module, modularrouters:blank_upgrade, c:glass_blocks/cheap, and c:ingots/osmium (kept verbatim under data/mekanisticrouters/recipe/ for forward compatibility)",
+    "jei plugin (MRJeiPlugin) and NeoForge ModConfigSpec UI have no Horizon 0342a42 counterpart"
+  ]
+}

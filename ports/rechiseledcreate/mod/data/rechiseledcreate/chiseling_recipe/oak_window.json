@@ -1,0 +1,97 @@
+{
+  "type": "rechiseledcreate:chiseling",
+  "source_family": "rechiseledcreate:oak_window",
+  "overwrite": false,
+  "entries": [
+    {
+      "block": null,
+      "connecting_block": "create:oak_window",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "rechiseledcreate:oak_window_bars",
+      "connecting_block": "rechiseledcreate:oak_window_bars_connecting",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "rechiseledcreate:oak_window_covered",
+      "connecting_block": "rechiseledcreate:oak_window_covered_connecting",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "rechiseledcreate:oak_window_diagonal",
+      "connecting_block": "rechiseledcreate:oak_window_diagonal_connecting",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "rechiseledcreate:oak_window_large",
+      "connecting_block": "rechiseledcreate:oak_window_large_connecting",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "rechiseledcreate:oak_window_rounded",
+      "connecting_block": "rechiseledcreate:oak_window_rounded_connecting",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "rechiseledcreate:oak_window_slim",
+      "connecting_block": "rechiseledcreate:oak_window_slim_connecting",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "rechiseledcreate:oak_window_swirling",
+      "connecting_block": "rechiseledcreate:oak_window_swirling_connecting",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "rechiseledcreate:oak_window_tiles",
+      "connecting_block": "rechiseledcreate:oak_window_tiles_connecting",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    }
+  ]
+}

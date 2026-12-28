@@ -1,0 +1,94 @@
+{
+  "mod_id": "appmek",
+  "namespaces": [
+    "appmek"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "appmek info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "appmek:chemical"
+    },
+    {
+      "action": "command",
+      "cmd": "appmek p2p 1000 100,1000,1000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "567 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "item replace entity @s weapon.mainhand with appmek:chemical_storage_cell_1k 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "appmek:chemical_storage_cell_1k",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "appmek fill oxygen 16000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Inserted 16 B"
+    },
+    {
+      "action": "command",
+      "cmd": "appmek fill polonium 1000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Rejected"
+    },
+    {
+      "action": "command",
+      "cmd": "appmek disassemble"
+    },
+    {
+      "action": "assert_message",
+      "contains": "non-empty"
+    },
+    {
+      "action": "command",
+      "cmd": "appmek upgrade 16k"
+    },
+    {
+      "action": "assert_message",
+      "contains": "from 1k to 16k"
+    },
+    {
+      "action": "command",
+      "cmd": "appmek drain oxygen 16000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Extracted 16 B"
+    },
+    {
+      "action": "command",
+      "cmd": "appmek disassemble"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ae2:cell_component_16k"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s appmek:chemical_p2p_tunnel 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "appmek:chemical_p2p_tunnel",
+      "min": 1
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*appmek",
+    "panicked at.*appmek"
+  ]
+}

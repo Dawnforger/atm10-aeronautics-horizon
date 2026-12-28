@@ -1,0 +1,72 @@
+{
+  "mod_id": "integratedterminals",
+  "namespaces": [
+    "integratedterminals"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "integratedterminals status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[IntegratedTerminals] Ready"
+    },
+    {
+      "action": "command",
+      "cmd": "integratedterminals network create"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Created network #1"
+    },
+    {
+      "action": "command",
+      "cmd": "integratedterminals network deposit 1 minecraft:iron_ingot 16"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Deposited 16x minecraft:iron_ingot"
+    },
+    {
+      "action": "command",
+      "cmd": "integratedterminals network query 1 iron"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:iron_ingot x16"
+    },
+    {
+      "action": "command",
+      "cmd": "integratedterminals job start 1 integratedterminals:menril_glass 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Queued crafting job #1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~2 ~ ~ integratedterminals:chorus_glass"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~3 ~ ~ integratedterminals:menril_glass"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~4 ~ ~ integratedterminals:part_terminal_storage"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~5 ~ ~ integratedterminals:part_terminal_crafting_job"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s integratedterminals:terminal_storage_portable 1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*integratedterminals",
+    "panicked at.*integratedterminals"
+  ]
+}

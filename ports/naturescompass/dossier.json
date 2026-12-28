@@ -1,0 +1,113 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "naturescompass",
+    "displayName": "Nature's Compass",
+    "version": "1.21.1-3.4.0-neoforge",
+    "license": "CC BY-NC-SA 4.0",
+    "authors": "ChaosTheDude",
+    "displayURL": "https://github.com/MattCzyr/NaturesCompass",
+    "issueTrackerURL": "https://github.com/MattCzyr/NaturesCompass/issues",
+    "description": "Search for a biome and get information about it.",
+    "dependencies": []
+  },
+  "total_classes": 33,
+  "top_packages": {
+    "com.chaosthedude.naturescompass.sorting": 7,
+    "com.chaosthedude.naturescompass.util": 6,
+    "com.chaosthedude.naturescompass.gui": 6,
+    "com.chaosthedude.naturescompass.network": 4,
+    "com.chaosthedude.naturescompass.client": 4,
+    "com.chaosthedude.naturescompass.config": 3,
+    "com.chaosthedude.naturescompass": 1,
+    "com.chaosthedude.naturescompass.registry": 1,
+    "com.chaosthedude.naturescompass.items": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "com/chaosthedude/naturescompass/config/ConfigHandler"
+    ],
+    "config": [
+      "com/chaosthedude/naturescompass/config/ConfigHandler"
+    ],
+    "network": [
+      "com/chaosthedude/naturescompass/network/TeleportPacket",
+      "com/chaosthedude/naturescompass/network/SearchForNextPacket",
+      "com/chaosthedude/naturescompass/network/SyncPacket",
+      "com/chaosthedude/naturescompass/network/SearchPacket"
+    ],
+    "menus_screens": [
+      "com/chaosthedude/naturescompass/gui/TransparentTextField",
+      "com/chaosthedude/naturescompass/gui/BiomeSearchEntry",
+      "com/chaosthedude/naturescompass/gui/GuiWrapper",
+      "com/chaosthedude/naturescompass/gui/NaturesCompassScreen",
+      "com/chaosthedude/naturescompass/gui/TransparentButton",
+      "com/chaosthedude/naturescompass/gui/BiomeSearchList"
+    ]
+  },
+  "assets_by_ns": {
+    "naturescompass": {
+      "textures": 32,
+      "models": 32,
+      "lang": 21
+    }
+  },
+  "data_by_ns": {
+    "minecraft": {
+      "tags": 1
+    },
+    "naturescompass": {
+      "advancement": 4,
+      "recipe": 2
+    }
+  },
+  "recipe_types": {
+    "crafting_shaped": 1,
+    "crafting_shapeless": 1
+  },
+  "lang_en_us_keys": 44,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "naturescompass:naturescompass",
+    "naturescompass:naturescompass_00",
+    "naturescompass:naturescompass_01",
+    "naturescompass:naturescompass_02",
+    "naturescompass:naturescompass_03",
+    "naturescompass:naturescompass_04",
+    "naturescompass:naturescompass_05",
+    "naturescompass:naturescompass_06",
+    "naturescompass:naturescompass_07",
+    "naturescompass:naturescompass_08",
+    "naturescompass:naturescompass_09",
+    "naturescompass:naturescompass_10",
+    "naturescompass:naturescompass_11",
+    "naturescompass:naturescompass_12",
+    "naturescompass:naturescompass_13",
+    "naturescompass:naturescompass_14",
+    "naturescompass:naturescompass_15",
+    "naturescompass:naturescompass_17",
+    "naturescompass:naturescompass_18",
+    "naturescompass:naturescompass_19",
+    "naturescompass:naturescompass_20",
+    "naturescompass:naturescompass_21",
+    "naturescompass:naturescompass_22",
+    "naturescompass:naturescompass_23",
+    "naturescompass:naturescompass_24",
+    "naturescompass:naturescompass_25",
+    "naturescompass:naturescompass_26",
+    "naturescompass:naturescompass_27",
+    "naturescompass:naturescompass_28",
+    "naturescompass:naturescompass_29",
+    "naturescompass:naturescompass_30",
+    "naturescompass:naturescompass_31"
+  ],
+  "item_count": 32,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "NaturesCompass-1.21.1-3.4.0-neoforge.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/NaturesCompass-1.21.1-3.4.0-neoforge.jar",
+  "size_bytes": 224657,
+  "sha512": "5314b536bcb9a594a9cf2bbd46c82468d17e1559bd6c00da9d91e96c0814f50416799a011705f0d184bd731dac3f03dec009c76fea3d02b3556a6013f9649014",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

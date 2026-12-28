@@ -1,0 +1,64 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "fireproofboats",
+    "displayName": "Fireproof Boats",
+    "version": "1.21.1-1.0.4",
+    "license": "All Rights Reserved",
+    "authors": "LobsterJonn",
+    "description": "Makes boats made from nether wood fireproof, just like the planks they are made from, so you can boat on lava.",
+    "dependencies": []
+  },
+  "total_classes": 8,
+  "top_packages": {
+    "cy.jdkdigital.fireproofboats": 4,
+    "cy.jdkdigital.fireproofboats.mixin": 3,
+    "cy.jdkdigital.fireproofboats.client": 1
+  },
+  "interesting_classes": {
+    "config": [
+      "cy/jdkdigital/fireproofboats/Config"
+    ],
+    "events": [
+      "cy/jdkdigital/fireproofboats/mixin/MixinBoat",
+      "cy/jdkdigital/fireproofboats/mixin/MixinBoatType",
+      "cy/jdkdigital/fireproofboats/mixin/MixinChestBoat"
+    ]
+  },
+  "assets_by_ns": {
+    "fireproofboats": {
+      "models": 4,
+      "textures": 4,
+      "lang": 1
+    },
+    "minecraft": {
+      "textures": 4
+    }
+  },
+  "data_by_ns": {
+    "fireproofboats": {
+      "recipe": 4
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 2,
+    "minecraft:crafting_shapeless": 2
+  },
+  "lang_en_us_keys": 4,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "fireproofboats:crimson_boat",
+    "fireproofboats:crimson_chest_boat",
+    "fireproofboats:warped_boat",
+    "fireproofboats:warped_chest_boat"
+  ],
+  "item_count": 4,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "fireproofboats-1.21.1-1.0.4.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/fireproofboats-1.21.1-1.0.4.jar",
+  "size_bytes": 39734,
+  "sha512": "9222f8abe4da9372e84f14be96f1f68991da93d07ce2552f9d0c197803d0ba86783ec42eed4b31328330c4baa8ea20cd35d40007b7a125f8582fed3c134deff8",
+  "asset_policy": "ARR_USE_JAR"
+}

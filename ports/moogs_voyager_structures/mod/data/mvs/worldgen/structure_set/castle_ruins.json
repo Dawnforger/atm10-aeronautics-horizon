@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:castle_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 547485265,
+    "spacing": 74,
+    "separation": 50,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

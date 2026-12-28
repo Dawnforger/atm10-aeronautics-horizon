@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "waystones:blank_scroll",
+    "waystones:return_scroll",
+    "waystones:bound_scroll",
+    "waystones:warp_scroll",
+    "waystones:portal_scroll"
+  ]
+}

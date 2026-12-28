@@ -1,0 +1,60 @@
+{
+  "mod_id": "mekanisticrouters",
+  "namespaces": [
+    "mekanisticrouters"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s mekanisticrouters:chemical_module_mk1 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s mekanisticrouters:chemical_module_mk2 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s mekanisticrouters:chemical_refill_module 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s mekanisticrouters:chemical_upgrade 5"
+    },
+    {
+      "action": "command",
+      "cmd": "mekrouters info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "base=1000 mB/t"
+    },
+    {
+      "action": "command",
+      "cmd": "mekrouters rate 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "2000 mB/t"
+    },
+    {
+      "action": "command",
+      "cmd": "mekrouters range 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "16 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "mekrouters simulate 1500 1000 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "transferred=1000 mB"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*mekanisticrouters",
+    "panicked at.*mekanisticrouters"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "betteradvancements",
+    "displayName": "Better Advancements",
+    "version": "0.4.3.21",
+    "license": "\\",
+    "authors": "way2muchnoise",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/better-advancements",
+    "issueTrackerURL": "https://github.com/way2muchnoise/BetterAdvancements/issues",
+    "description": "Improvements to the advancements screen.",
+    "dependencies": []
+  },
+  "total_classes": 36,
+  "top_packages": {
+    "betteradvancements.common.gui": 6,
+    "betteradvancements.common.util": 6,
+    "betteradvancements.common.reference": 5,
+    "betteradvancements.common.platform": 4,
+    "betteradvancements.neoforge": 4,
+    "betteradvancements.common.advancements": 2,
+    "betteradvancements.common.api": 2,
+    "betteradvancements.common.api.event": 2,
+    "betteradvancements.neoforge.api.event": 2,
+    "betteradvancements.neoforge.config": 2,
+    "betteradvancements.neoforge.handler": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "betteradvancements/common/api/event/IAdvancementDrawConnectionsEvent",
+      "betteradvancements/common/api/event/IAdvancementMovedEvent",
+      "betteradvancements/common/platform/IEventHelper",
+      "betteradvancements/neoforge/NeoForgeEventHelper",
+      "betteradvancements/neoforge/api/event/AdvancementDrawConnectionsEvent",
+      "betteradvancements/neoforge/api/event/AdvancementMovedEvent",
+      "betteradvancements/neoforge/handler/GuiOpenHandler"
+    ],
+    "menus_screens": [
+      "betteradvancements/common/gui/BetterAdvancementTab",
+      "betteradvancements/common/gui/BetterAdvancementTabType",
+      "betteradvancements/common/gui/BetterAdvancementWidget",
+      "betteradvancements/common/gui/BetterAdvancementsScreen",
+      "betteradvancements/common/gui/BetterAdvancementsScreenButton"
+    ],
+    "config": [
+      "betteradvancements/neoforge/config/Config",
+      "betteradvancements/neoforge/config/ConfigValues"
+    ]
+  },
+  "assets_by_ns": {
+    "betteradvancements": {
+      "textures": 3,
+      "lang": 2,
+      "load_screens": 1
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 1,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [
+    "META-INF/icon.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar",
+  "size_bytes": 98641,
+  "sha512": "b3deafd146dc3ea6e879fbc92f00de5797319a1aa620fb3b39be64c19271dab2efa07f824cda7139f8c22f2524ea413949357f5469bb6de584d1386de069c6b7",
+  "asset_policy": "ARR_USE_JAR"
+}

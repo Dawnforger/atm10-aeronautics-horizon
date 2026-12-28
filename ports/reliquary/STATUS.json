@@ -1,0 +1,21 @@
+{
+  "port_id": "reliquary",
+  "pkg_id": "reliquary",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 60,
+  "tests_summary": "11/11 logic tests + 6/6 FakeHost SDK tests passed; cargo-horizon-mod build (libreliquary.so, portable) + check --uses passed (401 API items)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/reliquary.hmod",
+  "gaps": [
+    "horizon-mod check <hmod> exits 1 with 'jar reliquary 2.0.81 (da8683e2ce9f): not found by SHA-512' because the unpinned client-only [[jar]] is CurseForge-only (not indexed on Modrinth). Jar is staged locally in ~/.local/share/horizon/jars/; horizon-mod check --uses exits 0 and libreliquary.so builds cleanly.",
+    "ARR_USE_JAR policy: upstream data/reliquary/ JSONs (227 recipes, 148 advancements, 70 loot tables, 31 loot modifiers) are NOT copied into the .hmod; Alkahestry crafting/charging, Infernal Tear XP values, and mob drop tables are clean-room implemented in Rust (rules.rs).",
+    "Custom projectile/entity classes (ShotBase bullets, HolyHandGrenade, AphroditePotion, FertilePotion, SpecialSnowball, LyssaHook, EnderStaffProjectile) and their visual renders/explosions are not yet spawned in-world; Handgun magazine/round/cooldown/damage logic works via /reliquary handgun and use_item.",
+    "Custom GUI screens & HUD overlays (AlkahestryTomeScreen, MobCharmBeltScreen, HandgunPane, CharmPane, HeroMedallionPane, ChargePane) are not ported; state is inspected and manipulated via /reliquary commands.",
+    "Curios/Accessories slot integration has no Horizon 0342a42 API equivalent; passive relic scanning in player_tick_post checks main/offhand because ItemPart::inventory_tick does not expose the owning entity ID.",
+    "Reliquary's dynamic multi-effect potion/splash_potion/lingering_potion/tipped_arrow items (color-tinted custom component NBT) are omitted.",
+    "ApothecaryCauldron, ApothecaryMortar, Pedestal (16 colors), and PassivePedestal (16 colors) register BlockEntityTypes, but full pedestal wrapper automation, mortar grinding, and apothecary brewing logic are not yet implemented.",
+    "Lilypad of Fertility growth potency and Interdiction Torch repulsion vectors are implemented and unit-tested in rules.rs, but chunk-wide crop random-ticking and mob velocity pushes are not yet looped in server_tick."
+  ]
+}

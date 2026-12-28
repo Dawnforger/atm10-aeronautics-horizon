@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SHS",
+    "PGP",
+    "P P"
+  ],
+  "key": {
+    "G": "apotheosis:gem_dust",
+    "H": "minecraft:shears",
+    "P": "minecraft:oak_planks",
+    "S": "minecraft:smooth_stone"
+  },
+  "result": {
+    "id": "apotheosis:gem_cutting_table",
+    "count": 1
+  }
+}

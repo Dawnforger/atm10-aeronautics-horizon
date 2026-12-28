@@ -1,0 +1,87 @@
+{
+  "mod_id": "megacells",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-850d4f40045f/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='MEGA Cells' matched=True seen=['MEGA Cells v0.2.0-alpha.1 (megacells) | blocks=15 | compression_chains=30 | energy_cell=12,800,000 AE | spent_waste=false']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='12,800,000 AE' matched=True seen=['MEGA Cells v0.2.0-alpha.1 (megacells) | blocks=15 | compression_chains=30 | energy_cell=12,800,000 AE | spent_waste=false', '[Superdense Energy Cell] capacity=12,800,000 AE (25,600,000 FE) | max_rate=3,200 AE/t (6,400 FE/t) | conversion=2 FE=1 AE | accelerator_threads=4', 'MEGA Cells v0.2.0-alpha.1 (megacells) | blocks=15 | compression_chains=30 | energy_cell=12,800,000 AE | spent_waste=false']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='256M: 268,435,456 B' matched=True seen=['[Superdense Energy Cell] capacity=12,800,000 AE (25,600,000 FE) | max_rate=3,200 AE/t (6,400 FE/t) | conversion=2 FE=1 AE | accelerator_threads=4', 'MEGA Cells v0.2.0-alpha.1 (megacells) | blocks=15 | compression_chains=30 | energy_cell=12,800,000 AE | spent_waste=false', '[MEGA Tiers] 1M: 1,048,576 B (8,192 B/type, idle=3 AE/t, portable_slots=27) | 4M: 4,194,304 B (32,768 B/type, idle=3.5 AE/t, portable_slots=36) | 16M: 16,777,216 B (131,072 B/type, idle=4 AE/t, portable_slots=45) | 64M: 67,108,864 B (524,288 B/type, idle=4.5 AE/t, portable_slots=54) | 256M: 268,435,456 B (2,097,152 B/type, idle=5 AE/t, portable_slots=63)', '[Superdense Energy Cell] capacity=12,800,000 AE (25,600,000 FE) | max_rate=3,200 AE/t (6,400 FE/t) | conversion=2 FE=1 AE | accelerator_threads=4', 'MEGA Cells v0.2.0-alpha.1 (megacells) | blocks=15 | compression_chains=30 | energy_cell=12,800,000 AE | spent_waste=false']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:amethyst_block' matched=True seen=['MEGA Cells v0.2.0-alpha.1 (megacells) | blocks=15 | compression_chains=30 | energy_cell=12,800,000 AE | spent_waste=false', '[Compression] minecraft:amethyst_shard (2 tiers): minecraft:amethyst_shard --(4x)--> minecraft:amethyst_block', '[MEGA Tiers] 1M: 1,048,576 B (8,192 B/type, idle=3 AE/t, portable_slots=27) | 4M: 4,194,304 B (32,768 B/type, idle=3.5 AE/t, portable_slots=36) | 16M: 16,777,216 B (131,072 B/type, idle=4 AE/t, portable_slots=45) | 64M: 67,108,864 B (524,288 B/type, idle=4.5 AE/t, portable_slots=54) | 256M: 268,435,456 B (2,097,152 B/type, idle=5 AE/t, portable_slots=63)', '[Superdense Energy Cell] capacity=12,800,000 AE (25,600,000 FE) | max_rate=3,200 AE/t (6,400 FE/t) | conversion=2 FE=1 AE | accelerator_threads=4', 'MEGA Cells v0.2.0-alpha.1 (megacells) | blocks=15 | compression_chains=30 | energy_cell=12,800,000 AE | spent_waste=false']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [MEGA Bulk Item Storage Cell] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [1M MEGA Item Storage Cell] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 90, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 90, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 90, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"megacells:mega_energy_cell\",\"loaded\":true,\"pos\":[0,90,0],\"state\":\"megacells:mega_energy_cell\"}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "load pack tables: 6.00s\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nload items: 6.36s\nHorizon: resources loaded in 6.4s; 134231 block states, 4504 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-megacells-876988-94625.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nHorizon: network recipes key: mods=75d064 features=c824d7 packs=8807c2 resources=9b9e3d defaults=503f08 recipes=261ab1\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nHorizon: worldgen data loaded in 1.472248435s\nHorizon: live features ready in 1.58995294s\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/andesite_encased_piston_extension_pole.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:piston_extension_pole\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/brass_encased_piston_extension_pole.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:piston_extension_pole\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_iron_encased_cogwheel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:cogwheel\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_iron_encased_large_cogwheel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:large_cogwheel\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_iron_encased_piston_extension_pole.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:piston_extension_pole\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_iron_encased_shaft.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:shaft\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_truss_pipe.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:fluid_pipe\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/industrial_truss_shaft.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:shaft\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_iron_encased_cogwheel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:cogwheel\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_iron_encased_large_cogwheel.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:large_cogwheel\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_iron_encased_piston_extension_pole.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:piston_extension_pole\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_iron_encased_shaft.json skipped: .pools[0].entries[0].name: Unknown minecraft:item create:shaft\nmod bits_n_bobs: invalid data file data/bits_n_bobs/loot_table/blocks/weathered_metal_girder_encased_shaft.json skipped: .pools[1].entries[0].name: Unknown minecraft:item create:shaft\nmod productivetrees: invalid data file data/productivetrees/loot_table/blocks/firecracker_fruit.json skipped: .pools[1].entries[0].name: Unknown minecraft:item minecraft:firework\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nHorizon: network recipes key: mods=46f7cd features=bb774d packs=4eb2e2 resources=3ce583 defaults=661a25 recipes=b820f6\nHorizon: the network recipes are built (3515 pack files, inert packs: false)\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nCouldn't load tag c:teleporting_not_supported as it is missing following references: bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption, bits_n_bobs:inert_stationary_contraption, bits_n_bobs:cogwheel_chain_carriage_contraption\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 12.28
+}

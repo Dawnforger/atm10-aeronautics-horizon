@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "xycraft_world:aluminum_storage",
+    {
+      "id": "xycraft_world:xychorium_storage_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_storage_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_storage_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_storage_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_storage_red",
+      "required": false
+    }
+  ]
+}

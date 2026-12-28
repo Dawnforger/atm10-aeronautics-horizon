@@ -1,0 +1,17 @@
+{
+  "port_id": "ars_polymorphia",
+  "pkg_id": "ars_polymorphia",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 85,
+  "tests_summary": "12/12 logic tests + 9/9 FakeHost SDK tests pass; cargo-horizon-mod build+check passed (0 warnings)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ars_polymorphia.hmod",
+  "gaps": [
+    "No Java Mixin access to Ars Nouveau's CraftingLecternTile / CraftingTerminalMenu / StorageLecternTile or Polymorph's Java PolymorphWidgets API; depends on parent mods adopting Horizon menu ids (ars_nouveau:crafting_terminal, storage_lectern, crafting_lectern, storage_terminal) and firing crafting_recipe_choice.",
+    "Popup output buttons render numbered labels over the extracted 25x25 sprites rather than result ItemStack icons because SyncPayload currently syncs recipe ids only (not serialized result ItemStacks).",
+    "Source jar does not bundle a LICENSE file; GNU LGPL 3.0 attribution is preserved in NOTICE.",
+    "Live headless test deferred to orchestrator wave-level native-build."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "mod_id": "ae2ct",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-f90fcfb02b38/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ae2ct (AE2:Crafting Tree) | compact=false | screenshot_show_count=false | show_missing_only_by_default=false\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='AE2:Crafting Tree' matched=True seen=['ae2ct (AE2:Crafting Tree) | compact=false | screenshot_show_count=false | show_missing_only_by_default=false']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ae2ct tree (loose, missing_only=false, nodes=7, missing=1, grid=4x5)\",\"minecraft:iron_pickaxe x2 (1,1) [craft 2]\",\"|-- minecraft:iron_ingot x6 (1,2) [craft 4]\",\"|   `-- minecraft:raw_iron x4 (1,3) [MISSING 3]\",\"`-- minecraft:stick x4 (2,2) [craft 4]\",\"    `-- minecraft:oak_planks x2 (2,3) "
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:iron_pickaxe' matched=True seen=['|   `-- minecraft:raw_iron x4 (1,3) [MISSING 3]', '|-- minecraft:iron_ingot x6 (1,2) [craft 4]', 'minecraft:iron_pickaxe x2 (1,1) [craft 2]', 'ae2ct tree (loose, missing_only=false, nodes=7, missing=1, grid=4x5)', 'ae2ct (AE2:Crafting Tree) | compact=false | screenshot_show_count=false | show_missing_only_by_default=false']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ae2ct config updated: use_compact_tree = true\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='use_compact_tree = true' matched=True seen=['|   `-- minecraft:raw_iron x4 (1,3) [MISSING 3]', '|-- minecraft:iron_ingot x6 (1,2) [craft 4]', 'minecraft:iron_pickaxe x2 (1,1) [craft 2]', 'ae2ct tree (loose, missing_only=false, nodes=7, missing=1, grid=4x5)', 'ae2ct (AE2:Crafting Tree) | compact=false | screenshot_show_count=false | show_missing_only_by_default=false']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ae2ct tree (compact, missing_only=true, nodes=3, missing=1, grid=1x3)\",\"minecraft:iron_pickaxe x2 (0,0) [craft 2]\",\"`-- minecraft:iron_ingot x6 (0,1) [craft 4]\",\"    `-- minecraft:raw_iron x4 (0,2) [MISSING 3]\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='MISSING 3' matched=True seen=['|   `-- minecraft:raw_iron x4 (1,3) [MISSING 3]', '|-- minecraft:iron_ingot x6 (1,2) [craft 4]', 'minecraft:iron_pickaxe x2 (1,1) [craft 2]', 'ae2ct tree (loose, missing_only=false, nodes=7, missing=1, grid=4x5)', 'ae2ct (AE2:Crafting Tree) | compact=false | screenshot_show_count=false | show_missing_only_by_default=false']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"minecraft:stick | Use: 4 | Info: | Crafting: 4\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:iron_pickaxe' matched=True seen=['|   `-- minecraft:raw_iron x4 (1,3) [MISSING 3]', '|-- minecraft:iron_ingot x6 (1,2) [craft 4]', 'minecraft:iron_pickaxe x2 (1,1) [craft 2]', 'ae2ct tree (loose, missing_only=false, nodes=7, missing=1, grid=4x5)', 'ae2ct (AE2:Crafting Tree) | compact=false | screenshot_show_count=false | show_missing_only_by_default=false']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ae2ct screenshot saved: /home/dawn/.local/share/horizon/instances/atm10a-test/screenshots/ae2ct_crafting_tree_1798415470.png (644573 bytes, show_count=false)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='ae2ct screenshot saved:' matched=True seen=['|   `-- minecraft:raw_iron x4 (1,3) [MISSING 3]', '|-- minecraft:iron_ingot x6 (1,2) [craft 4]', 'minecraft:iron_pickaxe x2 (1,1) [craft 2]', 'ae2ct tree (loose, missing_only=false, nodes=7, missing=1, grid=4x5)', 'ae2ct (AE2:Crafting Tree) | compact=false | screenshot_show_count=false | show_missing_only_by_default=false']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "recipes: create_dragons_plus:mixing/yellow_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nHorizon: a native mod's command was left out: `/extendedae wireless_calc <distance> [energy_cards]`: `<distance>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae speed <cards>`: `<cards>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae matrix <min_x> <min_y> <min_z> <max_x> <max_y> <max_z>`: `<min_x>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae fixer_check <x> <y> <z>`: `<x>` is not `<name:kind>`\nHorizon: network recipes key: mods=ae15d9 features=901928 packs=122432 resources=df73ae defaults=f5b7b0 recipes=3709a8\nHorizon: the network recipes are built (820 pack files, inert packs: false)\nrecipes: modularbees:bottle/dragon_breath skipped: recipe serializer productivebees:bottler is not registered by any mod\nrecipes: modularbees:centrifuge/honey_jelly skipped: recipe serializer productivebees:centrifuge is not registered by any mod\nrecipes: create_dragons_plus:emptying/dragon_breath skipped: recipe serializer create:emptying is not registered by any mod\nrecipes: create_dragons_plus:filling/dragon_breath skipped: recipe serializer create:filling is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `ae2ct open`: vanilla has /ae2ct\nHorizon: a client command was left out: `ae2ct settings`: vanilla has /ae2ct\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.04
+}

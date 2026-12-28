@@ -1,0 +1,65 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "botanypotsmystical",
+    "displayName": "BotanyPots-Mystical",
+    "version": "21.1.12",
+    "license": "LGPL v2.1",
+    "authors": "Darkhax",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/botan-pots-mystical-agriculture-compat",
+    "issueTrackerURL": "https://github.com/Darkhax-Minecraft/Botany-Pots-Mystical-Agriculture/issues",
+    "description": "Mystical Agriculture support for Botany Pots.",
+    "dependencies": [
+      "bookshelf",
+      "botanypots",
+      "prickle"
+    ]
+  },
+  "total_classes": 9,
+  "top_packages": {
+    "net.darkhax.botanypotsmystical.common.impl": 3,
+    "net.darkhax.botanypotsmystical.common.impl.config": 3,
+    "net.darkhax.botanypotsmystical.impl": 1,
+    "net.darkhax.botanypotsmystical.common.impl.data.recipe.crop": 1,
+    "net.darkhax.botanypotsmystical.common.impl.command.generator": 1
+  },
+  "interesting_classes": {
+    "recipes": [
+      "net/darkhax/botanypotsmystical/common/impl/data/recipe/crop/MysticalCrop"
+    ],
+    "config": [
+      "net/darkhax/botanypotsmystical/common/impl/config/TierConfig",
+      "net/darkhax/botanypotsmystical/common/impl/config/General",
+      "net/darkhax/botanypotsmystical/common/impl/config/Config"
+    ],
+    "commands": [
+      "net/darkhax/botanypotsmystical/common/impl/command/generator/MysticalCropGenerator"
+    ]
+  },
+  "assets_by_ns": {},
+  "data_by_ns": {
+    "botanypots": {
+      "recipe": 166,
+      "tags": 1
+    },
+    "botanypotsmystical": {
+      "tags": 7
+    }
+  },
+  "recipe_types": {
+    "botanypotsmystical:mystical_crop": 154,
+    "botanypots:block_derived_soil": 12
+  },
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "botanypotsmystical-neoforge-1.21.1-21.1.12.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/botanypotsmystical-neoforge-1.21.1-21.1.12.jar",
+  "size_bytes": 89696,
+  "sha512": "e328c7abc75ca2856c3078be082c1bb4651498cf299a2873ae0358b86ee588b561dd9b24aa14bfd68e532c86d8c4982415e28d81f493ba67f99d4039c3157d3a",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

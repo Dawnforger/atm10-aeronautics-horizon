@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "1": "#minecraft:planks",
+    "2": "xycraft_world:xychorium_gem_red"
+  },
+  "pattern": [
+    "12",
+    "21"
+  ],
+  "result": {
+    "count": 2,
+    "id": "xycraft_override:chiseled_wood_pillar_red"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "port_id": "sussysniffers",
+  "pkg_id": "sussysniffers",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 78,
+  "tests_summary": "7 logic tests passed, 6 FakeHost SDK tests passed; content build + horizon-mod build + check passed (portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/sussysniffers.hmod",
+  "gaps": [
+    "Horizon 0342a42 lacks a hook to swap vanilla SnifferRenderer's base texture (getTextureLocation) or draw a UV-mapped overlay using the vanilla SnifferModel (SnifferSaddleLayer), so the 9 variant skins and saddle overlay do not render yet.",
+    "ARR_USE_JAR: sussysniffers-1.21.1-0.1.3.jar (sha512 a57445288a19f585...) is absent from Modrinth's SHA-512 index, so [[jar]] is omitted from horizon-mod.toml to keep horizon-mod check passing; zero upstream ARR assets are copied into mod/assets/ or .hmod.",
+    "Horizon 0342a42 does not expose Sniffer.DATA_DROP_SEED_AT_TICK or MemoryModuleType.SNIFFER_SNIFFING_TARGET on MobRef and does not make MobEvent::GiftLoot cancellable; suspicious block excavation triggers on digging pose over head_block.below() and may coexist with a vanilla sniffer seed drop.",
+    "Horizon 0342a42 does not expose server-side Player.xxa/zza steering input on PlayerRef; riding supports mounting (start_riding), AI pause, and yaw/pitch sync, and ridden_input/ridden_speed math is unit-tested, but directional WASD steering while mounted requires a host steering hook."
+  ]
+}

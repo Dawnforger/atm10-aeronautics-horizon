@@ -1,0 +1,86 @@
+{
+  "mod_id": "utilitarian",
+  "namespaces": [
+    "utilitarian",
+    "actuallyadditions",
+    "curios"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "utilitarian status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "utilitarian:"
+    },
+    {
+      "action": "command",
+      "cmd": "utilitarian tps"
+    },
+    {
+      "action": "assert_message",
+      "contains": "redstone signal:"
+    },
+    {
+      "action": "command",
+      "cmd": "utilitarian config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "snad_height=+3"
+    },
+    {
+      "action": "command",
+      "cmd": "utilitarian toggle no_trampling"
+    },
+    {
+      "action": "assert_message",
+      "contains": "no_trampling = false"
+    },
+    {
+      "action": "command",
+      "cmd": "utilitarian toggle no_trampling"
+    },
+    {
+      "action": "assert_message",
+      "contains": "no_trampling = true"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p utilitarian:trowel 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p utilitarian:tiny_coal 8"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p utilitarian:angel_block 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 utilitarian:snad"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 64 0 utilitarian:redstone_clock"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 64 0 utilitarian:sound_muffler"
+    },
+    {
+      "action": "command",
+      "cmd": "say headless_probe_utilitarian"
+    },
+    {
+      "action": "assert_message",
+      "contains": "headless_probe_utilitarian"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*utilitarian",
+    "panicked at.*utilitarian"
+  ]
+}

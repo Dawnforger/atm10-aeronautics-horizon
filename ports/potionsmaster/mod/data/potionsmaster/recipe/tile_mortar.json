@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "WoW",
+    " W "
+  ],
+  "key": {
+    "W": "minecraft:brick",
+    "o": "minecraft:stone"
+  },
+  "result": {
+    "id": "potionsmaster:tile_mortar",
+    "count": 1
+  }
+}

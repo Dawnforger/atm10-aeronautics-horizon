@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:honey_block",
+  "item": true,
+  "properties": {
+    "hardness": 0.3,
+    "explosion_resistance": 0.3,
+    "sounds": "minecraft:honey_block",
+    "requires_tool": false,
+    "occludes": false
+  }
+}

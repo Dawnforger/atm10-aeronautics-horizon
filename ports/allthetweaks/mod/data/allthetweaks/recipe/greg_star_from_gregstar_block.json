@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:storage_blocks/greg_star"
+  ],
+  "result": {
+    "count": 9,
+    "id": "allthetweaks:greg_star"
+  }
+}

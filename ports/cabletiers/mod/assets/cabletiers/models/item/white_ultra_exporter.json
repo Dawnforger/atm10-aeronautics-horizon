@@ -1,0 +1,6 @@
+{
+  "parent": "cabletiers:item/exporter/ultra_base",
+  "textures": {
+    "cable": "cabletiers:block/compat/cable/white"
+  }
+}

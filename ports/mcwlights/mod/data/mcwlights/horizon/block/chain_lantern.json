@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:lantern",
+  "properties": {
+    "hardness": 0.5,
+    "explosion_resistance": 1.5,
+    "light": 15,
+    "sounds": "minecraft:iron_block"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:ruined_beacon",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 699587454,
+    "spacing": 124,
+    "separation": 99,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

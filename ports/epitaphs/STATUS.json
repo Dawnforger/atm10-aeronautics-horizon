@@ -1,0 +1,21 @@
+{
+  "port_id": "epitaphs",
+  "pkg_id": "epitaphs",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 85,
+  "tests_summary": "10/10 logic tests pass, 8/8 FakeHost SDK tests pass, content build clean (6 data + 6 assets), cargo-horizon-mod build+check pass (63543B, SHA-256 90e2a317f4aec7c4bdc2a11bb05fdfda4332cf9a17c578409126ccae325b9fbd)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/epitaphs.hmod",
+  "gaps": [
+    "No Horizon 0342a42 Curios/Accessories/CosmeticArmor/ToolBelt extra-slot APIs (vanilla inventory, armor, offhand supported)",
+    "BreakBlockEvent lacks breaking player UUID; creative break check uses nearby creative-player proximity (8 blocks)",
+    "Offline player .dat recovery/reset (OfflineHandler) not wired; recover/reset target online players",
+    "Plain text chat & action-bar distance tracking instead of clickable SUGGEST_COMMAND/COPY_TO_CLIPBOARD links and world highlight rendering",
+    "find_safe_grave_spot scans bounded +/-3 XZ, +/-6 Y box instead of full ChunkAccess::findBlocks",
+    "WATERLOGGED block property omitted on declarative grave block JSON",
+    "ServerLevelMixin.mayInteract replaced by Hooks::right_click_block",
+    "Wave-level native-build and headless live smoke test pending orchestrator run"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "#c:ingots/copper"
+  },
+  "result": {
+    "id": "treetap:tap"
+  },
+  "show_notification": true
+}

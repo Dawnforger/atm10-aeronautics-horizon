@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": "minecraft:orange_stained_glass"
+  },
+  "result": {
+    "id": "connectedglass:borderless_glass_orange",
+    "count": 4
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "mod_id": "allthemodium",
+  "namespaces": [
+    "allthemodium"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "allthemodium info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Allthemodium v3.2.1"
+    },
+    {
+      "action": "command",
+      "cmd": "allthemodium tier unobtainium"
+    },
+    {
+      "action": "assert_message",
+      "contains": "total 40"
+    },
+    {
+      "action": "command",
+      "cmd": "allthemodium dimensions"
+    },
+    {
+      "action": "assert_message",
+      "contains": "allthemodium:mining"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s allthemodium:allthemodium_ingot 4"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "allthemodium:allthemodium_ingot",
+      "min": 4
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 allthemodium:teleport_pad"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 65,
+      "z": 0,
+      "contains": "allthemodium:teleport_pad"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 65 0 allthemodium:allthemodium_ore"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 65,
+      "z": 0,
+      "contains": "allthemodium:allthemodium_ore"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*allthemodium",
+    "panicked at.*allthemodium",
+    "unknown block.*allthemodium",
+    "unknown item.*allthemodium"
+  ]
+}

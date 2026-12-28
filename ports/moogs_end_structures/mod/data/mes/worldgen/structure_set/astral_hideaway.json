@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mes:astral_hideaway",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 136568741,
+    "spacing": 66,
+    "separation": 30,
+    "horizon:min_distance_from_world_origin": 1000
+  }
+}

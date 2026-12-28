@@ -1,0 +1,72 @@
+{
+  "mod_id": "create_aquatic_ambitions",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-031c2ca225d8/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='24 conduit effects' matched=True seen=['Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='heart_of_the_sea' matched=True seen=['Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).', 'Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [Prismarine Alloy] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Fed 1000mB 'minecraft:water' to Conduit Cage at 0,80,0 (1 effect(s) updated).\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle=\"Fed 1000mB 'minecraft:water'\" matched=True seen=[\"Fed 1000mB 'minecraft:water' to Conduit Cage at 0,80,0 (1 effect(s) updated).\", 'Changed the block at 0, 80, 0', 'Gave 4 [Prismarine Alloy] to Player93151', 'Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Conduit Cage at 0,80,0 target filter set to: Monsters\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Monsters' matched=True seen=[\"Fed 1000mB 'minecraft:water' to Conduit Cage at 0,80,0 (1 effect(s) updated).\", 'Changed the block at 0, 80, 0', 'Gave 4 [Prismarine Alloy] to Player93151', 'Channeling [heart_of_the_sea]: minecraft:ender_eye -> 1x minecraft:heart_of_the_sea', 'Create Aquatic Ambitions v0.1.0-alpha.1: 3 blocks, 5 items, 24 conduit effects, 47 channeling recipes, 20 silkless coral drops (default range=32, limit=7200s).']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 80, 0\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "mod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/block_picker_card.json skipped: recipe data/ae2importexportcard/recipe/block_picker_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/export_card.json skipped: recipe data/ae2importexportcard/recipe/export_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/import_card.json skipped: recipe data/ae2importexportcard/recipe/import_card.json: A: unknown item ae2:advanced_card\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_16k.json skipped: recipe data/arseng/recipe/portable_source_cell_16k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_1k.json skipped: recipe data/arseng/recipe/portable_source_cell_1k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_256k.json skipped: recipe data/arseng/recipe/portable_source_cell_256k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_4k.json skipped: recipe data/arseng/recipe/portable_source_cell_4k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_64k.json skipped: recipe data/arseng/recipe/portable_source_cell_64k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_16k.json skipped: recipe data/arseng/recipe/source_storage_cell_16k.json: ingredients: unknown item ae2:cell_component_16k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_1k.json skipped: recipe data/arseng/recipe/source_storage_cell_1k.json: ingredients: unknown item ae2:cell_component_1k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_256k.json skipped: recipe data/arseng/recipe/source_storage_cell_256k.json: ingredients: unknown item ae2:cell_component_256k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_4k.json skipped: recipe data/arseng/recipe/source_storage_cell_4k.json: ingredients: unknown item ae2:cell_component_4k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_64k.json skipped: recipe data/arseng/recipe/source_storage_cell_64k.json: ingredients: unknown item ae2:cell_component_64k\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_autocrafter.json skipped: recipe data/cabletiers/recipe/elite_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_constructor.json skipped: recipe data/cabletiers/recipe/elite_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_destructor.json skipped: recipe data/cabletiers/recipe/elite_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_disk_interface.json skipped: recipe data/cabletiers/recipe/elite_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_exporter.json skipped: recipe data/cabletiers/recipe/elite_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_importer.json skipped: recipe data/cabletiers/recipe/elite_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_interface.json skipped: recipe data/cabletiers/recipe/elite_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_autocrafter.json skipped: recipe data/cabletiers/recipe/ultra_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_constructor.json skipped: recipe data/cabletiers/recipe/ultra_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_destructor.json skipped: recipe data/cabletiers/recipe/ultra_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_disk_interface.json skipped: recipe data/cabletiers/recipe/ultra_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_exporter.json skipped: recipe data/cabletiers/recipe/ultra_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_importer.json skipped: recipe data/cabletiers/recipe/ultra_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_interface.json skipped: recipe data/cabletiers/recipe/ultra_interface.json: A: unknown item refinedstorage:advanced_processor\nmod createstockbridge: invalid data file data/createstockbridge/recipe/ae_bridge.json skipped: recipe data/createstockbridge/recipe/ae_bridge.json: I: unknown item ae2:interface\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> add <entry:greedy_string>`: unknown kind `greedy_string`\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> remove <entry:greedy_string>`: unknown kind `greedy_string`\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: network recipes key: mods=bae061 features=4d7d53 packs=4a85e8 resources=cec194 defaults=d1d044 recipes=8c5644\nHorizon: the network recipes are built (1374 pack files, inert packs: false)\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 5.52
+}

@@ -1,0 +1,16 @@
+{
+  "port_id": "hellish_trials",
+  "pkg_id": "hellish_trials",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 85,
+  "tests_summary": "logic: 8/8, mod_unit: 5/5, sdk_fakehost: 2/2 (15/15 total); check.sh passed, .hmod built & verified (20634 bytes, SHA-256 3bcec702b07a8afd680d355171fcc5e6a6f0b95e4204f3b107d4e1c85b50901b, jar hellish_trials 1.0.5 verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/hellish_trials.hmod",
+  "gaps": [
+    "ARR external jar spawner NBT (DataVersion 3955) uses 1.21.1 minecraft:generic.max_health/scale attribute IDs instead of 26.4.1 unprefixed attribute IDs; unmodified ARR .nbt cannot be rewritten inside .hmod",
+    "ARR external jar spawner NBT (DataVersion 3955) uses 1.21.1 HandItems/ArmorItems/HandDropChances/ArmorDropChances and nested minecraft:enchantments.levels instead of 26.4.1 equipment/drop_chances/flat enchantments",
+    "ARR external jar vault config.key_item NBT uses 1.21.1 minecraft:fire_resistant and JSON-string minecraft:custom_name instead of 26.4.1 minecraft:damage_resistant (#minecraft:is_fire) and text component compound"
+  ]
+}

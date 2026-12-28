@@ -1,0 +1,22 @@
+{
+  "port_id": "ars_additions",
+  "pkg_id": "ars_additions",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 52,
+  "tests_summary": "logic=14/14, fakehost=5/5, hmod=1025573B",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ars_additions.hmod",
+  "gaps": [
+    "Curios accessory slots not available in Horizon 0342a42; all 12 charms activate from player inventory instead.",
+    "Ars Nouveau dependency (Source network, SpellBook/Mark/Recall/Retaliate glyph execution, Imbuement Chamber, Enchanting Apparatus, Mob Jars, Storage Lectern, Wixie Cauldron mixins) is not yet present; custom recipe types are registered as raw serializers.",
+    "No Mixin bytecode support for PiglinAiMixin, PiglinBruteAiMixin, EffectBlinkMixin, CasterTomeRegistryMixin, AlterationTableMixin, EnchantmentMixin, PerkRegistryMixin, or Wixie mixins (Piglin/Enderman pacification uses living_change_target hook instead).",
+    "Void Protection Charm cancels out_of_world damage and caches last safe position in player_tick_post, because living_incoming_damage receives LevelRandomHost rather than ServerHost for immediate teleport.",
+    "Powdered Snow Walk Charm consumes charge on freezing ticks; Horizon 0342a42 EntityRef has ticks_frozen getter without a setter or powder-snow collision override.",
+    "set_loot_tables command scans and counts blocks in the box, but Horizon 0342a42 lacks direct block-entity LootTable NBT mutation.",
+    "Chunk-loading ritual upkeep and command management (/ars-chunks) are implemented in pure Rust and hooked into server_tick, but Horizon 0342a42 does not expose a forced-chunk ticket API.",
+    "GeckoLib renderer/animation for warp_nexus is replaced with a static sourcestone blockstate fallback; Warp Nexus GUI screen and radial menus (Memory Crystal, Advanced Dominion Wand) use sneak+use chat feedback instead.",
+    "Compat namespaces (curios, carryon, neoforge) and shared ars_nouveau tags are intentionally omitted to avoid cross-mod namespace collisions."
+  ]
+}

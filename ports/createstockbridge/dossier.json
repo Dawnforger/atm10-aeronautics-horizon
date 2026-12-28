@@ -1,0 +1,103 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "createstockbridge",
+    "displayName": "Create Stock Bridge",
+    "version": "0.2.0",
+    "license": "MIT License",
+    "authors": "tom5454",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/create-stock-bridge",
+    "issueTrackerURL": "https://github.com/tom5454/Create-Stock-Bridge/issues",
+    "description": "Links the Create Stock network with Applied Energistics",
+    "dependencies": [
+      "ae2",
+      "create"
+    ]
+  },
+  "total_classes": 44,
+  "top_packages": {
+    "com.tom.stockbridge.ae": 15,
+    "com.tom.stockbridge.ae.util": 6,
+    "com.tom.stockbridge.ae.menu": 5,
+    "com.tom.stockbridge": 4,
+    "com.tom.stockbridge.block.entity": 3,
+    "com.tom.stockbridge.data": 3,
+    "com.tom.stockbridge.util": 3,
+    "com.tom.stockbridge.client": 2,
+    "com.tom.stockbridge.network": 2,
+    "com.tom.stockbridge.mixin": 1
+  },
+  "interesting_classes": {
+    "block_entities": [
+      "com/tom/stockbridge/ae/AbstractAEStockBridgeBlockEntity",
+      "com/tom/stockbridge/ae/AEStockBridgeBlockEntity",
+      "com/tom/stockbridge/block/entity/AbstractStockBridgeBlockEntity",
+      "com/tom/stockbridge/mixin/PackagerBlockEntityMixin"
+    ],
+    "menus_screens": [
+      "com/tom/stockbridge/ae/menu/AEStockBridgeMenu",
+      "com/tom/stockbridge/ae/menu/AEStockBridgeScreen",
+      "com/tom/stockbridge/ae/menu/Context",
+      "com/tom/stockbridge/ae/menu/RemoteItemStrategy"
+    ],
+    "blocks": [
+      "com/tom/stockbridge/block/entity/AbstractStockBridgeBlockEntity",
+      "com/tom/stockbridge/block/entity/BridgeBehaviour"
+    ],
+    "entities": [
+      "com/tom/stockbridge/block/entity/AbstractStockBridgeBlockEntity",
+      "com/tom/stockbridge/block/entity/BridgeBehaviour"
+    ],
+    "events": [
+      "com/tom/stockbridge/mixin/PackagerBlockEntityMixin",
+      "com/tom/stockbridge/network/NetworkHandler"
+    ],
+    "network": [
+      "com/tom/stockbridge/network/DataPacket",
+      "com/tom/stockbridge/network/NetworkHandler"
+    ]
+  },
+  "assets_by_ns": {
+    "ae2": {
+      "screens": 1,
+      "textures": 1
+    },
+    "createstockbridge": {
+      "models": 5,
+      "lang": 4,
+      "blockstates": 1,
+      "ponder": 1,
+      "textures": 1
+    }
+  },
+  "data_by_ns": {
+    "createstockbridge": {
+      "advancement": 1,
+      "loot_table": 1,
+      "recipe": 1
+    },
+    "minecraft": {
+      "tags": 2
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 1
+  },
+  "lang_en_us_keys": 13,
+  "blockstate_ids_sample": [
+    "createstockbridge:ae_bridge"
+  ],
+  "blockstate_count": 1,
+  "item_ids_sample": [
+    "createstockbridge:ae_bridge",
+    "createstockbridge:request_pattern"
+  ],
+  "item_count": 2,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "createstockbridge-1.21.1-0.2.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/createstockbridge-1.21.1-0.2.0.jar",
+  "size_bytes": 180413,
+  "sha512": "5c5bc8c077a2eb80fb7625f982c7ce77c79fd0db14b02f880fe66946863af7cf493d502497a74d9d9507d2402fb98f701b0a43cf29989850f3ca24274d4e3c36",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

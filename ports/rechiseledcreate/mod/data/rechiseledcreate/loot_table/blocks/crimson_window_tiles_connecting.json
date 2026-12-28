@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "rechiseledcreate:blocks/crimson_window_tiles_connecting",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rechiseledcreate:crimson_window_tiles_connecting"
+        }
+      ]
+    }
+  ]
+}

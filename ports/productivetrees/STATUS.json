@@ -1,0 +1,21 @@
+{
+  "port_id": "productivetrees",
+  "pkg_id": "productivetrees",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 58,
+  "tests_summary": "8/8 logic tests passed; 4/4 FakeHost SDK tests passed; cargo-horizon-mod build + no-arg check passed (portable 0342a42, 388 API items); .hmod built (2.0M, 5881 entries, 0 ARR assets)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/productivetrees.hmod",
+  "gaps": [
+    "Custom worldgen features (TemplateTreeFeature, 17 trunk placers, 12 foliage placers, 9 decorators) and 14 structures not yet ported",
+    "Custom machine GUI screens (Sawmill, Stripper, Pollen Sifter, Wood Worker) not yet implemented; containers are capability/hopper-accessible",
+    "Custom block entity renderers (Stripper, Pollinated Leaves, Time Traveller Display) and colored petal particles not yet implemented",
+    "Signs, hanging signs, bookshelves, fruit crates, potted saplings, and Productive Bees hives/expansion boxes omitted (compat namespaces excluded)",
+    "maple_sap flowing fluid block not declared (maple_sap_bucket item and smelting recipe to maple_syrup are included)",
+    "Upgrade slots from productivelib (upgrade_time, upgrade_time_2, upgrade_pollen_sieve) are implemented in pure rules.rs but not wired to external productivelib items",
+    "cargo-horizon-mod check <file.hmod> fails its final online Modrinth SHA-512 check because productivetrees-1.21.1-1.1.1.jar is CurseForge-only (no pinned url); local jar is staged via use-jar and cargo-horizon-mod build + no-arg check pass completely",
+    "FruitBlockPart::random_tick does not check raw light level 9..=15 directly on LevelWriteHost (rule helper can_fruit_grow is unit-tested in rules.rs); PollinatedLeaves state map is in-memory rather than saved in BE NBT across restarts"
+  ]
+}

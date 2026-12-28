@@ -1,0 +1,103 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "trophymanager",
+    "displayName": "Jonn's Trophies",
+    "version": "1.21.1-3.0.0",
+    "license": "All Rights Reserved",
+    "authors": "LobsterJonn",
+    "description": "Highly configurable trophies for all entities and items",
+    "dependencies": []
+  },
+  "total_classes": 39,
+  "top_packages": {
+    "cy.jdkdigital.trophymanager": 6,
+    "cy.jdkdigital.trophymanager.init": 5,
+    "cy.jdkdigital.trophymanager.compat.jei": 4,
+    "cy.jdkdigital.trophymanager.common.crafting": 3,
+    "cy.jdkdigital.trophymanager.common.datamap": 3,
+    "cy.jdkdigital.trophymanager.compat": 3,
+    "cy.jdkdigital.trophymanager.client.gui": 2,
+    "cy.jdkdigital.trophymanager.common.entity": 2,
+    "cy.jdkdigital.trophymanager.common.item": 2,
+    "cy.jdkdigital.trophymanager.data": 2,
+    "cy.jdkdigital.trophymanager.network": 2,
+    "cy.jdkdigital.trophymanager.client.render.block": 1,
+    "cy.jdkdigital.trophymanager.client.render.entity": 1,
+    "cy.jdkdigital.trophymanager.client.render.item": 1,
+    "cy.jdkdigital.trophymanager.common.block": 1,
+    "cy.jdkdigital.trophymanager.common.blockentity": 1
+  },
+  "interesting_classes": {
+    "menus_screens": [
+      "cy/jdkdigital/trophymanager/client/gui/TrophyScreen"
+    ],
+    "blocks": [
+      "cy/jdkdigital/trophymanager/client/render/block/TrophyBlockEntityRenderer",
+      "cy/jdkdigital/trophymanager/common/block/TrophyBlock",
+      "cy/jdkdigital/trophymanager/init/ModBlocks"
+    ],
+    "block_entities": [
+      "cy/jdkdigital/trophymanager/client/render/block/TrophyBlockEntityRenderer",
+      "cy/jdkdigital/trophymanager/common/blockentity/TrophyBlockEntity"
+    ],
+    "entities": [
+      "cy/jdkdigital/trophymanager/client/render/entity/PlayerTrophyRenderer",
+      "cy/jdkdigital/trophymanager/common/entity/RenderPlayer",
+      "cy/jdkdigital/trophymanager/common/entity/TrophyPose"
+    ],
+    "items": [
+      "cy/jdkdigital/trophymanager/client/render/item/TrophyItemStackRenderer",
+      "cy/jdkdigital/trophymanager/common/item/TrophyItem"
+    ],
+    "network": [
+      "cy/jdkdigital/trophymanager/network/PacketOpenGui",
+      "cy/jdkdigital/trophymanager/network/PacketUpdateTrophy"
+    ],
+    "events": [],
+    "config": [
+      "cy/jdkdigital/trophymanager/TrophyManagerConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "trophymanager": {
+      "lang": 2,
+      "blockstates": 1,
+      "models": 1,
+      "textures": 1
+    }
+  },
+  "data_by_ns": {
+    "curios": {
+      "tags": 1
+    },
+    "minecraft": {
+      "tags": 1
+    },
+    "trophymanager": {
+      "data_maps": 3,
+      "tags": 2,
+      "loot_table": 1,
+      "recipe": 1
+    }
+  },
+  "recipe_types": {
+    "trophymanager:item_trophy": 1
+  },
+  "lang_en_us_keys": 13,
+  "blockstate_ids_sample": [
+    "trophymanager:trophy"
+  ],
+  "blockstate_count": 1,
+  "item_ids_sample": [
+    "trophymanager:trophy"
+  ],
+  "item_count": 1,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "trophymanager-1.21.1-3.0.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/trophymanager-1.21.1-3.0.0.jar",
+  "size_bytes": 111105,
+  "sha512": "eb1b9b5439fc693dcf9e7f071cc14379e3b1021eaf4265507bc5193698feb8c5e7b876646b1fc91b4580daf11bdc0c0aff2afcf144888bdf5b4deab4c1153b0a",
+  "asset_policy": "ARR_USE_JAR"
+}

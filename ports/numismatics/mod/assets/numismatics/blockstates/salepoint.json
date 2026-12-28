@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "numismatics:block/salepoint",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "numismatics:block/salepoint"
+    },
+    "facing=south": {
+      "model": "numismatics:block/salepoint",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "numismatics:block/salepoint",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "logisticsnetworks:block/casing",
+    "front": "logisticsnetworks:block/server_rack_front",
+    "side": "logisticsnetworks:block/casing"
+  }
+}

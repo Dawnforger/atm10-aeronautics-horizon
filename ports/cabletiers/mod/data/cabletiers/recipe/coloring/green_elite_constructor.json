@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#cabletiers:elite_constructors",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cabletiers:green_elite_constructor"
+  }
+}

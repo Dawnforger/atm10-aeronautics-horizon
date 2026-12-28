@@ -1,0 +1,107 @@
+{
+  "mod_id": "atmcompat",
+  "namespaces": [
+    "atmcompat"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "atmcompat status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "atmcompat"
+    },
+    {
+      "action": "assert_message",
+      "contains": "100000"
+    },
+    {
+      "action": "command",
+      "cmd": "atmcompat specs"
+    },
+    {
+      "action": "assert_message",
+      "contains": "allthemodium_capacitor"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1000000"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s atmcompat:allthemodium_source_jar 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "atmcompat:allthemodium_source_jar",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s atmcompat:unobtainium_capacitor 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "atmcompat:unobtainium_capacitor",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s atmcompat:allthemodium_grinding_ball 4"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "atmcompat:allthemodium_grinding_ball",
+      "min": 4
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 atmcompat:allthemodium_source_jar"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 65,
+      "z": 0,
+      "contains": "atmcompat:allthemodium_source_jar"
+    },
+    {
+      "action": "command",
+      "cmd": "atmcompat setsource 0 65 0 25000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "25% full"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fill=3"
+    },
+    {
+      "action": "command",
+      "cmd": "atmcompat addsource 0 65 0 50000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "75% full"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fill=8"
+    },
+    {
+      "action": "command",
+      "cmd": "atmcompat source 0 65 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "75000/100000"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*atmcompat",
+    "panicked at.*atmcompat",
+    "both use the namespace"
+  ]
+}

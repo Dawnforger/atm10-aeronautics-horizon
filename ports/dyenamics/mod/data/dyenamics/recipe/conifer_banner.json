@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "banner",
+  "pattern": [
+    "###",
+    "###",
+    " | "
+  ],
+  "key": {
+    "#": "dyenamics:conifer_wool",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "dyenamics:conifer_banner",
+    "count": 1
+  }
+}

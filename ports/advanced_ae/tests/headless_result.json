@@ -1,0 +1,62 @@
+{
+  "mod_id": "advanced_ae",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-f90fcfb02b38/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='Advanced AE v0.1.0-alpha.1' matched=True seen=['Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skyb"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='quantum_alloy' matched=True seen=['Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"QC 5x5x5 VALID: storage=5 GiB (raw=1280 MiB, mult=4x), threads=128 (raw=32, mult=4x), glass=98\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='5 GiB' matched=True seen=['Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x', 'QC 5x5x5 VALID: storage=5 GiB (raw=1280 MiB, mult=4x), threads=128 (raw=32, mult=4x), glass=98', 'QC 5x5x5 VALID: storage=5 GiB (raw=1280 MiB, mult=4x), threads=128 (raw=32, mult=4x), glass=98', 'Reaction recipes (19): certuscharger, chargedredstone, chippedbudding, damagedbudding, entrocrystal, entroingot, flawedbudding, fluixcrystalfromdust, fluixcrystals, quantum_alloy, quantum_alloy_plate, quantum_infusion, quartzcrystal, redstonecrystal, shatteredsingularity, singularity, skybronze, skyosmium, skysteel', 'Advanced AE v0.1.0-alpha.1 (Horizon port) | 17 blocks, 51 standalone items (67 total), 19 reaction recipes, 24 armor upgrades | QC max=7x7x7 accel=8t entangler=4x threader=4x']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [Quantum Alloy] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Quantum Helmet] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 69, 2\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "recipes: create_dragons_plus:mixing/yellow_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nHorizon: a native mod's command was left out: `/extendedae wireless_calc <distance> [energy_cards]`: `<distance>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae speed <cards>`: `<cards>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae matrix <min_x> <min_y> <min_z> <max_x> <max_y> <max_z>`: `<min_x>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `/extendedae fixer_check <x> <y> <z>`: `<x>` is not `<name:kind>`\nHorizon: network recipes key: mods=ae15d9 features=901928 packs=122432 resources=df73ae defaults=f5b7b0 recipes=3709a8\nHorizon: the network recipes are built (820 pack files, inert packs: false)\nrecipes: modularbees:bottle/dragon_breath skipped: recipe serializer productivebees:bottler is not registered by any mod\nrecipes: modularbees:centrifuge/honey_jelly skipped: recipe serializer productivebees:centrifuge is not registered by any mod\nrecipes: create_dragons_plus:emptying/dragon_breath skipped: recipe serializer create:emptying is not registered by any mod\nrecipes: create_dragons_plus:filling/dragon_breath skipped: recipe serializer create:filling is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/black_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_blue_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/light_gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/lime_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/magenta_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/orange_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/pink_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `ae2ct open`: vanilla has /ae2ct\nHorizon: a client command was left out: `ae2ct settings`: vanilla has /ae2ct\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.0
+}

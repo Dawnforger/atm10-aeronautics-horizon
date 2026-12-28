@@ -1,0 +1,10 @@
+{
+  "name": "minecraft.mining_fatigue",
+  "effects": [
+    {
+      "id": "minecraft:mining_fatigue",
+      "duration": 1800,
+      "amplifier": 1
+    }
+  ]
+}

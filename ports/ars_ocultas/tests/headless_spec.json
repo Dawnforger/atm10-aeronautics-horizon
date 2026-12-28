@@ -1,0 +1,56 @@
+{
+  "mod_id": "ars_ocultas",
+  "namespaces": [
+    "ars_ocultas"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ars_ocultas status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "altar_cost=5000"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_ocultas recipes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ars_ocultas:altar"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_ocultas config pickup false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "containment_jar.soul_gem.pickup = false"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s ars_ocultas:altar 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~ ~ ~2 ars_ocultas:altar"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_ocultas altar"
+    },
+    {
+      "action": "command",
+      "cmd": "say headless_probe_ars_ocultas_ok"
+    },
+    {
+      "action": "assert_message",
+      "contains": "headless_probe_ars_ocultas_ok"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ars_ocultas",
+    "panicked at.*ars_ocultas"
+  ]
+}

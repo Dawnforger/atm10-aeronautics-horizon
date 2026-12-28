@@ -1,0 +1,17 @@
+{
+  "port_id": "cosmeticarmorreworked",
+  "pkg_id": "cosmeticarmorreworked",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 82,
+  "tests_summary": "16/16 logic, 8/8 FakeHost SDK, cargo-horizon-mod build+check OK (portable, 37,110 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/cosmeticarmorreworked.hmod",
+  "gaps": [
+    "Horizon 0342a42 `render_worn_equipment` only supports hide/tint (`EquipmentRender`), not swapping the worn `ItemStack` drawn by `HumanoidArmorLayer`; `is_skin_armor` hiding and PVP disable toggle work fully, while visual replacement of armor pieces with arbitrary cosmetic armor models awaits a Horizon API replacement hook.",
+    "ARR_USE_JAR policy: upstream `cosarmorinventory.png` and `assets/cosmeticarmorreworked/lang/*.json` are not bundled; GUI uses a clean-room 9-slot chest menu (`open_menu`) with vanilla icons and Horizon `screen_widgets` buttons instead of the custom player-preview `GuiCosArmorInventory` screen with recipe book.",
+    "`FakeHost` leaves `ServerHost::send_payload_to_players` and `BackendMut::player_send_payload` unimplemented, so unit tests capture outbound payloads via a `#[cfg(test)]` hook in `game.rs`.",
+    "Config is loaded from `<world_dir>/cosmeticarmorreworked/config.txt` (key=value) instead of NeoForge TOML config screens; `CosArmorDeathDrops` NeoForge event has no cross-mod event bus equivalent (only `mod_slot_will_change` / `mod_slot_changed` are emitted)."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:netherite_scrap",
+    "minecraft:netherite_scrap",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "tempad:time_steel",
+    "count": 2
+  }
+}

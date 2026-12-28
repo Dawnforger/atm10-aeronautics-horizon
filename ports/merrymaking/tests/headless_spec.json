@@ -1,0 +1,54 @@
+{
+  "mod_id": "merrymaking",
+  "namespaces": [
+    "merrymaking"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "say headless_probe_merrymaking"
+    },
+    {
+      "action": "assert_message",
+      "contains": "headless_probe_merrymaking"
+    },
+    {
+      "action": "command",
+      "cmd": "merrymaking status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "MerryMaking v0.1:"
+    },
+    {
+      "action": "command",
+      "cmd": "merrymaking spin"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dreidel landed on"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s merrymaking:present 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "merrymaking:present",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 70 0 merrymaking:christmas_tree_spruce"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 70, 0],
+      "is": "merrymaking:christmas_tree_spruce"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*merrymaking",
+    "panicked at.*merrymaking"
+  ]
+}

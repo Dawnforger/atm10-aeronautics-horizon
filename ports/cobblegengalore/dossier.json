@@ -1,0 +1,95 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "cobblegengalore",
+    "displayName": "Cobblegen Galore",
+    "version": "1.21.1-0.2.9",
+    "license": "All Rights Reserved",
+    "authors": "LobsterJonn",
+    "description": "Adds block generator blocks for cobble and other block generators",
+    "dependencies": []
+  },
+  "total_classes": 12,
+  "top_packages": {
+    "cy.jdkdigital.cobblegengalore": 3,
+    "cy.jdkdigital.cobblegengalore.common.recipe": 2,
+    "cy.jdkdigital.cobblegengalore.compat.jei": 2,
+    "cy.jdkdigital.cobblegengalore.client.render": 1,
+    "cy.jdkdigital.cobblegengalore.common.block": 1,
+    "cy.jdkdigital.cobblegengalore.common.block.entity": 1,
+    "cy.jdkdigital.cobblegengalore.event": 1,
+    "cy.jdkdigital.cobblegengalore.util": 1
+  },
+  "interesting_classes": {
+    "block_entities": [
+      "cy/jdkdigital/cobblegengalore/client/render/BlockGenBlockEntityRenderer",
+      "cy/jdkdigital/cobblegengalore/common/block/entity/BlockGenBlockEntity"
+    ],
+    "blocks": [
+      "cy/jdkdigital/cobblegengalore/common/block/BlockGenBlock",
+      "cy/jdkdigital/cobblegengalore/common/block/entity/BlockGenBlockEntity"
+    ],
+    "entities": [
+      "cy/jdkdigital/cobblegengalore/common/block/entity/BlockGenBlockEntity"
+    ],
+    "recipes": [
+      "cy/jdkdigital/cobblegengalore/common/recipe/BlockGenRecipe"
+    ],
+    "config": [
+      "cy/jdkdigital/cobblegengalore/Config"
+    ],
+    "events": [
+      "cy/jdkdigital/cobblegengalore/event/ClientEventHandler"
+    ]
+  },
+  "assets_by_ns": {
+    "cobblegengalore": {
+      "textures": 23,
+      "models": 15,
+      "blockstates": 7,
+      "lang": 3
+    }
+  },
+  "data_by_ns": {
+    "cobblegengalore": {
+      "recipe": 30,
+      "loot_table": 7,
+      "tags": 1
+    },
+    "minecraft": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "cobblegengalore:blockgen": 23,
+    "minecraft:crafting_shaped": 7
+  },
+  "lang_en_us_keys": 10,
+  "blockstate_ids_sample": [
+    "cobblegengalore:block_gen_copper",
+    "cobblegengalore:block_gen_diamond",
+    "cobblegengalore:block_gen_emerald",
+    "cobblegengalore:block_gen_gold",
+    "cobblegengalore:block_gen_iron",
+    "cobblegengalore:block_gen_netherite",
+    "cobblegengalore:block_gen_stone"
+  ],
+  "blockstate_count": 7,
+  "item_ids_sample": [
+    "cobblegengalore:block_gen_copper",
+    "cobblegengalore:block_gen_diamond",
+    "cobblegengalore:block_gen_emerald",
+    "cobblegengalore:block_gen_gold",
+    "cobblegengalore:block_gen_iron",
+    "cobblegengalore:block_gen_netherite",
+    "cobblegengalore:block_gen_stone"
+  ],
+  "item_count": 7,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "cobblegengalore-1.21.1-0.2.9.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/cobblegengalore-1.21.1-0.2.9.jar",
+  "size_bytes": 88880,
+  "sha512": "529af287a9cf8ad4aa0d9b423c67e98e4a450875e42161458e663440d0fb7e60b3641a3957da29d22dbeeb1ca266b0c6d41cc05186e831bc115bee85b6068e02",
+  "asset_policy": "ARR_USE_JAR"
+}

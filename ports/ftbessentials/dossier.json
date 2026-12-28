@@ -1,0 +1,110 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ftbessentials",
+    "displayName": "FTB Essentials",
+    "version": "2101.1.10",
+    "license": "All Rights Reserved",
+    "authors": "FTB Team",
+    "issueTrackerURL": "https://go.ftb.team/support-mod-issues",
+    "description": "Adds many essential utility commands for servers",
+    "dependencies": [
+      "ftblibrary",
+      "ftbranks",
+      "luckperms"
+    ]
+  },
+  "total_classes": 92,
+  "top_packages": {
+    "dev.ftb.mods.ftbessentials.util": 18,
+    "dev.ftb.mods.ftbessentials.commands.groups": 8,
+    "dev.ftb.mods.ftbessentials": 7,
+    "dev.ftb.mods.ftbessentials.api.event": 7,
+    "dev.ftb.mods.ftbessentials.commands.impl.cheat": 7,
+    "dev.ftb.mods.ftbessentials.commands": 6,
+    "dev.ftb.mods.ftbessentials.integration": 6,
+    "dev.ftb.mods.ftbessentials.api": 5,
+    "dev.ftb.mods.ftbessentials.config": 5,
+    "dev.ftb.mods.ftbessentials.commands.impl.teleporting": 4,
+    "dev.ftb.mods.ftbessentials.util.neoforge": 3,
+    "dev.ftb.mods.ftbessentials.commands.impl.chat": 2,
+    "dev.ftb.mods.ftbessentials.commands.impl.kit": 2,
+    "dev.ftb.mods.ftbessentials.commands.impl.misc": 2,
+    "dev.ftb.mods.ftbessentials.kit": 2,
+    "dev.ftb.mods.ftbessentials.neoforge": 2,
+    "dev.ftb.mods.ftbessentials.net": 2,
+    "architectury_inject_FTBEssentials121_common_98aa2ed7afd540678fc25586b384662a_4252e2f60dbf6f78aa278df947f42d59fcf167b0da7c0c7f9434cfa8ce1a283fftbessentials2101110devjar": 1,
+    "dev.ftb.mods.ftbessentials.api.records": 1,
+    "dev.ftb.mods.ftbessentials.commands.impl.admin": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "dev/ftb/mods/ftbessentials/FTBEEventHandler",
+      "dev/ftb/mods/ftbessentials/FTBEssentialsEvents",
+      "dev/ftb/mods/ftbessentials/api/event/RTPEvent",
+      "dev/ftb/mods/ftbessentials/api/event/SavedTeleportEvent",
+      "dev/ftb/mods/ftbessentials/api/event/TeleportEvent",
+      "dev/ftb/mods/ftbessentials/api/event/TeleportImmediateEvent",
+      "dev/ftb/mods/ftbessentials/mixin/PlayerListAccess"
+    ],
+    "commands": [
+      "dev/ftb/mods/ftbessentials/commands/CommandUtils",
+      "dev/ftb/mods/ftbessentials/commands/FTBCommand",
+      "dev/ftb/mods/ftbessentials/commands/FTBCommands",
+      "dev/ftb/mods/ftbessentials/commands/SimpleCommandPlayer",
+      "dev/ftb/mods/ftbessentials/commands/SimpleConfigurableCommand",
+      "dev/ftb/mods/ftbessentials/commands/groups/AdminCommands",
+      "dev/ftb/mods/ftbessentials/commands/groups/ChatCommands",
+      "dev/ftb/mods/ftbessentials/commands/groups/CheatCommands",
+      "dev/ftb/mods/ftbessentials/commands/groups/FeatureCommands",
+      "dev/ftb/mods/ftbessentials/commands/groups/MiscCommands",
+      "dev/ftb/mods/ftbessentials/commands/groups/TeleportingCommands",
+      "dev/ftb/mods/ftbessentials/commands/impl/admin/NicknameForCommand",
+      "dev/ftb/mods/ftbessentials/commands/impl/chat/MuteCommand",
+      "dev/ftb/mods/ftbessentials/commands/impl/chat/NicknameCommand",
+      "dev/ftb/mods/ftbessentials/commands/impl/cheat/SpeedCommand",
+      "dev/ftb/mods/ftbessentials/commands/impl/cheat/VirtualInventoryCommand",
+      "dev/ftb/mods/ftbessentials/commands/impl/kit/GiveMeKitCommand",
+      "dev/ftb/mods/ftbessentials/commands/impl/kit/KitCommand",
+      "dev/ftb/mods/ftbessentials/commands/impl/misc/LeaderboardCommand",
+      "dev/ftb/mods/ftbessentials/commands/impl/misc/NearCommand",
+      "dev/ftb/mods/ftbessentials/commands/impl/teleporting/HomeCommand",
+      "dev/ftb/mods/ftbessentials/commands/impl/teleporting/OfflineTeleportCommand",
+      "dev/ftb/mods/ftbessentials/commands/impl/teleporting/TPACommand",
+      "dev/ftb/mods/ftbessentials/commands/impl/teleporting/WarpCommand",
+      "dev/ftb/mods/ftbessentials/config/TimedCommandConfig"
+    ],
+    "config": [
+      "dev/ftb/mods/ftbessentials/commands/SimpleConfigurableCommand",
+      "dev/ftb/mods/ftbessentials/config/FTBEConfig",
+      "dev/ftb/mods/ftbessentials/config/PermissionBasedBooleanValue",
+      "dev/ftb/mods/ftbessentials/config/PermissionBasedIntValue",
+      "dev/ftb/mods/ftbessentials/config/TimedCommandConfig",
+      "dev/ftb/mods/ftbessentials/config/ToggleableConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "ftbessentials": {
+      "lang": 7,
+      "sidebar_buttons": 1
+    }
+  },
+  "data_by_ns": {
+    "ftbessentials": {
+      "tags": 2
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 94,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "ftb-essentials-neoforge-2101.1.10.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ftb-essentials-neoforge-2101.1.10.jar",
+  "size_bytes": 217288,
+  "sha512": "430dfff9d26840d3b08c07dc819deab5c93f3619b83d03b98d448213b4fc9ea87b44680522d55b954fbe5e29d5d05306e6fc0be77bfcdbbef96c4322115ad3dd",
+  "asset_policy": "ARR_USE_JAR"
+}

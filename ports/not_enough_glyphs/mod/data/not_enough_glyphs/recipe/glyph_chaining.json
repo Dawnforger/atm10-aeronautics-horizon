@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:iron_chain",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_chaining",
+    "count": 1
+  }
+}

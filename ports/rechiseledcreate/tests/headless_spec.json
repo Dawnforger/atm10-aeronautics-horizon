@@ -1,0 +1,68 @@
+{
+  "mod_id": "rechiseledcreate",
+  "namespaces": [
+    "rechiseledcreate"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "rechiseledcreate info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "242 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseledcreate variants rechiseledcreate:rose_quartz_bricks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "rose_quartz_chiseled"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseledcreate chisel rechiseledcreate:rose_quartz_bricks 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "4x rechiseledcreate:rose_quartz_bricks -> 4x"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p rechiseledcreate:mechanical_chisel 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 rechiseledcreate:rose_quartz_bricks"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 rechiseledcreate:mechanical_chisel[facing=up,axis_along_first=false,flipped=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 rechiseledcreate:acacia_window_covered[axis=y]"
+    },
+    {
+      "action": "command",
+      "cmd": "rechiseledcreate set_speed 1 100 0 64"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Queued speed 64 RPM"
+    },
+    {
+      "action": "command",
+      "cmd": "say headless_probe_rechiseledcreate"
+    },
+    {
+      "action": "assert_message",
+      "contains": "headless_probe_rechiseledcreate"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*rechiseledcreate",
+    "panicked at.*rechiseledcreate"
+  ]
+}

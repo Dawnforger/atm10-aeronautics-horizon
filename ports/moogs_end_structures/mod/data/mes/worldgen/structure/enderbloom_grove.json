@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:jigsaw",
+  "start_pool": "mes:enderbloom_grove_start_pool",
+  "size": 1,
+  "biomes": "#mes:has_structure/end_biomes",
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "start_height": {
+    "absolute": 0
+  },
+  "spawn_overrides": {},
+  "horizon:start_checks": {
+    "min_y": 45,
+    "terrain_radius": 1,
+    "terrain_range": 3
+  },
+  "horizon:piece_limited": {
+    "library": "moogs",
+    "min_y": 45
+  },
+  "horizon:enhanced_terrain_adaptation": {
+    "kernel_size": 0,
+    "kernel_distance": 0,
+    "top": "none",
+    "bottom": "none",
+    "rigid_junctions": false
+  }
+}

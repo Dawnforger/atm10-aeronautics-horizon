@@ -1,0 +1,43 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "fuelgoeshere",
+    "displayName": "Fuel Goes Here",
+    "version": "1.21.1-1.2.0",
+    "license": "All Rights Reserved",
+    "authors": "LobsterJonn",
+    "description": "Fuel should go to the fuel slot first even when there's a smelting recipe for it.",
+    "dependencies": []
+  },
+  "total_classes": 4,
+  "top_packages": {
+    "cy.jdkdigital.fuelgoeshere.mixin": 2,
+    "cy.jdkdigital.fuelgoeshere": 1,
+    "cy.jdkdigital.fuelgoeshere.init": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "cy/jdkdigital/fuelgoeshere/mixin/MixinAbstractFurnaceMenu",
+      "cy/jdkdigital/fuelgoeshere/mixin/MixinBlockIronFurnaceContainerBase"
+    ]
+  },
+  "assets_by_ns": {},
+  "data_by_ns": {
+    "fuelgoeshere": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "fuelgoeshere-1.21.1-1.2.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/fuelgoeshere-1.21.1-1.2.0.jar",
+  "size_bytes": 7564,
+  "sha512": "bbd0906d1314e6536b880e5097dca5c22258002d09aa47a06a070bfb37841b612733188e3ceded26ba9f90f88df60d04e854e357d60eef7d326c1f881a2dc7e2",
+  "asset_policy": "ARR_USE_JAR"
+}

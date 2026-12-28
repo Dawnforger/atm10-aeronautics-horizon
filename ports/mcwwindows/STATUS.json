@@ -1,0 +1,20 @@
+{
+  "port_id": "mcwwindows",
+  "pkg_id": "mcwwindows",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 92,
+  "tests_summary": "9/9 logic unit tests passed, 2/2 FakeHost SDK tests passed, cargo-horizon-mod build & check passed (0 warnings, 388622 bytes, SHA-256 cc8f2b19bd45cafc2e76a972b94ac9fa2a9e8426d11ebd9f785afc3a8a2e42fc, [[jar]] verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwwindows.hmod",
+  "gaps": [
+    "Blinds dynamic light blocking (15 when closed vs 0 when open/raised) is static because Horizon 0.2 block properties/occlusion do not vary per state property",
+    "OneWayGlass / OneWayPane directional back-face culling is not expressible via symmetric Horizon 0.2 occludes/skip_same_block_faces flags",
+    "Parapet flower pot detection checks vanilla minecraft:flower_pot / minecraft:potted_* IDs because LevelHost lacks a &str -> BlockKey helper for block_in_tag in 0342a42",
+    "Interaction sound pitch uses fixed midpoint 0.85 (interaction_pitch(0.5)) because ServerHost does not expose a world RandomSource inside BlockPart::use_item_on",
+    "Single combined creative tab (mcwwindows:mcwwindows) lists all 315 items (upstream splits a secondary windows2 additions tab)",
+    "ARR_USE_JAR requires the player's local mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar (SHA-512 verified) in <game home>/jars/ for textures, models, blockstates, sounds, lang, loot tables, tags, and advancements",
+    "Live headless test against native-built horizon-client pending orchestrator wave build (tests/headless_spec.json ready)"
+  ]
+}

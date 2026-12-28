@@ -1,0 +1,18 @@
+{
+  "port_id": "rechiseled",
+  "pkg_id": "rechiseled",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 88,
+  "tests_summary": "12/12 logic, 4/4 FakeHost SDK, build+check OK (3627 blocks, 44 families, 708 entries, 3627 loot tables, 271 tags, 3628 item defs)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/rechiseled.hmod",
+  "gaps": [
+    "Custom 3D rotating block preview screen (1x1/3x1/3x3 preview modes, filter dropdown) is replaced by a Horizon 9x6 chest menu (host.open_menu) with shape, connecting, chisel-all, and pagination controls.",
+    "ChiselItemRenderer dynamic stored-block overlay and ChiselItemHighlighter in-world selection outline are not implemented.",
+    "BushBlockMixin (allowing vanilla plants/bushes on decorative dirt variants) is not implemented (no Mixin bytecode in Horizon native mods).",
+    "JEI/REI/EMI recipe-category compat plugins and dynamic datapack chiseling_recipes reload (PacketUpdateChiselingRecipes) are not implemented; all 44 ATM10A recipes are baked into a static Rust index.",
+    "Horizon menu_set_items refreshes slots in place without updating the window title when toggling shape/connecting/family."
+  ]
+}

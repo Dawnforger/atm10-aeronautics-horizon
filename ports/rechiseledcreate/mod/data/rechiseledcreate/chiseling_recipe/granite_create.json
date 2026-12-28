@@ -1,0 +1,67 @@
+{
+  "type": "rechiseledcreate:chiseling",
+  "source_family": "rechiseled:granite",
+  "overwrite": false,
+  "entries": [
+    {
+      "block": "create:cut_granite",
+      "connecting_block": null,
+      "slab": "create:cut_granite_slab",
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": "create:cut_granite_stairs",
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:cut_granite_bricks",
+      "connecting_block": null,
+      "slab": "create:cut_granite_brick_slab",
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": "create:cut_granite_brick_stairs",
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:layered_granite",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:granite_pillar",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:polished_cut_granite",
+      "connecting_block": "rechiseledcreate:granite_cut_polished_connecting",
+      "slab": "create:polished_cut_granite_slab",
+      "slab_halves": 1,
+      "connecting_slab": "rechiseledcreate:granite_cut_polished_slab_connecting",
+      "connecting_slab_halves": 1,
+      "stairs": "create:polished_cut_granite_stairs",
+      "connecting_stairs": "rechiseledcreate:granite_cut_polished_stairs_connecting"
+    },
+    {
+      "block": "create:small_granite_bricks",
+      "connecting_block": "rechiseledcreate:granite_cut_small_brick_connecting",
+      "slab": "create:small_granite_brick_slab",
+      "slab_halves": 1,
+      "connecting_slab": "rechiseledcreate:granite_cut_small_brick_slab_connecting",
+      "connecting_slab_halves": 1,
+      "stairs": "create:small_granite_brick_stairs",
+      "connecting_stairs": "rechiseledcreate:granite_cut_small_brick_stairs_connecting"
+    }
+  ]
+}

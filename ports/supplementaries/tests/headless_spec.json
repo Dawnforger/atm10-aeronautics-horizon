@@ -1,0 +1,86 @@
+{
+  "mod_id": "supplementaries",
+  "namespaces": [
+    "supplementaries"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "supplementaries info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Supplementaries"
+    },
+    {
+      "action": "command",
+      "cmd": "supplementaries hourglass minecraft:glowstone_dust"
+    },
+    {
+      "action": "assert_message",
+      "contains": "190 ticks"
+    },
+    {
+      "action": "command",
+      "cmd": "supplementaries globe newseed"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Globe seed updated"
+    },
+    {
+      "action": "command",
+      "cmd": "supplementaries flute"
+    },
+    {
+      "action": "assert_message",
+      "contains": "36 songs"
+    },
+    {
+      "action": "command",
+      "cmd": "supplementaries clock"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Clock:"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p supplementaries:hourglass 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p supplementaries:wrench 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 supplementaries:hourglass"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 64 0 supplementaries:spring_launcher"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 64 0 supplementaries:sconce"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 64 0 supplementaries:rope"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 64 0 supplementaries:crank"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 64 0 supplementaries:redstone_illuminator"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*supplementaries",
+    "panicked at.*supplementaries",
+    "Part is attached twice",
+    "duplicate namespace"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "port_id": "excessive_utilities",
+  "pkg_id": "excessive_utilities",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 42,
+  "tests_summary": "13 logic tests passed, 4 FakeHost SDK tests passed; build_content.py (125 blocks, 81 items, client-only [[jar]] assets/excessive_utilities); cargo-horizon-mod build + check passed (94369 bytes, portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/excessive_utilities.hmod",
+  "gaps": [
+    "No PlayerAbilities.mayfly setter in Horizon 0342a42 mod API: Angel Ring tracks 64.0 GP draw and Chicken Wing / Flying Squid rings clamp velocity, but true creative-style Angel Ring flight is not wired.",
+    "No Curios/Trinkets accessory slot API: rings activate from inventory/hotbar rather than a Curios ring slot.",
+    "FE energy / fluid transfer networks (Transfer Nodes/Pipes, Drums fluid I/O, Generator fuel burning, Crusher/Resonator/QED/Enchanter recipe GUIs, Ender/Quantum Quarry mining, Filing Cabinets, Bag of Holding) are not yet wired to Horizon container menus or capability providers.",
+    "Custom entities (MagicalBoomerangEntity, FlatTransferNodeEntity) and dimensions (The Depths, Last Millennium) are not yet ported.",
+    "Remaining ~340 colored/carved/decorative block variants, 719 recipes, 475 loot tables, and 738 advancements are not yet converted/emitted (client-only [[jar]] layer omits data/ to avoid 1.21.1 vs 26.4.1 schema mismatches).",
+    "Source jar neoforge.mods.toml declares license='LGPL-3.0-only', while port policy is ARR_USE_JAR; strictly obeyed ARR_USE_JAR (0 asset bytes in .hmod).",
+    "MC 1.21.1 jar lacks assets/excessive_utilities/items/*.json definitions introduced in 1.21.4; client rendering of item models may require clean-room pointer JSONs in a follow-up wave."
+  ]
+}

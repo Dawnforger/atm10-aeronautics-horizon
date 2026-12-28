@@ -1,0 +1,52 @@
+{
+  "mod_id": "apotheosis",
+  "namespaces": [
+    "apotheosis"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "apoth info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "World Tier: Haven"
+    },
+    {
+      "action": "command",
+      "cmd": "apoth tier frontier"
+    },
+    {
+      "action": "assert_message",
+      "contains": "World Tier set to Frontier"
+    },
+    {
+      "action": "command",
+      "cmd": "apoth gem list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gems (23)"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p apotheosis:godforged_pearl 1"
+    },
+    {
+      "action": "command",
+      "cmd": "apoth gem give \"core/ballast\" flawless"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gem of the Ballast (Flawless)"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 apotheosis:reforging_table"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*apotheosis",
+    "panicked at.*apotheosis"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "mod_id": "aeroworks",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-065217adfc49/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.aeroworks.wheel_module] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 69, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 69, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "3:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 69, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 69, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 69, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Create: Aeroworks Horizon port v0.1.0-alpha.1 (mod_id=aeroworks, asset_policy=ARR_USE_JAR, blocks=8, modules=34)\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='Create: Aeroworks Horizon port' matched=True seen=['Changed the block at 6, 69, 2', 'Changed the block at 4, 69, 2', 'Changed the block at 2, 69, 2', 'Changed the block at 0, 69, 2', 'Gave 1 [item.aeroworks.wheel_module] to Player93151']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"aeroworks modules: 34 total (9 standard, 9 copper, 16 dyed wheels). Base: aeroworks:button_module, aeroworks:button_panel_module, aeroworks:button_keypad_module, aeroworks:joystick_module, aeroworks:lever_module, aeroworks:pedal_module, aeroworks:throttle_quadrant_module, aeroworks:wheel_m"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='34 total' matched=True seen=['Changed the block at 6, 69, 2', 'Changed the block at 4, 69, 2', 'Changed the block at 2, 69, 2', 'Changed the block at 0, 69, 2', 'Gave 1 [item.aeroworks.wheel_module] to Player93151']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"aeroworks status: tracked=5 (consoles=1, gyros=1, servos=2, active_sessions=0, ref_rpm=256, omega_target=3.0)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='aeroworks status:' matched=True seen=['Changed the block at 6, 69, 2', 'Changed the block at 4, 69, 2', 'Changed the block at 2, 69, 2', 'Changed the block at 0, 69, 2', 'Gave 1 [item.aeroworks.wheel_module] to Player93151']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"transform(aeroworks:red_wheel_module + minecraft:copper_ingot) => aeroworks:copper_wheel_module\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='aeroworks:copper_wheel_module' matched=True seen=['Changed the block at 6, 69, 2', 'Changed the block at 4, 69, 2', 'Changed the block at 2, 69, 2', 'Changed the block at 0, 69, 2', 'Gave 1 [item.aeroworks.wheel_module] to Player93151']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gyroscope status: Level | eff_rpm=256.0 target_rpm=256.0 | cap=100% | fleet=1/1 | SU=4096.0 | output=15\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Level' matched=True seen=['Changed the block at 6, 69, 2', 'Changed the block at 4, 69, 2', 'Changed the block at 2, 69, 2', 'Changed the block at 0, 69, 2', 'Gave 1 [item.aeroworks.wheel_module] to Player93151']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gyroscope status: Level | eff_rpm=256.0 target_rpm=256.0 | cap=100% | fleet=2/1 | SU=4096.0 | output=15\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='output=15' matched=True seen=['Changed the block at 6, 69, 2', 'Changed the block at 4, 69, 2', 'Changed the block at 2, 69, 2', 'Changed the block at 0, 69, 2', 'Gave 1 [item.aeroworks.wheel_module] to Player93151']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 223.396891ms\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=20e1dd features=77cfa2 packs=31b6c5 resources=0a3130 defaults=e710c9 recipes=286560\nHorizon: the network recipes are built (1328 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.61
+}

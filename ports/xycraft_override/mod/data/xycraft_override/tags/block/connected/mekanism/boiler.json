@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "mekanism:boiler_casing",
+      "required": false
+    },
+    {
+      "id": "mekanism:boiler_valve",
+      "required": false
+    }
+  ]
+}

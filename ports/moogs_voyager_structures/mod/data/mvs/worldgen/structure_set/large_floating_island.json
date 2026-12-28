@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:large_floating_island",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 754754652,
+    "spacing": 107,
+    "separation": 81,
+    "horizon:min_distance_from_world_origin": 400
+  }
+}

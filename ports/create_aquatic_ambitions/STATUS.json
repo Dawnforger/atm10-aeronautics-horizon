@@ -1,0 +1,18 @@
+{
+  "port_id": "create_aquatic_ambitions",
+  "pkg_id": "create_aquatic_ambitions",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 72,
+  "tests_summary": "logic: 12/12 passed; FakeHost SDK: 5/5 passed; cargo-horizon-mod check: OK (98940 B, portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/create_aquatic_ambitions.hmod",
+  "gaps": [
+    "Create Encased Fan channeling automation (ChannelingFanProcessingType) requires the Create mod, not yet ported to Horizon; all 47 vanilla/CAA channeling recipes are registered via raw serializer and queryable via /caa channel.",
+    "Create Fluid Pipe / SmartFluidTankBehaviour & ScrollOptionBehaviour UI slot require Create APIs; replaced with direct water/lava/milk bucket right-click feeding, sneak-right-click target mode cycling, standing-right-click Goggle-style status readout, and /caa feed + /caa mode commands.",
+    "Create Flywheel / Ponder scenes (MechanicalConduitVisual, MechanicalConduitRenderer, CAAPonderPlugin, 4 ponder .nbt scenes) have no Horizon equivalent; fake_active_conduit is declared with item: false for world/save parity.",
+    "Create-dependent recipes (compacting/calcite, 3 crushing, milling/limestone, mixing/prismarine_alloy, splashing/suspicious_rock, smelting/veridium, crafting/mechanical_conduit, crafting/prismarine_alloy) and 12 recipe advancements are omitted until Create is available.",
+    "Optional compat skipped: 30 upgrade_aquatic channeling recipes, 40 upgrade_aquatic air loot modifiers, JEI plugin, and KubeJS plugin."
+  ]
+}

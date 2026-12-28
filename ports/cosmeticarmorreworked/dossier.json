@@ -1,0 +1,74 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "cosmeticarmorreworked",
+    "displayName": "CosmeticArmorReworked",
+    "version": "1.21.1-v1-neoforge",
+    "license": "Minecraft Mod Public License 1.0.1",
+    "authors": "zlainsama",
+    "description": "This mod allows you to wear two sets of armor, one for display, one for function. You can also hide armor for your skin. For PVP, you can stop the mod from functioning on your client side.",
+    "dependencies": []
+  },
+  "total_classes": 39,
+  "top_packages": {
+    "lain.mods.cos.impl": 7,
+    "lain.mods.cos.impl.inventory": 7,
+    "lain.mods.cos.impl.client.gui": 7,
+    "lain.mods.cos.impl.client": 6,
+    "lain.mods.cos.impl.network.payload": 6,
+    "lain.mods.cos.api.inventory": 1,
+    "lain.mods.cos.api.event": 1,
+    "lain.mods.cos.api": 1,
+    "lain.mods.cos.impl.network": 1,
+    "lain.mods.cos.init": 1,
+    "lain.mods.cos.init.neoforge": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "lain/mods/cos/api/event/CosArmorDeathDrops",
+      "lain/mods/cos/impl/client/PlayerRenderHandler",
+      "lain/mods/cos/impl/client/KeyHandler",
+      "lain/mods/cos/impl/client/GuiHandler"
+    ],
+    "config": [
+      "lain/mods/cos/impl/ModConfigs"
+    ],
+    "menus_screens": [
+      "lain/mods/cos/impl/client/gui/IShiftingWidget",
+      "lain/mods/cos/impl/client/gui/GuiCosArmorInventory",
+      "lain/mods/cos/impl/client/gui/GuiCosArmorToggleButton",
+      "lain/mods/cos/impl/client/gui/ICreativeInvWidget",
+      "lain/mods/cos/impl/client/gui/GuiCosArmorButton",
+      "lain/mods/cos/impl/client/gui/InventoryScreenAccess"
+    ],
+    "network": [
+      "lain/mods/cos/impl/network/payload/PayloadSetHiddenFlags",
+      "lain/mods/cos/impl/network/payload/PayloadOpenCosArmorInventory",
+      "lain/mods/cos/impl/network/payload/PayloadSyncCosArmor",
+      "lain/mods/cos/impl/network/payload/PayloadSyncHiddenFlags",
+      "lain/mods/cos/impl/network/payload/PayloadOpenNormalInventory",
+      "lain/mods/cos/impl/network/payload/PayloadSetSkinArmor",
+      "lain/mods/cos/impl/network/ModPayloads"
+    ]
+  },
+  "assets_by_ns": {
+    "cosmeticarmorreworked": {
+      "lang": 11,
+      "textures": 1
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 5,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
+  "size_bytes": 92722,
+  "sha512": "0bfae4647f98b172edc8029b782b4d812eb9a439decfb9f30460890e565f5c684b64e2377e1b8a1b820e9dc69f65e6cd48fee5d1d9fcebb8cd3278e9a4b8b318",
+  "asset_policy": "ARR_USE_JAR"
+}

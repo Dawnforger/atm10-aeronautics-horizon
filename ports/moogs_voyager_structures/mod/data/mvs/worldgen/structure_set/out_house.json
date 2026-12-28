@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:out_house",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 887854652,
+    "spacing": 79,
+    "separation": 50,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

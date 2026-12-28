@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WPW",
+    " S "
+  ],
+  "key": {
+    "W": "minecraft:white_wool",
+    "P": "minecraft:paper",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "utilitarian:no_soliciting_banner",
+    "count": 1
+  }
+}

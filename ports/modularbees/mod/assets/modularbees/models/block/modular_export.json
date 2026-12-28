@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "modularbees:block/beehive_export",
+    "south": "modularbees:block/beehive_side",
+    "east": "modularbees:block/beehive_side",
+    "west": "modularbees:block/beehive_side",
+    "up": "modularbees:block/beehive_end",
+    "down": "modularbees:block/beehive_end",
+    "particle": "modularbees:block/beehive_export"
+  }
+}

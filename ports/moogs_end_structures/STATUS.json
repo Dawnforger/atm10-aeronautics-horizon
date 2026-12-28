@@ -1,0 +1,17 @@
+{
+  "port_id": "moogs_end_structures",
+  "pkg_id": "moogs_end_structures",
+  "mode": "content",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 99,
+  "tests_summary": "3/3 logic tests; .hmod check ok (47,250 B, 0 ARR files, jar mes 2.1.1 verified); headless_test_runner 13/13 steps ok; End live check 25/25 locate + 4/4 place structure + 7/7 loot tables ok",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/moogs_end_structures.hmod",
+  "gaps": [
+    "assets/mes/icon.png and assets/mes/lang/en_us.json (7 modmenu-only metadata keys, no gameplay text) intentionally excluded under ARR_USE_JAR policy",
+    "data/mes/moogs_structures/replace_vanilla.json (moogs_structures Java config UI metadata) not used by Horizon",
+    "Upstream jar declares LGPL-3.0-only in inline neoforge.mods.toml table, but port strictly enforces assigned ARR_USE_JAR policy via [[jar]] external layer",
+    "headless_test_runner.py uses --test-terrain (no end locator), so persistent headless_spec.json tests /place template + /loot give; full /locate (25/25) and /place structure (4/4) were verified separately without --test-terrain"
+  ]
+}

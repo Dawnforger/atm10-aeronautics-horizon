@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:beach_bar",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 435440687,
+    "spacing": 79,
+    "separation": 33,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ae2ct",
+    "displayName": "AE2:Crafting Tree",
+    "version": "1.21.1-1.1.1",
+    "license": "All Rights Reserved",
+    "authors": "Neuvillette",
+    "description": "AE2:Crafting Tree",
+    "dependencies": [
+      "ae2"
+    ]
+  },
+  "total_classes": 21,
+  "top_packages": {
+    "com.neuvillette.ae2ct.api": 10,
+    "com.neuvillette.ae2ct.gui": 4,
+    "com.neuvillette.ae2ct": 2,
+    "com.neuvillette.ae2ct.mixin": 2,
+    "com.neuvillette.ae2ct.api.xei": 1,
+    "com.neuvillette.ae2ct.api.xei.emi": 1,
+    "com.neuvillette.ae2ct.api.xei.jei": 1
+  },
+  "interesting_classes": {
+    "config": [
+      "com/neuvillette/ae2ct/Config"
+    ],
+    "menus_screens": [
+      "com/neuvillette/ae2ct/gui/ChangeButton",
+      "com/neuvillette/ae2ct/gui/CraftingTreeScreen",
+      "com/neuvillette/ae2ct/gui/CraftingTreeWidget",
+      "com/neuvillette/ae2ct/gui/SettingScreen"
+    ],
+    "events": [
+      "com/neuvillette/ae2ct/mixin/Ae2CraftConfirmScreen",
+      "com/neuvillette/ae2ct/mixin/AE2CraftingPlanSummary"
+    ]
+  },
+  "assets_by_ns": {
+    "ae2": {
+      "screens": 5
+    },
+    "ae2ct": {
+      "lang": 3,
+      "icon.png": 1
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 19,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [
+    "ae2ct/icon.png",
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "ae2ct-1.21.1-1.1.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ae2ct-1.21.1-1.1.1.jar",
+  "size_bytes": 437906,
+  "sha512": "e3972c2eadbb643c2be9ad0d4bf409f32c8aa60774084ac7c27593af41be555fc4fceaa7004a6198a14caa8dd878cd7a94a7374408520e3aeaa26231b3470bf6",
+  "asset_policy": "ARR_USE_JAR"
+}

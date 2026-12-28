@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "simulated:orange_portable_engine"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "simulated:blocks/orange_portable_engine"
+}

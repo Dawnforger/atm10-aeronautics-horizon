@@ -1,0 +1,7 @@
+{
+  "block.treetap.tap": "Tree Tap",
+  "block.treetap.sap_collector": "Sap Collector",
+  "block.treetap.wooden_sap_collector": "Wooden Sap Collector",
+  "block.treetap.ceramic_sap_collector": "Ceramic Sap Collector",
+  "item.treetap.tap.modifier": "Speed modifier: %s"
+}

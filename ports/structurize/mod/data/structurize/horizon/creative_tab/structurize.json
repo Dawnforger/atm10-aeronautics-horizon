@@ -1,0 +1,15 @@
+{
+  "title": "itemGroup.structurize",
+  "icon": "structurize:sceptergold",
+  "items": [
+    "structurize:sceptergold",
+    "structurize:sceptersteel",
+    "structurize:shapetool",
+    "structurize:sceptertag",
+    "structurize:caliper",
+    "structurize:blocksubstitution",
+    "structurize:blocksolidsubstitution",
+    "structurize:blockfluidsubstitution",
+    "structurize:blocktagsubstitution"
+  ]
+}

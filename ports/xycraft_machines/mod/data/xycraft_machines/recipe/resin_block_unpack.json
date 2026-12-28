@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "xycraft_machines:resin_block"
+  ],
+  "result": {
+    "id": "xycraft_machines:resin_ball",
+    "count": 9
+  }
+}

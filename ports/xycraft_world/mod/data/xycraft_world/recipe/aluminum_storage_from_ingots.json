@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": "#c:ingots/aluminum"
+  },
+  "result": {
+    "id": "xycraft_world:aluminum_storage",
+    "count": 1
+  }
+}

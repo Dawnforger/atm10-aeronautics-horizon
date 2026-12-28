@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#cabletiers:ultra_exporters",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cabletiers:white_ultra_exporter"
+  }
+}

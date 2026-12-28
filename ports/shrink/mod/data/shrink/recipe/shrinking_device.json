@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "shrink",
+  "key": {
+    "b": "minecraft:stone_button",
+    "e": "#c:ender_pearls",
+    "g": "minecraft:glass",
+    "i": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "iei",
+    "igi",
+    "ibi"
+  ],
+  "result": {
+    "count": 1,
+    "id": "shrink:shrinking_device"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IPI",
+    "AVA",
+    "ICI"
+  ],
+  "key": {
+    "A": "minecraft:iron_ingot",
+    "C": "minecraft:hopper",
+    "I": "minecraft:iron_block",
+    "P": "minecraft:ender_pearl",
+    "V": "minecraft:barrel"
+  },
+  "result": {
+    "id": "createdeliveryrequired:p2p_link",
+    "count": 1
+  }
+}

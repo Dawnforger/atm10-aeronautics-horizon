@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "createpropulsion:raw_platinum",
+  "result": {
+    "id": "createpropulsion:platinum_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

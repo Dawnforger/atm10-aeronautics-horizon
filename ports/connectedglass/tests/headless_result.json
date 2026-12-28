@@ -1,0 +1,122 @@
+{
+  "mod_id": "connectedglass",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":13,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [block.connectedglass.borderless_glass] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_inventory",
+      "ok": true,
+      "detail": "connectedglass:borderless_glass count=4 (need>=4) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"connec"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [block.connectedglass.clear_glass_red_pane] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_inventory",
+      "ok": true,
+      "detail": "connectedglass:clear_glass_red_pane count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"connec"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_inventory",
+      "ok": true,
+      "detail": "connectedglass:tinted_borderless_glass_blue count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"connec"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 70, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"connectedglass:borderless_glass\",\"loaded\":true,\"pos\":[0,70,0],\"state\":\"connectedglass:borderless_glass\"}"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 70, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"connectedglass:clear_glass_red_pane\",\"loaded\":true,\"pos\":[1,70,0],\"state\":\"connectedglass:clear_glass_red_pane[east=false,north=false,south=false,waterlogged=false,west=true]\"}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 70, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"connectedglass:tinted_borderless_glass_blue\",\"loaded\":true,\"pos\":[2,70,0],\"state\":\"connectedglass:tinted_borderless_glass_blue\"}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Connected Glass: 4 types, 119 blocks (68 full, 51 panes, 17 tinted, 112 beacon-tinting)\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='119 blocks' matched=True seen=['Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151', 'Gave 2 [block.connectedglass.clear_glass_red_pane] to Player93151', 'Gave 4 [block.connectedglass.borderless_glass] to Player93151']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Connected Glass types: borderless_glass (34), clear_glass (34), scratched_glass (34), tinted_borderless_glass (17)\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='borderless_glass (34)' matched=True seen=['Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151', 'Gave 2 [block.connectedglass.clear_glass_red_pane] to Player93151', 'Gave 4 [block.connectedglass.borderless_glass] to Player93151']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"connectedglass:clear_glass_red_pane (Clear Red Stained Glass Pane): template=minecraft:red_stained_glass_pane, tinted=false, light_block=0, silk_touch=true, beacon=#B02E26, next_2x2=connectedglass:scratched_glass_red_pane\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='#B02E26' matched=True seen=['Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [block.connectedglass.tinted_borderless_glass_blue] to Player93151', 'Gave 2 [block.connectedglass.clear_glass_red_pane] to Player93151', 'Gave 4 [block.connectedglass.borderless_glass] to Player93151']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 69, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 70, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"connectedglass:borderless_glass_red\",\"loaded\":true,\"pos\":[4,70,0],\"state\":\"connectedglass:borderless_glass_red\"}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/40a5d706790f8be5\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 5.19s\nload pack tables: 5.44s\nload items: 5.87s\nHorizon: resources loaded in 6.0s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-connectedglass-935597-41650.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=50f839 defaults=d9b571 recipes=b92638\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 741.885509ms\nHorizon: live features ready in 908.725589ms\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=c9cc6c defaults=800b20 recipes=7c4885\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts",
+  "elapsed_s": 12.98
+}

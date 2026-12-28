@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:bucket"
+  ],
+  "result": {
+    "id": "xycraft_machines:port_fluid",
+    "count": 4
+  }
+}

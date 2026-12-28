@@ -1,0 +1,123 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "shiny",
+    "displayName": "Shiny!",
+    "version": "1.21.1-1.3.0",
+    "license": "All Rights Reserved",
+    "authors": "LobsterJonn",
+    "description": "Ooooh shiny!",
+    "dependencies": []
+  },
+  "total_classes": 188,
+  "top_packages": {
+    "cy.jdkdigital.shiny.client.renderer.entity.layers": 83,
+    "cy.jdkdigital.shiny.client.renderer.entity": 77,
+    "cy.jdkdigital.shiny.common.entity": 10,
+    "cy.jdkdigital.shiny.data": 3,
+    "cy.jdkdigital.shiny.event": 3,
+    "cy.jdkdigital.shiny.init": 3,
+    "cy.jdkdigital.shiny": 3,
+    "cy.jdkdigital.shiny.client": 2,
+    "cy.jdkdigital.shiny.network": 2,
+    "cy.jdkdigital.shiny.common.datamap": 1,
+    "cy.jdkdigital.shiny.compat": 1
+  },
+  "interesting_classes": {
+    "network": [
+      "cy/jdkdigital/shiny/client/ClientPayloadHandler",
+      "cy/jdkdigital/shiny/network/ShinyDragonPayload",
+      "cy/jdkdigital/shiny/network/ShinyNetwork"
+    ],
+    "events": [
+      "cy/jdkdigital/shiny/client/ClientPayloadHandler",
+      "cy/jdkdigital/shiny/event/ClientEvents",
+      "cy/jdkdigital/shiny/event/EventHandler",
+      "cy/jdkdigital/shiny/event/ModEvents"
+    ],
+    "entities": [
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/AllayShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/ArmadilloShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/ArmorStandShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/AxolotlShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/BatShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/BeeShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/BlazeShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/BoggedShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/BreezeShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/CamelShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/CatShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/CaveSpiderShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/ChestedHorseShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/ChickenShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/CodShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/CowShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/CreeperShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/DolphinShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/DrownedShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/ElderGuardianShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/EndermanShinyEyesLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/EndermanShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/EndermiteShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/EvokerShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/FoxShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/FrogShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/GhastShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/GlowSquidShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/GoatShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/GuardianShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/HoglinShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/HorseShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/HuskShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/IllusionerShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/IronGolemShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/LlamaShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/MagmaCubeShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/MushroomCowShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/OcelotShinyLayer",
+      "cy/jdkdigital/shiny/client/renderer/entity/layers/PandaShinyLayer"
+    ],
+    "items": [
+      "cy/jdkdigital/shiny/init/ModItems"
+    ],
+    "config": [
+      "cy/jdkdigital/shiny/ShinyModConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "shiny": {
+      "textures": 236,
+      "lucent": 73,
+      "models": 5,
+      "lang": 3
+    }
+  },
+  "data_by_ns": {
+    "minecraft": {
+      "tags": 25
+    },
+    "shiny": {
+      "loot_tables": 75,
+      "data_maps": 1
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 137,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "shiny:shiny_axolotl_bucket",
+    "shiny:shiny_cod_bucket",
+    "shiny:shiny_pufferfish_bucket",
+    "shiny:shiny_salmon_bucket",
+    "shiny:shiny_tropical_fish_bucket"
+  ],
+  "item_count": 5,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "shiny-1.21.1-1.3.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/shiny-1.21.1-1.3.0.jar",
+  "size_bytes": 971120,
+  "sha512": "d5143ad5b88ce5202fd67e63c00953cbd735ce2aa4f88646cc2cec2f9497abd48e67958e8f31d8ec4ee5dd2711f95b6b26c082bbd893fd4e153604184668e513",
+  "asset_policy": "ARR_USE_JAR"
+}

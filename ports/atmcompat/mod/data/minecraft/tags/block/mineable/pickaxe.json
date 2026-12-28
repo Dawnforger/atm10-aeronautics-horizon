@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "atmcompat:allthemodium_source_jar",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "ABA",
+    "ADA"
+  ],
+  "key": {
+    "I": "xycraft_machines:port_item",
+    "P": "minecraft:piston",
+    "A": "minecraft:iron_ingot",
+    "B": "xycraft_machines:machine_base",
+    "D": "minecraft:pointed_dripstone"
+  },
+  "result": {
+    "id": "xycraft_machines:extractor",
+    "count": 1
+  }
+}

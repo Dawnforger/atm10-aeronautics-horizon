@@ -1,0 +1,102 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "camol",
+    "displayName": "Camol",
+    "version": "1.21.1-0.4.0",
+    "license": "All Rights Reserved",
+    "authors": "LobsterJonn",
+    "description": "Camouflage blocks",
+    "dependencies": [
+      "sable"
+    ]
+  },
+  "total_classes": 31,
+  "top_packages": {
+    "cy.jdkdigital.camol.datagen": 5,
+    "cy.jdkdigital.camol.event": 5,
+    "cy.jdkdigital.camol.common.recipe": 4,
+    "cy.jdkdigital.camol": 3,
+    "cy.jdkdigital.camol.mixin": 3,
+    "cy.jdkdigital.camol.utils": 3,
+    "cy.jdkdigital.camol.mixin.compat.sable": 2,
+    "cy.jdkdigital.camol.network": 2,
+    "cy.jdkdigital.camol.client.render": 1,
+    "cy.jdkdigital.camol.common.block": 1,
+    "cy.jdkdigital.camol.common.block.entity": 1,
+    "cy.jdkdigital.camol.common.item": 1
+  },
+  "interesting_classes": {
+    "blocks": [
+      "cy/jdkdigital/camol/common/block/CamoConfiguratorBlock",
+      "cy/jdkdigital/camol/common/block/entity/CamoConfiguratorBlockEntity"
+    ],
+    "config": [
+      "cy/jdkdigital/camol/common/block/CamoConfiguratorBlock",
+      "cy/jdkdigital/camol/common/block/entity/CamoConfiguratorBlockEntity"
+    ],
+    "block_entities": [
+      "cy/jdkdigital/camol/common/block/entity/CamoConfiguratorBlockEntity"
+    ],
+    "entities": [
+      "cy/jdkdigital/camol/common/block/entity/CamoConfiguratorBlockEntity"
+    ],
+    "items": [
+      "cy/jdkdigital/camol/common/item/CamoItem"
+    ],
+    "recipes": [
+      "cy/jdkdigital/camol/common/recipe/ConvertCamoCraftingRecipe",
+      "cy/jdkdigital/camol/common/recipe/SimpleCamoCraftingRecipe"
+    ],
+    "events": [
+      "cy/jdkdigital/camol/event/ClientEventHandler",
+      "cy/jdkdigital/camol/event/ClientModEventHandler",
+      "cy/jdkdigital/camol/event/EventHandler",
+      "cy/jdkdigital/camol/event/ModEventHandler",
+      "cy/jdkdigital/camol/mixin/CamolMixinPlugin",
+      "cy/jdkdigital/camol/mixin/compat/sable/MixinSubLevelAssemblyHelper",
+      "cy/jdkdigital/camol/mixin/compat/sable/MixinSubLevelPlayerChunkSender",
+      "cy/jdkdigital/camol/mixin/MixinBlock",
+      "cy/jdkdigital/camol/mixin/MixinBlockState"
+    ],
+    "network": [
+      "cy/jdkdigital/camol/network/ClearCamoData",
+      "cy/jdkdigital/camol/network/SyncChunkCamoData"
+    ]
+  },
+  "assets_by_ns": {
+    "camol": {
+      "lang": 3,
+      "models": 3,
+      "textures": 1
+    }
+  },
+  "data_by_ns": {
+    "camol": {
+      "recipe": 5,
+      "advancement": 3,
+      "tags": 2
+    }
+  },
+  "recipe_types": {
+    "camol:convert_camo_crafting": 2,
+    "camol:simple_camo_crafting": 2,
+    "minecraft:crafting_shaped": 1
+  },
+  "lang_en_us_keys": 10,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "camol:camo_item",
+    "camol:camo_item_tuned",
+    "camol:solid_camo_item"
+  ],
+  "item_count": 3,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "camol-1.21.1-0.4.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/camol-1.21.1-0.4.0.jar",
+  "size_bytes": 69546,
+  "sha512": "99bb194ff121b456ed278f4b8cc614fadee7f001298cac844fb1121e93a8b6222d3cd77e729ead7cd0e409e8763528373c72675c43eab3c77a47fcb90bf801c0",
+  "asset_policy": "ARR_USE_JAR"
+}

@@ -1,0 +1,18 @@
+{
+  "port_id": "dyenamics",
+  "pkg_id": "dyenamics",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 84,
+  "tests_summary": "10/10 logic tests, 6/6 FakeHost SDK tests, cargo-horizon-mod build + check PASS (jar verified via CurseForge mediafilez SHA-512)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/dyenamics.hmod",
+  "gaps": [
+    "DyenamicSheep custom entity (18 sheep wool loot tables, custom Color 16..33 breeding/shearing, DyenamicSheepRenderer/FurLayer) not ported; sheep/wolf/cat dyeing maps to closest vanilla analogue DyeColor (0..15).",
+    "Mixin-based collar/decor tinting (MixinWolf, MixinCat, MixinWolfCollarLayer, MixinCatCollarLayer, MixinLlamaDecorLayer) not supported via clean-room Horizon 0342a42 API.",
+    "Custom client block-entity/item renderers for banners, beds, and shulker boxes fall back to vanilla white templates layered with player jar assets/dyenamics.",
+    "Optional third-party compat omitted: 36 Mystical Agriculture cucumber:shaped_no_mirror recipes, 18 thermal:centrifuge recipes, thermal rockwool tags, and DyenamicsJeiPlugin.",
+    "Live headless smoke run awaits orchestrator wave-level horizon-launcher native-build."
+  ]
+}

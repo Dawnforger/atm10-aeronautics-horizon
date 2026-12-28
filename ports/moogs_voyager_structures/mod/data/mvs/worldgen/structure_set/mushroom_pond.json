@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:mushroom_pond",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 636984325,
+    "spacing": 79,
+    "separation": 20,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

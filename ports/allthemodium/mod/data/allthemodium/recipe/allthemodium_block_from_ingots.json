@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "allthemodium:allthemodium_ingot"
+  },
+  "result": {
+    "id": "allthemodium:allthemodium_block",
+    "count": 1
+  }
+}

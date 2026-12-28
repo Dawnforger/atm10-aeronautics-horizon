@@ -1,0 +1,16 @@
+{
+  "port_id": "refinedstorage_curios_integration",
+  "pkg_id": "refinedstorage_curios_integration",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 75,
+  "tests_summary": "11/11 logic unit tests passed; 10/10 FakeHost SDK tests passed; cargo-horizon-mod build + check passed (25185 bytes, SHA-256 3ae89758f7dfd78ce3bb58443165d0f5474e388385715ed3fea16d8d23732d55)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/refinedstorage_curios_integration.hmod",
+  "gaps": [
+    "No upstream `curios` mod inventory GUI, `CuriosApi.getCuriosInventory(LivingEntity)`, or `curios:slots` / `curios:entities` datapack loader in Horizon 0342a42. Replaced with persistent player attachment `refinedstorage_curios_integration:slots` (`copy_on_death: true`), Horizon `PlaceProvider` `refinedstorage_curios_integration:curios`, `mod_slot_will_change`/`mod_slot_changed` hook emissions, and `/rscurios` commands.",
+    "No upstream `refinedstorage` mod or `RefinedStorageApi` (`getSlotReferenceFactoryRegistry` / `addSlotReferenceProvider`) in Horizon 0342a42. `CuriosSlotReference`, `CuriosSlotReferenceFactory` stream codec, and `CuriosSlotReferenceProvider` are implemented locally in Rust and ready to wire when `refinedstorage` is ported.",
+    "Target items (`refinedstorage:*_grid`, `refinedstorage_quartz_arsenal:*_crafting_grid`) are not yet registered in Horizon 0342a42. All 4 bare upstream entries in `data/curios/tags/item/refinedstorage_curios_integration.json` were normalized to `{\"id\": ..., \"required\": false}` in `tools/build_content.py` so the tag loads cleanly standalone while resolving identically once those mods are present."
+  ]
+}

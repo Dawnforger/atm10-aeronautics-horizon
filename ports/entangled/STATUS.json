@@ -1,0 +1,19 @@
+{
+  "port_id": "entangled",
+  "pkg_id": "entangled",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 80,
+  "tests_summary": "12/12 logic tests + 10/10 FakeHost SDK tests + cargo-horizon-mod build/check PASS (0 warnings, portable native-1, jar 1.3.21 sha512 verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/entangled.hmod",
+  "gaps": [
+    "Client-side EntangledBlockEntityRenderer (rendering the bound block rotating inside the frame), EntangledBlockItemRenderer, and bound-block highlight overlay are not ported (requires client foreign-blockstate BlockEntityRenderer API / shaders).",
+    "Dynamic proxying of arbitrary third-party custom BlockCapability types is not possible in Horizon 0342a42 because capability registration requires typed CapabilityKey<dyn Trait>; all 4 built-in capabilities (ITEMS, FLUIDS, ENERGY, ENERGY_LONG) are proxied transactionally with recursion depth cap 10.",
+    "LevelHost lacks level_analog_output(pos) in Horizon 0342a42, so comparator analog output is computed from target ITEMS/FLUIDS/ENERGY_LONG capabilities rather than arbitrary non-storage vanilla blocks (e.g. lectern, jukebox, cake).",
+    "Runtime config (/entangled config ...) is held in memory only (no supermartijn642configlib TOML persistence across restarts).",
+    "Optional Jade/WAILA/TheOneProbe integration plugins are omitted (replaced by /entangled inspect <pos> and item tooltips).",
+    "Upstream NeoForge bytecode mixins (BlockCapabilityMixin, CapabilityHooksMixin, RegisterCapabilitiesEventMixin) are unnecessary because Horizon natively exposes Registrar::block_entity_capability."
+  ]
+}

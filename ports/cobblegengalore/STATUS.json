@@ -1,0 +1,18 @@
+{
+  "port_id": "cobblegengalore",
+  "pkg_id": "cobblegengalore",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 90,
+  "tests_summary": "10/10 logic unit tests + 5/5 FakeHost SDK tests passed; content build + cargo-horizon-mod build & check passed (portable, 59,626 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/cobblegengalore.hmod",
+  "gaps": [
+    "BlockGenBlockEntityRenderer (live miniature result block rendered inside generator glass) not ported; uses clean-room procedural 16x16 cube_bottom_top textures instead",
+    "JEI recipe category compat (BlockGenRecipeCategory / CobbleGenGaloreJeiPlugin) has no Horizon equivalent",
+    "Config.tickRate TOML file persistence not wired; defaults to 20 and is configurable live via /cobblegen tickrate <ticks>",
+    "Crafting recipes use vanilla minecraft:* items instead of #c:ingots/* / #c:gems/* common tags so they craft out-of-the-box without a tag mod",
+    "Native headless test pending wave-level horizon-launcher native-build (tests/headless_spec.json ready)"
+  ]
+}

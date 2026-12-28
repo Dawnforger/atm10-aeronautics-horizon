@@ -1,0 +1,55 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "blueflame",
+    "displayName": "Blue Flame Burning",
+    "version": "1.21.1-1.1.1",
+    "license": "All Rights Reserved",
+    "authors": "LobsterJonn",
+    "description": "Makes soul fire burn entities with a blue flame instead of regular flames.",
+    "dependencies": []
+  },
+  "total_classes": 11,
+  "top_packages": {
+    "cy.jdkdigital.blueflame.mixin": 4,
+    "cy.jdkdigital.blueflame.mixin.client": 2,
+    "cy.jdkdigital.blueflame": 1,
+    "cy.jdkdigital.blueflame.cap": 1,
+    "cy.jdkdigital.blueflame.client": 1,
+    "cy.jdkdigital.blueflame.init": 1,
+    "cy.jdkdigital.blueflame.network": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "cy/jdkdigital/blueflame/cap/BlueFlameHandler",
+      "cy/jdkdigital/blueflame/mixin/client/MixinEntityRenderDispatcher",
+      "cy/jdkdigital/blueflame/mixin/client/MixinScreenEffectRenderer",
+      "cy/jdkdigital/blueflame/mixin/MixinAbstractArrow",
+      "cy/jdkdigital/blueflame/mixin/MixinBaseFireBlock",
+      "cy/jdkdigital/blueflame/mixin/MixinEntity",
+      "cy/jdkdigital/blueflame/mixin/MixinZombie"
+    ],
+    "network": [
+      "cy/jdkdigital/blueflame/network/FirePacket"
+    ]
+  },
+  "assets_by_ns": {},
+  "data_by_ns": {
+    "blueflame": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "blueflame-1.21.1-1.1.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/blueflame-1.21.1-1.1.1.jar",
+  "size_bytes": 17921,
+  "sha512": "3e0aa7dec4fd0654501348bffc84897854616fe1524bc401aa709f5374c190e1e9dcb87ff99dfeb1a5acab987a1893ed9cfafc10bb228e02efc7ff78cb22d9e7",
+  "asset_policy": "ARR_USE_JAR"
+}

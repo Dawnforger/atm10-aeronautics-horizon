@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:jigsaw",
+  "start_pool": "mvs:ocean_tower_start_pool",
+  "size": 1,
+  "project_start_to_heightmap": "OCEAN_FLOOR_WG",
+  "biomes": "#mvs:c/is_ocean",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "start_height": {
+    "absolute": 0
+  },
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "minecraft:guardian",
+          "weight": 10,
+          "minCount": 2,
+          "maxCount": 6
+        }
+      ]
+    }
+  },
+  "horizon:start_checks": {
+    "biome_radius": 4,
+    "terrain_radius": 2,
+    "terrain_range": 5,
+    "min_y": 0,
+    "max_y": 41
+  },
+  "horizon:piece_limited": {
+    "library": "moogs",
+    "min_y": 0,
+    "max_y": 41,
+    "burying": "average_land"
+  },
+  "horizon:enhanced_terrain_adaptation": {
+    "kernel_size": 0,
+    "kernel_distance": 0,
+    "top": "none",
+    "bottom": "none",
+    "rigid_junctions": false
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "expandedae",
+    "displayName": "Expanded AE",
+    "version": "2.1.1",
+    "license": "GNU Lesser General Public License v3.0",
+    "authors": "Kolja",
+    "description": "Adds old QoL features and many random things",
+    "dependencies": [
+      "ae2",
+      "ae2wtlib_api",
+      "architectury",
+      "curios",
+      "extendedae",
+      "megacells"
+    ]
+  },
+  "total_classes": 120,
+  "top_packages": {
+    "lu.kolja.expandedae.definition": 16,
+    "lu.kolja.expandedae.helper.pattern": 8,
+    "lu.kolja.expandedae.client.gui.widgets": 6,
+    "lu.kolja.expandedae.datagen": 6,
+    "lu.kolja.expandedae.mixin.accessor": 6,
+    "lu.kolja.expandedae.mixin.patternprovider": 6,
+    "lu.kolja.expandedae.client.render": 5,
+    "lu.kolja.expandedae.helper.misc": 5,
+    "lu.kolja.expandedae.mixin.compat.appflux": 5,
+    "lu.kolja.expandedae.mixin.cpu": 4,
+    "lu.kolja.expandedae.terminal.wtlib": 4,
+    "lu.kolja.expandedae.block.block": 3,
+    "lu.kolja.expandedae.block.entity": 3,
+    "lu.kolja.expandedae.client.button": 3,
+    "lu.kolja.expandedae.enums": 3,
+    "lu.kolja.expandedae.item.misc": 3,
+    "lu.kolja.expandedae.mixin.compat.advancedae": 3,
+    "lu.kolja.expandedae.mixin.misc": 3,
+    "lu.kolja.expandedae.terminal": 3,
+    "lu.kolja.expandedae.client.util": 2
+  },
+  "interesting_classes": {
+    "blocks": [
+      "lu/kolja/expandedae/block/block/ColorableDriveBlock",
+      "lu/kolja/expandedae/block/block/ExpIOPortBlock",
+      "lu/kolja/expandedae/block/block/ExpPatternProviderBlock",
+      "lu/kolja/expandedae/block/entity/ColorableDriveBlockEntity",
+      "lu/kolja/expandedae/block/entity/ExpIOPortBlockEntity",
+      "lu/kolja/expandedae/block/entity/ExpPatternProviderBlockEntity",
+      "lu/kolja/expandedae/block/ExpBlockBaseScreen",
+      "lu/kolja/expandedae/definition/ExpBlocks"
+    ],
+    "block_entities": [
+      "lu/kolja/expandedae/block/entity/ColorableDriveBlockEntity",
+      "lu/kolja/expandedae/block/entity/ExpIOPortBlockEntity",
+      "lu/kolja/expandedae/block/entity/ExpPatternProviderBlockEntity",
+      "lu/kolja/expandedae/mixin/accessor/AccessorIOPortBlockEntity"
+    ],
+    "entities": [
+      "lu/kolja/expandedae/block/entity/ColorableDriveBlockEntity",
+      "lu/kolja/expandedae/block/entity/ExpIOPortBlockEntity",
+      "lu/kolja/expandedae/block/entity/ExpPatternProviderBlockEntity"
+    ],
+    "menus_screens": [
+      "lu/kolja/expandedae/client/gui/widgets/ExpActionButton",
+      "lu/kolja/expandedae/client/gui/widgets/ExpActionItems",
+      "lu/kolja/expandedae/client/gui/widgets/ExpIcon",
+      "lu/kolja/expandedae/client/gui/widgets/ExpIconButton",
+      "lu/kolja/expandedae/client/gui/widgets/ModifyIconButton",
+      "lu/kolja/expandedae/menu/ExpPatternProviderMenu",
+      "lu/kolja/expandedae/screen/ExpIOPortScreen"
+    ],
+    "items": [
+      "lu/kolja/expandedae/client/gui/widgets/ExpActionItems",
+      "lu/kolja/expandedae/definition/ExpItems",
+      "lu/kolja/expandedae/item/abstracts/UpgradeItem",
+      "lu/kolja/expandedae/item/dummy/DummyIntegrationItem",
+      "lu/kolja/expandedae/item/misc/ExpCPUItem",
+      "lu/kolja/expandedae/item/misc/ExpPatternProviderUpgradeItem",
+      "lu/kolja/expandedae/item/misc/ExtPatternProviderUpgradeItem",
+      "lu/kolja/expandedae/item/part/ExpEncodingTerminalPartItem",
+      "lu/kolja/expandedae/item/part/ExpPatternProviderPartItem"
+    ],
+    "events": [
+      "lu/kolja/expandedae/client/render/ExpHighlightHandler",
+      "lu/kolja/expandedae/mixin/accessor/AccessorBuiltInModelHooks",
+      "lu/kolja/expandedae/mixin/accessor/AccessorCraftingCpuLogic",
+      "lu/kolja/expandedae/mixin/accessor/AccessorExecutingCraftingJob",
+      "lu/kolja/expandedae/mixin/accessor/AccessorIOPortBlockEntity",
+      "lu/kolja/expandedae/mixin/accessor/AccessorPatternEncodingTermMenu",
+      "lu/kolja/expandedae/mixin/compat/advancedae/AAEAccessorAdvCraftingCPULogic",
+      "lu/kolja/expandedae/mixin/compat/advancedae/AAEAccessorExecutingCraftingJob",
+      "lu/kolja/expandedae/mixin/compat/appflux/AppFluxMixinPatternProviderLogic",
+      "lu/kolja/expandedae/mixin/compat/appflux/AppFluxMixinPatternProviderMenu",
+      "lu/kolja/expandedae/mixin/compat/appflux/AppFluxMixinPatternProviderScreen",
+      "lu/kolja/expandedae/mixin/compat/jei/MixinJEIPlugin",
+      "lu/kolja/expandedae/mixin/cpu/MixinCPUSelectionList",
+      "lu/kolja/expandedae/mixin/cpu/MixinCraftConfirmScreen",
+      "lu/kolja/expandedae/mixin/cpu/MixinCraftingCPUCluster",
+      "lu/kolja/expandedae/mixin/cpu/MixinModelBakery",
+      "lu/kolja/expandedae/mixin/misc/MixinControllerValidator",
+      "lu/kolja/expandedae/mixin/misc/MixinSettings",
+      "lu/kolja/expandedae/mixin/misc/MixinSettingToggleButton",
+      "lu/kolja/expandedae/mixin/MixinPlugin",
+      "lu/kolja/expandedae/mixin/patternprovider/MixinPatternProviderLogic",
+      "lu/kolja/expandedae/mixin/patternprovider/MixinPatternProviderLogicHost",
+      "lu/kolja/expandedae/mixin/patternprovider/MixinPatternProviderMenu",
+      "lu/kolja/expandedae/mixin/patternprovider/MixinPatternProviderScreen",
+      "lu/kolja/expandedae/mixin/terminal/MixinProcessingEncodingPanel"
+    ],
+    "config": [
+      "lu/kolja/expandedae/ExpConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "ae2": {
+      "screens": 6,
+      "textures": 2
+    },
+    "expandedae": {
+      "textures": 88,
+      "models": 79,
+      "ae2guide": 29,
+      "blockstates": 23,
+      "lang": 4
+    }
+  },
+  "data_by_ns": {
+    "expandedae": {
+      "recipe": 41,
+      "advancement": 34,
+      "loot_table": 23
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shapeless": 23,
+    "minecraft:crafting_shaped": 12,
+    "ae2wtlib:combine": 5,
+    "ae2wtlib:upgrade": 1
+  },
+  "lang_en_us_keys": 69,
+  "blockstate_ids_sample": [
+    "expandedae:exp_crafting_accelerator_128",
+    "expandedae:exp_crafting_accelerator_128k",
+    "expandedae:exp_crafting_accelerator_16",
+    "expandedae:exp_crafting_accelerator_16k",
+    "expandedae:exp_crafting_accelerator_1k",
+    "expandedae:exp_crafting_accelerator_1m",
+    "expandedae:exp_crafting_accelerator_2",
+    "expandedae:exp_crafting_accelerator_256",
+    "expandedae:exp_crafting_accelerator_256k",
+    "expandedae:exp_crafting_accelerator_2k",
+    "expandedae:exp_crafting_accelerator_32",
+    "expandedae:exp_crafting_accelerator_32k",
+    "expandedae:exp_crafting_accelerator_4",
+    "expandedae:exp_crafting_accelerator_4k",
+    "expandedae:exp_crafting_accelerator_512",
+    "expandedae:exp_crafting_accelerator_512k",
+    "expandedae:exp_crafting_accelerator_64",
+    "expandedae:exp_crafting_accelerator_64k",
+    "expandedae:exp_crafting_accelerator_8",
+    "expandedae:exp_crafting_accelerator_8k",
+    "expandedae:exp_crafting_unit",
+    "expandedae:exp_io_port",
+    "expandedae:exp_pattern_provider"
+  ],
+  "blockstate_count": 23,
+  "item_ids_sample": [
+    "expandedae:auto_complete_card",
+    "expandedae:exp_crafting_accelerator_128",
+    "expandedae:exp_crafting_accelerator_128k",
+    "expandedae:exp_crafting_accelerator_16",
+    "expandedae:exp_crafting_accelerator_16k",
+    "expandedae:exp_crafting_accelerator_1k",
+    "expandedae:exp_crafting_accelerator_1m",
+    "expandedae:exp_crafting_accelerator_2",
+    "expandedae:exp_crafting_accelerator_256",
+    "expandedae:exp_crafting_accelerator_256k",
+    "expandedae:exp_crafting_accelerator_2k",
+    "expandedae:exp_crafting_accelerator_32",
+    "expandedae:exp_crafting_accelerator_32k",
+    "expandedae:exp_crafting_accelerator_4",
+    "expandedae:exp_crafting_accelerator_4k",
+    "expandedae:exp_crafting_accelerator_512",
+    "expandedae:exp_crafting_accelerator_512k",
+    "expandedae:exp_crafting_accelerator_64",
+    "expandedae:exp_crafting_accelerator_64k",
+    "expandedae:exp_crafting_accelerator_8",
+    "expandedae:exp_crafting_accelerator_8k",
+    "expandedae:exp_crafting_unit",
+    "expandedae:exp_encoding_terminal",
+    "expandedae:exp_io_port",
+    "expandedae:exp_pattern_provider",
+    "expandedae:exp_pattern_provider_part",
+    "expandedae:exp_pattern_provider_upgrade",
+    "expandedae:greater_accel_card",
+    "expandedae:pattern_refiller_card",
+    "expandedae:wireless_exp_encoding_terminal"
+  ],
+  "item_count": 30,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/ae2wtlib_api-19.2.3.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "ae2wtlib_api",
+        "displayName": "AE2WTLib API",
+        "version": "19.2.3",
+        "license": "MIT",
+        "authors": "mari_023, Ridanisaurus",
+        "issueTrackerURL": "https://github.com/Mari023/AE2WirelessTerminalLibrary/issues",
+        "description": "API for adding wireless terminals with easy integration with AE2wtlib.",
+        "dependencies": [
+          "ae2",
+          "ae2wtlib"
+        ]
+      },
+      "total_classes": 38,
+      "top_packages": {
+        "de.mari_023.ae2wtlib.api.terminal": 11,
+        "de.mari_023.ae2wtlib.api": 8,
+        "de.mari_023.ae2wtlib.api.gui": 7,
+        "de.mari_023.ae2wtlib.api.registration": 7,
+        "de.mari_023.ae2wtlib.api.results": 5
+      },
+      "interesting_classes": {
+        "menus_screens": [
+          "de/mari_023/ae2wtlib/api/gui/Icon",
+          "de/mari_023/ae2wtlib/api/gui/AE2wtlibSlotSemantics",
+          "de/mari_023/ae2wtlib/api/gui/IconButton",
+          "de/mari_023/ae2wtlib/api/gui/ScrollingUpgradesPanel",
+          "de/mari_023/ae2wtlib/api/gui/UpgradeBackground",
+          "de/mari_023/ae2wtlib/api/gui/package-info"
+        ],
+        "events": [
+          "de/mari_023/ae2wtlib/api/registration/AddTerminalEvent",
+          "de/mari_023/ae2wtlib/api/terminal/WUTHandler"
+        ],
+        "config": [
+          "de/mari_023/ae2wtlib/api/terminal/AE2wtlibConfigManager"
+        ]
+      },
+      "assets_by_ns": {
+        "ae2": {
+          "screens": 2,
+          "textures": 1
+        },
+        "ae2wtlib_api": {
+          "lang": 3
+        }
+      },
+      "data_by_ns": {},
+      "recipe_types": {},
+      "lang_en_us_keys": 5,
+      "blockstate_ids_sample": [],
+      "blockstate_count": 0,
+      "item_ids_sample": [],
+      "item_count": 0,
+      "icon_candidates": [
+        "icon.png"
+      ],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "expandedae-2.1.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/expandedae-2.1.1.jar",
+  "size_bytes": 496713,
+  "sha512": "5d6b0c7430d6f1f2bdb2cb38832ee27d0b28402d16171a9fe746d0275ba54c288405b64b9ad269c010aadd729e82ddeb61b9550c0361c6e1ece2c0bdc77a4b23",
+  "asset_policy": "ARR_USE_JAR"
+}

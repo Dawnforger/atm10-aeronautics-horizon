@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": "livingthings:giraffe",
+  "result": {
+    "id": "livingthings:cooked_giraffe"
+  },
+  "experience": 0.3,
+  "cookingtime": 550
+}

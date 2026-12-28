@@ -1,0 +1,76 @@
+{
+  "template": "minecraft:copper_block",
+  "item": true,
+  "properties": {
+    "hardness": 3.0,
+    "explosion_resistance": 6.0,
+    "sounds": "minecraft:copper_block",
+    "requires_tool": true,
+    "occludes": false
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ]
+    },
+    "attached": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "attached": "false"
+  },
+  "shapes": {
+    "properties": [
+      "facing"
+    ],
+    "values": {
+      "north": [
+        [
+          0.375,
+          0.1875,
+          0.5625,
+          0.625,
+          0.625,
+          1.0
+        ]
+      ],
+      "south": [
+        [
+          0.375,
+          0.1875,
+          0.0,
+          0.625,
+          0.625,
+          0.4375
+        ]
+      ],
+      "west": [
+        [
+          0.5625,
+          0.1875,
+          0.375,
+          1.0,
+          0.625,
+          0.625
+        ]
+      ],
+      "east": [
+        [
+          0.0,
+          0.1875,
+          0.375,
+          0.4375,
+          0.625,
+          0.625
+        ]
+      ]
+    }
+  }
+}

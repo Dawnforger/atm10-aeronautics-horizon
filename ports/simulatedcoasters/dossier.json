@@ -1,0 +1,184 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "simulatedcoasters",
+    "displayName": "Create: Coasters Simulated",
+    "version": "0.1.5",
+    "license": "MIT",
+    "description": "Create add-on: rollercoasters using Create mechanisms with Sable physics.",
+    "dependencies": [
+      "create",
+      "flywheel",
+      "sable"
+    ]
+  },
+  "total_classes": 475,
+  "top_packages": {
+    "dev.silvergold.simulatedcoasters.client.track": 87,
+    "dev.silvergold.simulatedcoasters.track": 76,
+    "dev.silvergold.simulatedcoasters.track.cart": 56,
+    "dev.silvergold.simulatedcoasters.mixin": 52,
+    "dev.silvergold.simulatedcoasters.track.graph": 31,
+    "dev.silvergold.simulatedcoasters.client.cart": 30,
+    "dev.silvergold.simulatedcoasters.rivet": 26,
+    "dev.silvergold.simulatedcoasters.track.chainlift": 24,
+    "dev.silvergold.simulatedcoasters.balloon": 21,
+    "dev.silvergold.simulatedcoasters.track.anchor": 14,
+    "dev.silvergold.simulatedcoasters.ponder": 9,
+    "dev.silvergold.simulatedcoasters": 8,
+    "dev.silvergold.simulatedcoasters.client.rivet": 7,
+    "dev.silvergold.simulatedcoasters.client.item": 4,
+    "dev.silvergold.simulatedcoasters.mixin.ponder": 4,
+    "dev.silvergold.simulatedcoasters.ponder.elements": 4,
+    "dev.silvergold.simulatedcoasters.client.sound": 3,
+    "dev.silvergold.simulatedcoasters.ponder.scenes": 3,
+    "dev.silvergold.simulatedcoasters.client": 2,
+    "dev.silvergold.simulatedcoasters.client.balloon": 2
+  },
+  "interesting_classes": {
+    "config": [
+      "dev/silvergold/simulatedcoasters/Config",
+      "dev/silvergold/simulatedcoasters/track/BezierHandleUiConfig",
+      "dev/silvergold/simulatedcoasters/track/chainlift/ChainLiftConfig"
+    ],
+    "blocks": [
+      "dev/silvergold/simulatedcoasters/SimulatedCoastersBlocks"
+    ],
+    "events": [
+      "dev/silvergold/simulatedcoasters/SimulatedCoastersSoundEvents",
+      "dev/silvergold/simulatedcoasters/balloon/BalloonEvents",
+      "dev/silvergold/simulatedcoasters/mixin/AssemblyTransformAccessor",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionBankSmoothMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionBezieratorBankSmoothMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionBezieratorDegenerateMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionBezieratorFaceNormalSlerpCoasterMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionBezieratorIndependentHandlesMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionFaceNormalSlerpCoasterMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionGetBoundsClientCoasterMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionGetBoundsCoasterMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionGetHandleLengthCoasterMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionGetNormalDegenerateMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionIndependentHandleRuntimeMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionRailGaugeBakeMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionRasteriseCoasterMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionResolveCoasterMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionRuntimeMinSegmentsMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BezierConnectionSegmentAnglesCoasterMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BigOutlinesCoasterMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BlockBalloonDropMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BlockItemRivetCollisionMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BlockPlaceContextRivetCollisionMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BlockRenderDispatcherCoasterMixin",
+      "dev/silvergold/simulatedcoasters/mixin/BlockRivetDropMixin",
+      "dev/silvergold/simulatedcoasters/mixin/CoasterAnchorpointBlockEntityClientMixin",
+      "dev/silvergold/simulatedcoasters/mixin/EntitySubLevelCollisionCartPostMixin",
+      "dev/silvergold/simulatedcoasters/mixin/GirderBlockCoasterAnchorMixin",
+      "dev/silvergold/simulatedcoasters/mixin/LevelChunkBalloonHostMixin",
+      "dev/silvergold/simulatedcoasters/mixin/LevelChunkRivetHostMixin",
+      "dev/silvergold/simulatedcoasters/mixin/LivingEntitySeatedCartCollisionMixin",
+      "dev/silvergold/simulatedcoasters/mixin/MinecraftCoasterCurvePickMixin",
+      "dev/silvergold/simulatedcoasters/mixin/MinecraftPickBlockAnchorMixin",
+      "dev/silvergold/simulatedcoasters/mixin/MinecraftPickBlockFakeTrackMixin",
+      "dev/silvergold/simulatedcoasters/mixin/MouseHandlerRivetFineRotationMixin",
+      "dev/silvergold/simulatedcoasters/mixin/MultiPlayerGameModeBalloonBuildMixin",
+      "dev/silvergold/simulatedcoasters/mixin/MultiPlayerGameModeCoasterMixin",
+      "dev/silvergold/simulatedcoasters/mixin/MultiPlayerGameModeFakeTrackUseMixin",
+      "dev/silvergold/simulatedcoasters/mixin/ParticleEngineCoasterMixin",
+      "dev/silvergold/simulatedcoasters/mixin/RadialWrenchMenuSubmitAnchorMixin"
+    ],
+    "block_entities": [
+      "dev/silvergold/simulatedcoasters/balloon/BalloonBlockEntity",
+      "dev/silvergold/simulatedcoasters/mixin/CoasterAnchorpointBlockEntityClientMixin",
+      "dev/silvergold/simulatedcoasters/mixin/compat/MergingGlueBlockEntityRivetMixin",
+      "dev/silvergold/simulatedcoasters/rivet/RivetBlockEntity",
+      "dev/silvergold/simulatedcoasters/track/anchor/CoasterAnchorpointBlockEntity"
+    ],
+    "items": [
+      "dev/silvergold/simulatedcoasters/client/item/BalloonItemTooltips",
+      "dev/silvergold/simulatedcoasters/client/item/RivetItemTooltips",
+      "dev/silvergold/simulatedcoasters/client/item/RivetPlacementHud",
+      "dev/silvergold/simulatedcoasters/client/item/RivetPlacementOutlineClient",
+      "dev/silvergold/simulatedcoasters/item/CoasterCartItem"
+    ],
+    "network": [
+      "dev/silvergold/simulatedcoasters/rivet/RivetPlaceAnimPayload",
+      "dev/silvergold/simulatedcoasters/rivet/RivetPlacePayload",
+      "dev/silvergold/simulatedcoasters/track/BezierHandleEditPayload",
+      "dev/silvergold/simulatedcoasters/track/BezierLiftEditPayload",
+      "dev/silvergold/simulatedcoasters/track/BezierOpenEndExtensionEditPayload",
+      "dev/silvergold/simulatedcoasters/track/BezierTiltEditPayload",
+      "dev/silvergold/simulatedcoasters/track/ClearCoasterTrackHotbarSelectionPayload",
+      "dev/silvergold/simulatedcoasters/track/CoasterCurveDyeApplyPayload",
+      "dev/silvergold/simulatedcoasters/track/CoasterCurveUndyeApplyPayload",
+      "dev/silvergold/simulatedcoasters/track/CoasterTrackAnchorFirstFromCurvePayload",
+      "dev/silvergold/simulatedcoasters/track/CoasterTrackAnchorSecondFromCurvePayload",
+      "dev/silvergold/simulatedcoasters/track/CoasterTrackHotbarSelectionSyncPayload",
+      "dev/silvergold/simulatedcoasters/track/CoasterTrackPlacementNeighborSmoothSuppressPayload",
+      "dev/silvergold/simulatedcoasters/track/anchor/AnchorPeerCurveDestroyPayload",
+      "dev/silvergold/simulatedcoasters/track/cart/CoasterCartLinkDistanceEditPayload",
+      "dev/silvergold/simulatedcoasters/track/cart/CoasterCartLinkSnapSuppressPayload",
+      "dev/silvergold/simulatedcoasters/track/cart/CoasterCartMidTrackPlacePayload",
+      "dev/silvergold/simulatedcoasters/track/chainlift/ChainLiftCommitPayload",
+      "dev/silvergold/simulatedcoasters/track/chainlift/ChainLiftRemovePayload",
+      "dev/silvergold/simulatedcoasters/track/chainlift/ChainLiftShaftCyclePayload"
+    ]
+  },
+  "assets_by_ns": {
+    "simulatedcoasters": {
+      "textures": 53,
+      "models": 40,
+      "blockstates": 5,
+      "sounds": 4,
+      "ponder": 3,
+      "flywheel": 2,
+      "sounds.json": 1,
+      "lang": 1,
+      "particles": 1
+    }
+  },
+  "data_by_ns": {
+    "create": {
+      "tags": 2
+    },
+    "minecraft": {
+      "tags": 1
+    },
+    "simulatedcoasters": {
+      "recipe": 5,
+      "loot_table": 4,
+      "physics_block_properties": 3,
+      "floating_materials": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 4,
+    "create:sequenced_assembly": 1
+  },
+  "lang_en_us_keys": 112,
+  "blockstate_ids_sample": [
+    "simulatedcoasters:coaster_anchorpoint",
+    "simulatedcoasters:coaster_cart",
+    "simulatedcoasters:coaster_track_material",
+    "simulatedcoasters:red_balloon",
+    "simulatedcoasters:rivet"
+  ],
+  "blockstate_count": 5,
+  "item_ids_sample": [
+    "simulatedcoasters:coaster_anchorpoint",
+    "simulatedcoasters:coaster_cart",
+    "simulatedcoasters:coaster_track",
+    "simulatedcoasters:incomplete_coaster_track",
+    "simulatedcoasters:red_balloon",
+    "simulatedcoasters:rivet"
+  ],
+  "item_count": 6,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "simulatedcoasters-0.1.5.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/simulatedcoasters-0.1.5.jar",
+  "size_bytes": 1892119,
+  "sha512": "1fd31aaac63755e7cdf76de1498c9e0b38973977e66aaf49e380774ec30a1b09834f1c44e3e9ccc965403d440e4cafc46bce42f83307979bf790b6689d3cfb1f",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

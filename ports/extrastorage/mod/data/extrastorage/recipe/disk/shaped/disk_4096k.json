@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "#c:glass_blocks",
+    "I": "refinedstorage:quartz_enriched_iron",
+    "R": "minecraft:redstone",
+    "S": "extrastorage:storagepart_4096k"
+  },
+  "pattern": [
+    "GRG",
+    "RSR",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extrastorage:disk_4096k"
+  }
+}

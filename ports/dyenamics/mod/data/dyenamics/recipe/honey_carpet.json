@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "carpet",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": "dyenamics:honey_wool"
+  },
+  "result": {
+    "id": "dyenamics:honey_carpet",
+    "count": 3
+  }
+}

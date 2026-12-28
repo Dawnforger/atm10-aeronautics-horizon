@@ -1,0 +1,76 @@
+{
+  "mod_id": "not_enough_glyphs",
+  "namespaces": [
+    "not_enough_glyphs"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "neg status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "glyphs=45"
+    },
+    {
+      "action": "command",
+      "cmd": "neg glyph not_enough_glyphs:glyph_chaining"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mana=300"
+    },
+    {
+      "action": "command",
+      "cmd": "neg binder slot 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "slot set to 3"
+    },
+    {
+      "action": "command",
+      "cmd": "neg binder dye purple"
+    },
+    {
+      "action": "assert_message",
+      "contains": "dyed purple"
+    },
+    {
+      "action": "command",
+      "cmd": "neg binder thread not_enough_glyphs:thread_cheap_damage"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mana_discount=50"
+    },
+    {
+      "action": "command",
+      "cmd": "neg binder cast 120"
+    },
+    {
+      "action": "assert_message",
+      "contains": "effective_mana=70"
+    },
+    {
+      "action": "command",
+      "cmd": "neg contingency fall 30"
+    },
+    {
+      "action": "assert_message",
+      "contains": "contingency=fall"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s not_enough_glyphs:spell_binder"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @s not_enough_glyphs:grow 10 0"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*not_enough_glyphs",
+    "panicked at.*not_enough_glyphs"
+  ]
+}

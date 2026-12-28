@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "g",
+    "o",
+    "c"
+  ],
+  "key": {
+    "g": "minecraft:glass",
+    "o": "minecraft:book",
+    "c": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "tempad:knowledge_projector",
+    "count": 1
+  }
+}

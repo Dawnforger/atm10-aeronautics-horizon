@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mes:mega_ship_crashed_deepslate",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 656542184,
+    "spacing": 130,
+    "separation": 86,
+    "horizon:min_distance_from_world_origin": 1000
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "apothic_attributes",
+    "displayName": "Apothic Attributes",
+    "version": "2.11.0",
+    "license": "MIT License",
+    "authors": "Shadows_of_Fire",
+    "description": "A library mod providing Attributes and related things.",
+    "dependencies": [
+      "placebo"
+    ]
+  },
+  "total_classes": 124,
+  "top_packages": {
+    "dev.shadowsoffire.apothic_attributes.repack.evalex": 41,
+    "dev.shadowsoffire.apothic_attributes.api": 17,
+    "dev.shadowsoffire.apothic_attributes.client": 17,
+    "dev.shadowsoffire.apothic_attributes.modifiers": 11,
+    "dev.shadowsoffire.apothic_attributes.mixin": 7,
+    "dev.shadowsoffire.apothic_attributes.mob_effect": 7,
+    "dev.shadowsoffire.apothic_attributes.util": 7,
+    "dev.shadowsoffire.apothic_attributes.compat": 6,
+    "dev.shadowsoffire.apothic_attributes.payload": 4,
+    "dev.shadowsoffire.apothic_attributes": 3,
+    "dev.shadowsoffire.apothic_attributes.commands": 1,
+    "dev.shadowsoffire.apothic_attributes.event": 1,
+    "dev.shadowsoffire.apothic_attributes.impl": 1,
+    "dev.shadowsoffire.apothic_attributes.mixin.client": 1
+  },
+  "interesting_classes": {
+    "config": [
+      "dev/shadowsoffire/apothic_attributes/ALConfig",
+      "dev/shadowsoffire/apothic_attributes/payload/ConfigPayload"
+    ],
+    "commands": [
+      "dev/shadowsoffire/apothic_attributes/commands/BonusModifierCommand",
+      "dev/shadowsoffire/apothic_attributes/event/ApotheosisCommandEvent"
+    ],
+    "events": [
+      "dev/shadowsoffire/apothic_attributes/event/ApotheosisCommandEvent",
+      "dev/shadowsoffire/apothic_attributes/impl/AttributeEvents",
+      "dev/shadowsoffire/apothic_attributes/mixin/CombatRulesMixin",
+      "dev/shadowsoffire/apothic_attributes/mixin/EntityMixin",
+      "dev/shadowsoffire/apothic_attributes/mixin/IItemExtensionMixin",
+      "dev/shadowsoffire/apothic_attributes/mixin/LivingEntityMixin",
+      "dev/shadowsoffire/apothic_attributes/mixin/NearestAttackableTargetGoalMixin",
+      "dev/shadowsoffire/apothic_attributes/mixin/PlayerMixin",
+      "dev/shadowsoffire/apothic_attributes/mixin/ThrownTridentMixin",
+      "dev/shadowsoffire/apothic_attributes/mixin/client/AbstractContainerScreenMixin",
+      "dev/shadowsoffire/apothic_attributes/modifiers/StackAttributeModifiersEvent"
+    ],
+    "network": [
+      "dev/shadowsoffire/apothic_attributes/payload/ConfigPayload",
+      "dev/shadowsoffire/apothic_attributes/payload/CritParticlePayload"
+    ]
+  },
+  "assets_by_ns": {
+    "apothic_attributes": {
+      "textures": 12,
+      "lang": 11,
+      "sounds.json": 1,
+      "particles": 1,
+      "sounds": 1
+    }
+  },
+  "data_by_ns": {
+    "apothic_attributes": {
+      "brewing_mixes": 37,
+      "damage_type": 5,
+      "tags": 2
+    },
+    "minecraft": {
+      "tags": 1
+    },
+    "neoforge": {
+      "tags": 2
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 161,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "ApothicAttributes-1.21.1-2.11.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ApothicAttributes-1.21.1-2.11.0.jar",
+  "size_bytes": 319609,
+  "sha512": "568580e68016161151fc0254fb0da949b42cf285fa2bf7c3aec1cd320405c430483e9eb990aaddef537bfac4aa4beb21db82fbff9249131e05b15063b6839611",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

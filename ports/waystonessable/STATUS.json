@@ -1,0 +1,18 @@
+{
+  "port_id": "waystonessable",
+  "pkg_id": "waystonessable",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "11 logic + 5 FakeHost = 16 passed; 0 warnings; cargo-horizon-mod build+check PASS (portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/waystonessable.hmod",
+  "gaps": [
+    "Upstream Waystones (`waystones`) native mod API (`WaystonesAPI`, `WaystoneGroup` events, `WaystoneBlockBase`, `WaystoneBlockEntityBase`, `WaystoneSyncManager`) is not yet present in Horizon 0342a42; `/waystonessable activateall` counts 0 activations until Waystones registers its API.",
+    "Upstream Sable (`sable`) native mod API (`SubLevelContainer`, `SubLevelObserver`, `EntityMovementExtension`, `EntityStickExtension`, `ClientboundFreezePlayerPacket`) is not yet present in Horizon 0342a42; snapshot persistence, guard state, and payload codecs are live standalone.",
+    "Create (`create`) `BlockMovementChecks.registerAttachedCheck` API is not present in Horizon 0342a42; `create_attached_check` is implemented in pure Rust ready to wire.",
+    "Java Mixin bytecode hooks (`SubLevelAssemblyHelperMixin`, `WaystoneBlockBaseMixin`, `WaystoneBlockEntityBaseMixin`, `ClientboundStartTrackingSubLevelPacketMixin`, `ClientboundStopTrackingSubLevelPacketMixin`, `ClientPacketListenerMixin`) are not applicable in Horizon's Rust mod API; their decision logic is implemented in `rules.rs`.",
+    "Group icon sprite `assets/waystones/textures/gui/sprites/groups/sable.png` was relocated into `assets/waystonessable/textures/gui/sprites/groups/sable.png` to avoid declaring the foreign `waystones` namespace; 5 NeoForge GameTest template structures under `data/waystonessable/structure/*.gravity.nbt` are intentionally omitted."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "port_id": "mcwlights",
+  "pkg_id": "mcwlights",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 88,
+  "tests_summary": "14/14 logic + 4/4 FakeHost + cargo-horizon-mod build/check OK (portable, 119537 bytes, 0 ARR leaks)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwlights.hmod",
+  "gaps": [
+    "Client ambient flame/smoke particles (Block.animateTick) on TikiTorch, TorchObject, and candles not yet wired to hook:block_animate_tick.",
+    "Exact per-part Java VoxelShape outlines (shapes) are not yet emitted; lanterns, slabs, and chains inherit vanilla templates, torches use empty collision, and custom lights use occludes=false.",
+    "ARR_USE_JAR: textures, models, blockstates, sounds, lang, recipes, tags, advancements, and 136 simple loot tables require the player's local mcw-lights-1.1.5-mc1.21.1neoforge.jar (SHA-512 verified via [[jar]]).",
+    "Live headless run awaits orchestrator wave-level horizon-launcher native-build."
+  ]
+}

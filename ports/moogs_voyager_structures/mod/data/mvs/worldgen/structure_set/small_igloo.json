@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:small_igloo",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 772288376,
+    "spacing": 51,
+    "separation": 43,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

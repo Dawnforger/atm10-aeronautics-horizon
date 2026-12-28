@@ -1,0 +1,92 @@
+{
+  "mod_id": "interdimensionalwirelesstransmitter",
+  "namespaces": [
+    "interdimensionalwirelesstransmitter"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s interdimensionalwirelesstransmitter:red_interdimensional_wireless_transmitter 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "interdimensionalwirelesstransmitter:red_interdimensional_wireless_transmitter",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 64 2 interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter[active=false,direction=down]"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 64,
+      "z": 2,
+      "contains": "interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter"
+    },
+    {
+      "action": "command",
+      "cmd": "iwt status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1/1 active"
+    },
+    {
+      "action": "command",
+      "cmd": "iwt range"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Infinite"
+    },
+    {
+      "action": "command",
+      "cmd": "iwt energy 250"
+    },
+    {
+      "action": "assert_message",
+      "contains": "250 FE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "iwt mode 2 64 2 high"
+    },
+    {
+      "action": "assert_message",
+      "contains": "High"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 64,
+      "z": 2,
+      "contains": "active=false"
+    },
+    {
+      "action": "command",
+      "cmd": "iwt mode 2 64 2 ignore"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 64,
+      "z": 2,
+      "contains": "active=true"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*interdimensionalwirelesstransmitter",
+    "panicked at.*interdimensionalwirelesstransmitter",
+    "error.*interdimensionalwirelesstransmitter"
+  ]
+}

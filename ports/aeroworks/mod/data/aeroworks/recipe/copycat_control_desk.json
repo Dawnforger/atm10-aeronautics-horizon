@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "aeroworks:control_desk",
+    "create:copycat_panel"
+  ],
+  "result": {
+    "id": "aeroworks:copycat_control_desk",
+    "count": 1
+  }
+}

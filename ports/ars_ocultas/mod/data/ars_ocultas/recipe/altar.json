@@ -1,0 +1,38 @@
+{
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "reagent": {
+    "item": "occultism:golden_sacrificial_bowl"
+  },
+  "pedestalItems": [
+    {
+      "item": "occultism:silver_ingot"
+    },
+    {
+      "item": "ars_nouveau:drygmy_shard"
+    },
+    {
+      "item": "occultism:silver_ingot"
+    },
+    {
+      "item": "ars_nouveau:sourcestone"
+    },
+    {
+      "item": "occultism:silver_ingot"
+    },
+    {
+      "item": "ars_nouveau:mob_jar"
+    },
+    {
+      "item": "occultism:silver_ingot"
+    },
+    {
+      "item": "ars_nouveau:sourcestone"
+    }
+  ],
+  "result": {
+    "id": "ars_ocultas:altar",
+    "count": 1
+  },
+  "sourceCost": 5000
+}

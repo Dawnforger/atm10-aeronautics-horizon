@@ -1,0 +1,22 @@
+{
+  "port_id": "mob_grinding_utils",
+  "pkg_id": "mob_grinding_utils",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 70,
+  "tests_summary": "8/8 logic tests passed; 3/3 FakeHost SDK tests passed; cargo-horizon-mod build+check passed (jar SHA-512 verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mob_grinding_utils.hmod",
+  "gaps": [
+    "No custom GUI screens (GuiAbsorptionHopper, GuiFan, GuiSaw, GuiMGUSpawner, GuiXPSolidifier); upgrades and toggles use right-click block interaction and /mgu commands",
+    "No animated 3D block entity renderers (TileEntityFan/Saw/Tank/AbsorptionHopper/XPSolidifier/MGUSpawner) or custom client render packets (ChickenSyncPacket, TapParticlePacket, RenderChickenSwell)",
+    "BossBarHidingEvent has no boss_bar hook in Horizon 0342a42",
+    "Dreadful/Delightful Dirt random_tick hook selects spawn candidates deterministically via rules.rs, but Horizon LevelWriteHost does not expose entity spawning directly in random_tick (requires tracking dirt coordinates for server_tick spawning)",
+    "Custom mob_grinding_utils:fluid crafting ingredients adapted to mob_grinding_utils:fluid_xp_bucket for vanilla 26.4.1 crafting compatibility",
+    "Optional Tinkers' Construct beheading recipes (legacy data/mob_grinding_utils/recipes/beheading/*.json) omitted because tconstruct is absent",
+    "ZombieMixin bytecode mixin omitted (no JVM mixins in Horizon)",
+    "Absorption Hopper item/fluid automation into adjacent vanilla containers and XP orb pulling from world ground items not yet wired into server_tick (tank/upgrade/mode state machines implemented in rules.rs)",
+    "Entity Conveyor pushes along -Z pending blockstate facing property plumbing"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "port_id": "illagerwarship",
+  "pkg_id": "illagerwarship",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 98,
+  "tests_summary": "logic: 5/5 passed; FakeHost: 3/3 passed; cargo-horizon-mod build+check: OK (portable); content-layer live headless probe: template placed, all 5 block checks passed (chain->iron_chain, spawner, decorated_pot, chest w/ loot, lectern w/ book), crew spawned, real worldgen locate found warship at [-1360, ~, 48] on seed 42; native command awaits wave native-build",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/illagerwarship.hmod",
+  "gaps": [
+    "Horizon 0342a42 datafixer drops legacy 1.20.1 list-format `sherds` on the 8 decorated pots in `warshipfix.nbt` (`data get block 11 83 29 sherds` returned none); Horizon expects 26.x compound `{back:{id:...},left:{id:...},right:{id:...},front:{id:...}}` (crates/horizon-client-core/src/block_entity_nbt.rs:844). Pots still place cleanly with blank sides.",
+    "Native command `/illagerwarship info` and `server_tick` WorkQueue are verified via FakeHost unit tests; full live native execution awaits the orchestrator's wave-level `horizon-launcher native-build` (stock `--dev-mod` loads content mods only)."
+  ]
+}

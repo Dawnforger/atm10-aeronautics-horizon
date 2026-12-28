@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "GWG",
+    "CCC"
+  ],
+  "key": {
+    "I": "minecraft:gold_ingot",
+    "G": "minecraft:glass",
+    "W": "minecraft:water_bucket",
+    "C": "minecraft:oak_log"
+  },
+  "result": {
+    "id": "starbunclemania:fluid_jar",
+    "count": 1
+  }
+}

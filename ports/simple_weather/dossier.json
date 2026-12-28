@@ -1,0 +1,50 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "simple_weather",
+    "displayName": "Simple Weather",
+    "version": "1.0.13-hotfix",
+    "license": "All rights reserved",
+    "authors": "Soaryn",
+    "issueTrackerURL": "https://github.com/Soaryn/XyCraftTracker/issues",
+    "description": "An alternative, yet elegant solution to Minecraft's weather effects",
+    "dependencies": []
+  },
+  "total_classes": 13,
+  "top_packages": {
+    "tv.soaryn.simpleweather": 8,
+    "tv.soaryn.simpleweather.particles": 4,
+    "tv.soaryn.simpleweather.mixins": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "tv/soaryn/simpleweather/mixins/WeatherLevelRendererMixin"
+    ],
+    "config": [
+      "tv/soaryn/simpleweather/SimpleWeatherConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "simple_weather": {
+      "particles": 2,
+      "lang": 1,
+      "textures": 1
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 19,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "simple_weather-1.0.13-hotfix.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/simple_weather-1.0.13-hotfix.jar",
+  "size_bytes": 82792,
+  "sha512": "9c7d4480e442398dbf3642b819533491d987f9e1a1baf1427c9b04e224c4cc30eae82632881e5d4b3a56b13f98d2b3b9e5007c88c0c995a11c3f27f38099f5a2",
+  "asset_policy": "ARR_USE_JAR"
+}

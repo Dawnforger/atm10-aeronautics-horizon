@@ -1,0 +1,15 @@
+id = "epitaphs"
+name = "Epitaphs"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Epitaphs (LGPL3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["Satherov", "Dawnforger (Horizon port)"]
+issues = "https://github.com/SathLabs/Epitaphs/issues"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = []
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"

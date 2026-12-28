@@ -1,0 +1,129 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "reliquified_artifacts",
+    "displayName": "reliquified_artifacts",
+    "version": "1.0.9",
+    "license": "All Rights Reserved",
+    "authors": "Octo-Studios",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/reliquified_artifacts",
+    "issueTrackerURL": "https://discord.gg/pHren9yxzW",
+    "description": "Compat addon between Relics and Artifacts",
+    "dependencies": [
+      "artifacts",
+      "curios",
+      "octolib",
+      "relics"
+    ]
+  },
+  "total_classes": 146,
+  "top_packages": {
+    "it.hurts.shatterbyte.reliquified_artifacts.items.feet": 19,
+    "it.hurts.shatterbyte.reliquified_artifacts.items.charm": 18,
+    "it.hurts.shatterbyte.reliquified_artifacts.items.hands": 18,
+    "it.hurts.shatterbyte.reliquified_artifacts.items.hat": 18,
+    "it.hurts.shatterbyte.reliquified_artifacts.items.necklace": 18,
+    "it.hurts.shatterbyte.reliquified_artifacts.network.packets": 11,
+    "it.hurts.shatterbyte.reliquified_artifacts.items": 9,
+    "it.hurts.shatterbyte.reliquified_artifacts.mixin": 8,
+    "it.hurts.shatterbyte.reliquified_artifacts.init": 4,
+    "it.hurts.shatterbyte.reliquified_artifacts.items.bracelet": 4,
+    "it.hurts.shatterbyte.reliquified_artifacts.entities": 3,
+    "it.hurts.shatterbyte.reliquified_artifacts.handlers": 3,
+    "it.hurts.shatterbyte.reliquified_artifacts.mixin.render": 3,
+    "it.hurts.shatterbyte.reliquified_artifacts.items.base": 2,
+    "it.hurts.shatterbyte.reliquified_artifacts.mixin.config": 2,
+    "it.hurts.shatterbyte.reliquified_artifacts.client.handlers": 1,
+    "it.hurts.shatterbyte.reliquified_artifacts.mixin.accessor": 1,
+    "it.hurts.shatterbyte.reliquified_artifacts.mixin.compat.sophisticatedbackpacks": 1,
+    "it.hurts.shatterbyte.reliquified_artifacts.mixin.init": 1,
+    "it.hurts.shatterbyte.reliquified_artifacts.network": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "it/hurts/shatterbyte/reliquified_artifacts/client/handlers/ClientHandler",
+      "it/hurts/shatterbyte/reliquified_artifacts/handlers/KnockbackHelper",
+      "it/hurts/shatterbyte/reliquified_artifacts/handlers/MimicHandler",
+      "it/hurts/shatterbyte/reliquified_artifacts/handlers/TooltipHandler",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/AbstractFurnaceBlockEntityMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/AbstractVillagerMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/accessor/CampfireBlockEntityAccessor",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/CampfireBlockEntityMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/compat/sophisticatedbackpacks/CommonEventHandlerMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/config/ConfigManagerMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/config/ModConfigMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/CreeperMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/EntityMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/init/ModItemsMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/LivingEntityMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/render/BeltModelMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/render/GameRendererMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/render/HumanoidModelMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/RollLootTableModifierMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/VillagerMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/network/NetworkHandler"
+    ],
+    "items": [
+      "it/hurts/shatterbyte/reliquified_artifacts/init/RAItems"
+    ],
+    "block_entities": [
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/AbstractFurnaceBlockEntityMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/accessor/CampfireBlockEntityAccessor",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/CampfireBlockEntityMixin"
+    ],
+    "config": [
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/config/ConfigManagerMixin",
+      "it/hurts/shatterbyte/reliquified_artifacts/mixin/config/ModConfigMixin"
+    ],
+    "network": [
+      "it/hurts/shatterbyte/reliquified_artifacts/network/NetworkHandler",
+      "it/hurts/shatterbyte/reliquified_artifacts/network/packets/BunnyJumpReleasePacket",
+      "it/hurts/shatterbyte/reliquified_artifacts/network/packets/DoubleJumpPacket",
+      "it/hurts/shatterbyte/reliquified_artifacts/network/packets/FlamingoSwimPacket",
+      "it/hurts/shatterbyte/reliquified_artifacts/network/packets/PowerJumpPacket",
+      "it/hurts/shatterbyte/reliquified_artifacts/network/packets/SteadfastSpikesPacket",
+      "it/hurts/shatterbyte/reliquified_artifacts/network/packets/UmbrellaBouncePacket"
+    ]
+  },
+  "assets_by_ns": {
+    "relics": {
+      "textures": 54
+    },
+    "reliquified_artifacts": {
+      "lang": 4,
+      "models": 1,
+      "textures": 1
+    }
+  },
+  "data_by_ns": {
+    "artifacts": {
+      "loot_table": 12,
+      "tags": 5
+    },
+    "curios": {
+      "tags": 4
+    },
+    "reliquified_artifacts": {
+      "tags": 3,
+      "curios": 1,
+      "recipe": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 1
+  },
+  "lang_en_us_keys": 572,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "reliquified_artifacts:mimi_dust"
+  ],
+  "item_count": 1,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "reliquified_artifacts-1.21.1-1.0.9.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/reliquified_artifacts-1.21.1-1.0.9.jar",
+  "size_bytes": 699259,
+  "sha512": "8797ce1a64d483f74fccc380fbaa64821d04505e930b199c1300bbb6c1acfaa40ee2268b926802f3592915320ff500dd509a00308bfd7b69dd0f8c9e8f3172fb",
+  "asset_policy": "ARR_USE_JAR"
+}

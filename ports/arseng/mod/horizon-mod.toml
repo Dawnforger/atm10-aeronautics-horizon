@@ -1,0 +1,18 @@
+id = "arseng"
+name = "Ars Énergistique"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Ars Énergistique (LGPLv3.0). Digital source storage, source-to-AE conversion, Source & Spell P2P tunnel rules, and compatible assets/data."
+authors = ["90, dkmk100", "Dawnforger (Horizon port)"]
+license = "LGPL-3.0-only"
+homepage = "https://github.com/62832/ArsEnergique"
+issues = "https://github.com/62832/ArsEnergique/issues"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+# Do not list "ars_nouveau" here: Horizon forbids two mods from owning the same namespace.
+namespaces = []
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"

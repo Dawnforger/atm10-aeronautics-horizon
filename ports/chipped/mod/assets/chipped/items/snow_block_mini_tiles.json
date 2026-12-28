@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "chipped:item/snow_block_mini_tiles"
+  }
+}

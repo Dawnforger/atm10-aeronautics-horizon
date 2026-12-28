@@ -1,0 +1,15 @@
+{
+  "itemGroup.crafting_on_a_stick.crafting_on_a_stick": "Crafting On A Stick",
+  "crafting_on_a_stick.key.open_curios": "Open Portable Workstation",
+  "crafting_on_a_stick.config.store_items": "Store Crafting Grid Items",
+  "crafting_on_a_stick.config.wheel_type": "Quick-Open Wheel Layout",
+  "item.crafting_on_a_stick.crafting_table": "Crafting Table on a Stick",
+  "item.crafting_on_a_stick.loom": "Loom on a Stick",
+  "item.crafting_on_a_stick.grindstone": "Grindstone on a Stick",
+  "item.crafting_on_a_stick.cartography_table": "Cartography Table on a Stick",
+  "item.crafting_on_a_stick.stonecutter": "Stonecutter on a Stick",
+  "item.crafting_on_a_stick.smithing_table": "Smithing Table on a Stick",
+  "item.crafting_on_a_stick.anvil": "Anvil on a Stick",
+  "item.crafting_on_a_stick.chipped_anvil": "Chipped Anvil on a Stick",
+  "item.crafting_on_a_stick.damaged_anvil": "Damaged Anvil on a Stick"
+}

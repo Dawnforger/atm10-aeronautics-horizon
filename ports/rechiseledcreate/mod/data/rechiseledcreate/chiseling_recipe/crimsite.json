@@ -1,0 +1,77 @@
+{
+  "type": "rechiseledcreate:chiseling",
+  "source_family": "rechiseledcreate:crimsite",
+  "overwrite": false,
+  "entries": [
+    {
+      "block": "create:crimsite",
+      "connecting_block": null,
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:cut_crimsite",
+      "connecting_block": null,
+      "slab": "create:cut_crimsite_slab",
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": "create:cut_crimsite_stairs",
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:cut_crimsite_bricks",
+      "connecting_block": null,
+      "slab": "create:cut_crimsite_brick_slab",
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": "create:cut_crimsite_brick_stairs",
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:layered_crimsite",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:crimsite_pillar",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:polished_cut_crimsite",
+      "connecting_block": "rechiseledcreate:crimsite_cut_polished_connecting",
+      "slab": "create:polished_cut_crimsite_slab",
+      "slab_halves": 1,
+      "connecting_slab": "rechiseledcreate:crimsite_cut_polished_slab_connecting",
+      "connecting_slab_halves": 1,
+      "stairs": "create:polished_cut_crimsite_stairs",
+      "connecting_stairs": "rechiseledcreate:crimsite_cut_polished_stairs_connecting"
+    },
+    {
+      "block": "create:small_crimsite_bricks",
+      "connecting_block": "rechiseledcreate:crimsite_cut_small_brick_connecting",
+      "slab": "create:small_crimsite_brick_slab",
+      "slab_halves": 1,
+      "connecting_slab": "rechiseledcreate:crimsite_cut_small_brick_slab_connecting",
+      "connecting_slab_halves": 1,
+      "stairs": "create:small_crimsite_brick_stairs",
+      "connecting_stairs": "rechiseledcreate:crimsite_cut_small_brick_stairs_connecting"
+    }
+  ]
+}

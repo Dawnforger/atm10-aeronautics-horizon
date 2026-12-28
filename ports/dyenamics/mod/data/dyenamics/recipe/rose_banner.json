@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "banner",
+  "pattern": [
+    "###",
+    "###",
+    " | "
+  ],
+  "key": {
+    "#": "dyenamics:rose_wool",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "dyenamics:rose_banner",
+    "count": 1
+  }
+}

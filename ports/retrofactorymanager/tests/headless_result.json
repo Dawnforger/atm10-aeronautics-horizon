@@ -1,0 +1,117 @@
+{
+  "mod_id": "retrofactorymanager",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-15a189b7ed0d/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[RFM] Created blueprint 'demo_sort'\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle=\"Created blueprint 'demo_sort'\" matched=True seen=[\"[RFM] Created blueprint 'demo_sort'\", \"[RFM] Created blueprint 'demo_sort'\"]"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[RFM] Added Timer (20 ticks) as node #1\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='Added Timer (20 ticks)' matched=True seen=[\"[RFM] Created blueprint 'demo_sort'\", \"[RFM] Created blueprint 'demo_sort'\", '[RFM] Added Timer (20 ticks) as node #1', '[RFM] Added Timer (20 ticks) as node #1', \"[RFM] Created blueprint 'demo_sort'\"]"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[RFM] Added Input from 'raw_ore' as node #2\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle=\"Added Input from 'raw_ore'\" matched=True seen=[\"[RFM] Created blueprint 'demo_sort'\", \"[RFM] Added Input from 'raw_ore' as node #2\", \"[RFM] Added Input from 'raw_ore' as node #2\", '[RFM] Added Timer (20 ticks) as node #1', \"[RFM] Created blueprint 'demo_sort'\"]"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[RFM] Added Output to 'furnace' as node #3\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle=\"Added Output to 'furnace'\" matched=True seen=[\"[RFM] Added Output to 'furnace' as node #3\", \"[RFM] Added Output to 'furnace' as node #3\", \"[RFM] Added Input from 'raw_ore' as node #2\", '[RFM] Added Timer (20 ticks) as node #1', \"[RFM] Created blueprint 'demo_sort'\"]"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[RFM] Connected #1 (ExecOut) -> #2\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Connected #1' matched=True seen=['[RFM] Connected #1 (ExecOut) -> #2', \"[RFM] Added Output to 'furnace' as node #3\", \"[RFM] Added Input from 'raw_ore' as node #2\", '[RFM] Added Timer (20 ticks) as node #1', \"[RFM] Created blueprint 'demo_sort'\"]"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[RFM] Connected #2 (ExecOut) -> #3\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Connected #2' matched=True seen=['[RFM] Connected #1 (ExecOut) -> #2', \"[RFM] Added Output to 'furnace' as node #3\", \"[RFM] Added Input from 'raw_ore' as node #2\", '[RFM] Added Timer (20 ticks) as node #1', \"[RFM] Created blueprint 'demo_sort'\"]"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[RFM] Error: Connection would create a loop\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='loop' matched=True seen=['[RFM] Connected #1 (ExecOut) -> #2', \"[RFM] Added Output to 'furnace' as node #3\", \"[RFM] Added Input from 'raw_ore' as node #2\", '[RFM] Added Timer (20 ticks) as node #1', \"[RFM] Created blueprint 'demo_sort'\"]"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[RFM] SFML:\\nNAME \\\"demo_sort\\\"\\n\\nEVERY 20 TICKS DO\\n    OUTPUT TO furnace\\n    INPUT FROM raw_ore\\nEND\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='EVERY 20 TICKS DO' matched=True seen=['[RFM] Connected #1 (ExecOut) -> #2', \"[RFM] Added Output to 'furnace' as node #3\", \"[RFM] Added Input from 'raw_ore' as node #2\", '[RFM] Added Timer (20 ticks) as node #1', \"[RFM] Created blueprint 'demo_sort'\"]"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[RFM] Validation OK (0 errors, 0 warnings)\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Validation OK' matched=True seen=['[RFM] Connected #1 (ExecOut) -> #2', \"[RFM] Added Output to 'furnace' as node #3\", \"[RFM] Added Input from 'raw_ore' as node #2\", '[RFM] Added Timer (20 ticks) as node #1', \"[RFM] Created blueprint 'demo_sort'\"]"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[RFM] Preferred editor set to sfm:v1 (setBlueprintAsDefaultEditor=false)\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_message",
+      "ok": true,
+      "detail": "needle='setBlueprintAsDefaultEditor=false' matched=True seen=['[RFM] Connected #1 (ExecOut) -> #2', \"[RFM] Added Output to 'furnace' as node #3\", \"[RFM] Added Input from 'raw_ore' as node #2\", '[RFM] Added Timer (20 ticks) as node #1', \"[RFM] Created blueprint 'demo_sort'\"]"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon: network recipes key: mods=ec191e features=c2e5ef packs=54e094 resources=4b32f2 defaults=6adcbb recipes=b557b6\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 960.6229ms\nmod productivetrees: invalid data file data/productivetrees/loot_table/blocks/firecracker_fruit.json skipped: .pools[1].entries[0].name: Unknown minecraft:item minecraft:firework\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json: P: unknown item refinedstorage:improved_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json: P: unknown item refinedstorage:basic_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json: P: unknown item refinedstorage:advanced_processor\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nHorizon: network recipes key: mods=8ced1e features=c8104d packs=e61948 resources=990ce6 defaults=7382db recipes=bc000f\nHorizon: the network recipes are built (4605 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.2
+}

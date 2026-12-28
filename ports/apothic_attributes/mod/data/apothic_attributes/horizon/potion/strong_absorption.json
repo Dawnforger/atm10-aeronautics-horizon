@@ -1,0 +1,10 @@
+{
+  "name": "minecraft.absorption",
+  "effects": [
+    {
+      "id": "minecraft:absorption",
+      "duration": 600,
+      "amplifier": 3
+    }
+  ]
+}

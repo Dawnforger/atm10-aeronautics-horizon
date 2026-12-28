@@ -1,0 +1,127 @@
+{
+  "mod_id": "energymeter",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-031c2ca225d8/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [block.energymeter.meter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_inventory",
+      "ok": true,
+      "detail": "energymeter:meter count=2 (need>=2) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"energy"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [block.energymeter.monitor] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_inventory",
+      "ok": true,
+      "detail": "energymeter:monitor count=4 (need>=4) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"energy"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"energymeter:meter\",\"loaded\":true,\"pos\":[0,64,0],\"state\":\"energymeter:meter[facing=north]\"}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Energy Meter] Set south = IN (prio 1) at (0,64,0)\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='IN' matched=True seen=['[Energy Meter] Set south = IN (prio 1) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Energy Meter] Set east = OUT (prio 4) at (0,64,0)\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='prio 4' matched=True seen=['[Energy Meter] Set east = OUT (prio 4) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Energy Meter] Updated transfer_limit=2000\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='transfer_limit=2000' matched=True seen=['[Energy Meter] Set east = OUT (prio 4) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Energy Meter] Injected 2000 FE (est. 400.0 FE/t) at (0,64,0)\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Injected 2000 FE' matched=True seen=['[Energy Meter] Set east = OUT (prio 4) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Energy Meter (0,64,0)] Rate: 400.0 FE/t | Total: 4.0 kFE | Status: SPLITTING | Mode: SPLIT/INSTANT | Int: 5t Tol: 5t Lim: 2000\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='400.0 FE/t' matched=True seen=['[Energy Meter] Set east = OUT (prio 4) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Energy Meter] (10+5)*100 = 1500 (1.5 kFE/t)\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='1500' matched=True seen=['[Energy Meter] Set east = OUT (prio 4) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[External Monitor] Formed 2x1 monitor (controller at 2,64,0)\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='2x1 monitor' matched=True seen=['[Energy Meter] Set east = OUT (prio 4) at (0,64,0)', '[Energy Meter] Set south = IN (prio 1) at (0,64,0)', 'Changed the block at 0, 64, 0', 'Gave 4 [block.energymeter.monitor] to Player93151', 'Gave 2 [block.energymeter.meter] to Player93151']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Couldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/block_picker_card.json skipped: recipe data/ae2importexportcard/recipe/block_picker_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/export_card.json skipped: recipe data/ae2importexportcard/recipe/export_card.json: A: unknown item ae2:advanced_card\nmod ae2importexportcard: invalid data file data/ae2importexportcard/recipe/import_card.json skipped: recipe data/ae2importexportcard/recipe/import_card.json: A: unknown item ae2:advanced_card\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_16k.json skipped: recipe data/arseng/recipe/portable_source_cell_16k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_1k.json skipped: recipe data/arseng/recipe/portable_source_cell_1k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_256k.json skipped: recipe data/arseng/recipe/portable_source_cell_256k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_4k.json skipped: recipe data/arseng/recipe/portable_source_cell_4k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/portable_source_cell_64k.json skipped: recipe data/arseng/recipe/portable_source_cell_64k.json: ingredients: unknown item ae2:chest\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_16k.json skipped: recipe data/arseng/recipe/source_storage_cell_16k.json: ingredients: unknown item ae2:cell_component_16k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_1k.json skipped: recipe data/arseng/recipe/source_storage_cell_1k.json: ingredients: unknown item ae2:cell_component_1k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_256k.json skipped: recipe data/arseng/recipe/source_storage_cell_256k.json: ingredients: unknown item ae2:cell_component_256k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_4k.json skipped: recipe data/arseng/recipe/source_storage_cell_4k.json: ingredients: unknown item ae2:cell_component_4k\nmod arseng: invalid data file data/arseng/recipe/source_storage_cell_64k.json skipped: recipe data/arseng/recipe/source_storage_cell_64k.json: ingredients: unknown item ae2:cell_component_64k\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_autocrafter.json skipped: recipe data/cabletiers/recipe/elite_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_constructor.json skipped: recipe data/cabletiers/recipe/elite_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_destructor.json skipped: recipe data/cabletiers/recipe/elite_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_disk_interface.json skipped: recipe data/cabletiers/recipe/elite_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_exporter.json skipped: recipe data/cabletiers/recipe/elite_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_importer.json skipped: recipe data/cabletiers/recipe/elite_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/elite_interface.json skipped: recipe data/cabletiers/recipe/elite_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_autocrafter.json skipped: recipe data/cabletiers/recipe/ultra_autocrafter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_constructor.json skipped: recipe data/cabletiers/recipe/ultra_constructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_destructor.json skipped: recipe data/cabletiers/recipe/ultra_destructor.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_disk_interface.json skipped: recipe data/cabletiers/recipe/ultra_disk_interface.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_exporter.json skipped: recipe data/cabletiers/recipe/ultra_exporter.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_importer.json skipped: recipe data/cabletiers/recipe/ultra_importer.json: A: unknown item refinedstorage:advanced_processor\nmod cabletiers: invalid data file data/cabletiers/recipe/ultra_interface.json skipped: recipe data/cabletiers/recipe/ultra_interface.json: A: unknown item refinedstorage:advanced_processor\nmod createstockbridge: invalid data file data/createstockbridge/recipe/ae_bridge.json skipped: recipe data/createstockbridge/recipe/ae_bridge.json: I: unknown item ae2:interface\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> add <entry:greedy_string>`: unknown kind `greedy_string`\nHorizon: a native mod's command was left out: `cabletiers filter <pos:block_pos> remove <entry:greedy_string>`: unknown kind `greedy_string`\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nHorizon: network recipes key: mods=bae061 features=4d7d53 packs=4a85e8 resources=9eaaa7 defaults=21501f recipes=54cd68\nHorizon: the network recipes are built (1374 pack files, inert packs: false)\nCouldn't load tag create_aquatic_ambitions:conduit_effects/clears_effects as it is missing following references: minecraft:milk, minecraft:milk\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.56
+}

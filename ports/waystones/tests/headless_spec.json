@@ -1,0 +1,90 @@
+{
+  "mod_id": "waystones",
+  "namespaces": [
+    "waystones"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s waystones:waystone 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "waystones:waystone",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "give @s waystones:warp_stone 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "waystones:warp_stone",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "waystones help"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Waystones commands:"
+    },
+    {
+      "action": "command",
+      "cmd": "waystones place waystones:waystone Home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Placed waystone"
+    },
+    {
+      "action": "command",
+      "cmd": "waystones count"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1 known"
+    },
+    {
+      "action": "command",
+      "cmd": "waystones list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Home"
+    },
+    {
+      "action": "command",
+      "cmd": "waystones status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Waystones status:"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 70 0 waystones:red_sharestone"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 70, 0],
+      "block": "waystones:red_sharestone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 71 0 waystones:warp_plate"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 71, 0],
+      "block": "waystones:warp_plate"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*waystones",
+    "panicked at.*waystones",
+    "unknown block.*waystones:",
+    "unknown item.*waystones:"
+  ]
+}

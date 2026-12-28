@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": "minecraft:tinted_glass"
+  },
+  "result": {
+    "id": "connectedglass:tinted_borderless_glass",
+    "count": 4
+  }
+}

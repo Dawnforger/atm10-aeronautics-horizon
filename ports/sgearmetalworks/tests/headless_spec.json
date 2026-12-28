@@ -1,0 +1,97 @@
+{
+  "mod_id": "sgearmetalworks",
+  "namespaces": [
+    "sgearmetalworks"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p sgearmetalworks:uru_metal_ingot 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sgearmetalworks:uru_metal_ingot",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p sgearmetalworks:sword_cast 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sgearmetalworks:sword_cast",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p sgearmetalworks:molten_uru_metal_bucket 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "sgearmetalworks:molten_uru_metal_bucket",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 sgearmetalworks:uru_metal_block"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 65, 0],
+      "block": "sgearmetalworks:uru_metal_block"
+    },
+    {
+      "action": "command",
+      "cmd": "sgmw info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "28 molten fluids"
+    },
+    {
+      "action": "command",
+      "cmd": "sgmw fluid sgearmetalworks:molten_uru_metal"
+    },
+    {
+      "action": "assert_message",
+      "contains": "3000-30000 C"
+    },
+    {
+      "action": "command",
+      "cmd": "sgmw cast sgearmetalworks:pickaxe_cast"
+    },
+    {
+      "action": "assert_message",
+      "contains": "silentgear:pickaxe_head"
+    },
+    {
+      "action": "command",
+      "cmd": "sgmw alloy sgearmetalworks:molten_tyrian_steel"
+    },
+    {
+      "action": "assert_message",
+      "contains": "360 mB sgearmetalworks:molten_tyrian_steel"
+    },
+    {
+      "action": "command",
+      "cmd": "sgmw recipe sgearmetalworks:sword_cast sgearmetalworks:molten_blaze_gold 180"
+    },
+    {
+      "action": "assert_message",
+      "contains": "MATCH: silentgear:sword_blade"
+    },
+    {
+      "action": "command",
+      "cmd": "sgmw material sgearmetalworks:uru_metal"
+    },
+    {
+      "action": "assert_message",
+      "contains": "category=infusing"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*sgearmetalworks",
+    "panicked at.*sgearmetalworks",
+    "duplicate namespace.*sgearmetalworks"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": "allthemodium:vibranium_dust",
+  "result": {
+    "id": "allthemodium:vibranium_ingot"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

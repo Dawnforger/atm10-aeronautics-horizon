@@ -1,0 +1,19 @@
+id = "farmingforblockheads"
+name = "Farming for Blockheads"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Farming for Blockheads (All Rights Reserved). Clean-room Rust rewrite with procedural assets matching ATM10 Aeronautics behavior."
+authors = ["BlayTheNinth", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "farmingforblockheads"
+version = "21.1.14"
+sha512 = "38628c6d662081c8c21a3316e3219ac1f353f7ed8084c316c6d039e955b1631963a5b48cc255b6650aa909b280d39e4af5a21e933b4e9e69486b0ca3414dc205"
+take = ["assets/farmingforblockheads"]

@@ -1,0 +1,69 @@
+{
+  "mod_id": "productivebees",
+  "namespaces": [
+    "productivebees"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "productivebees info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Productive Bees"
+    },
+    {
+      "action": "command",
+      "cmd": "productivebees bee info productivebees:diamond"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Diamond Bee"
+    },
+    {
+      "action": "command",
+      "cmd": "productivebees hive calc 2 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "3360t"
+    },
+    {
+      "action": "command",
+      "cmd": "productivebees recipe centrifuge productivebees:honeycomb_iron"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:raw_iron"
+    },
+    {
+      "action": "command",
+      "cmd": "productivebees recipe breed productivebees:ender productivebees:lapis"
+    },
+    {
+      "action": "assert_message",
+      "contains": "diamond"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p productivebees:bee_cage 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 productivebees:advanced_oak_beehive"
+    },
+    {
+      "action": "command",
+      "cmd": "productivebees stats"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Tracked:"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*productivebees",
+    "panicked at.*productivebees",
+    "native blocks and items of productivebees"
+  ]
+}

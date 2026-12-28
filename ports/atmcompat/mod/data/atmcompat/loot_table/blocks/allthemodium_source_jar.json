@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_name",
+              "source": "block_entity"
+            },
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "atmcompat:source_contents"
+              ],
+              "source": "block_entity"
+            }
+          ],
+          "name": "atmcompat:allthemodium_source_jar"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "atmcompat:blocks/allthemodium_source_jar"
+}

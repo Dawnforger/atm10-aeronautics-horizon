@@ -1,0 +1,7 @@
+{
+  "template": "minecraft:spruce_leaves",
+  "properties": {
+    "occludes": false
+  },
+  "item": true
+}

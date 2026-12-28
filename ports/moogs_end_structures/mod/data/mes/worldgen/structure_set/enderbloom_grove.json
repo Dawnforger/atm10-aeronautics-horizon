@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mes:enderbloom_grove",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 965235487,
+    "spacing": 59,
+    "separation": 20,
+    "horizon:min_distance_from_world_origin": 1000
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "merequester",
+    "displayName": "ME Requester",
+    "version": "1.21.1-1.5.0",
+    "license": "GNU Lesser General Public License v3.0",
+    "authors": "Almost Reliable",
+    "issueTrackerURL": "https://github.com/AlmostReliable/merequester/issues",
+    "description": "Keep resources in your ME-System in stock.",
+    "dependencies": [
+      "ae2",
+      "ae2wtlib"
+    ]
+  },
+  "total_classes": 75,
+  "top_packages": {
+    "com.almostreliable.merequester.requester.status": 11,
+    "com.almostreliable.merequester.requester": 10,
+    "com.almostreliable.merequester.compat.wtlib": 8,
+    "com.almostreliable.merequester.client.widgets": 7,
+    "com.almostreliable.merequester.network": 6,
+    "com.almostreliable.merequester.client.abstraction": 5,
+    "com.almostreliable.merequester": 5,
+    "com.almostreliable.merequester.requester.abstraction": 5,
+    "com.almostreliable.merequester.terminal": 5,
+    "com.almostreliable.merequester.core": 5,
+    "com.almostreliable.merequester.client": 4,
+    "com.almostreliable.merequester.mixin.accessors": 4
+  },
+  "interesting_classes": {
+    "block_entities": [
+      "com/almostreliable/merequester/requester/RequesterBlockEntity"
+    ],
+    "config": [
+      "com/almostreliable/merequester/core/Config"
+    ],
+    "network": [
+      "com/almostreliable/merequester/network/PacketHandler",
+      "com/almostreliable/merequester/network/RequesterSyncPacket",
+      "com/almostreliable/merequester/network/RequestUpdatePacket",
+      "com/almostreliable/merequester/network/DragAndDropPacket",
+      "com/almostreliable/merequester/network/package-info"
+    ],
+    "events": [
+      "com/almostreliable/merequester/network/PacketHandler",
+      "com/almostreliable/merequester/mixin/accessors/EditBoxMixin",
+      "com/almostreliable/merequester/mixin/accessors/WidgetContainerMixin",
+      "com/almostreliable/merequester/mixin/accessors/SlotMixin",
+      "com/almostreliable/merequester/mixin/accessors/package-info"
+    ]
+  },
+  "assets_by_ns": {
+    "ae2": {
+      "screens": 4
+    },
+    "merequester": {
+      "textures": 12,
+      "lang": 11,
+      "models": 7,
+      "ae2guide": 2,
+      "blockstates": 1
+    }
+  },
+  "data_by_ns": {
+    "ae2": {
+      "tags": 1
+    },
+    "merequester": {
+      "recipe": 7,
+      "advancement": 3,
+      "loot_table": 1
+    },
+    "minecraft": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "ae2wtlib:combine": 3,
+    "minecraft:crafting_shaped": 2,
+    "minecraft:crafting_shapeless": 1,
+    "ae2wtlib:upgrade": 1
+  },
+  "lang_en_us_keys": 27,
+  "blockstate_ids_sample": [
+    "merequester:requester"
+  ],
+  "blockstate_count": 1,
+  "item_ids_sample": [
+    "merequester:requester",
+    "merequester:requester_terminal",
+    "merequester:wireless_requester_terminal"
+  ],
+  "item_count": 3,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "merequester-neoforge-1.21.1-1.5.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/merequester-neoforge-1.21.1-1.5.0.jar",
+  "size_bytes": 186826,
+  "sha512": "59df36d4af6248a391463847f24062cb5197837df53eb53e9ba635f1e1d1045301c901103d0d336c416dbac4d0f5afc39679e678756d85cae7b61dfcf98caace",
+  "asset_policy": "ARR_USE_JAR"
+}

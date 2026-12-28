@@ -1,0 +1,162 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "mysticalautomation",
+    "displayName": "Mystical Automation",
+    "version": "1.0.8",
+    "license": "MIT",
+    "authors": "BlakeBr0",
+    "displayURL": "https://blakesmods.com/mystical-automation",
+    "issueTrackerURL": "https://github.com/BlakeBr0/MysticalAutomation/issues",
+    "description": "Adds machines for automating different aspects of Mystical Agriculture!",
+    "dependencies": [
+      "cucumber",
+      "mysticalagriculture"
+    ]
+  },
+  "total_classes": 83,
+  "top_packages": {
+    "com.blakebr0.mysticalautomation.tileentity": 12,
+    "com.blakebr0.mysticalautomation.block": 7,
+    "com.blakebr0.mysticalautomation.client.screen": 7,
+    "com.blakebr0.mysticalautomation.container": 7,
+    "com.blakebr0.mysticalautomation.init": 7,
+    "com.blakebr0.mysticalautomation.client.screen.widget": 4,
+    "com.blakebr0.mysticalautomation.util": 4,
+    "com.blakebr0.mysticalautomation.compat": 4,
+    "com.blakebr0.mysticalautomation.compat.jei.transfer": 4,
+    "com.blakebr0.mysticalautomation.lib": 4,
+    "com.blakebr0.mysticalautomation.network.payload": 4,
+    "com.blakebr0.mysticalautomation.compat.jei": 3,
+    "com.blakebr0.mysticalautomation.api.crafting": 2,
+    "com.blakebr0.mysticalautomation.container.slot": 2,
+    "com.blakebr0.mysticalautomation.compat.jei.category": 2,
+    "com.blakebr0.mysticalautomation.crafting.recipe": 2,
+    "com.blakebr0.mysticalautomation.client": 1,
+    "com.blakebr0.mysticalautomation.compat.crafttweaker": 1,
+    "com.blakebr0.mysticalautomation.compat.jei.recipe": 1,
+    "com.blakebr0.mysticalautomation.crafting": 1
+  },
+  "interesting_classes": {
+    "blocks": [
+      "com/blakebr0/mysticalautomation/block/AwakeningAltarnatorBlock",
+      "com/blakebr0/mysticalautomation/block/CrafterBlock",
+      "com/blakebr0/mysticalautomation/block/EnchanternatorBlock",
+      "com/blakebr0/mysticalautomation/block/FarmerBlock",
+      "com/blakebr0/mysticalautomation/block/FertilizerBlock",
+      "com/blakebr0/mysticalautomation/block/InfuserBlock",
+      "com/blakebr0/mysticalautomation/block/InfusionAltarnatorBlock",
+      "com/blakebr0/mysticalautomation/init/ModBlocks"
+    ],
+    "menus_screens": [
+      "com/blakebr0/mysticalautomation/client/screen/AwakeningAltarnatorScreen",
+      "com/blakebr0/mysticalautomation/client/screen/CrafterScreen",
+      "com/blakebr0/mysticalautomation/client/screen/EnchanternatorScreen",
+      "com/blakebr0/mysticalautomation/client/screen/FarmerScreen",
+      "com/blakebr0/mysticalautomation/client/screen/FertilizerScreen",
+      "com/blakebr0/mysticalautomation/client/screen/InfuserScreen",
+      "com/blakebr0/mysticalautomation/client/screen/InfusionAltarnatorScreen",
+      "com/blakebr0/mysticalautomation/client/screen/widget/EnchanternatorLevelWidget",
+      "com/blakebr0/mysticalautomation/client/screen/widget/FarmerStageProgressWidget",
+      "com/blakebr0/mysticalautomation/client/screen/widget/InfuserProgressWidget",
+      "com/blakebr0/mysticalautomation/client/screen/widget/InfuserSelectedWidget",
+      "com/blakebr0/mysticalautomation/container/slot/FakeSlot",
+      "com/blakebr0/mysticalautomation/container/slot/HiddenSlot",
+      "com/blakebr0/mysticalautomation/container/EnchanternatorContainer",
+      "com/blakebr0/mysticalautomation/container/FarmerContainer",
+      "com/blakebr0/mysticalautomation/container/AwakeningAltarnatorContainer",
+      "com/blakebr0/mysticalautomation/container/CrafterContainer",
+      "com/blakebr0/mysticalautomation/container/InfusionAltarnatorContainer",
+      "com/blakebr0/mysticalautomation/container/FertilizerContainer",
+      "com/blakebr0/mysticalautomation/container/InfuserContainer"
+    ],
+    "items": [
+      "com/blakebr0/mysticalautomation/init/ModItems"
+    ],
+    "recipes": [
+      "com/blakebr0/mysticalautomation/compat/jei/recipe/FertilizerFakeRecipe",
+      "com/blakebr0/mysticalautomation/crafting/recipe/FarmerRecipe"
+    ],
+    "events": [
+      "com/blakebr0/mysticalautomation/compat/jei/GhostIngredientHandler",
+      "com/blakebr0/mysticalautomation/compat/jei/transfer/AwakeningAltarnatorRecipeTransferHandler",
+      "com/blakebr0/mysticalautomation/compat/jei/transfer/CrafterRecipeTransferHandler",
+      "com/blakebr0/mysticalautomation/compat/jei/transfer/EnchanternatorRecipeTransferHandler",
+      "com/blakebr0/mysticalautomation/compat/jei/transfer/InfusionAltarnatorRecipeTransferHandler",
+      "com/blakebr0/mysticalautomation/handler/RegisterCapabilityHandler",
+      "com/blakebr0/mysticalautomation/network/NetworkHandler"
+    ],
+    "config": [
+      "com/blakebr0/mysticalautomation/config/ModConfigs"
+    ],
+    "block_entities": [
+      "com/blakebr0/mysticalautomation/tileentity/InfuserTileEntity",
+      "com/blakebr0/mysticalautomation/tileentity/CrafterTileEntity",
+      "com/blakebr0/mysticalautomation/tileentity/FarmerTileEntity",
+      "com/blakebr0/mysticalautomation/tileentity/FertilizerTileEntity",
+      "com/blakebr0/mysticalautomation/tileentity/InfusionAltarnatorTileEntity",
+      "com/blakebr0/mysticalautomation/tileentity/AwakeningAltarnatorTileEntity",
+      "com/blakebr0/mysticalautomation/tileentity/EnchanternatorTileEntity"
+    ],
+    "network": [
+      "com/blakebr0/mysticalautomation/network/payload/ReloadIngredientCachePayload",
+      "com/blakebr0/mysticalautomation/network/payload/EnchanternatorSelectLevelPayload",
+      "com/blakebr0/mysticalautomation/network/payload/SetFakeRecipeSlotPayload",
+      "com/blakebr0/mysticalautomation/network/payload/InfuserSelectIndexPayload",
+      "com/blakebr0/mysticalautomation/network/NetworkHandler"
+    ]
+  },
+  "assets_by_ns": {
+    "mysticalagriculture": {
+      "patchouli_books": 8
+    },
+    "mysticalautomation": {
+      "textures": 23,
+      "models": 21,
+      "blockstates": 7,
+      "lang": 4
+    }
+  },
+  "data_by_ns": {
+    "minecraft": {
+      "tags": 1
+    },
+    "mysticalautomation": {
+      "recipe": 24,
+      "loot_table": 7,
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "mysticalautomation:farmer": 17,
+    "crafting_shaped": 7
+  },
+  "lang_en_us_keys": 42,
+  "blockstate_ids_sample": [
+    "mysticalautomation:awakening_altarnator",
+    "mysticalautomation:crafter",
+    "mysticalautomation:enchanternator",
+    "mysticalautomation:farmer",
+    "mysticalautomation:fertilizer",
+    "mysticalautomation:infuser",
+    "mysticalautomation:infusion_altarnator"
+  ],
+  "blockstate_count": 7,
+  "item_ids_sample": [
+    "mysticalautomation:awakening_altarnator",
+    "mysticalautomation:crafter",
+    "mysticalautomation:enchanternator",
+    "mysticalautomation:farmer",
+    "mysticalautomation:fertilizer",
+    "mysticalautomation:infuser",
+    "mysticalautomation:infusion_altarnator"
+  ],
+  "item_count": 7,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "MysticalAutomation-1.21.1-1.0.8.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/MysticalAutomation-1.21.1-1.0.8.jar",
+  "size_bytes": 281634,
+  "sha512": "5f00c98e399b3b99fd5fb1db4e89b4ee48d61d4eeeb9cfe3adb23e58f51e603ad58e884b6dde9c7ff2c8baec82c3a668ad50553a8c421798fb6e1ad10e784189",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

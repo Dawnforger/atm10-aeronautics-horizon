@@ -1,0 +1,51 @@
+{
+  "total_installed": 306,
+  "native_total": 282,
+  "content_total": 24,
+  "occultism": 1,
+  "atm10a_ours": 173,
+  "registry_native": 113,
+  "registry_native_26_4_1": 56,
+  "registry_native_26_3": 57,
+  "registry_content": 19,
+  "excluded_count": 6,
+  "excluded": [
+    {
+      "source": "registry",
+      "id": "framedblocks",
+      "reason": "revoked: The 0.2.2 /framedblocks camo write command runs without an operator or frame-block check, letting any survival player overwrite block entities or duplicate items on multiplayer servers. 0.2.1 stays installable."
+    },
+    {
+      "source": "registry",
+      "id": "ars_nouveau",
+      "reason": "revoked: Taken down at the request of the port owner (AdLf0208): the Ars Nouveau port is withdrawn and will not be maintained or published."
+    },
+    {
+      "source": "registry",
+      "id": "rftoolsstorage",
+      "reason": "revoked: The 0.2.5 storage scanner lets any player within 8 blocks of it read the contents of every inventory up to 20 blocks away, with no check that they may open it. 0.2.1 stays installable."
+    },
+    {
+      "source": "registry",
+      "id": "twilightforest",
+      "reason": "revoked: Taken down at the request of TeamTwilight, the mod's owners: they do not permit ports of Twilight Forest, and parts of the mod are All Rights Reserved."
+    },
+    {
+      "source": "registry",
+      "id": "sophisticatedcore",
+      "game": "26.4.1",
+      "reason": "namespace clash: [('sophisticatedbackpacks', 'sophisticatedbackpacks'), ('sophisticatedstorage', 'sophisticatedstorage')]"
+    },
+    {
+      "source": "registry",
+      "id": "occultism_horizon",
+      "game": "26.3",
+      "reason": "namespace clash: [('occultism', 'occultism_horizon'), ('occultism_horizon', 'occultism_horizon')]"
+    }
+  ],
+  "download_failed": [],
+  "our_clashes": [],
+  "staged_jars": [
+    "fireproofboats-1.21.1-1.0.4.jar"
+  ]
+}

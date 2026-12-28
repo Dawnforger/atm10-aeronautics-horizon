@@ -1,0 +1,52 @@
+{
+  "mod_id": "ars_elemancy",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-85c806496db8/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='105 items' matched=True seen=['Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='elemancer' matched=True seen=['Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"ars_elemancy:elemancer_chestplate: School: Elemancer (fire + water + earth + air) | Tier: heavy (chest) | +100 Mana, +4/s Regen |   fire: +75.0 Def, +0.5 Pwr |   water: +75.0 Def, +0.5 Pwr |   earth: +75.0 Def, +0.5 Pwr |   air: +75.0 Def, +0.5 Pwr\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='+75.0 Def' matched=True seen=['ars_elemancy:elemancer_chestplate: School: Elemancer (fire + water + earth + air) | Tier: heavy (chest) | +100 Mana, +4/s Regen |   fire: +75.0 Def, +0.5 Pwr |   water: +75.0 Def, +0.5 Pwr |   earth: +75.0 Def, +0.5 Pwr |   air: +75.0 Def, +0.5 Pwr', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Schools: tempest (water+air), mire (water+earth), silt (earth+air), lava (fire+earth), vapor (fire+water), cinder (fire+air), elemancer (fire+water+earth+air)', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.', 'Ars Elemancy (Horizon port): 105 items across 7 schools (7 essences, 7 foci, 7 bangles, 84 armor pieces). Config: focus_discount=25%, armor_mana=+100, armor_regen=+4/s.']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.ars_elemancy.tempest_focus] to Player93151\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/c9bf5acb2595f166\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4717 images in 4526 places (191 repeats share one)\nHorizon: block sprites: 1327 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.44s\nload pack tables: 0.53s\nload items: 0.67s\nHorizon: resources loaded in 0.7s; 37880 block states, 1842 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-ars_elemancy-794198-49061.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 123.902812ms\nHorizon: network recipes key: mods=bb2953 features=56d864 packs=11fd20 resources=9809af defaults=5bf3d9 recipes=24d260\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 161.681757ms\nHorizon: network recipes key: mods=fdc9cf features=21a526 packs=917c3e resources=a6e490 defaults=c7114c recipes=3517cc\nHorizon: the network recipes are built (33 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 2.71
+}

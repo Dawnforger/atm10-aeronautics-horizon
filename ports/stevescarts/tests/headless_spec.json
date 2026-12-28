@@ -1,0 +1,61 @@
+{
+  "mod_id": "stevescarts",
+  "namespaces": [
+    "stevescarts"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "stevescarts status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "7 hulls, 76 modules, 20 upgrades"
+    },
+    {
+      "action": "command",
+      "cmd": "stevescarts modules"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Modules (76):"
+    },
+    {
+      "action": "command",
+      "cmd": "stevescarts upgrades"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Upgrades (20):"
+    },
+    {
+      "action": "command",
+      "cmd": "stevescarts sim standard_hull 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_fuel=14000"
+    },
+    {
+      "action": "command",
+      "cmd": "stevescarts assembler status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Assembler"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p stevescarts:blockcartassembler 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p stevescarts:modularcart 1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*stevescarts",
+    "panicked at.*stevescarts",
+    "Part is attached twice"
+  ]
+}

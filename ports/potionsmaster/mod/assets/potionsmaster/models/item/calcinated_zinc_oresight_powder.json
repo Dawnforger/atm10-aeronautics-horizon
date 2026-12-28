@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "potionsmaster:item/calcinated_zinc_oresight_powder"
+  }
+}

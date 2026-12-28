@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "0": "block/oak_planks",
+    "particle": "domum_ornamentum:block/allbrick/allbrick_brick_overlay_dark",
+    "ov_5": "domum_ornamentum:block/allbrick/allbrick_brick_overlay_dark"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#0",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#0",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#0",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#0",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#0",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#0",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "to": [
+        16.02,
+        16.02,
+        16.02
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#ov_5",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#ov_5",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#ov_5",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#ov_5",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#ov_5",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#ov_5",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

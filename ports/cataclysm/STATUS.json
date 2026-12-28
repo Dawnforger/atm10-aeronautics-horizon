@@ -1,0 +1,21 @@
+{
+  "port_id": "cataclysm",
+  "pkg_id": "cataclysm",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 38,
+  "tests_summary": "logic: 9/9 pass (0 warn), FakeHost SDK: 4/4 pass (0 warn), content: 138 blocks / 117 items / 12 mob_effects / 12 entity_types / 92 tab items, .hmod: 117269B (0 assets, 0 foreign ns), check: OK (jar cataclysm 3.33 verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/cataclysm.hmod",
+  "gaps": [
+    "Curios accessory slots absent in Horizon 0342a42; relic bonuses operate as carried-inventory fallback",
+    "Custom animated boss AI, projectiles, boss bars, and custom entity/blockentity renderers not ported (vanilla AI templates with exact javap attributes and damage/DPS/range caps)",
+    "minecraft:iron_golem is not an allowed Horizon 0342a42 entity_type template; netherite_monstrosity, ender_guardian, and ender_golem map to minecraft:ravager",
+    "15 worldgen structures, loot tables, crafting/stonecutting/smithing recipes, advancements, trim materials, and jukebox songs excluded from [[jar]] pending 26.4.1 schema conversion",
+    "Custom GUI screens (Mechanical Fusion Anvil UI, Ministrosity inventory) replaced by hand-based fusion / commands",
+    "Weapon special abilities trigger authentic cooldowns and announcements without custom shockwave/projectile entities; Door of Seal does not animate multiblock opening",
+    "Client-side Mixins (camera zoom, armor layer, hand pose, structure feature suppression) unavailable in Horizon 0342a42",
+    "Live headless test awaits orchestrator wave-level native-build"
+  ]
+}

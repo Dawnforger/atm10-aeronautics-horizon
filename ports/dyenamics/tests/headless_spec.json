@@ -1,0 +1,72 @@
+{
+  "mod_id": "dyenamics",
+  "namespaces": [
+    "dyenamics"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "dyenamics colors"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dyenamics (18 colors)"
+    },
+    {
+      "action": "command",
+      "cmd": "dyenamics count"
+    },
+    {
+      "action": "assert_message",
+      "contains": "270 blocks, 252 items"
+    },
+    {
+      "action": "command",
+      "cmd": "dyenamics info cherenkov"
+    },
+    {
+      "action": "assert_message",
+      "contains": "light=8"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p dyenamics:peach_dye 4"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "dyenamics:peach_dye",
+      "min_count": 4
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 90 2 dyenamics:fluorescent_wool replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        0,
+        90,
+        2
+      ],
+      "block": "dyenamics:fluorescent_wool"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 90 2 dyenamics:cherenkov_stained_glass replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [
+        1,
+        90,
+        2
+      ],
+      "block": "dyenamics:cherenkov_stained_glass"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*dyenamics",
+    "panicked at.*dyenamics",
+    "unregistered.*dyenamics"
+  ]
+}

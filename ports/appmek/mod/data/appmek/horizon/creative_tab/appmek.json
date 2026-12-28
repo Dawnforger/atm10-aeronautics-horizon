@@ -1,0 +1,18 @@
+{
+  "title": "text.appmek.creative_tab",
+  "icon": "appmek:chemical_storage_cell_1k",
+  "items": [
+    "appmek:chemical_cell_housing",
+    "appmek:chemical_storage_cell_1k",
+    "appmek:chemical_storage_cell_4k",
+    "appmek:chemical_storage_cell_16k",
+    "appmek:chemical_storage_cell_64k",
+    "appmek:chemical_storage_cell_256k",
+    "appmek:portable_chemical_cell_1k",
+    "appmek:portable_chemical_cell_4k",
+    "appmek:portable_chemical_cell_16k",
+    "appmek:portable_chemical_cell_64k",
+    "appmek:portable_chemical_cell_256k",
+    "appmek:chemical_p2p_tunnel"
+  ]
+}

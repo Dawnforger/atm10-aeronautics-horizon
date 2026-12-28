@@ -1,0 +1,61 @@
+{
+  "mod_id": "journeymap",
+  "namespaces": [
+    "journeymap"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "jm help"
+    },
+    {
+      "action": "assert_message",
+      "contains": "JourneyMap"
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp add home 100 64 -200 green"
+    },
+    {
+      "action": "assert_message",
+      "contains": "home"
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp info home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "100, 64, -200"
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp convert 800 -1600 minecraft:overworld"
+    },
+    {
+      "action": "assert_message",
+      "contains": "100, -200"
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp share home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[name:\"home\""
+    },
+    {
+      "action": "command",
+      "cmd": "jm wp delete home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Deleted"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*journeymap",
+    "panicked at.*journeymap",
+    "Part is attached twice"
+  ]
+}

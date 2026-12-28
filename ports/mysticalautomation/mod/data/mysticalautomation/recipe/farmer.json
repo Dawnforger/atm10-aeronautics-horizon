@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ISI",
+    "HBH",
+    "ISI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "S": "mysticalagriculture:soulium_ingot",
+    "H": "#mysticalagriculture:diamond_sickles",
+    "B": "mysticalagriculture:machine_frame"
+  },
+  "result": {
+    "id": "mysticalautomation:farmer"
+  },
+  "category": "misc"
+}

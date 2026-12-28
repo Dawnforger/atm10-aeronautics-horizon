@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "igi",
+    "iEi",
+    "iIi"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "g": "minecraft:glass",
+    "E": "minecraft:ender_pearl",
+    "I": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "tempad:timedoor_marker",
+    "count": 1
+  }
+}

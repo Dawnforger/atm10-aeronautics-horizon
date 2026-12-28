@@ -1,0 +1,21 @@
+{
+  "port_id": "mahoutsukai",
+  "pkg_id": "mahoutsukai",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "11/11 logic tests + 7/7 FakeHost SDK tests + content build (61 blocks, 82 items, 33 effects, 4 entities, 32 recipes, 6 loot tables, 7 tags) + native build + ARR-clean .hmod (0 leaked assets)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mahoutsukai.hmod",
+  "gaps": [
+    "ARR_USE_JAR: mahoutsukai-1.21.1-v1.36.29.jar is CurseForge-only (not indexed on Modrinth by SHA-512), so remote `cargo-horizon-mod check <hmod>` reports `not found by SHA-512`; jar is staged locally in ~/.local/share/horizon/jars/ with verified SHA-512, project `check --uses` exits 0, and .hmod contains 0 textures/sounds/lang files.",
+    "Custom shaders (18), custom entity/item renderers, Mahou HUD overlay, and custom GUI screens (Guidebook, Projector, Wheel, Mystic Code) are not ported; spells execute authoritative server-side effects with chat/action-bar feedback.",
+    "Reality Marble dimension/worldgen (1.18-era terrain_shaper/bottom_slide/top_slide JSON) and murky_water custom fluid block are omitted for MC 26.4.1 compatibility.",
+    "Custom recipe serializer `mahoutsukai:william_bookcloning` is not registered (32/33 crafting recipes ported).",
+    "Non-living projectile/beam entities (Gandr, Fallen Down beam, Gate chains/weapons, Gun, Replica shockwave, Excalibur smite) are approximated via server-side AOE/teleport/effect actions instead of custom rendered entities.",
+    "Horizon 0342a42 entity_type templates do not include minecraft:bat or minecraft:allay; `butterfly` uses `minecraft:parrot` and `fae_entity` uses `minecraft:vex`.",
+    "4 internal cooldown mob effects (`mana_taken_cooldown`, `flung`, `zap_cooldown`, `replica_shockwave_cooldown`) are omitted; all 33 lang-documented mob effects are registered.",
+    "In-memory `MahouWorldState` (players, circuits, boundaries, pending circles) is not yet persisted to world saved data/attachments across restarts."
+  ]
+}

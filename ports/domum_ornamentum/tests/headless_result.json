@@ -1,0 +1,122 @@
+{
+  "mod_id": "domum_ornamentum",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='blocks=100' matched=True seen=['[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='panel(15)' matched=True seen=['[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] domum_ornamentum:fancy_door variants (2): creeper, full\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='creeper' matched=True seen=['[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11', '[Domum Ornamentum] domum_ornamentum:fancy_door variants (2): creeper, full', '[Domum Ornamentum] domum_ornamentum:fancy_door variants (2): creeper, full', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Recipe domum_ornamentum:panel_boss -> domum_ornamentum:panel x4 (variant=boss, slots=1, defaults: slot0=minecraft:oak_planks)\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='variant=boss' matched=True seen=['[Domum Ornamentum] Recipe domum_ornamentum:panel_boss -> domum_ornamentum:panel x4 (variant=boss, slots=1, defaults: slot0=minecraft:oak_planks)', '[Domum Ornamentum] Recipe domum_ornamentum:panel_boss -> domum_ornamentum:panel x4 (variant=boss, slots=1, defaults: slot0=minecraft:oak_planks)', '[Domum Ornamentum] domum_ornamentum:fancy_door variants (2): creeper, full', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Architect's Cutter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_inventory",
+      "ok": true,
+      "detail": "domum_ornamentum:architectscutter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"domum_"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.domum_ornamentum.framed_light] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_inventory",
+      "ok": true,
+      "detail": "domum_ornamentum:framed_light count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"domum_"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:architectscutter\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"domum_ornamentum:architectscutter[facing=north]\"}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"domum_ornamentum:white_floating_carpet\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"domum_ornamentum:white_floating_carpet\"}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [Spruce Planks] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Cutter slot 0 set to minecraft:spruce_planks.\"],\"ok\":true}"
+    },
+    {
+      "step": "18:assert_message",
+      "ok": true,
+      "detail": "needle='spruce_planks' matched=True seen=[\"Gave 1 [Architect's Cutter] to Player93151\", '[Domum Ornamentum] Recipe domum_ornamentum:panel_boss -> domum_ornamentum:panel x4 (variant=boss, slots=1, defaults: slot0=minecraft:oak_planks)', '[Domum Ornamentum] domum_ornamentum:fancy_door variants (2): creeper, full', '[Domum Ornamentum] Groups: vanilla(5), timberframe(11), shingle(6), door(6), trapdoor(17), panel(15), pillar(3), paperwall(2), light(7), brick(4), post(6)', '[Domum Ornamentum] blocks=100 cutter_recipes=82 cutter_groups=11']"
+    },
+    {
+      "step": "19:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Domum Ornamentum] Cut 4x domum_ornamentum:panel (boss) [slot_0: spruce_planks]\"],\"ok\":true}"
+    },
+    {
+      "step": "20:assert_inventory",
+      "ok": true,
+      "detail": "domum_ornamentum:panel count=4 (need>=4) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"domum_"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/a18f5b10871633ed\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 5.04s\nload pack tables: 5.32s\nload items: 5.81s\nHorizon: resources loaded in 5.9s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-domum_ornamentum-935597-11493.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=69b85f defaults=652ed1 recipes=703aae\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 747.723446ms\nHorizon: live features ready in 914.351855ms\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=815b15 defaults=e64a0d recipes=947942\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 12.15
+}

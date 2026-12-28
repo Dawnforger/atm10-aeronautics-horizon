@@ -1,0 +1,37 @@
+{
+  "template": "minecraft:netherite_leggings",
+  "max_stack_size": 1,
+  "rarity": "rare",
+  "components": {
+    "minecraft:max_damage": 750,
+    "minecraft:enchantable": {
+      "value": 30
+    },
+    "minecraft:equippable": {
+      "slot": "legs"
+    },
+    "minecraft:attribute_modifiers": [
+      {
+        "type": "minecraft:armor",
+        "id": "ars_elemancy:lava_leggings_heavy_armor",
+        "amount": 7.0,
+        "operation": "add_value",
+        "slot": "legs"
+      },
+      {
+        "type": "minecraft:armor_toughness",
+        "id": "ars_elemancy:lava_leggings_heavy_armor_toughness",
+        "amount": 4.0,
+        "operation": "add_value",
+        "slot": "legs"
+      },
+      {
+        "type": "minecraft:knockback_resistance",
+        "id": "ars_elemancy:lava_leggings_heavy_knockback_resistance",
+        "amount": 0.1,
+        "operation": "add_value",
+        "slot": "legs"
+      }
+    ]
+  }
+}

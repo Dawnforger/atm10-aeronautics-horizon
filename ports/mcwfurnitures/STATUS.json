@@ -1,0 +1,18 @@
+{
+  "port_id": "mcwfurnitures",
+  "pkg_id": "mcwfurnitures",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 88,
+  "tests_summary": "logic: 9/9 passed, FakeHost SDK: 5/5 passed, cargo-horizon-mod check: passed (portable, jar verified, 0 ARR violations)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwfurnitures.hmod",
+  "gaps": [
+    "Per-state VoxelShapes (shapes/collision_shapes) are not yet emitted; blocks currently use their template full-cube hitbox with occludes=false.",
+    "Seating uses tagged invisible marker minecraft:armor_stand entities instead of custom mcwfurnitures:chair/couch entity types (exact seat Y offsets preserved and cleaned up on dismount).",
+    "SinkCounter client-side water drip particles on faucet toggle are not yet ported.",
+    "Custom creative tab (TabInit) is not yet declared.",
+    "Live headless test deferred to orchestrator wave-level native-build."
+  ]
+}

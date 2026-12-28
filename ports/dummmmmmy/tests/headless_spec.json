@@ -1,0 +1,72 @@
+{
+  "mod_id": "dummmmmmy",
+  "namespaces": [
+    "dummmmmmy"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "dummmmmmy status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[dummmmmmy] Tracked dummies:"
+    },
+    {
+      "action": "command",
+      "cmd": "dummmmmmy config dps_mode static"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[dummmmmmy] Updated dps_mode = static"
+    },
+    {
+      "action": "command",
+      "cmd": "dummmmmmy config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "dps_mode=static"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s dummmmmmy:target_dummy 1"
+    },
+    {
+      "action": "command",
+      "cmd": "dummmmmmy spawn 250"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[dummmmmmy] Spawned target dummy #"
+    },
+    {
+      "action": "command",
+      "cmd": "dummmmmmy info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "hp=250/250"
+    },
+    {
+      "action": "command",
+      "cmd": "dummmmmmy reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[dummmmmmy] Reset 1 target dummy(ies)"
+    },
+    {
+      "action": "command",
+      "cmd": "dummmmmmy clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[dummmmmmy] Cleared 1 target dummy(ies)"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*dummmmmmy",
+    "panicked at.*dummmmmmy"
+  ]
+}

@@ -1,0 +1,14 @@
+id = "megacells"
+name = "MEGA Cells"
+version = "0.2.0-alpha.1"
+description = "Unofficial Horizon port of MEGA Cells (LGPLv3.0). All 15 blocks and 95 items, pure-Rust cell/bulk/compression/radioactive/energy/crafting-unit domain rules, Superdense Energy Cell FE capability, persistent Bulk & Item storage cells, MEGA Interface & Pattern Provider containers, and /megacells commands."
+authors = ["90", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = []
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"

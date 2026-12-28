@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:slime_block",
+  "item": true,
+  "properties": {
+    "hardness": 0.5,
+    "explosion_resistance": 0.5,
+    "sounds": "minecraft:slime_block",
+    "occludes": false
+  }
+}

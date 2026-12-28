@@ -1,0 +1,64 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ftbranks",
+    "displayName": "FTB Ranks",
+    "version": "2101.1.4",
+    "license": "All Rights Reserved",
+    "authors": "FTB Team",
+    "issueTrackerURL": "https://go.ftb.team/support-mod-issues",
+    "description": "A simple mod that lets you create ranks for players, similar to Discord roles, and manage permissions for them",
+    "dependencies": [
+      "architectury",
+      "ftblibrary"
+    ]
+  },
+  "total_classes": 53,
+  "top_packages": {
+    "dev.ftb.mods.ftbranks.impl.condition": 15,
+    "dev.ftb.mods.ftbranks.api.event": 10,
+    "dev.ftb.mods.ftbranks.api": 9,
+    "dev.ftb.mods.ftbranks.impl": 7,
+    "dev.ftb.mods.ftbranks": 3,
+    "dev.ftb.mods.ftbranks.impl.permission": 3,
+    "dev.ftb.mods.ftbranks.impl.decorate": 2,
+    "dev.ftb.mods.ftbranks.neoforge": 2,
+    "architectury_inject_FTBRanks121_common_bd0ff5b784f84a20bd97f4429ee8221e_223718304b532e69826d760bf8d64a5be6d038c50442bcd6bd635a09e4a6631dftbranks210114devjar": 1,
+    "dev.ftb.mods.ftbranks.core.mixin": 1
+  },
+  "interesting_classes": {
+    "commands": [
+      "dev/ftb/mods/ftbranks/FTBRanksCommands",
+      "dev/ftb/mods/ftbranks/core/mixin/CommandsMixin",
+      "dev/ftb/mods/ftbranks/impl/FTBRanksCommandManager",
+      "dev/ftb/mods/ftbranks/impl/RankCommandPredicate"
+    ],
+    "events": [
+      "dev/ftb/mods/ftbranks/api/event/ConditionChangedEvent",
+      "dev/ftb/mods/ftbranks/api/event/PermissionNodeChangedEvent",
+      "dev/ftb/mods/ftbranks/api/event/PlayerAddedToRankEvent",
+      "dev/ftb/mods/ftbranks/api/event/PlayerRemovedFromRankEvent",
+      "dev/ftb/mods/ftbranks/api/event/RankCreatedEvent",
+      "dev/ftb/mods/ftbranks/api/event/RankDeletedEvent",
+      "dev/ftb/mods/ftbranks/api/event/RankEvent",
+      "dev/ftb/mods/ftbranks/api/event/RanksReloadedEvent",
+      "dev/ftb/mods/ftbranks/api/event/RegisterConditionsEvent",
+      "dev/ftb/mods/ftbranks/core/mixin/CommandsMixin"
+    ]
+  },
+  "assets_by_ns": {},
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "ftb-ranks-neoforge-2101.1.4.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ftb-ranks-neoforge-2101.1.4.jar",
+  "size_bytes": 88517,
+  "sha512": "b8db1c61b9a594c37359599f5f66d42e23d7b1dcf0bc053ddf00fe53db373fd0588b3832787d9d3c6052ae684532f58b5dc4785652707ef92118733819bcfd87",
+  "asset_policy": "ARR_USE_JAR"
+}

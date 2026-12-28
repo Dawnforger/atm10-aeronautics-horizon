@@ -1,0 +1,37 @@
+{
+  "mod_id": "sophisticatedbackpacks",
+  "namespaces": [
+    "sophisticatedbackpacks"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "sbp list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "sophisticatedbackpacks:netherite_backpack"
+    },
+    {
+      "action": "command",
+      "cmd": "sbp give sophisticatedbackpacks:iron_backpack"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1x sophisticatedbackpacks:iron_backpack"
+    },
+    {
+      "action": "command",
+      "cmd": "sbp install sophisticatedbackpacks:magnet_upgrade"
+    },
+    {
+      "action": "command",
+      "cmd": "sbp info"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*sophisticatedbackpacks",
+    "panicked at.*sophisticatedbackpacks",
+    "Part is attached twice"
+  ]
+}

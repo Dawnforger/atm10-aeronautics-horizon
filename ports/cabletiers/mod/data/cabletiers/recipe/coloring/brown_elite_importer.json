@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#cabletiers:elite_importers",
+    "minecraft:brown_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cabletiers:brown_elite_importer"
+  }
+}

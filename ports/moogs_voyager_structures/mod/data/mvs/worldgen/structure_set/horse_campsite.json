@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:horse_campsite",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 299909574,
+    "spacing": 31,
+    "separation": 28,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

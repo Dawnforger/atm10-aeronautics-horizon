@@ -1,0 +1,28 @@
+{
+  "mod_id": "wits",
+  "namespaces": [
+    "wits"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "wits"
+    },
+    {
+      "action": "assert_message",
+      "contains": "There's no structures at your location."
+    },
+    {
+      "action": "command",
+      "cmd": "witsop minecraft:overworld 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "There's no structures at the location."
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*wits",
+    "panicked at.*wits"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "connectedglass:scratched_glass",
+    "B": "#c:dyes/brown"
+  },
+  "result": {
+    "id": "connectedglass:scratched_glass_brown",
+    "count": 8
+  }
+}

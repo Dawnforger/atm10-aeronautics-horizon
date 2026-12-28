@@ -1,0 +1,77 @@
+{
+  "mod_id": "treetap",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-04869aed7596/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tree Tap (treetap) 0.1.0-alpha.1 \u2014 4 blocks, 1 item, 1 active tap_extract recipe(s)\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='Tree Tap (treetap)' matched=True seen=['Tree Tap (treetap) 0.1.0-alpha.1 \u2014 4 blocks, 1 item, 1 active tap_extract recipe(s)', 'Tree Tap (treetap) 0.1.0-alpha.1 \u2014 4 blocks, 1 item, 1 active tap_extract recipe(s)']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tree Tap recipes (1):\\n- treetap:water_from_crying_obsidian: minecraft:crying_obsidian -> minecraft:water_bucket (1200 ticks, bucket=true)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='treetap:water_from_crying_obsidian' matched=True seen=['Tree Tap (treetap) 0.1.0-alpha.1 \u2014 4 blocks, 1 item, 1 active tap_extract recipe(s)', 'Tree Tap (treetap) 0.1.0-alpha.1 \u2014 4 blocks, 1 item, 1 active tap_extract recipe(s)', 'Tree Tap recipes (1):\\n- treetap:water_from_crying_obsidian: minecraft:crying_obsidian -> minecraft:water_bucket (1200 ticks, bucket=true)', 'Tree Tap recipes (1):\\n- treetap:water_from_crying_obsidian: minecraft:crying_obsidian -> minecraft:water_bucket (1200 ticks, bucket=true)', 'Tree Tap (treetap) 0.1.0-alpha.1 \u2014 4 blocks, 1 item, 1 active tap_extract recipe(s)']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Tree Tap] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, -1\"],\"ok\":true}"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 99, -1\"],\"ok\":true}"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"treetap:tap[facing=north,attached=true] recipe='treetap:water_from_crying_obsidian' counter=0\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='treetap:tap[facing=north' matched=True seen=['Changed the block at 0, 100, -1', 'Changed the block at 0, 100, 0', 'Gave 1 [Tree Tap] to Player93151', 'Tree Tap recipes (1):\\n- treetap:water_from_crying_obsidian: minecraft:crying_obsidian -> minecraft:water_bucket (1200 ticks, bucket=true)', 'Tree Tap (treetap) 0.1.0-alpha.1 \u2014 4 blocks, 1 item, 1 active tap_extract recipe(s)']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"treetap:sap_collector: treetap:water_from_crying_obsidian (0/1200 ticks, 0 mB, 0%)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='treetap:sap_collector' matched=True seen=['Changed the block at 0, 100, -1', 'Changed the block at 0, 100, 0', 'Gave 1 [Tree Tap] to Player93151', 'Tree Tap recipes (1):\\n- treetap:water_from_crying_obsidian: minecraft:crying_obsidian -> minecraft:water_bucket (1200 ticks, bucket=true)', 'Tree Tap (treetap) 0.1.0-alpha.1 \u2014 4 blocks, 1 item, 1 active tap_extract recipe(s)']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/551ab0713c869155\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5096 images in 4892 places (204 repeats share one)\nHorizon: block sprites: 1355 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.53s\nload pack tables: 0.63s\nload items: 0.80s\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: resources loaded in 0.9s; 47142 block states, 2460 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-treetap-1239044-19381.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 380.474533ms\nHorizon: network recipes key: mods=0a89fb features=2dffdb packs=28817c resources=fdc2f1 defaults=327ce0 recipes=ea8c8f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 448.302613ms\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: network recipes key: mods=b22bf6 features=f45370 packs=ccb5bb resources=cedb24 defaults=9f3df0 recipes=674b52\nHorizon: the network recipes are built (1625 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.97
+}

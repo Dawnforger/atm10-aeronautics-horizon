@@ -1,0 +1,20 @@
+{
+  "port_id": "ftbessentials",
+  "pkg_id": "ftbessentials",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 85,
+  "tests_summary": "12/12 logic unit tests, 6/6 FakeHost SDK tests, cargo-horizon-mod build+check PASS (portable native-1, 39974 bytes, SHA-256 6610200a99094faebf35a8a4f5f5b9cf49fcb63cf33e58149d7cde3c5bb04b7f)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ftbessentials.hmod",
+  "gaps": [
+    "Horizon 0342a42 PlayerRef::open_station requires inventory ItemKey keep-list for stillValid; players with an empty inventory have /crafting, /anvil, /smithing, /stonecutter close on the next tick.",
+    "/invsee opens a 45-slot chest menu snapshot rather than a live bidirectional OtherPlayerInventory.",
+    "/kit create_from_block_inv and /kit put_in_block_inv are not yet implemented.",
+    "Optional FTBRanks, LuckPerms, FTB Team Bases, and FTBLibrary sidebar button integrations are omitted; op level 2 is used for admin/permission checks.",
+    "/leaderboard currently aggregates online players' statistics rather than offline player stats.",
+    "Runtime config file editing/reload (SNBT/TOML) is not yet loaded; upstream FTBEConfig defaults are built in.",
+    "ARR_USE_JAR: upstream lang files and sidebar_buttons/trash_can.json are intentionally excluded; clean-room English literals are emitted directly."
+  ]
+}

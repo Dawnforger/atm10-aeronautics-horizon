@@ -1,0 +1,19 @@
+id = "camol"
+name = "Camol"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Camol (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["LobsterJonn", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "camol"
+version = "1.21.1-0.4.0"
+sha512 = "99bb194ff121b456ed278f4b8cc614fadee7f001298cac844fb1121e93a8b6222d3cd77e729ead7cd0e409e8763528373c72675c43eab3c77a47fcb90bf801c0"
+take = ["assets/camol"]

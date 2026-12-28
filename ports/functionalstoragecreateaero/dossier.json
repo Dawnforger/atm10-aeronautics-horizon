@@ -1,0 +1,55 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "functionalstoragecreateaero",
+    "displayName": "Functional Storage Create & Aero",
+    "version": "1.0.0",
+    "license": "MIT",
+    "authors": "Functional Storage Create & Aero contributors",
+    "description": "Create contraption support for Functional Storage drawers, with optional Sable and Create Aeronautics compatibility.",
+    "dependencies": [
+      "aeronautics",
+      "create",
+      "functionalstorage",
+      "sable"
+    ]
+  },
+  "total_classes": 17,
+  "top_packages": {
+    "com.buuz135.functionalstoragecreateaero.mixin": 8,
+    "com.buuz135.functionalstoragecreateaero.compat": 4,
+    "com.buuz135.functionalstoragecreateaero.storage": 4,
+    "com.buuz135.functionalstoragecreateaero": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "com/buuz135/functionalstoragecreateaero/mixin/FunctionalStorageLeftClickMixin",
+      "com/buuz135/functionalstoragecreateaero/mixin/SableAssemblyMixin",
+      "com/buuz135/functionalstoragecreateaero/mixin/TitaniumClientMixin",
+      "com/buuz135/functionalstoragecreateaero/mixin/LevelRendererAccessor",
+      "com/buuz135/functionalstoragecreateaero/mixin/TitaniumLocatorMixin",
+      "com/buuz135/functionalstoragecreateaero/mixin/FunctionalStorageCreateAeroMixinPlugin",
+      "com/buuz135/functionalstoragecreateaero/mixin/StorageControllerAssemblyMixin",
+      "com/buuz135/functionalstoragecreateaero/mixin/DrawerInteractionMixin"
+    ]
+  },
+  "assets_by_ns": {},
+  "data_by_ns": {
+    "c": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "functionalstoragecreateaero-1.0.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/functionalstoragecreateaero-1.0.0.jar",
+  "size_bytes": 39630,
+  "sha512": "22bebc848b4ab01e8c2fb3e5287cfac950162ee01397aae5a5819d210741b580023e78820f94997dc466b2c68dea5e27d395fae351dc4b9d4d74bd275f20783f",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

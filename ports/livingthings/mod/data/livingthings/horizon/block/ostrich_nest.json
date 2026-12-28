@@ -1,0 +1,70 @@
+{
+  "template": "minecraft:hay_block",
+  "item": true,
+  "properties": {
+    "hardness": 0.5,
+    "explosion_resistance": 0.5,
+    "sounds": "minecraft:grass_block",
+    "requires_tool": false,
+    "occludes": false,
+    "push_reaction": "POPPED",
+    "random_ticks": {
+      "property": "egg",
+      "values": [
+        "true"
+      ]
+    }
+  },
+  "state_properties": {
+    "egg": {
+      "type": "boolean"
+    },
+    "hatch": {
+      "type": "enum",
+      "values": [
+        "0",
+        "1",
+        "2"
+      ]
+    }
+  },
+  "default_state": {
+    "egg": "false",
+    "hatch": "0"
+  },
+  "shapes": {
+    "properties": [
+      "egg"
+    ],
+    "values": {
+      "false": [
+        [
+          0.125,
+          0.0,
+          0.125,
+          0.875,
+          0.25,
+          0.875
+        ]
+      ],
+      "true": [
+        [
+          0.125,
+          0.0,
+          0.125,
+          0.875,
+          0.25,
+          0.875
+        ],
+        [
+          0.25,
+          0.0,
+          0.25,
+          0.75,
+          0.5,
+          0.75
+        ]
+      ]
+    }
+  }
+}

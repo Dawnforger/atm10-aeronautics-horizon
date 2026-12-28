@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:glass",
+    "R": "minecraft:netherite_ingot"
+  },
+  "pattern": [
+    "RRR",
+    "G G",
+    "RRR"
+  ],
+  "result": {
+    "id": "cobblegengalore:block_gen_netherite",
+    "count": 1
+  }
+}

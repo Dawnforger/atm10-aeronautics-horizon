@@ -1,0 +1,55 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "nullscape",
+    "displayName": "Nullscape",
+    "version": "1.2.14",
+    "license": "Stardust Labs License",
+    "authors": "Stardust Labs",
+    "displayURL": "https://www.stardustlabs.net/",
+    "issueTrackerURL": "https://github.com/Stardust-Labs-MC/Nullscape/issues",
+    "description": "Transforms the boring Vanilla end into an alien dimension with the most surreal terrain imaginable. Topped with a couple of new biomes to add to the experience, whilst keeping the end desolate.",
+    "dependencies": []
+  },
+  "total_classes": 0,
+  "top_packages": {},
+  "interesting_classes": {},
+  "assets_by_ns": {},
+  "data_by_ns": {
+    "c": {
+      "worldgen": 2,
+      "tags": 1
+    },
+    "forge": {
+      "tags": 2
+    },
+    "minecraft": {
+      "worldgen": 9,
+      "tags": 6,
+      "loot_table": 1,
+      "dimension": 1,
+      "dimension_type": 1
+    },
+    "nullscape": {
+      "worldgen": 374,
+      "structure": 21,
+      "tags": 19,
+      "advancement": 1,
+      "end_island.json": 1,
+      "function": 1
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "Nullscape_1.21.x_v1.2.14.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/Nullscape_1.21.x_v1.2.14.jar",
+  "size_bytes": 355748,
+  "sha512": "b35a9dfdc7180ca851aea378ee4687e18b3aae717c16870a7762afc67dc0c77598fb2c4a62cb12d6ed0eacf7c9166520e0a3e7dce20da09817065d27e62c8b44",
+  "asset_policy": "ARR_USE_JAR"
+}

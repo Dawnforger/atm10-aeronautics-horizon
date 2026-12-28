@@ -1,0 +1,12 @@
+{
+  "type": "aeroworks:transform_module",
+  "category": "misc",
+  "ingredients": [
+    "aeroworks:joystick_module",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "aeroworks:copper_joystick_module",
+    "count": 1
+  }
+}

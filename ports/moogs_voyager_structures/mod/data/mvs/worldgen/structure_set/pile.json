@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:pile",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 377640917,
+    "spacing": 21,
+    "separation": 12,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

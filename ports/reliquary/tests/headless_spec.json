@@ -1,0 +1,64 @@
+{
+  "mod_id": "reliquary",
+  "namespaces": [
+    "reliquary"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "reliquary info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Reliquary Reincarnations"
+    },
+    {
+      "action": "command",
+      "cmd": "reliquary tome charge 100"
+    },
+    {
+      "action": "assert_message",
+      "contains": "100/1000"
+    },
+    {
+      "action": "command",
+      "cmd": "reliquary tear value minecraft:nether_star"
+    },
+    {
+      "action": "assert_message",
+      "contains": "192 XP"
+    },
+    {
+      "action": "command",
+      "cmd": "reliquary handgun load reliquary:exorcism_magazine"
+    },
+    {
+      "action": "assert_message",
+      "contains": "exorcism magazine"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s reliquary:handgun 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "reliquary:handgun",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 70 0 reliquary:alkahestry_altar"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 70,
+      "z": 0,
+      "contains": "reliquary:alkahestry_altar"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*reliquary",
+    "panicked at.*reliquary"
+  ]
+}

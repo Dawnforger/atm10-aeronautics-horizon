@@ -1,0 +1,56 @@
+{
+  "mod_id": "mcwlights",
+  "namespaces": [
+    "mcwlights"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "mcwlights stats"
+    },
+    {
+      "action": "assert_message",
+      "contains": "140 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwlights info mcwlights:soul_oak_tiki_torch"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_light=10"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mcwlights:white_lamp 2"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 mcwlights:white_lamp[part=base,lit=true,powered=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 65, 0],
+      "is": "mcwlights:white_lamp"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 65 0 mcwlights:wall_lamp[facing=north,dye_color=cyan,lit=true,powered=false]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 65, 0],
+      "is": "mcwlights:wall_lamp"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mcwlights:glowstone_slab 2"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*mcwlights",
+    "panicked at.*mcwlights",
+    "unknown field",
+    "unknown block.*mcwlights"
+  ]
+}

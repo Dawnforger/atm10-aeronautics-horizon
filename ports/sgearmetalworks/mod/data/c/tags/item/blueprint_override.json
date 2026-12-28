@@ -1,0 +1,144 @@
+{
+  "values": [
+    {
+      "id": "silentgear:rod_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:pickaxe_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:axe_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:shovel_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:sword_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:sickle_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:saw_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:knife_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:katana_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:hoe_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:bow_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:crossbow_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:shield_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:helmet_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:chestplate_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:leggings_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:boots_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:bracelet_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:necklace_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:ring_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:shears_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:tip_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:arrow_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:machete_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:trident_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:spear_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:dagger_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:fishing_rod_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:mattock_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:slingshot_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:mace_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:hammer_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:paxel_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:excavator_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:prospector_hammer_blueprint",
+      "required": false
+    }
+  ]
+}

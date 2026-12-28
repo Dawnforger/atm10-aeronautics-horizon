@@ -1,0 +1,78 @@
+{
+  "mod_id": "trashcans",
+  "namespaces": [
+    "trashcans"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "trashcans status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Trash Cans"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 trashcans:item_trash_can"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans info 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Item Trash Can"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans filter_item 0 64 0 0 minecraft:diamond"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:diamond"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans filter_item_mode 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Whitelist"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 64 0 trashcans:energy_trash_can"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans energy_limit 1 64 0 2500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "2500 FE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 64 0 trashcans:ultimate_trash_can"
+    },
+    {
+      "action": "command",
+      "cmd": "trashcans info 2 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ultimate Trash Can"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s trashcans:liquid_trash_can 1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*trashcans",
+    "panicked at.*trashcans",
+    "Part is attached twice",
+    "refused"
+  ]
+}

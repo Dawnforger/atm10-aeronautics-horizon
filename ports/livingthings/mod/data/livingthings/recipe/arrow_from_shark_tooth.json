@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "arrow",
+  "pattern": [
+    "T",
+    "I",
+    "F"
+  ],
+  "key": {
+    "T": "livingthings:shark_tooth",
+    "I": "#livingthings:stick",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "id": "minecraft:arrow",
+    "count": 4
+  }
+}

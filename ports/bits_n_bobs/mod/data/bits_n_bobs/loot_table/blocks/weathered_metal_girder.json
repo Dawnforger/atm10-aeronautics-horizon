@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "bits_n_bobs:blocks/weathered_metal_girder",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bits_n_bobs:weathered_metal_girder"
+        }
+      ]
+    }
+  ]
+}

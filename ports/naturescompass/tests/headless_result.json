@@ -1,0 +1,87 @@
+{
+  "mod_id": "naturescompass",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-065217adfc49/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Nature's Compass] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_inventory",
+      "ok": true,
+      "detail": "naturescompass:naturescompass count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"nature"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Nature's Compass] allowTeleport=true maxNextSearches=25 displayCoordinates=true radiusModifier=2500 sampleSpaceModifier=16 maxSamples=50000 defaultXpLevels=0 compassDurability=0 overlaySide=LEFT fixBiomeNames=true blacklist=0\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='allowTeleport=true' matched=True seen=[\"Gave 1 [Nature's Compass] to Player93151\", \"[Nature's Compass] allowTeleport=true maxNextSearches=25 displayCoordinates=true radiusModifier=2500 sampleSpaceModifier=16 maxSamples=50000 defaultXpLevels=0 compassDurability=0 overlaySide=LEFT fixBiomeNames=true blacklist=0\", \"[Nature's Compass] allowTeleport=true maxNextSearches=25 displayCoordinates=true radiusModifier=2500 sampleSpaceModifier=16 maxSamples=50000 defaultXpLevels=0 compassDurability=0 overlaySide=LEFT fixBiomeNames=true blacklist=0\", \"Gave 1 [Nature's Compass] to Player93151\"]"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Nature's Compass] Biomes sorted by Temperature (64 total; showing first 12): minecraft:badlands (2.00), minecraft:basalt_deltas (2.00), minecraft:crimson_forest (2.00), minecraft:desert (2.00), minecraft:eroded_badlands (2.00), minecraft:nether_wastes (2.00), minecraft:savanna (2.00), min"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='Biomes sorted by Temperature' matched=True seen=[\"Gave 1 [Nature's Compass] to Player93151\", \"[Nature's Compass] Biomes sorted by Temperature (64 total; showing first 12): minecraft:badlands (2.00), minecraft:basalt_deltas (2.00), minecraft:crimson_forest (2.00), minecraft:desert (2.00), minecraft:eroded_badlands (2.00), minecraft:nether_wastes (2.00), minecraft:savanna (2.00), minecraft:savanna_plateau (2.00), minecraft:soul_sand_valley (2.00), minecraft:warped_forest (2.00), minecraft:windswept_savanna (2.00), minecraft:wooded_badlands (2.00)\", \"[Nature's Compass] Biomes sorted by Temperature (64 total; showing first 12): minecraft:badlands (2.00), minecraft:basalt_deltas (2.00), minecraft:crimson_forest (2.00), minecraft:desert (2.00), minecraft:eroded_badlands (2.00), minecraft:nether_wastes (2.00), minecraft:savanna (2.00), minecraft:savanna_plateau (2.00), minecraft:soul_sand_valley (2.00), minecraft:warped_forest (2.00), minecraft:windswept_savanna (2.00), minecraft:wooded_badlands (2.00)\", \"[Nature's Compass] allowTeleport=true maxNextSearches=25 displayCoordinates=true radiusModifier=2500 sampleSpaceModifier=16 maxSamples=50000 defaultXpLevels=0 compassDurability=0 overlaySide=LEFT fixBiomeNames=true blacklist=0\", \"Gave 1 [Nature's Compass] to Player93151\"]"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Nature's Compass] Name: Cherry Grove (minecraft:cherry_grove) | Source: minecraft | Climate: Medium | Temperature: 0.50 | Rainfall: Very High (0.80) | Precipitation: Rain | Tags: is_overworld, is_mountain\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='Cherry Grove' matched=True seen=[\"[Nature's Compass] Name: Cherry Grove (minecraft:cherry_grove) | Source: minecraft | Climate: Medium | Temperature: 0.50 | Rainfall: Very High (0.80) | Precipitation: Rain | Tags: is_overworld, is_mountain\", \"[Nature's Compass] Name: Cherry Grove (minecraft:cherry_grove) | Source: minecraft | Climate: Medium | Temperature: 0.50 | Rainfall: Very High (0.80) | Precipitation: Rain | Tags: is_overworld, is_mountain\", \"[Nature's Compass] Biomes sorted by Temperature (64 total; showing first 12): minecraft:badlands (2.00), minecraft:basalt_deltas (2.00), minecraft:crimson_forest (2.00), minecraft:desert (2.00), minecraft:eroded_badlands (2.00), minecraft:nether_wastes (2.00), minecraft:savanna (2.00), minecraft:savanna_plateau (2.00), minecraft:soul_sand_valley (2.00), minecraft:warped_forest (2.00), minecraft:windswept_savanna (2.00), minecraft:wooded_badlands (2.00)\", \"[Nature's Compass] allowTeleport=true maxNextSearches=25 displayCoordinates=true radiusModifier=2500 sampleSpaceModifier=16 maxSamples=50000 defaultXpLevels=0 compassDurability=0 overlaySide=LEFT fixBiomeNames=true blacklist=0\", \"Gave 1 [Nature's Compass] to Player93151\"]"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Nature's Compass] Not Found: minecraft:plains within radius 7104 in Overworld.\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:plains' matched=True seen=[\"[Nature's Compass] Not Found: minecraft:plains within radius 7104 in Overworld.\", \"[Nature's Compass] Name: Cherry Grove (minecraft:cherry_grove) | Source: minecraft | Climate: Medium | Temperature: 0.50 | Rainfall: Very High (0.80) | Precipitation: Rain | Tags: is_overworld, is_mountain\", \"[Nature's Compass] Biomes sorted by Temperature (64 total; showing first 12): minecraft:badlands (2.00), minecraft:basalt_deltas (2.00), minecraft:crimson_forest (2.00), minecraft:desert (2.00), minecraft:eroded_badlands (2.00), minecraft:nether_wastes (2.00), minecraft:savanna (2.00), minecraft:savanna_plateau (2.00), minecraft:soul_sand_valley (2.00), minecraft:warped_forest (2.00), minecraft:windswept_savanna (2.00), minecraft:wooded_badlands (2.00)\", \"[Nature's Compass] allowTeleport=true maxNextSearches=25 displayCoordinates=true radiusModifier=2500 sampleSpaceModifier=16 maxSamples=50000 defaultXpLevels=0 compassDurability=0 overlaySide=LEFT fixBiomeNames=true blacklist=0\", \"Gave 1 [Nature's Compass] to Player93151\"]"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Nature's Compass] Status: Not Found | Coordinates: 0, 64, 0 | Distance: 0 | Dimension: Overworld | Name: Plains (minecraft:plains) | Source: minecraft | Climate: Warm | Temperature: 0.80 | Rainfall: Average (0.40) | Precipitation: Rain | Tags: is_overworld\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Status:' matched=True seen=[\"[Nature's Compass] Not Found: minecraft:plains within radius 7104 in Overworld.\", \"[Nature's Compass] Name: Cherry Grove (minecraft:cherry_grove) | Source: minecraft | Climate: Medium | Temperature: 0.50 | Rainfall: Very High (0.80) | Precipitation: Rain | Tags: is_overworld, is_mountain\", \"[Nature's Compass] Biomes sorted by Temperature (64 total; showing first 12): minecraft:badlands (2.00), minecraft:basalt_deltas (2.00), minecraft:crimson_forest (2.00), minecraft:desert (2.00), minecraft:eroded_badlands (2.00), minecraft:nether_wastes (2.00), minecraft:savanna (2.00), minecraft:savanna_plateau (2.00), minecraft:soul_sand_valley (2.00), minecraft:warped_forest (2.00), minecraft:windswept_savanna (2.00), minecraft:wooded_badlands (2.00)\", \"[Nature's Compass] allowTeleport=true maxNextSearches=25 displayCoordinates=true radiusModifier=2500 sampleSpaceModifier=16 maxSamples=50000 defaultXpLevels=0 compassDurability=0 overlaySide=LEFT fixBiomeNames=true blacklist=0\", \"Gave 1 [Nature's Compass] to Player93151\"]"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Nature's Compass] Reset to Inactive.\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Reset to Inactive' matched=True seen=[\"[Nature's Compass] Not Found: minecraft:plains within radius 7104 in Overworld.\", \"[Nature's Compass] Name: Cherry Grove (minecraft:cherry_grove) | Source: minecraft | Climate: Medium | Temperature: 0.50 | Rainfall: Very High (0.80) | Precipitation: Rain | Tags: is_overworld, is_mountain\", \"[Nature's Compass] Biomes sorted by Temperature (64 total; showing first 12): minecraft:badlands (2.00), minecraft:basalt_deltas (2.00), minecraft:crimson_forest (2.00), minecraft:desert (2.00), minecraft:eroded_badlands (2.00), minecraft:nether_wastes (2.00), minecraft:savanna (2.00), minecraft:savanna_plateau (2.00), minecraft:soul_sand_valley (2.00), minecraft:warped_forest (2.00), minecraft:windswept_savanna (2.00), minecraft:wooded_badlands (2.00)\", \"[Nature's Compass] allowTeleport=true maxNextSearches=25 displayCoordinates=true radiusModifier=2500 sampleSpaceModifier=16 maxSamples=50000 defaultXpLevels=0 compassDurability=0 overlaySide=LEFT fixBiomeNames=true blacklist=0\", \"Gave 1 [Nature's Compass] to Player93151\"]"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 488.048534ms\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=20e1dd features=77cfa2 packs=31b6c5 resources=0a3130 defaults=e710c9 recipes=286560\nHorizon: the network recipes are built (1328 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.81
+}

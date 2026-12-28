@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "xycraft_world:kivi",
+  "result": {
+    "id": "xycraft_world:kivi_tiles",
+    "count": 1
+  }
+}

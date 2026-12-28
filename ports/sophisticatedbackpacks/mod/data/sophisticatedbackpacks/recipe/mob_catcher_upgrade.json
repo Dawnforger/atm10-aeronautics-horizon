@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "GBG",
+    "RIR"
+  ],
+  "key": {
+    "E": "minecraft:ender_eye",
+    "G": "minecraft:gold_ingot",
+    "B": "sophisticatedbackpacks:upgrade_base",
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_bars"
+  },
+  "result": {
+    "id": "sophisticatedbackpacks:mob_catcher_upgrade",
+    "count": 1
+  }
+}

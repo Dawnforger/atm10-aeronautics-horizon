@@ -1,0 +1,58 @@
+{
+  "mod_id": "extendedae",
+  "namespaces": [
+    "extendedae",
+    "ae2",
+    "curios"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "extendedae info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocks=35"
+    },
+    {
+      "action": "command",
+      "cmd": "extendedae wireless_calc 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "460.52 AE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "extendedae speed 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "50x progress/tick"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p extendedae:crystal_assembler 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p extendedae:wireless_tool 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 extendedae:entro_budding_half"
+    },
+    {
+      "action": "command",
+      "cmd": "extendedae fixer_check 0 65 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "extendedae:entro_budding_mostly"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*extendedae",
+    "panicked at.*extendedae"
+  ]
+}

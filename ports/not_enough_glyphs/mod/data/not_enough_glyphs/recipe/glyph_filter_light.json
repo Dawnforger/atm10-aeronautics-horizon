@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:torch"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_filter_light",
+    "count": 1
+  }
+}

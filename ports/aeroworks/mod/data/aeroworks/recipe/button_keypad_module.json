@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "aeroworks:button_panel_module"
+  },
+  "pattern": [
+    "AA"
+  ],
+  "result": {
+    "id": "aeroworks:button_keypad_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GSG",
+    " G "
+  ],
+  "key": {
+    "G": "xycraft_world:xychorium_gem_green",
+    "S": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "xycraft_world:immortal_stone_green",
+    "count": 4
+  }
+}

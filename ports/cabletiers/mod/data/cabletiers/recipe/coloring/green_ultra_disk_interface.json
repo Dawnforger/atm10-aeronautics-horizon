@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#cabletiers:ultra_disk_interfaces",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cabletiers:green_ultra_disk_interface"
+  }
+}

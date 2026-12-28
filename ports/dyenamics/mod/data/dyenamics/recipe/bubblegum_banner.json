@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "banner",
+  "pattern": [
+    "###",
+    "###",
+    " | "
+  ],
+  "key": {
+    "#": "dyenamics:bubblegum_wool",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "dyenamics:bubblegum_banner",
+    "count": 1
+  }
+}

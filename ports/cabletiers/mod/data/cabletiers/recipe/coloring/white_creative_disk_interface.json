@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#cabletiers:creative_disk_interfaces",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cabletiers:white_creative_disk_interface"
+  }
+}

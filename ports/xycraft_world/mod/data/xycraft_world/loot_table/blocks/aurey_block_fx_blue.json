@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xycraft_world:aurey_block_fx_blue"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "xycraft_world:blocks/aurey_block_fx_blue"
+}

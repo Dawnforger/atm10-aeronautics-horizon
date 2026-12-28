@@ -1,0 +1,66 @@
+{
+  "mod_id": "crafting_on_a_stick",
+  "namespaces": [
+    "crafting_on_a_stick"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "coas status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Crafting On A Stick (crafting_on_a_stick): 9 items registered"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p crafting_on_a_stick:crafting_table 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p crafting_on_a_stick:anvil 1"
+    },
+    {
+      "action": "command",
+      "cmd": "coas list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[owned] crafting_on_a_stick:crafting_table (minecraft:crafting)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[owned] crafting_on_a_stick:anvil (minecraft:anvil)"
+    },
+    {
+      "action": "command",
+      "cmd": "coas open crafting_on_a_stick:crafting_table"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Opened Crafting Table on a Stick."
+    },
+    {
+      "action": "command",
+      "cmd": "coas open crafting_on_a_stick:loom"
+    },
+    {
+      "action": "assert_message",
+      "contains": "You do not have Loom on a Stick in your inventory."
+    },
+    {
+      "action": "command",
+      "cmd": "coas open crafting_on_a_stick:anvil"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Opened Anvil on a Stick."
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*crafting_on_a_stick",
+    "panicked at.*crafting_on_a_stick",
+    "Unknown item.*crafting_on_a_stick",
+    "refused.*crafting_on_a_stick"
+  ]
+}

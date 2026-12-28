@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "tempad:chronomark",
+    "tempad:timedoor_marker",
+    "tempad:timedoor_projector",
+    "tempad:workstation",
+    "tempad:workstation_child",
+    "tempad:metronome"
+  ]
+}

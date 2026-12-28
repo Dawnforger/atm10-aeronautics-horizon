@@ -1,0 +1,83 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "entangled",
+    "displayName": "Entangled",
+    "version": "1.3.21",
+    "license": "All rights reserved",
+    "authors": "SuperMartijn642",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/entangled",
+    "issueTrackerURL": "https://github.com/SuperMartijn642/Entangled/issues",
+    "description": "Entangled allows you to 'entangle' two blocks together!",
+    "dependencies": [
+      "supermartijn642configlib",
+      "supermartijn642corelib"
+    ]
+  },
+  "total_classes": 28,
+  "top_packages": {
+    "com.supermartijn642.entangled": 13,
+    "com.supermartijn642.entangled.generators": 7,
+    "com.supermartijn642.entangled.integration": 3,
+    "com.supermartijn642.entangled.mixin.neoforge": 3,
+    "com.supermartijn642.entangled.extensions": 2
+  },
+  "interesting_classes": {
+    "block_entities": [
+      "com/supermartijn642/entangled/EntangledBlockEntity",
+      "com/supermartijn642/entangled/EntangledBlockEntityRenderer"
+    ],
+    "events": [
+      "com/supermartijn642/entangled/extensions/RegisterCapabilitiesEventExtension",
+      "com/supermartijn642/entangled/mixin/neoforge/BlockCapabilityMixin",
+      "com/supermartijn642/entangled/mixin/neoforge/CapabilityHooksMixin",
+      "com/supermartijn642/entangled/mixin/neoforge/RegisterCapabilitiesEventMixin"
+    ],
+    "config": [
+      "com/supermartijn642/entangled/EntangledConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "entangled": {
+      "lang": 12,
+      "models": 5,
+      "textures": 3,
+      "blockstates": 1
+    },
+    "minecraft": {
+      "atlases": 1
+    }
+  },
+  "data_by_ns": {
+    "entangled": {
+      "recipe": 3,
+      "tags": 3,
+      "advancement": 2,
+      "loot_table": 1
+    },
+    "minecraft": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 2,
+    "minecraft:crafting_shapeless": 1
+  },
+  "lang_en_us_keys": 24,
+  "blockstate_ids_sample": [
+    "entangled:block"
+  ],
+  "blockstate_count": 1,
+  "item_ids_sample": [
+    "entangled:block",
+    "entangled:item"
+  ],
+  "item_count": 2,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "entangled-1.3.21-neoforge-mc1.21.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/entangled-1.3.21-neoforge-mc1.21.jar",
+  "size_bytes": 130872,
+  "sha512": "23c003f4c96435b3faf8a7ec705b6afae768a613d34b09844e5a4944c6c80fe82e7bc56f85f07b0fcf7c6c24844b7327ffba21f82f70c7f32d6d61406798707f",
+  "asset_policy": "ARR_USE_JAR"
+}

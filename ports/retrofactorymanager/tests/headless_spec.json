@@ -1,0 +1,92 @@
+{
+  "mod_id": "retrofactorymanager",
+  "namespaces": [
+    "retrofactorymanager"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "rfm new demo_sort"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Created blueprint 'demo_sort'"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm add timer 20"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added Timer (20 ticks)"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm add input raw_ore"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added Input from 'raw_ore'"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm add output furnace"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added Output to 'furnace'"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm connect 1 exec 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Connected #1"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm connect 2 exec 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Connected #2"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm connect 3 exec 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "loop"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm generate"
+    },
+    {
+      "action": "assert_message",
+      "contains": "EVERY 20 TICKS DO"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm validate"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Validation OK"
+    },
+    {
+      "action": "command",
+      "cmd": "rfm editor sfm:v1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "setBlueprintAsDefaultEditor=false"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*retrofactorymanager",
+    "panicked at.*retrofactorymanager"
+  ]
+}

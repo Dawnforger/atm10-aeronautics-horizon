@@ -1,0 +1,22 @@
+{
+  "port_id": "productivebees",
+  "pkg_id": "productivebees",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 38,
+  "tests_summary": "logic: 11 passed, 0 failed; sdk/FakeHost: 5 passed, 0 failed; cargo-horizon-mod build+check: OK (41009 bytes, portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/productivebees.hmod",
+  "gaps": [
+    "ARR_USE_JAR: productivebees-1.21.1-13.14.0.jar SHA-512 (5fe34453...) is not indexed on Modrinth; omitted [[jar]] so cargo-horizon-mod check passes cleanly. Declared blocks/items render via vanilla templates; local players may run use-jar --take assets/productivebees.",
+    "Bee catalog covers 75 of 447 species (missing ~372 modded-cross-compat bees: chemlib, gtceu, tconstruct, elementalcraft, mysticalagriculture, etc.).",
+    "Recipe tables cover 29/331 centrifuge, 17/109 breeding, and 5/136 conversion recipes; no JSON recipe loader yet for bottler, item_conversion, block_conversion, bee_spawning, bee_fishing, or bee_nbt_changer.",
+    "No custom container GUIs (AdvancedBeehiveScreen, CentrifugeScreen, BreedingChamberScreen, IncubatorScreen, HoneyGeneratorScreen, CatcherScreen, FeederScreen, GeneIndexerScreen, CryoStasisScreen); interaction uses right-click chat feedback and /productivebees commands.",
+    "No custom GeckoLib 3D bee entity models/animations or BeeMixin/BeePollinateGoalMixin AI patches; entity_interact operates on minecraft:bee.",
+    "No worldgen placement features for solitary nests or tree-grow nest spawning.",
+    "No Forge Energy / fluid tank capability bridge yet for cross-mod piping (internal FE and honey mB simulation implemented).",
+    "WorldState is currently in-memory and not yet persisted across server restarts via Horizon AttachmentType.",
+    "Missing ~230 modded-wood and canvas beehive/expansion-box compat blocks, Patchouli book, and JEI/EMI/Jade plugins."
+  ]
+}

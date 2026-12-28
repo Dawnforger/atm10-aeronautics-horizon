@@ -1,0 +1,78 @@
+{
+  "mod_id": "entangled",
+  "namespaces": [
+    "entangled"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "entangled info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Entangled config: allowDimensional=true, maxDistance=infinite, useWhitelist=false"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p entangled:block 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p entangled:item 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 minecraft:chest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 64 0 entangled:block"
+    },
+    {
+      "action": "command",
+      "cmd": "entangled inspect 4 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "unbound"
+    },
+    {
+      "action": "command",
+      "cmd": "entangled bind 4 64 0 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Block bound!"
+    },
+    {
+      "action": "command",
+      "cmd": "entangled inspect 4 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "bound (valid)"
+    },
+    {
+      "action": "command",
+      "cmd": "entangled config max_distance 32"
+    },
+    {
+      "action": "assert_message",
+      "contains": "maxDistance set to 32"
+    },
+    {
+      "action": "command",
+      "cmd": "entangled unbind 4 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Block unbound!"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*entangled",
+    "panicked at.*entangled",
+    "unknown block.*entangled:block",
+    "unknown item.*entangled:item"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "sophisticatedstoragecreateintegration",
+    "displayName": "Sophisticated Storage Create Integration",
+    "version": "0.1.23",
+    "license": "All Rights Reserved",
+    "authors": "P3pp3rF1y",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage-create-integration",
+    "issueTrackerURL": "https://github.com/P3pp3rF1y/SophisticatedStorageCreateIntegration/issues",
+    "description": "Full Featured Sophisticated Storage on Create Contraptions",
+    "dependencies": [
+      "create",
+      "jei",
+      "sophisticatedstorage"
+    ]
+  },
+  "total_classes": 52,
+  "top_packages": {
+    "net.p3pp3rf1y.sophisticatedstoragecreateintegration.storage": 13,
+    "net.p3pp3rf1y.sophisticatedstoragecreateintegration.client": 8,
+    "net.p3pp3rf1y.sophisticatedstoragecreateintegration.common": 8,
+    "net.p3pp3rf1y.sophisticatedstoragecreateintegration.compat.jei": 5,
+    "net.p3pp3rf1y.sophisticatedstoragecreateintegration.init": 4,
+    "net.p3pp3rf1y.sophisticatedstoragecreateintegration.network": 3,
+    "net.p3pp3rf1y.sophisticatedstoragecreateintegration.schematic": 3,
+    "net.p3pp3rf1y.sophisticatedstoragecreateintegration.compat.rei": 2,
+    "net.p3pp3rf1y.sophisticatedstoragecreateintegration.compat.inventorytweaksrefoxed": 2,
+    "net.p3pp3rf1y.sophisticatedstoragecreateintegration.compat.emi": 2,
+    "net.p3pp3rf1y.sophisticatedstoragecreateintegration": 2
+  },
+  "interesting_classes": {
+    "network": [
+      "net/p3pp3rf1y/sophisticatedstoragecreateintegration/network/MountedStorageOpennessPayload",
+      "net/p3pp3rf1y/sophisticatedstoragecreateintegration/network/ModPayloads",
+      "net/p3pp3rf1y/sophisticatedstoragecreateintegration/network/package-info",
+      "net/p3pp3rf1y/sophisticatedstoragecreateintegration/storage/OpenMountedStorageInventoryPayload"
+    ]
+  },
+  "assets_by_ns": {},
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "sophisticatedstoragecreateintegration-1.21.1-0.1.23.246.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/sophisticatedstoragecreateintegration-1.21.1-0.1.23.246.jar",
+  "size_bytes": 148042,
+  "sha512": "d2596c159f162e5e37c7a6fcfee5546722f9656650345bc40c2ca1292af2536ed4c88e49cd2edc1c737bd7e016e1f3a8ab2eaa3548afb99fc18f227457e47988",
+  "asset_policy": "ARR_USE_JAR"
+}

@@ -1,0 +1,16 @@
+{
+  "port_id": "jumpboat",
+  "pkg_id": "jumpboat",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 80,
+  "tests_summary": "12/12 logic tests passed; 6/6 FakeHost SDK tests passed; cargo-horizon-mod build + check passed (portable .hmod, native libjumpboat.so built cleanly, 22,767 bytes, SHA-256 2c4844dfef8f403df697407e64d2956f052c8e3cb0a7e89a16555dfb529461fe)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/jumpboat.hmod",
+  "gaps": [
+    "Horizon 0342a42 returns None from EntityRef::is_in_water for boats (Body::Other in native_entity_state.rs) and exposes no Boat::status getter; inferred from LevelRef::fluid_state across the boat AABB + EntityRef::on_ground instead.",
+    "Horizon 0342a42 has no ClientHost::set_local_vehicle_velocity API, EntityRef::set_velocity/push return false on remote clients (self.remote.is_some()), and server-side entity_set_velocity mutates self.boats[i].velocity without syncing vehicle motion back to the steering client; authoritative server/singleplayer boat velocity works, remote multiplayer client-predicted steering does not receive server velocity pushes.",
+    "Horizon 0342a42 has no PlayerRideableJumping interface mixin hook on vanilla boats, so vanilla's horse/camel jump-charge HUD bar does not render automatically; key.jump press/hold/release is tracked client-side via key_mapping_pre + client_tick_pre using vanilla's jumpRidingTicks->jumpRidingScale curve and dispatched over optional typed payload jumpboat:jump."
+  ]
+}

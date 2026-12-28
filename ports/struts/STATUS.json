@@ -1,0 +1,19 @@
+{
+  "port_id": "struts",
+  "pkg_id": "struts",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "18/18 logic, 3/3 FakeHost SDK, cargo-horizon-mod build+check OK (0 warnings)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/struts.hmod",
+  "gaps": [
+    "No custom BlockEntityRenderer / procedural mesh quad-clipping or cap extrusion (StrutBlockEntityRenderer, StrutModelManipulator, StrutPlaneClipper, CapAccumulator, BakedQuadHelper, DiffuseHelper, IAntiClippedShadowLighter)",
+    "No client outline rendering (Microliner, LevelStrutOutlineStore, DefaultStrutConnectionShape, CableStrutConnectionShape, StrutInteractionHandler)",
+    "No Flywheel instanced rendering compat (com.cake.struts.compat.flywheel.*)",
+    "No Create contraption/wrench Java mixins (StrutTransformCompat, StrutWrenchCompat, StrutRenderSystemAccessor)",
+    "No sable-companion sublevel coordinate/transform integration (no Sable physics engine in Horizon 0342a42)",
+    "Dynamic per-position VoxelShape slicing for GirderStrutStructureBlock is not applied statically (static empty shapes declared in girder_strut_structure.json; runtime BlockEntityRef::set_shapes exists only for block-entity blocks)"
+  ]
+}

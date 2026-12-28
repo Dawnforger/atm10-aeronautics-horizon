@@ -1,0 +1,30 @@
+{
+  "template": "minecraft:netherite_leggings",
+  "max_stack_size": 1,
+  "rarity": "rare",
+  "components": {
+    "minecraft:max_damage": 450,
+    "minecraft:enchantable": {
+      "value": 50
+    },
+    "minecraft:equippable": {
+      "slot": "legs"
+    },
+    "minecraft:attribute_modifiers": [
+      {
+        "type": "minecraft:armor",
+        "id": "ars_elemancy:tempest_pants_armor",
+        "amount": 5.0,
+        "operation": "add_value",
+        "slot": "legs"
+      },
+      {
+        "type": "minecraft:armor_toughness",
+        "id": "ars_elemancy:tempest_pants_armor_toughness",
+        "amount": 1.0,
+        "operation": "add_value",
+        "slot": "legs"
+      }
+    ]
+  }
+}

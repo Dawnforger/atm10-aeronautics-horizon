@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xycraft_machines:ignition_plate"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "xycraft_machines:blocks/ignition_plate"
+}

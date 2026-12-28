@@ -1,0 +1,20 @@
+id = "ars_elemental"
+name = "Ars Elemental"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Ars Elemental (GNU Lesser General Public License v3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["Alexthw", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = []
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "ars_elemental"
+version = "${file.jarVersion}"
+sha512 = "2fe0ec56a0f67c466e6f8fe4c83c93075eb79b32262baef5a0f98b8474d9b3707fd0c0ad1e7b6c63e64a4f3ddd3a3da3eb4cc8ea5ad9052def21cc2d238a7278"
+take = ["assets/ars_elemental"]

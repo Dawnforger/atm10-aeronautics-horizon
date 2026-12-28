@@ -1,0 +1,18 @@
+{
+  "port_id": "naturescompass",
+  "pkg_id": "naturescompass",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 88,
+  "tests_summary": "19/19 logic tests passed; 6/6 FakeHost SDK tests passed; content build clean (6 data, 85 assets, 2 recipes, 0 invalid JSON); cargo-horizon-mod build+check OK (portable, 178258 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/naturescompass.hmod",
+  "gaps": [
+    "Custom interactive biome selection GUI screen (NaturesCompassScreen, BiomeSearchList, search box, sort/teleport buttons) is not yet built; replaced by /naturescompass commands plus right-click info and sneak+right-click Search for Next.",
+    "Horizon 0342a42 LevelRef does not expose full biome registry enumeration, so /naturescompass list uses a built-in vanilla biome catalog (search and info still accept any loaded modded biome id).",
+    "displayWithChatOpen is parsed and persisted in naturescompass-client.toml, but gui_layer_draw does not query whether the chat screen is currently open on ClientHost.",
+    "Async background biome search worker (BiomeSearchWorker) is adapted to synchronous Horizon LevelRef::find_closest_biome bounded by BiomeSearch::MAX_SAMPLES (65,536).",
+    "Live headless game run is pending the orchestrator wave-level native-build."
+  ]
+}

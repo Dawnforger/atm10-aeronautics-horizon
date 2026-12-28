@@ -1,0 +1,76 @@
+{
+  "mod_id": "cosmeticarmorreworked",
+  "namespaces": [
+    "cosmeticarmorreworked"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "cosarmor status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cosmetic armor:"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor hide head"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Hidden head armor slot"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "head=empty (hidden)"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor show head"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Showing head armor slot"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor flag curios ring true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set hidden flag curios:ring = true"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor toggle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "disabled locally"
+    },
+    {
+      "action": "command",
+      "cmd": "cosarmor toggle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "enabled locally"
+    },
+    {
+      "action": "command",
+      "cmd": "clearcosarmor"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Removed 0 items in cosmetic armor inventory"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*cosmeticarmorreworked",
+    "panicked at.*cosmeticarmorreworked"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "allthemodium:allthemodium_ingot"
+  ],
+  "result": {
+    "id": "allthemodium:allthemodium_nugget",
+    "count": 9
+  }
+}

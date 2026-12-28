@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ECE",
+    "IPI",
+    "VDV"
+  ],
+  "key": {
+    "C": "minecraft:writable_book",
+    "D": "minecraft:oak_sign",
+    "E": "minecraft:redstone",
+    "I": "minecraft:iron_block",
+    "P": "minecraft:ender_pearl",
+    "V": "minecraft:barrel"
+  },
+  "result": {
+    "id": "createdeliveryrequired:p2p_terminal",
+    "count": 1
+  }
+}

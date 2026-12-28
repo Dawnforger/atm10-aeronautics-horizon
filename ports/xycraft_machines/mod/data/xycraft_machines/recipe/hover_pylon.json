@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "EPE",
+    "IBI"
+  ],
+  "key": {
+    "F": "minecraft:feather",
+    "E": "xycraft_machines:port_energy",
+    "P": "minecraft:ender_pearl",
+    "I": "minecraft:iron_ingot",
+    "B": "xycraft_machines:machine_base"
+  },
+  "result": {
+    "id": "xycraft_machines:hover_pylon",
+    "count": 1
+  }
+}

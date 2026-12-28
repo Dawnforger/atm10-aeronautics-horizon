@@ -1,0 +1,16 @@
+id = "atmcompat"
+name = "ATM: Compat"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of ATM: Compat (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior for Allthemodium × Ars Nouveau and Allthemodium × EnderIO compat."
+authors = ["AllTheMods, LobsterJonn", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+# Intentionally owns only its own `atmcompat:` namespace so it never collides with
+# `allthemodium` or `enderio` ports in the Horizon namespace fence.
+namespaces = []
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"

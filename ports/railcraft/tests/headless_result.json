@@ -1,0 +1,147 @@
+{
+  "mod_id": "railcraft",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-8e0d2ea0f240/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":7,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Railcraft Reborn 0.1.0-alpha.1 (target 1.2.16): 30 track types, 3 signal blocks, blink=off\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='30 track types' matched=True seen=['Railcraft Reborn 0.1.0-alpha.1 (target 1.2.16): 30 track types, 3 signal blocks, blink=off', 'Railcraft Reborn 0.1.0-alpha.1 (target 1.2.16): 30 track types, 3 signal blocks, blink=off']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Railcraft recipes: coking=3, blasting=25, crushing=7\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='blasting=25' matched=True seen=['Railcraft Reborn 0.1.0-alpha.1 (target 1.2.16): 30 track types, 3 signal blocks, blink=off', 'Railcraft Reborn 0.1.0-alpha.1 (target 1.2.16): 30 track types, 3 signal blocks, blink=off', 'Railcraft recipes: coking=3, blasting=25, crushing=7', 'Railcraft recipes: coking=3, blasting=25, crushing=7', 'Railcraft Reborn 0.1.0-alpha.1 (target 1.2.16): 30 track types, 3 signal blocks, blink=off']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Aspect red: light=12, redstone=15, blink=false, color=#DD2222\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='redstone=15' matched=True seen=['Railcraft Reborn 0.1.0-alpha.1 (target 1.2.16): 30 track types, 3 signal blocks, blink=off', 'Aspect red: light=12, redstone=15, blink=false, color=#DD2222', 'Aspect red: light=12, redstone=15, blink=false, color=#DD2222', 'Railcraft recipes: coking=3, blasting=25, crushing=7', 'Railcraft Reborn 0.1.0-alpha.1 (target 1.2.16): 30 track types, 3 signal blocks, blink=off']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Track railcraft:high_speed_track: family=high_speed, max_speed=0.60, slopes=true, flexible=true\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='0.60' matched=True seen=['Track railcraft:high_speed_track: family=high_speed, max_speed=0.60, slopes=true, flexible=true', 'Track railcraft:high_speed_track: family=high_speed, max_speed=0.60, slopes=true, flexible=true', 'Aspect red: light=12, redstone=15, blink=false, color=#DD2222', 'Railcraft recipes: coking=3, blasting=25, crushing=7', 'Railcraft Reborn 0.1.0-alpha.1 (target 1.2.16): 30 track types, 3 signal blocks, blink=off']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Boiler high_pressure: max_temp=1000 C, ticks_per_cycle=8, steam_per_cycle=32 mB, transfer_rate=1000 mB/t\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='1000' matched=True seen=['Boiler high_pressure: max_temp=1000 C, ticks_per_cycle=8, steam_per_cycle=32 mB, transfer_rate=1000 mB/t', 'Track railcraft:high_speed_track: family=high_speed, max_speed=0.60, slopes=true, flexible=true', 'Aspect red: light=12, redstone=15, blink=false, color=#DD2222', 'Railcraft recipes: coking=3, blasting=25, crushing=7', 'Railcraft Reborn 0.1.0-alpha.1 (target 1.2.16): 30 track types, 3 signal blocks, blink=off']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Fuel railcraft:coal_coke: burn_time=3200 ticks\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='3200' matched=True seen=['Boiler high_pressure: max_temp=1000 C, ticks_per_cycle=8, steam_per_cycle=32 mB, transfer_rate=1000 mB/t', 'Track railcraft:high_speed_track: family=high_speed, max_speed=0.60, slopes=true, flexible=true', 'Aspect red: light=12, redstone=15, blink=false, color=#DD2222', 'Railcraft recipes: coking=3, blasting=25, crushing=7', 'Railcraft Reborn 0.1.0-alpha.1 (target 1.2.16): 30 track types, 3 signal blocks, blink=off']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tank 3x4x3: iron=576000 mB, steel=1152000 mB\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='576000 mB' matched=True seen=['Boiler high_pressure: max_temp=1000 C, ticks_per_cycle=8, steam_per_cycle=32 mB, transfer_rate=1000 mB/t', 'Track railcraft:high_speed_track: family=high_speed, max_speed=0.60, slopes=true, flexible=true', 'Aspect red: light=12, redstone=15, blink=false, color=#DD2222', 'Railcraft recipes: coking=3, blasting=25, crushing=7', 'Railcraft Reborn 0.1.0-alpha.1 (target 1.2.16): 30 track types, 3 signal blocks, blink=off']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.railcraft.iron_crowbar] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_inventory",
+      "ok": true,
+      "detail": "railcraft:iron_crowbar count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"railcr"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"railcraft:block_signal\",\"loaded\":true,\"pos\":[0,64,0],\"state\":\"railcraft:block_signal\"}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"railcraft:coke_oven_bricks\",\"loaded\":true,\"pos\":[1,64,0],\"state\":\"railcraft:coke_oven_bricks\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"railcraft:high_speed_track\",\"loaded\":true,\"pos\":[2,64,0],\"state\":\"railcraft:high_speed_track[shape=north_south,waterlogged=false]\"}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"railcraft:crusher\",\"loaded\":true,\"pos\":[3,64,0],\"state\":\"railcraft:crusher\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"railcraft:steam_oven\",\"loaded\":true,\"pos\":[4,64,0],\"state\":\"railcraft:steam_oven\"}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 5 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/567ac4eaae009fa0\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4719 images in 4528 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 3.36s\nload pack tables: 3.46s\nload items: 4.21s\nHorizon: resources loaded in 4.6s; 38653 block states, 2051 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-railcraft-1143996-96234.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=bcd8f7 features=118389 packs=af34c5 resources=9035e8 defaults=312be4 recipes=6b7bfb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 651.30241ms\nHorizon: live features ready in 709.910877ms\nHorizon: network recipes key: mods=d6c50b features=5ff995 packs=75dad9 resources=b43edb defaults=0a18c0 recipes=443905\nHorizon: the network recipes are built (229 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 10.62
+}

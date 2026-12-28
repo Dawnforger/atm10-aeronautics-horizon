@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "connectedglass:borderless_glass",
+    "B": "#c:dyes/magenta"
+  },
+  "result": {
+    "id": "connectedglass:borderless_glass_magenta",
+    "count": 8
+  }
+}

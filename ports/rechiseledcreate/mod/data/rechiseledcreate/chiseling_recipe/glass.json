@@ -1,0 +1,57 @@
+{
+  "type": "rechiseledcreate:chiseling",
+  "source_family": "rechiseledcreate:glass",
+  "overwrite": false,
+  "entries": [
+    {
+      "block": "minecraft:glass",
+      "connecting_block": null,
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:tiled_glass",
+      "connecting_block": null,
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:framed_glass",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:horizontal_framed_glass",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:vertical_framed_glass",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    }
+  ]
+}

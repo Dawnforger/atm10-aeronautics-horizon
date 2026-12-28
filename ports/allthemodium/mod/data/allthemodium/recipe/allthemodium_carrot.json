@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " N ",
+    "NCN",
+    " N "
+  ],
+  "key": {
+    "N": "allthemodium:allthemodium_nugget",
+    "C": "minecraft:carrot"
+  },
+  "result": {
+    "id": "allthemodium:allthemodium_carrot",
+    "count": 1
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "mod_id": "blueflame",
+  "namespaces": [
+    "blueflame"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "blueflame status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blueflame: active="
+    },
+    {
+      "action": "command",
+      "cmd": "blueflame set on"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blue_fire=on"
+    },
+    {
+      "action": "command",
+      "cmd": "blueflame check"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blue_fire=on"
+    },
+    {
+      "action": "command",
+      "cmd": "blueflame set off"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blue_fire=off"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*blueflame",
+    "panicked at.*blueflame"
+  ]
+}

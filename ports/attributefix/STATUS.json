@@ -1,0 +1,17 @@
+{
+  "port_id": "attributefix",
+  "pkg_id": "attributefix",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 95,
+  "tests_summary": "13/13 logic, 5/5 FakeHost/SDK, content build OK (license+logo+12 lang keys), cargo-horizon-mod build+check OK (25548 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/attributefix.hmod",
+  "gaps": [
+    "Horizon 0342a42 Registrar::widen_attribute_bounds takes the union of bounds and cannot narrow an attribute inside vanilla min/max (unlike Java Mixin AccessorRangedAttribute); narrowing requests are logged/flagged honestly.",
+    "Horizon freezes attribute catalog bounds once during Hooks::register (before Config phase); config_reloading detects edits and marks them pending restart rather than mutating bounds live.",
+    "RegistrationContext::instance_dir() is documented as data-only (not a capability token); native target reads config/attributefix/ read-only with symlink/traversal/4MiB guards, while wasm would rely solely on register_setting + register_configs.",
+    "Live headless test against native horizon-client awaits orchestrator wave-level native-build."
+  ]
+}

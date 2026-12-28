@@ -1,0 +1,64 @@
+{
+  "mod_id": "create_dragons_plus",
+  "namespaces": [
+    "create_dragons_plus"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "cdp info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Create: Dragons Plus v1.11.9"
+    },
+    {
+      "action": "command",
+      "cmd": "cdp process freezing minecraft:blaze_rod"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:breeze_rod"
+    },
+    {
+      "action": "command",
+      "cmd": "cdp process ending minecraft:apple"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:chorus_fruit"
+    },
+    {
+      "action": "command",
+      "cmd": "cdp color red minecraft:white_wool"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:red_wool"
+    },
+    {
+      "action": "command",
+      "cmd": "cdp dyes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "red=#B02E26"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p create_dragons_plus:blaze_upgrade_smithing_template 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p create_dragons_plus:dragon_breath_bucket 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p create_dragons_plus:fluid_hatch 1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*create_dragons_plus",
+    "panicked at.*create_dragons_plus"
+  ]
+}

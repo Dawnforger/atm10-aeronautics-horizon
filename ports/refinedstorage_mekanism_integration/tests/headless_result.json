@@ -1,0 +1,107 @@
+{
+  "mod_id": "refinedstorage_mekanism_integration",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-15a189b7ed0d/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op wit"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='64b | 64B (64000 mB) | 2 FE/t' matched=True seen=['Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op with Stack Upgrade (pattern limit: 16000 mB).', 'Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op with Stack Upgrade (pattern limit: 16000 mB).']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tier 8192b: capacity=8192B (8192000 mB), energy=8 FE/t, block=refinedstorage_mekanism_integration:8192b_chemical_storage_block, disk=refinedstorage_mekanism_integration:8192b_chemical_storage_disk, part=refinedstorage_mekanism_integration:8192b_chemical_storage_part, upgrades_from=[64b, 25"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='8192B (8192000 mB)' matched=True seen=['Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op with Stack Upgrade (pattern limit: 16000 mB).', 'Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op with Stack Upgrade (pattern limit: 16000 mB).', 'Tier 8192b: capacity=8192B (8192000 mB), energy=8 FE/t, block=refinedstorage_mekanism_integration:8192b_chemical_storage_block, disk=refinedstorage_mekanism_integration:8192b_chemical_storage_disk, part=refinedstorage_mekanism_integration:8192b_chemical_storage_part, upgrades_from=[64b, 256b, 1024b]', 'Tier 8192b: capacity=8192B (8192000 mB), energy=8 FE/t, block=refinedstorage_mekanism_integration:8192b_chemical_storage_block, disk=refinedstorage_mekanism_integration:8192b_chemical_storage_disk, part=refinedstorage_mekanism_integration:8192b_chemical_storage_part, upgrades_from=[64b, 256b, 1024b]', 'Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op with Stack Upgrade (pattern limit: 16000 mB).']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Transfer quota for 5000 mB available: 1000 mB (default), 5000 mB (with Stack Upgrade).\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='5000 mB (with Stack Upgrade)' matched=True seen=['Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op with Stack Upgrade (pattern limit: 16000 mB).', 'Transfer quota for 5000 mB available: 1000 mB (default), 5000 mB (with Stack Upgrade).', 'Transfer quota for 5000 mB available: 1000 mB (default), 5000 mB (with Stack Upgrade).', 'Tier 8192b: capacity=8192B (8192000 mB), energy=8 FE/t, block=refinedstorage_mekanism_integration:8192b_chemical_storage_block, disk=refinedstorage_mekanism_integration:8192b_chemical_storage_disk, part=refinedstorage_mekanism_integration:8192b_chemical_storage_part, upgrades_from=[64b, 256b, 1024b]', 'Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op with Stack Upgrade (pattern limit: 16000 mB).']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [64B Chemical Storage Disk] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Inserted 4000 mB of mekanism:oxygen into 64B Chemical Storage Disk. 64B Chemical Storage Disk [4000 / 64000 mB (6.2%) | 2 FE/t] \u2014 mekanism:oxygen: 4000 mB\"],\"ok\":true}"
+    },
+    {
+      "step": "8:assert_message",
+      "ok": true,
+      "detail": "needle='Inserted 4000 mB of mekanism:oxygen' matched=True seen=['Inserted 4000 mB of mekanism:oxygen into 64B Chemical Storage Disk. 64B Chemical Storage Disk [4000 / 64000 mB (6.2%) | 2 FE/t] \u2014 mekanism:oxygen: 4000 mB', 'Gave 1 [64B Chemical Storage Disk] to Player93151', 'Transfer quota for 5000 mB available: 1000 mB (default), 5000 mB (with Stack Upgrade).', 'Tier 8192b: capacity=8192B (8192000 mB), energy=8 FE/t, block=refinedstorage_mekanism_integration:8192b_chemical_storage_block, disk=refinedstorage_mekanism_integration:8192b_chemical_storage_disk, part=refinedstorage_mekanism_integration:8192b_chemical_storage_part, upgrades_from=[64b, 256b, 1024b]', 'Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op with Stack Upgrade (pattern limit: 16000 mB).']"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"64B Chemical Storage Disk [4000 / 64000 mB (6.2%) | 2 FE/t] \u2014 mekanism:oxygen: 4000 mB\"],\"ok\":true}"
+    },
+    {
+      "step": "10:assert_message",
+      "ok": true,
+      "detail": "needle='4000 / 64000 mB' matched=True seen=['Inserted 4000 mB of mekanism:oxygen into 64B Chemical Storage Disk. 64B Chemical Storage Disk [4000 / 64000 mB (6.2%) | 2 FE/t] \u2014 mekanism:oxygen: 4000 mB', 'Gave 1 [64B Chemical Storage Disk] to Player93151', 'Transfer quota for 5000 mB available: 1000 mB (default), 5000 mB (with Stack Upgrade).', 'Tier 8192b: capacity=8192B (8192000 mB), energy=8 FE/t, block=refinedstorage_mekanism_integration:8192b_chemical_storage_block, disk=refinedstorage_mekanism_integration:8192b_chemical_storage_disk, part=refinedstorage_mekanism_integration:8192b_chemical_storage_part, upgrades_from=[64b, 256b, 1024b]', 'Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op with Stack Upgrade (pattern limit: 16000 mB).']"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Extracted 1500 mB of mekanism:oxygen from 64B Chemical Storage Disk. 64B Chemical Storage Disk [2500 / 64000 mB (3.9%) | 2 FE/t] \u2014 mekanism:oxygen: 2500 mB\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='Extracted 1500 mB of mekanism:oxygen' matched=True seen=['Inserted 4000 mB of mekanism:oxygen into 64B Chemical Storage Disk. 64B Chemical Storage Disk [4000 / 64000 mB (6.2%) | 2 FE/t] \u2014 mekanism:oxygen: 4000 mB', 'Gave 1 [64B Chemical Storage Disk] to Player93151', 'Transfer quota for 5000 mB available: 1000 mB (default), 5000 mB (with Stack Upgrade).', 'Tier 8192b: capacity=8192B (8192000 mB), energy=8 FE/t, block=refinedstorage_mekanism_integration:8192b_chemical_storage_block, disk=refinedstorage_mekanism_integration:8192b_chemical_storage_disk, part=refinedstorage_mekanism_integration:8192b_chemical_storage_part, upgrades_from=[64b, 256b, 1024b]', 'Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op with Stack Upgrade (pattern limit: 16000 mB).']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cleared 2500 mB from 64B Chemical Storage Disk.\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='Cleared 2500 mB' matched=True seen=['Inserted 4000 mB of mekanism:oxygen into 64B Chemical Storage Disk. 64B Chemical Storage Disk [4000 / 64000 mB (6.2%) | 2 FE/t] \u2014 mekanism:oxygen: 4000 mB', 'Gave 1 [64B Chemical Storage Disk] to Player93151', 'Transfer quota for 5000 mB available: 1000 mB (default), 5000 mB (with Stack Upgrade).', 'Tier 8192b: capacity=8192B (8192000 mB), energy=8 FE/t, block=refinedstorage_mekanism_integration:8192b_chemical_storage_block, disk=refinedstorage_mekanism_integration:8192b_chemical_storage_disk, part=refinedstorage_mekanism_integration:8192b_chemical_storage_part, upgrades_from=[64b, 256b, 1024b]', 'Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op with Stack Upgrade (pattern limit: 16000 mB).']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 69, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tracked chemical storage blocks: 0 (total stored: 0 mB).\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Tracked chemical storage blocks:' matched=True seen=['Inserted 4000 mB of mekanism:oxygen into 64B Chemical Storage Disk. 64B Chemical Storage Disk [4000 / 64000 mB (6.2%) | 2 FE/t] \u2014 mekanism:oxygen: 4000 mB', 'Gave 1 [64B Chemical Storage Disk] to Player93151', 'Transfer quota for 5000 mB available: 1000 mB (default), 5000 mB (with Stack Upgrade).', 'Tier 8192b: capacity=8192B (8192000 mB), energy=8 FE/t, block=refinedstorage_mekanism_integration:8192b_chemical_storage_block, disk=refinedstorage_mekanism_integration:8192b_chemical_storage_disk, part=refinedstorage_mekanism_integration:8192b_chemical_storage_part, upgrades_from=[64b, 256b, 1024b]', 'Refined Storage - Mekanism Integration (1.2.0):\\n  - 64b | 64B (64000 mB) | 2 FE/t\\n  - 256b | 256B (256000 mB) | 4 FE/t\\n  - 1024b | 1024B (1024000 mB) | 6 FE/t\\n  - 8192b | 8192B (8192000 mB) | 8 FE/t\\n  - creative | Infinite | 16 FE/t\\nTransfer rates: 1000 mB/op default, 64000 mB/op with Stack Upgrade (pattern limit: 16000 mB).']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 912.277087ms\nHorizon: live features ready in 1.0672486s\nmod productivetrees: invalid data file data/productivetrees/loot_table/blocks/firecracker_fruit.json skipped: .pools[1].entries[0].name: Unknown minecraft:item minecraft:firework\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json: P: unknown item refinedstorage:improved_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json: P: unknown item refinedstorage:basic_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json: P: unknown item refinedstorage:advanced_processor\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nHorizon: network recipes key: mods=8ced1e features=c8104d packs=e61948 resources=990ce6 defaults=7382db recipes=bc000f\nHorizon: the network recipes are built (4605 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.19
+}

@@ -1,0 +1,18 @@
+{
+  "port_id": "aeronautics_bundled",
+  "pkg_id": "aeronautics_bundled",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 40,
+  "tests_summary": "9/9 logic unit tests + 4/4 FakeHost SDK tests passed; cargo-horizon-mod build + check OK (363129 bytes, SHA-256 60aa9edf7053b45efb99d9460cb216a986e377740930a70ea9226db0614f12c3); 0 ARR asset byte collisions",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/aeronautics_bundled.hmod",
+  "gaps": [
+    "No Sable sub-level / rigid-body physics entity engine in Horizon 0342a42; simulated via pure-Rust VirtualContraption + FlightState (no moving world block grids or player riding)",
+    "No Create kinetic SU/RPM shaft network dependency in Horizon; propellers, swivel bearings, boreheads, and transmissions use local interactive RPM/state instead of live Create shaft links",
+    "ARR upstream assets excluded: 158 procedural 16x16 PNGs, cube models, 26.4.1 item definitions, and generated en_us lang replace upstream OBJ meshes, animated models, and sounds (e.g. cloud_skipper disc audio, plunger fwoomp)",
+    "87 of 124 upstream recipes skipped (require absent create:* items, c:* tags, or Create processing types: deploying, mechanical_crafting, mixing, splashing, crushing, filling, sequenced_assembly)",
+    "No custom launched plunger entity, physical rope/zipline entities, Forge Energy pipe transfer on docking connectors, fluid flow/bucket mechanics for levitite_blend, or airship_ready/end_sea worldgen presets"
+  ]
+}

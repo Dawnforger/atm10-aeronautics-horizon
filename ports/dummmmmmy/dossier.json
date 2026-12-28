@@ -1,0 +1,86 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "dummmmmmy",
+    "displayName": "MmmMmmMmmMmm",
+    "version": "1.21-2.1.2",
+    "license": "Supplementaries Team License v.1.5",
+    "authors": "Mehvahdjukaar, Bonusboni, Gooigipunch, Plantkillable",
+    "issueTrackerURL": "https://github.com/MehVahdJukaar/DuMmmMmmy/issues",
+    "description": "Don't hurt me pls :S",
+    "dependencies": [
+      "moonlight"
+    ]
+  },
+  "total_classes": 45,
+  "top_packages": {
+    "net.mehvahdjukaar.dummmmmmy.client": 13,
+    "net.mehvahdjukaar.dummmmmmy.configs": 9,
+    "net.mehvahdjukaar.dummmmmmy.common": 7,
+    "net.mehvahdjukaar.dummmmmmy.mixins": 6,
+    "net.mehvahdjukaar.dummmmmmy": 4,
+    "net.mehvahdjukaar.dummmmmmy.network": 3,
+    "net.mehvahdjukaar.dummmmmmy.platform": 2,
+    "net.mehvahdjukaar.dummmmmmy.compat": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "net/mehvahdjukaar/dummmmmmy/common/ModEvents",
+      "net/mehvahdjukaar/dummmmmmy/mixins/ArmorStandFIxMixin",
+      "net/mehvahdjukaar/dummmmmmy/mixins/EnchantmentMixin",
+      "net/mehvahdjukaar/dummmmmmy/mixins/LivingEntityMixin",
+      "net/mehvahdjukaar/dummmmmmy/mixins/PlayerMixin",
+      "net/mehvahdjukaar/dummmmmmy/mixins/SwordItemMixin",
+      "net/mehvahdjukaar/dummmmmmy/mixins/ToolItemMixin"
+    ],
+    "config": [
+      "net/mehvahdjukaar/dummmmmmy/configs/ClientConfigs",
+      "net/mehvahdjukaar/dummmmmmy/configs/CommonConfigs",
+      "net/mehvahdjukaar/dummmmmmy/configs/CritMode"
+    ],
+    "network": [
+      "net/mehvahdjukaar/dummmmmmy/network/ClientBoundDamageNumberMessage",
+      "net/mehvahdjukaar/dummmmmmy/network/ClientBoundUpdateAnimationMessage",
+      "net/mehvahdjukaar/dummmmmmy/network/ModMessages"
+    ]
+  },
+  "assets_by_ns": {
+    "dummmmmmy": {
+      "lang": 14,
+      "textures": 10,
+      "particles": 2,
+      "sounds.json": 1,
+      "models": 1
+    }
+  },
+  "data_by_ns": {
+    "dummmmmmy": {
+      "tags": 9,
+      "damage_type": 2,
+      "advancements": 1,
+      "recipe": 1
+    },
+    "minecraft": {
+      "tags": 2
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 1
+  },
+  "lang_en_us_keys": 53,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "dummmmmmy:target_dummy"
+  ],
+  "item_count": 1,
+  "icon_candidates": [
+    "icon.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "dummmmmmy-1.21-2.1.2-neoforge.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/dummmmmmy-1.21-2.1.2-neoforge.jar",
+  "size_bytes": 215883,
+  "sha512": "822fb8cfb22fb64893f3ac9000e6c68f49ffdc2816161bca7b06db6b51d0e6839f2a20ce36cb36518519ec01a04f4f852fe8c253da3020836f99f8bf4fa55609",
+  "asset_policy": "ARR_USE_JAR"
+}

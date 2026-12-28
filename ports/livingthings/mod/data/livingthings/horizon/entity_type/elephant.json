@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:ravager",
+  "width": 1.85,
+  "height": 2.7,
+  "allowed_in_peaceful": true,
+  "attributes": {
+    "minecraft:max_health": 60.0,
+    "minecraft:movement_speed": 0.25,
+    "minecraft:attack_damage": 7.0
+  }
+}

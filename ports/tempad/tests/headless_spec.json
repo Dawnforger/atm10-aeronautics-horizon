@@ -1,0 +1,73 @@
+{
+  "mod_id": "tempad",
+  "namespaces": [
+    "tempad",
+    "tempad_static"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p tempad:tempad 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p tempad:location_card 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 tempad:metronome"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 65 0 tempad:workstation"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 65 0 tempad:timedoor_marker"
+    },
+    {
+      "action": "command",
+      "cmd": "tempad status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Tempad"
+    },
+    {
+      "action": "command",
+      "cmd": "tempad save home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "home"
+    },
+    {
+      "action": "command",
+      "cmd": "tempad list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "home"
+    },
+    {
+      "action": "command",
+      "cmd": "tempad open home"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Timedoor"
+    },
+    {
+      "action": "command",
+      "cmd": "tempad close"
+    },
+    {
+      "action": "assert_message",
+      "contains": "closed"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*tempad",
+    "panicked at.*tempad"
+  ]
+}

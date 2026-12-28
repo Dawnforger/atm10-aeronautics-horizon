@@ -1,0 +1,107 @@
+{
+  "mod_id": "mahoutsukai",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-8aae5d1e798b/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.mahoutsukai.dagger] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_inventory",
+      "ok": true,
+      "detail": "mahoutsukai:dagger count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mahout"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_inventory",
+      "ok": true,
+      "detail": "mahoutsukai:scroll_boundary_drain_life count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"mahout"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 70, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mana_circuit\",\"loaded\":true,\"pos\":[0,70,0],\"state\":\"mahoutsukai:mana_circuit\"}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 70, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"mahoutsukai:mahoujin\",\"loaded\":true,\"pos\":[1,70,0],\"state\":\"mahoutsukai:mahoujin\"}"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Max Mahou is now 1100\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Max Mahou is now 1100' matched=True seen=['Max Mahou is now 1100', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151', 'Gave 1 [item.mahoutsukai.dagger] to Player93151']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Mahou is now 600/1100\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Mahou is now 600/1100' matched=True seen=['Max Mahou is now 1100', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151', 'Gave 1 [item.mahoutsukai.dagger] to Player93151']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set Kodoku to 30\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='Set Kodoku to 30' matched=True seen=['Max Mahou is now 1100', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151', 'Gave 1 [item.mahoutsukai.dagger] to Player93151']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Mahou 600/1100 | Kodoku 30 | Souls 0 | Str 0/50 | Circuits 0 | Boundaries 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Mahou 600/1100' matched=True seen=['Max Mahou is now 1100', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151', 'Gave 1 [item.mahoutsukai.dagger] to Player93151']"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cancelled 0 active boundary circle(s)\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='Cancelled' matched=True seen=['Max Mahou is now 1100', 'Changed the block at 1, 70, 0', 'Changed the block at 0, 70, 0', 'Gave 1 [item.mahoutsukai.scroll_boundary_drain_life] to Player93151', 'Gave 1 [item.mahoutsukai.dagger] to Player93151']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "mod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_pier.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:deepslate_tile_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_stair.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:deepslate_tile_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/deepslate_tile_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/deepslate_tile_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:deepslate_tile_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge.json skipped: recipe data/mcwbridges/recipe/diorite_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:diorite_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_pier.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:diorite_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_stair.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:diorite_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/diorite_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/diorite_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:diorite_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:string\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_pier.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:string\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_stair.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:dry_bamboo_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/dry_bamboo_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/dry_bamboo_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:dry_bamboo_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:end_stone_brick_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_pier.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:end_stone_brick_wall\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_stair.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:end_stone_bricks_bridge\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/end_stone_bricks_bridge_stair_recycle.json skipped: recipe data/mcwbridges/recipe/end_stone_bricks_bridge_stair_recycle.json: ingredients: invalid ingredient object {\"item\":\"mcwbridges:end_stone_bricks_bridge_stair\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge.json skipped: recipe data/mcwbridges/recipe/glass_bridge.json: F: invalid ingredient object {\"item\":\"minecraft:glass_pane\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge_pier.json skipped: recipe data/mcwbridges/recipe/glass_bridge_pier.json: F: invalid ingredient object {\"item\":\"minecraft:glass_pane\"}\nmod mcwbridges: invalid data file data/mcwbridges/recipe/glass_bridge_stair.json skipped: recipe data/mcwbridges/recipe/glass_bridge_stair.json: F: invalid ingredient object {\"item\":\"mcwbridges:glass_bridge\"}\nHorizon: resources loaded in 5.9s; 103164 block states, 3101 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-mahoutsukai-1162395-65929.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: mffs:field_shock\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: network recipes key: mods=9f12ae features=1f7d0d packs=a47598 resources=bb88a8 defaults=e34b83 recipes=31e9a4\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 1.274394989s\nHorizon: live features ready in 1.349843172s\nHorizon: network recipes key: mods=9e52e6 features=d80165 packs=842f88 resources=f6f526 defaults=60b011 recipes=7e79d3\nHorizon: the network recipes are built (2265 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 11.98
+}

@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:stone_fountain",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 636698754,
+    "spacing": 59,
+    "separation": 20,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

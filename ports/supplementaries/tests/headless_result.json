@@ -1,0 +1,107 @@
+{
+  "mod_id": "supplementaries",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-04869aed7596/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='Supplementaries' matched=True seen=['Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='190 ticks' matched=True seen=['Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Globe seed updated to 0x2a8a35b652c15dbb\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='Globe seed updated' matched=True seen=['Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36', 'Globe seed updated to 0x2a8a35b652c15dbb', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Flute catalog: 36 songs | recall radius 64m | bound distance 64m | sample: alia, allstars, amongus_drip, aot2, aria_math, calm_4, carol, cat\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='36 songs' matched=True seen=['Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36', 'Flute catalog: 36 songs | recall radius 64m | bound distance 64m | sample: alia, allstars, amongus_drip, aot2, aria_math, calm_4, carol, cat', 'Globe seed updated to 0x2a8a35b652c15dbb', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Clock: 06:01 (day tick 22, comparator 0)\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Clock:' matched=True seen=['Clock: 06:01 (day tick 22, comparator 0)', 'Flute catalog: 36 songs | recall radius 64m | bound distance 64m | sample: alia, allstars, amongus_drip, aot2, aria_math, calm_4, carol, cat', 'Globe seed updated to 0x2a8a35b652c15dbb', 'Hourglass dust minecraft:glowstone_dust: 190 ticks (9.50s), light 10', 'Supplementaries 0.1.0-alpha.1 (Horizon 26.4.1 clean-room port | ARR_USE_JAR) | globe_seed=0x5eedc0de50991e47 | hourglasses=0 | bubbles=0 | flute_songs=36']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.supplementaries.hourglass] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.supplementaries.wrench] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 64, 0\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/551ab0713c869155\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5096 images in 4892 places (204 repeats share one)\nHorizon: block sprites: 1355 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 3.05s\nload pack tables: 3.16s\nload items: 3.37s\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: resources loaded in 3.5s; 47142 block states, 2460 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-supplementaries-1239044-61524.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=0a89fb features=2dffdb packs=28817c resources=fdc2f1 defaults=327ce0 recipes=ea8c8f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 727.721707ms\nHorizon: live features ready in 793.21619ms\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: network recipes key: mods=b22bf6 features=f45370 packs=ccb5bb resources=cedb24 defaults=9f3df0 recipes=674b52\nHorizon: the network recipes are built (1625 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod treetap: invalid data file data/treetap/recipe/water_from_crying_obsidian.json skipped: recipe data/treetap/recipe/water_from_crying_obsidian.json, unregistered recipe serializer treetap:tap_extract\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 7.39
+}

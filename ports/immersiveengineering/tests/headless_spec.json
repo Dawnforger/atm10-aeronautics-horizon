@@ -1,0 +1,56 @@
+{
+  "mod_id": "immersiveengineering",
+  "namespaces": [
+    "immersiveengineering"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ie status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Immersive Engineering Horizon Port"
+    },
+    {
+      "action": "command",
+      "cmd": "ie energy"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[IE Energy]"
+    },
+    {
+      "action": "command",
+      "cmd": "ie mineral list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "immersiveengineering:banded_iron"
+    },
+    {
+      "action": "command",
+      "cmd": "ie mineral put immersiveengineering:laterite"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Laterite"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s immersiveengineering:hammer"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~ ~ ~2 immersiveengineering:capacitor_lv"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~2 ~ ~2 immersiveengineering:razor_wire"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*immersiveengineering",
+    "panicked at.*immersiveengineering"
+  ]
+}

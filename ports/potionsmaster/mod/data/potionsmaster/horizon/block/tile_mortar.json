@@ -1,0 +1,27 @@
+{
+  "template": "minecraft:stone",
+  "item": true,
+  "use_block_description_prefix": true,
+  "properties": {
+    "hardness": 2.0,
+    "explosion_resistance": 2.0,
+    "sounds": "minecraft:stone",
+    "requires_tool": false,
+    "occludes": false
+  },
+  "shapes": {
+    "default": [
+      [
+        0.1875,
+        0.0,
+        0.1875,
+        0.8125,
+        0.3125,
+        0.8125
+      ]
+    ]
+  },
+  "components": {
+    "minecraft:max_stack_size": 1
+  }
+}

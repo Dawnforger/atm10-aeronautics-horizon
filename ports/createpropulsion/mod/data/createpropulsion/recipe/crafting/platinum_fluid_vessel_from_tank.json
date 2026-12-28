@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "createpropulsion:platinum_fluid_tank"
+  ],
+  "result": {
+    "id": "createpropulsion:platinum_fluid_vessel"
+  }
+}

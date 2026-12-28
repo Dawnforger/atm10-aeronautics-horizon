@@ -1,0 +1,67 @@
+{
+  "mod_id": "mcwroofs",
+  "namespaces": [
+    "mcwroofs"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "mcwroofs"
+    },
+    {
+      "action": "assert_message",
+      "contains": "605 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwroofs info mcwroofs:oak_roof"
+    },
+    {
+      "action": "assert_message",
+      "contains": "kind=base_roof"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mcwroofs:roofing_hammer 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 mcwroofs:oak_roof[facing=north,half=bottom,shape=straight]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 64 0 mcwroofs:oak_attic_roof[facing=north,open=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 64 0 mcwroofs:oak_top_roof[part=switched_0]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 64 0 mcwroofs:gutter_base[facing=north,shape=straight,water=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 64 0 mcwroofs:gutter_middle[above=false,below=false,facing=north,water=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 64 0 mcwroofs:red_striped_awning[facing=north,shape=straight]"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 64, 0],
+      "block": "mcwroofs:oak_roof"
+    },
+    {
+      "action": "assert_block",
+      "pos": [3, 64, 0],
+      "block": "mcwroofs:gutter_base"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*mcwroofs",
+    "panicked at.*mcwroofs",
+    "native blocks and items of mcwroofs:"
+  ]
+}

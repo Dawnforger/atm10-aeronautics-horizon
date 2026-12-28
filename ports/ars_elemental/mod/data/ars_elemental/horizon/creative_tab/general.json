@@ -1,0 +1,20 @@
+{
+  "title": "Ars Elemental",
+  "icon": "ars_elemental:fire_focus",
+  "items": [
+    "ars_elemental:fire_focus",
+    "ars_elemental:water_focus",
+    "ars_elemental:air_focus",
+    "ars_elemental:earth_focus",
+    "ars_elemental:necrotic_focus",
+    "ars_elemental:fire_bangle",
+    "ars_elemental:water_bangle",
+    "ars_elemental:air_bangle",
+    "ars_elemental:earth_bangle",
+    "ars_elemental:summon_bangle",
+    "ars_elemental:anima_bangle",
+    "ars_elemental:everfull_urn",
+    "ars_elemental:advanced_prism",
+    "ars_elemental:mark_of_mastery"
+  ]
+}

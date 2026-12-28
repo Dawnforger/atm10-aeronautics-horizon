@@ -1,0 +1,52 @@
+{
+  "mod_id": "polyeng",
+  "namespaces": [
+    "polyeng"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "polyeng status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "polyeng ready"
+    },
+    {
+      "action": "command",
+      "cmd": "polyeng select minecraft:oak_planks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "polyeng: selected minecraft:oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "polyeng mode processing"
+    },
+    {
+      "action": "assert_message",
+      "contains": "polyeng: pattern mode set to processing"
+    },
+    {
+      "action": "command",
+      "cmd": "polyeng list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "polyeng: no active recipe conflicts"
+    },
+    {
+      "action": "command",
+      "cmd": "polyeng clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "polyeng: cleared selection"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*polyeng",
+    "panicked at.*polyeng"
+  ]
+}

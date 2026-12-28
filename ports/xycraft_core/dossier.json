@@ -1,0 +1,266 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "xycraft_core",
+    "displayName": "XyCraft Core",
+    "version": "0.7.53",
+    "license": "All rights reserved",
+    "authors": "Soaryn",
+    "issueTrackerURL": "https://github.com/Soaryn/XyCraftTracker/issues",
+    "description": "Foundational component to XyCraft. Provides a majority of the backend as well as a Texture loader for Connected Textures for others to use.",
+    "dependencies": []
+  },
+  "total_classes": 517,
+  "top_packages": {
+    "tv.soaryn.xycraft.core.content": 38,
+    "tv.soaryn.xycraft.core.utils.serialization": 33,
+    "tv.soaryn.xycraft.core.utils": 27,
+    "tv.soaryn.xycraft.core.content.blocks": 24,
+    "tv.soaryn.xycraft.api.content.capabilities": 19,
+    "tv.soaryn.xycraft.core.content.registries": 18,
+    "tv.soaryn.xycraft.core.ui": 17,
+    "tv.soaryn.xycraft.api.content.pipes": 14,
+    "tv.soaryn.xycraft.core.content.capabilities": 14,
+    "tv.soaryn.xycraft.core.content.recipe": 14,
+    "tv.soaryn.xycraft.core.datagen": 14,
+    "tv.soaryn.xycraft.core.network": 13,
+    "tv.soaryn.xycraft.core.utils.handlers": 12,
+    "tv.soaryn.xycraft.core.utils.rules": 12,
+    "tv.soaryn.xycraft.core.container": 11,
+    "tv.soaryn.xycraft.core.content.blocks.prototype": 11,
+    "tv.soaryn.xycraft.core.content.systems": 10,
+    "tv.soaryn.xycraft.api.content.capabilities.modular": 9,
+    "tv.soaryn.xycraft.core.container.item": 9,
+    "tv.soaryn.xycraft.core.container.resource": 9
+  },
+  "interesting_classes": {
+    "events": [
+      "tv/soaryn/xycraft/api/client/render/texture/ConnectedTextureHandler",
+      "tv/soaryn/xycraft/api/client/render/texture/IConnectedTextureHandler",
+      "tv/soaryn/xycraft/api/content/capabilities/HandlerAction",
+      "tv/soaryn/xycraft/api/content/capabilities/IGrowHandler",
+      "tv/soaryn/xycraft/api/content/capabilities/IHeatHandler",
+      "tv/soaryn/xycraft/api/content/capabilities/IInfoHandler",
+      "tv/soaryn/xycraft/api/content/capabilities/ITotemDeathHandler",
+      "tv/soaryn/xycraft/api/content/capabilities/IWrenchHandler",
+      "tv/soaryn/xycraft/api/content/capabilities/IXynergyHandler",
+      "tv/soaryn/xycraft/core/container/energy/EnergyContainerToHandlerAdapter",
+      "tv/soaryn/xycraft/core/container/item/ItemContainerToItemHandlerAdapter",
+      "tv/soaryn/xycraft/core/container/item/ItemHandlerToItemContainerAdapter",
+      "tv/soaryn/xycraft/core/container/item2/ItemHandlerToContainerAdapter",
+      "tv/soaryn/xycraft/core/container/resource/ResourceContainerToHandlerAdapter",
+      "tv/soaryn/xycraft/core/content/blocks/IFluidSpreadPreventer",
+      "tv/soaryn/xycraft/core/content/items/EnergyHandlerItemStack",
+      "tv/soaryn/xycraft/core/event/BlockOnPlacedEvent",
+      "tv/soaryn/xycraft/core/event/BlockOnRemoveEvent",
+      "tv/soaryn/xycraft/core/event/ItemEntityTickEvent",
+      "tv/soaryn/xycraft/core/mixins/BlockBehaviourEventMixin",
+      "tv/soaryn/xycraft/core/mixins/CreativeInventoryFocusMixin",
+      "tv/soaryn/xycraft/core/mixins/DirtFeature",
+      "tv/soaryn/xycraft/core/mixins/FarmHydrationMixin",
+      "tv/soaryn/xycraft/core/mixins/FlowingFluidMixin",
+      "tv/soaryn/xycraft/core/mixins/ItemEntityTickMixin",
+      "tv/soaryn/xycraft/core/mixins/LevelRainShieldMixin",
+      "tv/soaryn/xycraft/core/mixins/RainLevelRendererMixin",
+      "tv/soaryn/xycraft/core/network/NetworkHandler",
+      "tv/soaryn/xycraft/core/utils/handlers/EnergyHandlerUtils",
+      "tv/soaryn/xycraft/core/utils/handlers/HandlerIOBehavior",
+      "tv/soaryn/xycraft/core/utils/handlers/InfiniteEnergyHandler",
+      "tv/soaryn/xycraft/core/utils/handlers/InfiniteFluidHandler",
+      "tv/soaryn/xycraft/core/utils/handlers/InfiniteItemHandler",
+      "tv/soaryn/xycraft/core/utils/handlers/InfiniteResourceHandler",
+      "tv/soaryn/xycraft/core/utils/handlers/VoidEnergyHandler",
+      "tv/soaryn/xycraft/core/utils/handlers/VoidFluidHandler",
+      "tv/soaryn/xycraft/core/utils/handlers/VoidItemHandler",
+      "tv/soaryn/xycraft/core/utils/protocontainer/IResourceHandler",
+      "tv/soaryn/xycraft/core/utils/protocontainer/IResourceHandlerModifiable",
+      "tv/soaryn/xycraft/core/utils/protocontainer/energy/IEnergyHandler"
+    ],
+    "config": [
+      "tv/soaryn/xycraft/core/config/CoreClientConfig",
+      "tv/soaryn/xycraft/core/config/CoreServerConfig",
+      "tv/soaryn/xycraft/core/config/EnergyParadigm",
+      "tv/soaryn/xycraft/core/config/XyConfig",
+      "tv/soaryn/xycraft/core/ui/ConfigScreen"
+    ],
+    "menus_screens": [
+      "tv/soaryn/xycraft/core/container/ContainerAttachmentTest",
+      "tv/soaryn/xycraft/core/container/RecordEnergyContainer",
+      "tv/soaryn/xycraft/core/container/RecordFluidContainer",
+      "tv/soaryn/xycraft/core/container/RecordItemContainer",
+      "tv/soaryn/xycraft/core/container/SimpleEnergyContainer",
+      "tv/soaryn/xycraft/core/container/SimpleResourceFluidContainer",
+      "tv/soaryn/xycraft/core/container/SimpleResourceItemContainer",
+      "tv/soaryn/xycraft/core/container/energy/EnergyContainer",
+      "tv/soaryn/xycraft/core/container/energy/EnergyContainerSlice",
+      "tv/soaryn/xycraft/core/container/energy/EnergyContainerToHandlerAdapter",
+      "tv/soaryn/xycraft/core/container/fluid/FluidTankProxy",
+      "tv/soaryn/xycraft/core/container/item/ContainerToItemContainerAdapter",
+      "tv/soaryn/xycraft/core/container/item/ItemContainer",
+      "tv/soaryn/xycraft/core/container/item/ItemContainerSlice",
+      "tv/soaryn/xycraft/core/container/item/ItemContainerToContainerAdapter",
+      "tv/soaryn/xycraft/core/container/item/ItemContainerToItemHandlerAdapter",
+      "tv/soaryn/xycraft/core/container/item/ItemHandlerToItemContainerAdapter",
+      "tv/soaryn/xycraft/core/container/item/SimpleItemContainer",
+      "tv/soaryn/xycraft/core/container/item2/ItemContainerToVanillaAdapter",
+      "tv/soaryn/xycraft/core/container/item2/ItemHandlerToContainerAdapter",
+      "tv/soaryn/xycraft/core/container/item2/VanillaToItemContainerAdapter",
+      "tv/soaryn/xycraft/core/container/resource/IResourceContainer",
+      "tv/soaryn/xycraft/core/container/resource/MutableResourceStack",
+      "tv/soaryn/xycraft/core/container/resource/ResourceContainerSlice",
+      "tv/soaryn/xycraft/core/container/resource/ResourceContainerToHandlerAdapter",
+      "tv/soaryn/xycraft/core/container/resource/ResourceListContainer"
+    ],
+    "items": [
+      "tv/soaryn/xycraft/core/container/item/ContainerToItemContainerAdapter",
+      "tv/soaryn/xycraft/core/container/item/ItemContainer",
+      "tv/soaryn/xycraft/core/container/item/ItemContainerSlice",
+      "tv/soaryn/xycraft/core/container/item/ItemContainerToContainerAdapter",
+      "tv/soaryn/xycraft/core/container/item/ItemContainerToItemHandlerAdapter",
+      "tv/soaryn/xycraft/core/container/item/ItemHandlerToItemContainerAdapter",
+      "tv/soaryn/xycraft/core/container/item/SimpleItemContainer"
+    ],
+    "blocks": [],
+    "block_entities": [
+      "tv/soaryn/xycraft/core/content/blocks/ICapabilityCleanupBlockEntity",
+      "tv/soaryn/xycraft/core/content/blocks/XyBlockEntity"
+    ],
+    "commands": [
+      "tv/soaryn/xycraft/core/content/commands/ICommand",
+      "tv/soaryn/xycraft/core/content/commands/StageCommand",
+      "tv/soaryn/xycraft/core/content/commands/SystemCommand",
+      "tv/soaryn/xycraft/core/content/registries/CoreCommands"
+    ],
+    "recipes": [
+      "tv/soaryn/xycraft/core/content/recipe/ChanceOutput",
+      "tv/soaryn/xycraft/core/content/recipe/IRecipeBuilder",
+      "tv/soaryn/xycraft/core/content/recipe/IRecipeContainer",
+      "tv/soaryn/xycraft/core/content/recipe/IRecipeContent",
+      "tv/soaryn/xycraft/core/content/recipe/IRecipeWithStage",
+      "tv/soaryn/xycraft/core/content/recipe/RecipeContent",
+      "tv/soaryn/xycraft/core/content/recipe/RecipeSerDes"
+    ],
+    "network": [
+      "tv/soaryn/xycraft/core/network/NetworkHandler",
+      "tv/soaryn/xycraft/core/network/Packet",
+      "tv/soaryn/xycraft/core/network/packets/CBPlayerColorSyncPacket",
+      "tv/soaryn/xycraft/core/network/packets/CBRainShieldBlockPacket",
+      "tv/soaryn/xycraft/core/network/packets/CBStageSyncPacket",
+      "tv/soaryn/xycraft/core/network/packets/SBGhostSlotClickPacket",
+      "tv/soaryn/xycraft/core/network/packets/SBGhostSlotScrollPacket",
+      "tv/soaryn/xycraft/core/network/packets/SBGhostSlotSetPacket",
+      "tv/soaryn/xycraft/core/network/packets/SBMenuComponentMessagePacket",
+      "tv/soaryn/xycraft/core/network/packets/SBModifierKeyPacket",
+      "tv/soaryn/xycraft/core/network/packets/SBPlayerColorChangePacket"
+    ]
+  },
+  "assets_by_ns": {
+    "minecraft": {
+      "atlases": 1
+    },
+    "xycraft_core": {
+      "textures": 36,
+      "shaders": 9,
+      "lang": 1,
+      "models": 1,
+      "settings": 1
+    }
+  },
+  "data_by_ns": {
+    "c": {
+      "tags": 3
+    },
+    "xycraft": {
+      "tags": 2
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 106,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "xycraft_core:errored"
+  ],
+  "item_count": 1,
+  "icon_candidates": [],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/jgrapht-core-1.4.0.jar",
+      "loader": "unknown",
+      "meta": {},
+      "total_classes": 590,
+      "top_packages": {
+        "org.jgrapht.alg.shortestpath": 79,
+        "org.jgrapht.graph": 69,
+        "org.jgrapht.alg.interfaces": 66,
+        "org.jgrapht.generate": 33,
+        "org.jgrapht.util": 32,
+        "org.jgrapht.alg.matching.blossom.v5": 29,
+        "org.jgrapht.alg.cycle": 28,
+        "org.jgrapht.alg.matching": 21,
+        "org.jgrapht.alg.isomorphism": 20,
+        "org.jgrapht.alg.spanning": 18,
+        "org.jgrapht.traverse": 18,
+        "org.jgrapht.alg.connectivity": 14,
+        "org.jgrapht.alg.flow": 13,
+        "org.jgrapht.alg.util": 12,
+        "org.jgrapht.alg.color": 12,
+        "org.jgrapht.alg.scoring": 12,
+        "org.jgrapht.alg.tour": 11,
+        "org.jgrapht.event": 10,
+        "org.jgrapht.alg.drawing": 10,
+        "org.jgrapht": 8
+      },
+      "interesting_classes": {
+        "events": [
+          "org/jgrapht/event/VertexSetListener",
+          "org/jgrapht/event/TraversalListener",
+          "org/jgrapht/event/ConnectedComponentTraversalEvent",
+          "org/jgrapht/event/GraphVertexChangeEvent",
+          "org/jgrapht/event/GraphListener",
+          "org/jgrapht/event/GraphEdgeChangeEvent",
+          "org/jgrapht/event/VertexTraversalEvent",
+          "org/jgrapht/event/GraphChangeEvent",
+          "org/jgrapht/event/EdgeTraversalEvent",
+          "org/jgrapht/event/TraversalListenerAdapter",
+          "org/jgrapht/alg/vertexcover/BarYehudaEvenTwoApproxVCImpl"
+        ]
+      },
+      "assets_by_ns": {},
+      "data_by_ns": {},
+      "recipe_types": {},
+      "lang_en_us_keys": 0,
+      "blockstate_ids_sample": [],
+      "blockstate_count": 0,
+      "item_ids_sample": [],
+      "item_count": 0,
+      "icon_candidates": [],
+      "nested_jars": []
+    },
+    {
+      "jar_entry": "META-INF/jarjar/jgrapht-ext-1.4.0.jar",
+      "loader": "unknown",
+      "meta": {},
+      "total_classes": 1,
+      "top_packages": {
+        "org.jgrapht.ext": 1
+      },
+      "interesting_classes": {},
+      "assets_by_ns": {},
+      "data_by_ns": {},
+      "recipe_types": {},
+      "lang_en_us_keys": 0,
+      "blockstate_ids_sample": [],
+      "blockstate_count": 0,
+      "item_ids_sample": [],
+      "item_count": 0,
+      "icon_candidates": [],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "xycraft_core-0.7.53-all.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/xycraft_core-0.7.53-all.jar",
+  "size_bytes": 2327963,
+  "sha512": "745676905fa84c980cf0840e05ea9cfd0d957bd6cb213d6a815a67ace255682d5ef30d73e6e0e50372ff9dad134193d0efc23cc4e285e2ecaffb03e67ccd2cac",
+  "asset_policy": "ARR_USE_JAR"
+}

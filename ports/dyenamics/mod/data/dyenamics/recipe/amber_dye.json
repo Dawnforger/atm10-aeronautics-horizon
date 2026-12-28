@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "amber_dye",
+  "ingredients": [
+    "minecraft:orange_dye",
+    "dyenamics:persimmon_dye"
+  ],
+  "result": {
+    "id": "dyenamics:amber_dye",
+    "count": 2
+  }
+}

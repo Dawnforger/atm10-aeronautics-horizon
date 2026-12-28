@@ -1,0 +1,21 @@
+{
+  "template": "minecraft:oak_planks",
+  "item": true,
+  "state_properties": {
+    "allow_spawns": {
+      "type": "boolean"
+    },
+    "axis": {
+      "type": "enum",
+      "values": [
+        "x",
+        "y",
+        "z"
+      ]
+    }
+  },
+  "default_state": {
+    "allow_spawns": "false",
+    "axis": "y"
+  }
+}

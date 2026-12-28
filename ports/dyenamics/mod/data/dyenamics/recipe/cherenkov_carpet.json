@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "carpet",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": "dyenamics:cherenkov_wool"
+  },
+  "result": {
+    "id": "dyenamics:cherenkov_carpet",
+    "count": 3
+  }
+}

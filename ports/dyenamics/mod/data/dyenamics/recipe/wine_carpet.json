@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "carpet",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": "dyenamics:wine_wool"
+  },
+  "result": {
+    "id": "dyenamics:wine_carpet",
+    "count": 3
+  }
+}

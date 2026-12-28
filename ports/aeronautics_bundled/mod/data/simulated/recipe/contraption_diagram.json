@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "simulated:physics_assembler"
+  ],
+  "result": {
+    "id": "simulated:contraption_diagram"
+  }
+}

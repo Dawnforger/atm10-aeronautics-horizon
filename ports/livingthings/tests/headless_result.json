@@ -1,0 +1,72 @@
+{
+  "mod_id": "livingthings",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-63763876b8c0/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":9,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Living Things Field Guide (20 mobs): Use /livingthings list to see all mobs, /livingthings info <id> for details, or /livingthings ritual for summoning guides.\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='Living Things Field Guide (20 mobs)' matched=True seen=['Living Things Field Guide (20 mobs): Use /livingthings list to see all mobs, /livingthings info <id> for details, or /livingthings ritual for summoning guides.']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Living Things mobs (20): elephant, giraffe, lion, shark, penguin, ostrich, flamingo, crab, mantaray, raccoon, owl, ancient_blaze, koala, snail, monkey, nether_knight, shroomie, seahorse, baby_ender_dragon, peacock\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='ancient_blaze' matched=True seen=['Living Things Field Guide (20 mobs): Use /livingthings list to see all mobs, /livingthings info <id> for details, or /livingthings ritual for summoning guides.', 'Living Things mobs (20): elephant, giraffe, lion, shark, penguin, ostrich, flamingo, crab, mantaray, raccoon, owl, ancient_blaze, koala, snail, monkey, nether_knight, shroomie, seahorse, baby_ender_dragon, peacock', 'Living Things Field Guide (20 mobs): Use /livingthings list to see all mobs, /livingthings info <id> for details, or /livingthings ritual for summoning guides.']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Ostrich (livingthings:ostrich): Savanna bird (20 HP). Lays ostrich eggs that incubate in an Ostrich Nest. Drops feathers and ostrich meat. [20 HP]\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='Ostrich Nest' matched=True seen=['Living Things Field Guide (20 mobs): Use /livingthings list to see all mobs, /livingthings info <id> for details, or /livingthings ritual for summoning guides.', 'Ostrich (livingthings:ostrich): Savanna bird (20 HP). Lays ostrich eggs that incubate in an Ostrich Nest. Drops feathers and ostrich meat. [20 HP]', 'Ostrich (livingthings:ostrich): Savanna bird (20 HP). Lays ostrich eggs that incubate in an Ostrich Nest. Drops feathers and ostrich meat. [20 HP]', 'Living Things mobs (20): elephant, giraffe, lion, shark, penguin, ostrich, flamingo, crab, mantaray, raccoon, owl, ancient_blaze, koala, snail, monkey, nether_knight, shroomie, seahorse, baby_ender_dragon, peacock', 'Living Things Field Guide (20 mobs): Use /livingthings list to see all mobs, /livingthings info <id> for details, or /livingthings ritual for summoning guides.']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Living Things Rituals: (1) Ancient Blaze \u2014 place a Jack o'Lantern atop 2 vertical Glowstone blocks. (2) Baby Ender Dragon \u2014 place a Dragon Egg atop a vertical Purpur Pillar (axis=y) in a dimension without a ceiling.\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='Purpur Pillar' matched=True seen=[\"Living Things Rituals: (1) Ancient Blaze \u2014 place a Jack o'Lantern atop 2 vertical Glowstone blocks. (2) Baby Ender Dragon \u2014 place a Dragon Egg atop a vertical Purpur Pillar (axis=y) in a dimension without a ceiling.\", \"Living Things Rituals: (1) Ancient Blaze \u2014 place a Jack o'Lantern atop 2 vertical Glowstone blocks. (2) Baby Ender Dragon \u2014 place a Dragon Egg atop a vertical Purpur Pillar (axis=y) in a dimension without a ceiling.\", 'Ostrich (livingthings:ostrich): Savanna bird (20 HP). Lays ostrich eggs that incubate in an Ostrich Nest. Drops feathers and ostrich meat. [20 HP]', 'Living Things mobs (20): elephant, giraffe, lion, shark, penguin, ostrich, flamingo, crab, mantaray, raccoon, owl, ancient_blaze, koala, snail, monkey, nether_knight, shroomie, seahorse, baby_ender_dragon, peacock', 'Living Things Field Guide (20 mobs): Use /livingthings list to see all mobs, /livingthings info <id> for details, or /livingthings ritual for summoning guides.']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.livingthings.ostrich_egg] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.livingthings.ancient_helmet] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 69, 2\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 12 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/115ba968e4bfee28\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4846 images in 4649 places (197 repeats share one)\nHorizon: block sprites: 1329 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.60s\nload pack tables: 0.72s\nload items: 0.92s\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nHorizon: resources loaded in 1.0s; 41832 block states, 2073 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-livingthings-883050-20759.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 136.946288ms\nHorizon: live features ready in 181.470232ms\nHorizon: network recipes key: mods=8b360d features=9e5aa0 packs=f0b36d resources=6009d0 defaults=74f2df recipes=e7163f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod livingthings: invalid data file data/livingthings/loot_table/entities/seahorse.json skipped: .pools[2].rolls: No key type in minecraft:context_int_provider_type {\"max\":1,\"min\":0}\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nHorizon: network recipes key: mods=49fc71 features=cb42a7 packs=2fbeb7 resources=8f5673 defaults=093083 recipes=4028af\nHorizon: the network recipes are built (137 pack files, inert packs: false)\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 4.37
+}

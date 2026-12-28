@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "rechiseledcreate:blocks/warped_window_slim",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rechiseledcreate:warped_window_slim"
+        }
+      ]
+    }
+  ]
+}

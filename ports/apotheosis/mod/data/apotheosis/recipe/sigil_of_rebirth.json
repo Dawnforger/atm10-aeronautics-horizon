@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "EEE",
+    "GGG"
+  ],
+  "key": {
+    "E": "apotheosis:gem_dust",
+    "G": "apotheosis:gem_fused_slate"
+  },
+  "result": {
+    "id": "apotheosis:sigil_of_rebirth",
+    "count": 6
+  }
+}

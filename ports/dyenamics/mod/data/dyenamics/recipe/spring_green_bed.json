@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "bed",
+  "pattern": [
+    "###",
+    "XXX"
+  ],
+  "key": {
+    "#": "dyenamics:spring_green_wool",
+    "X": "#minecraft:planks"
+  },
+  "result": {
+    "id": "dyenamics:spring_green_bed",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "template": "minecraft:nether_star",
+  "components": {
+    "minecraft:enchantment_glint_override": true
+  }
+}

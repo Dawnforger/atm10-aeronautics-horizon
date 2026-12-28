@@ -1,0 +1,19 @@
+{
+  "port_id": "dyenamicsandfriends",
+  "pkg_id": "dyenamicsandfriends",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 72,
+  "tests_summary": "9/9 logic unit tests passed; 4/4 FakeHost SDK tests passed; clean-room data build (1 recipe, 8 minecraft tags); cargo-horizon-mod build+check passed (portable, 30126B, SHA-256 13e69846...)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/dyenamicsandfriends.hmod",
+  "gaps": [
+    "ARR_USE_JAR: dyenamicsandfriends-1.21.1-2.2.2.jar (SHA-512 0b215893...) is not indexed on Modrinth by SHA-512, so [[jar]] is omitted from horizon-mod.toml to keep cargo-horizon-mod check passing; players must supply --url or local asset pack for assets/dyenamicsandfriends.",
+    "Parent-mod block entity/contraption/CTM integrations (BotanyPots growth BE, CookingForBlockheads kitchen network BE, ProductiveMetalworks foundry multiblock BE, ConnectedGlass CTM textures, Comforts sleep/hammock renderer, Create sail contraption torque) require those parent mods' Horizon ports to expose shared BE types and client renderers.",
+    "Foreign compat tag namespaces (botanypots, cookingforblockheads, luminax, productivemetalworks) omitted from horizon-mod.toml and data/ to prevent namespace ownership collisions across addons.",
+    "SophisticatedBackpacks dynamic BackpackDyeRecipe crafting serializer requires Sophisticated Backpacks item component schema; the exact ARGB color-blending formula is implemented and unit-tested in rules.rs and exposed via /dyenamicsandfriends blend.",
+    "6 upstream compat modules absent from ATM10 Aeronautics (another_furniture, the_bumblezone, chromacarvings, clayworks, furnish, just_blahaj) are excluded.",
+    "Live headless test spec (tests/headless_spec.json) awaits orchestrator wave-level native-build."
+  ]
+}

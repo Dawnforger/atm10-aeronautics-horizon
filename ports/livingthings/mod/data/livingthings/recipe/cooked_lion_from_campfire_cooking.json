@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": "livingthings:lion",
+  "result": {
+    "id": "livingthings:cooked_lion"
+  },
+  "experience": 0.3,
+  "cookingtime": 550
+}

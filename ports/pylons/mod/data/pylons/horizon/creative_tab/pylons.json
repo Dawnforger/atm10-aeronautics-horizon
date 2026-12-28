@@ -1,0 +1,16 @@
+{
+  "title": "itemGroup.pylons",
+  "icon": "pylons:expulsion_pylon",
+  "items": [
+    "pylons:expulsion_pylon",
+    "pylons:harvester_pylon",
+    "pylons:infusion_pylon",
+    "pylons:interdiction_pylon",
+    "pylons:protection_pylon",
+    "pylons:block_filter",
+    "pylons:lifeless_filter",
+    "pylons:mob_filter",
+    "pylons:player_filter",
+    "pylons:potion_filter"
+  ]
+}

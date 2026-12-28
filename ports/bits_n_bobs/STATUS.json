@@ -1,0 +1,22 @@
+{
+  "port_id": "bits_n_bobs",
+  "pkg_id": "bits_n_bobs",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 60,
+  "tests_summary": "10/10 logic + 4/4 FakeHost + content build (148 blocks, 1 item, 148 loot tables, 73 recipes, 48 tags, 1258 assets) + cargo-horizon-mod build/check OK (1345478 bytes, portable native-1)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/bits_n_bobs.hmod",
+  "sha256": "1ff87e2fe10ffc6fcf0a9d3dbf9813668b8b2b9e3cc0746dc29aa7eebe4f285c",
+  "gaps": [
+    "Create kinetic network integration (rotation/stress propagation, flywheel bearing contraption assembly, cogwheel chain drive loops/rendering/riding, chain pulley movement, gigantic cogwheel multiblock) requires Create port",
+    "Flywheel custom instanced rendering shaders (assets/bits_n_bobs/flywheel) and Ponder scenes (assets/bits_n_bobs/ponder) are not executed by Horizon 0342a42",
+    "3 NeoForge OBJ models (flanged_gear/encased_large_cogwheel, flanged_gear/large_cogwheel, gigantic_cogwheel/cogwheel) replaced with vanilla cube_all fallbacks because Horizon uses the vanilla model loader",
+    "4 Create parent models and 25 create:block/* textures remapped to vanilla minecraft:block/* placeholders so the standalone .hmod has zero missing asset references",
+    "100 recipes referencing create:/c: items/tags and 4 recipes using create:splashing or create:item_application serializers are skipped in standalone build",
+    "159 NeoForge recipe advancements skipped; ponderous_planes world preset skipped (requires custom bits_n_bobs:ponderous_planes chunk generator)",
+    "Chair entity seating/mounting onto contraptions not implemented (empty-hand interaction toggles forced_back_flat)",
+    "ComputerCraft headlamp peripheral API not present on Horizon 0342a42 (CC range/mask rules are ported in rules.rs and headlamp quadrants toggle via right-click)"
+  ]
+}

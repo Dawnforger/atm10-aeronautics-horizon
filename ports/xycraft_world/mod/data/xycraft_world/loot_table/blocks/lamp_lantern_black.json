@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xycraft_world:lamp_lantern_black"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "xycraft_world:blocks/lamp_lantern_black"
+}

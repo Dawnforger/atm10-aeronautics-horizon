@@ -1,0 +1,46 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "botanytrees",
+    "displayName": "BotanyTrees",
+    "version": "21.1.7",
+    "license": "LGPL v2.1",
+    "authors": "Darkhax",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/botany-trees",
+    "issueTrackerURL": "https://github.com/Darkhax-Minecraft/BotanyTrees/issues",
+    "description": "Allows Botany Pots to grow trees and saplings.",
+    "dependencies": [
+      "bookshelf",
+      "botanypots",
+      "prickle"
+    ]
+  },
+  "total_classes": 2,
+  "top_packages": {
+    "net.darkhax.botanytrees.impl": 1,
+    "net.darkhax.botanytrees.common.impl": 1
+  },
+  "interesting_classes": {},
+  "assets_by_ns": {},
+  "data_by_ns": {
+    "botanytrees": {
+      "recipe": 368,
+      "loot_table": 368
+    }
+  },
+  "recipe_types": {
+    "botanypots:block_derived_crop": 368
+  },
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "botanytrees-neoforge-1.21.1-21.1.7.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/botanytrees-neoforge-1.21.1-21.1.7.jar",
+  "size_bytes": 341853,
+  "sha512": "df2a3989987e77edf58efac4468f48f153664cff40ae6c9c7c130d3697a8878d84362bd96321ac68463632655b40504950fc412ed63bd140a047a50533f5335a",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

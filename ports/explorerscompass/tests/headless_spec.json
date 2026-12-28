@@ -1,0 +1,73 @@
+{
+  "mod_id": "explorerscompass",
+  "namespaces": [
+    "explorerscompass"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p explorerscompass:explorerscompass 1"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Allowed structures"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Status: Inactive"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass config durability 50"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.durability = 50"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass config durability 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.durability = 0"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass config radius 5000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.radius = 5000"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass config radius 10000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "config.radius = 10000"
+    },
+    {
+      "action": "command",
+      "cmd": "explorerscompass reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Explorer's Compass reset"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*explorerscompass",
+    "panicked at.*explorerscompass",
+    "unknown item.*explorerscompass"
+  ]
+}

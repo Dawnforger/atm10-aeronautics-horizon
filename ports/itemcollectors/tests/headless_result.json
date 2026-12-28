@@ -1,0 +1,102 @@
+{
+  "mod_id": "itemcollectors",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-295fc9920f55/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Basic Item Collector] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Advanced Item Collector] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "3:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 65, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='itemcollectors:basic_collector' matched=True seen=['itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 65, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set range at (0, 65, 0) to (5, 4, 3)\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='(5, 4, 3)' matched=True seen=['itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 65, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Collector at (0, 65, 0) show_area set to true\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='show_area set to true' matched=True seen=['itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 65, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 65, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Collector at (2, 65, 0) mode set to whitelist\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='whitelist' matched=True seen=['itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 65, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151']"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set filter slot 0 at (2, 65, 0) to minecraft:diamond\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:diamond' matched=True seen=['itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 65, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"itemcollectors:advanced_collector @ (2, 65, 0) facing=down range=(4, 4, 4) max=7 mode=whitelist match_data=true show_area=false filters=1/9\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='filters=1/9' matched=True seen=['itemcollectors:basic_collector @ (0, 65, 0) facing=down range=(3, 3, 3) max=5 show_area=false', 'Changed the block at 0, 65, 0', 'Changed the block at 0, 64, 0', 'Gave 1 [Advanced Item Collector] to Player93151', 'Gave 1 [Basic Item Collector] to Player93151']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/6b6ec4b332a5ad06\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4862 images in 4671 places (191 repeats share one)\nHorizon: block sprites: 1369 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.50s\nload pack tables: 0.60s\nload items: 0.77s\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: resources loaded in 0.8s; 39999 block states, 2107 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-itemcollectors-796622-4496.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 117.39475ms\nHorizon: live features ready in 163.148808ms\nHorizon: network recipes key: mods=d11083 features=4eae3b packs=b10a59 resources=2425a2 defaults=efa5b4 recipes=8a61fb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nHorizon: network recipes key: mods=7d8338 features=f786ae packs=d033b9 resources=3087f7 defaults=6021fb recipes=8e53e7\nHorizon: the network recipes are built (327 pack files, inert packs: false)\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.67
+}

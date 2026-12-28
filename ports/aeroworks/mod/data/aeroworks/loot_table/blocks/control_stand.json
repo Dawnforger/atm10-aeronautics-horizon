@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "aeroworks:control_stand",
+          "functions": [
+            {
+              "type": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "aeroworks:controller_contents"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "aeroworks:blocks/control_stand"
+}

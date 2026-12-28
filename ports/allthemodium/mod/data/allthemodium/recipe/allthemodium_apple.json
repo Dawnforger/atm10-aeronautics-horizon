@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " N ",
+    "NAN",
+    " N "
+  ],
+  "key": {
+    "N": "allthemodium:allthemodium_nugget",
+    "A": "minecraft:apple"
+  },
+  "result": {
+    "id": "allthemodium:allthemodium_apple",
+    "count": 1
+  }
+}

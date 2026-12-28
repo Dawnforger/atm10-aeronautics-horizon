@@ -1,0 +1,58 @@
+{
+  "mod_id": "create_aquatic_ambitions",
+  "namespaces": [
+    "create_aquatic_ambitions"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "caa status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "24 conduit effects"
+    },
+    {
+      "action": "command",
+      "cmd": "caa channel minecraft:ender_eye"
+    },
+    {
+      "action": "assert_message",
+      "contains": "heart_of_the_sea"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p create_aquatic_ambitions:prismarine_alloy 4"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 80 0 create_aquatic_ambitions:mechanical_conduit"
+    },
+    {
+      "action": "command",
+      "cmd": "caa feed 0 80 0 minecraft:water 1000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Fed 1000mB 'minecraft:water'"
+    },
+    {
+      "action": "command",
+      "cmd": "caa mode 0 80 0 monsters"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Monsters"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 80 0 create_aquatic_ambitions:prismarine_alloy_block"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*create_aquatic_ambitions",
+    "panicked at.*create_aquatic_ambitions",
+    "unknown block.*create_aquatic_ambitions",
+    "unknown item.*create_aquatic_ambitions"
+  ]
+}

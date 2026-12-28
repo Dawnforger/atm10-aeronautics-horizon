@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "ftbquests:screen",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": "ftbquests:screen_1"
+  },
+  "result": {
+    "id": "ftbquests:screen_3",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "port_id": "merequester",
+  "pkg_id": "merequester",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 60,
+  "tests_summary": "10/10 logic unit tests + 5/5 FakeHost SDK tests pass; cargo-horizon-mod build+check OK (34,614 bytes, portable, native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/merequester.hmod",
+  "gaps": [
+    "No Horizon ae2 or ae2wtlib native API exists yet; ME Requester runs against a clean-room standalone virtual StandaloneNetwork backend (stock, patterns, simulated crafting completion) instead of live AE2 grids, channels, crafting CPUs, and storage buses.",
+    "AE2-style interactive GUIs (RequesterScreen, RequesterTerminalScreen, ReqWirelessTerminalScreen) with drag-and-drop ghost slots and AE2 memory-card exported settings (ae2:exported_settings tag) are substituted with /merequester commands and right-click block/terminal chat summaries.",
+    "Upstream recipes referencing ae2:* items and ae2wtlib:combine / ae2wtlib:upgrade recipe serializers are omitted to avoid foreign-namespace collisions and broken recipe references.",
+    "ARR_USE_JAR: upstream textures, models, lang files, and ae2guide are NOT bundled; clean-room procedural 16x16 PNG textures, blockstates, models, client item definitions, and en_us.json are generated in tools/build_content.py."
+  ]
+}

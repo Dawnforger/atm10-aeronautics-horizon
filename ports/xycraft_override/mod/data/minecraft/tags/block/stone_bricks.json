@@ -1,0 +1,19 @@
+{
+  "values": [
+    "xycraft_override:stone_bricks_blue",
+    "xycraft_override:stone_bricks_green",
+    "xycraft_override:stone_bricks_red",
+    "xycraft_override:stone_bricks_dark",
+    "xycraft_override:stone_bricks_light",
+    "xycraft_override:mossy_stone_bricks_blue",
+    "xycraft_override:mossy_stone_bricks_green",
+    "xycraft_override:mossy_stone_bricks_red",
+    "xycraft_override:mossy_stone_bricks_dark",
+    "xycraft_override:mossy_stone_bricks_light",
+    "xycraft_override:chiseled_stone_bricks_blue",
+    "xycraft_override:chiseled_stone_bricks_green",
+    "xycraft_override:chiseled_stone_bricks_red",
+    "xycraft_override:chiseled_stone_bricks_dark",
+    "xycraft_override:chiseled_stone_bricks_light"
+  ]
+}

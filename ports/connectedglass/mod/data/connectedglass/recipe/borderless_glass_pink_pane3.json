@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "AAA"
+  ],
+  "key": {
+    "A": "connectedglass:borderless_glass_pink"
+  },
+  "result": {
+    "id": "connectedglass:borderless_glass_pink_pane",
+    "count": 16
+  }
+}

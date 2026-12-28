@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#cabletiers:creative_autocrafters",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cabletiers:orange_creative_autocrafter"
+  }
+}

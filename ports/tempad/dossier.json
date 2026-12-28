@@ -1,0 +1,429 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "tempad",
+    "displayName": "Tempad",
+    "version": "3.0.4",
+    "license": "ARR",
+    "authors": "CodexAdrian",
+    "displayURL": "https://modrinth.com/mod/tempad",
+    "issueTrackerURL": "https://github.com/terrarium-earth/Tempad/issues",
+    "description": "Create a portal to anywhere from anywhere!",
+    "dependencies": [
+      "kotlinforforge",
+      "resourcefulconfig",
+      "resourcefullib"
+    ]
+  },
+  "total_classes": 519,
+  "top_packages": {
+    "earth.terrarium.tempad.common.network.c2s": 51,
+    "earth.terrarium.tempad.common.config": 39,
+    "earth.terrarium.tempad.common.registries": 33,
+    "earth.terrarium.tempad.common.compat": 27,
+    "earth.terrarium.tempad.common.utils": 27,
+    "earth.terrarium.tempad.common.data": 25,
+    "earth.terrarium.tempad.common.network.s2c": 24,
+    "earth.terrarium.tempad.client.screen.tempad": 21,
+    "earth.terrarium.tempad.common.apps": 21,
+    "earth.terrarium.tempad.common.block": 21,
+    "earth.terrarium.tempad.common.items": 19,
+    "earth.terrarium.tempad.api.locations": 18,
+    "earth.terrarium.tempad.common.location_handlers": 17,
+    "earth.terrarium.tempad.api.sizing": 16,
+    "earth.terrarium.tempad.api.context": 14,
+    "earth.terrarium.tempad.common.menu": 13,
+    "earth.terrarium.tempad.api.tva_device.impl": 11,
+    "earth.terrarium.tempad.client": 11,
+    "earth.terrarium.tempad.client.screen": 11,
+    "earth.terrarium.tempad.common.block.timedoor_marker": 9
+  },
+  "interesting_classes": {
+    "events": [
+      "earth/terrarium/tempad/api/event/TimedoorEvent",
+      "earth/terrarium/tempad/api/locations/LocationHandler",
+      "earth/terrarium/tempad/api/tva_device/ChrononHandler",
+      "earth/terrarium/tempad/api/tva_device/ChrononHandlerKt",
+      "earth/terrarium/tempad/api/tva_device/UpgradeHandler",
+      "earth/terrarium/tempad/api/tva_device/UpgradeHandlerKt",
+      "earth/terrarium/tempad/api/tva_device/impl/InfiniteChrononHandler",
+      "earth/terrarium/tempad/api/tva_device/impl/ItemChrononHandler",
+      "earth/terrarium/tempad/api/tva_device/impl/ItemUpgradeHandler",
+      "earth/terrarium/tempad/api/tva_device/impl/MultiversalChrononHandler",
+      "earth/terrarium/tempad/api/tva_device/impl/RudimentaryUpgradeHandler",
+      "earth/terrarium/tempad/api/tva_device/impl/TempadChrononHandler",
+      "earth/terrarium/tempad/api/tva_device/impl/WorkstationChrononHandler",
+      "earth/terrarium/tempad/common/block/MetronomeItemHandler",
+      "earth/terrarium/tempad/common/location_handlers/AnchorPointsData",
+      "earth/terrarium/tempad/common/location_handlers/AnchorPointsHandler",
+      "earth/terrarium/tempad/common/location_handlers/AnchorPointsHandlerKt",
+      "earth/terrarium/tempad/common/location_handlers/DefaultLocationHandler",
+      "earth/terrarium/tempad/common/location_handlers/PlayerHandler",
+      "earth/terrarium/tempad/common/location_handlers/PlayerPointsData",
+      "earth/terrarium/tempad/common/location_handlers/WalletLocationHandler",
+      "earth/terrarium/tempad/common/mixin/PlayerModelAccessor"
+    ],
+    "blocks": [
+      "earth/terrarium/tempad/client/block/SpatialAnchorRenderer",
+      "earth/terrarium/tempad/client/block/WorkstationRenderer",
+      "earth/terrarium/tempad/client/block/WorkstationRendererKt",
+      "earth/terrarium/tempad/common/block/MetronomeBe",
+      "earth/terrarium/tempad/common/block/MetronomeBlock",
+      "earth/terrarium/tempad/common/block/MetronomeDataContainer",
+      "earth/terrarium/tempad/common/block/MetronomeItemHandler",
+      "earth/terrarium/tempad/common/block/RudimentaryTempadBE",
+      "earth/terrarium/tempad/common/block/RudimentaryTempadBlock",
+      "earth/terrarium/tempad/common/block/WorkstationBE",
+      "earth/terrarium/tempad/common/block/WorkstationBlock",
+      "earth/terrarium/tempad/common/block/WorkstationChildBlock",
+      "earth/terrarium/tempad/common/block/WorkstationChildBlockKt",
+      "earth/terrarium/tempad/common/block/WorkstationTimedoorConfig",
+      "earth/terrarium/tempad/common/block/timedoor_marker/AbstractMarkerBe",
+      "earth/terrarium/tempad/common/block/timedoor_marker/AbstractMarkerBlock",
+      "earth/terrarium/tempad/common/block/timedoor_marker/ChronomarkBE",
+      "earth/terrarium/tempad/common/block/timedoor_marker/ChronomarkBlock",
+      "earth/terrarium/tempad/common/block/timedoor_marker/TimedoorMarkerBE",
+      "earth/terrarium/tempad/common/block/timedoor_marker/TimedoorMarkerBlock",
+      "earth/terrarium/tempad/common/registries/ModBlocks"
+    ],
+    "entities": [
+      "earth/terrarium/tempad/client/entity/TimedoorRenderer",
+      "earth/terrarium/tempad/client/entity/TimedoorRendererKt",
+      "earth/terrarium/tempad/common/entity/TimedoorEntity"
+    ],
+    "menus_screens": [
+      "earth/terrarium/tempad/client/screen/ChronomarkScreen",
+      "earth/terrarium/tempad/client/screen/MetronomeScreen",
+      "earth/terrarium/tempad/client/screen/TickingScreen",
+      "earth/terrarium/tempad/client/screen/TimeTwisterScreen",
+      "earth/terrarium/tempad/client/screen/TimedoorMarkerScreen",
+      "earth/terrarium/tempad/client/screen/WalletScreen",
+      "earth/terrarium/tempad/client/screen/guide/KnowledgeScreen",
+      "earth/terrarium/tempad/client/screen/tempad/AbstractTempadScreen",
+      "earth/terrarium/tempad/client/screen/tempad/KnowledgeAppScreen",
+      "earth/terrarium/tempad/client/screen/tempad/NewLocationScreen",
+      "earth/terrarium/tempad/client/screen/tempad/PortalSetupScreen",
+      "earth/terrarium/tempad/client/screen/tempad/SettingsScreen",
+      "earth/terrarium/tempad/client/screen/tempad/Sorting",
+      "earth/terrarium/tempad/client/screen/tempad/TeleportScreen",
+      "earth/terrarium/tempad/client/screen/tempad/TimelineScreen",
+      "earth/terrarium/tempad/common/menu/AbstractTempadMenu",
+      "earth/terrarium/tempad/common/menu/CarriedMenuCtx",
+      "earth/terrarium/tempad/common/menu/CarriedMenuCtxKt",
+      "earth/terrarium/tempad/common/menu/MetronomeMenu",
+      "earth/terrarium/tempad/common/menu/MetronomeMenuData",
+      "earth/terrarium/tempad/common/menu/WalletMenu"
+    ],
+    "config": [
+      "earth/terrarium/tempad/common/block/WorkstationTimedoorConfig",
+      "earth/terrarium/tempad/common/config/ClientConfig",
+      "earth/terrarium/tempad/common/config/CommonConfig",
+      "earth/terrarium/tempad/common/config/CommonConfigCache",
+      "earth/terrarium/tempad/common/config/ConfigCache",
+      "earth/terrarium/tempad/common/config/ConfigCacheKt"
+    ],
+    "network": [
+      "earth/terrarium/tempad/common/network/ClientPacketCompanion",
+      "earth/terrarium/tempad/common/network/ServerPacketCompanion",
+      "earth/terrarium/tempad/common/network/c2s/BackTrackLocation",
+      "earth/terrarium/tempad/common/network/c2s/CreateLocationPacket",
+      "earth/terrarium/tempad/common/network/c2s/DeleteLocationPacket",
+      "earth/terrarium/tempad/common/network/c2s/OpenAppPacket",
+      "earth/terrarium/tempad/common/network/c2s/OpenTempadPacket",
+      "earth/terrarium/tempad/common/network/c2s/OpenTimedoorPacket",
+      "earth/terrarium/tempad/common/network/c2s/RedirectAppPacket",
+      "earth/terrarium/tempad/common/network/c2s/SaveSettingsPacket",
+      "earth/terrarium/tempad/common/network/c2s/SetFavoritePacket",
+      "earth/terrarium/tempad/common/network/c2s/SyncPortalSettingsPacket",
+      "earth/terrarium/tempad/common/network/c2s/UpdateAnchorPacket",
+      "earth/terrarium/tempad/common/network/c2s/UpdateChronomarkPacket",
+      "earth/terrarium/tempad/common/network/c2s/UpdateMetronomePacket",
+      "earth/terrarium/tempad/common/network/c2s/UpdateTempadLockPacket",
+      "earth/terrarium/tempad/common/network/c2s/UseMacroPacket",
+      "earth/terrarium/tempad/common/network/c2s/WriteToCardPacket",
+      "earth/terrarium/tempad/common/network/s2c/OpenChronomark",
+      "earth/terrarium/tempad/common/network/s2c/OpenTimeTwister",
+      "earth/terrarium/tempad/common/network/s2c/OpenTimedoorMarker",
+      "earth/terrarium/tempad/common/network/s2c/RotatePlayerMomentumPacket"
+    ],
+    "recipes": [
+      "earth/terrarium/tempad/common/recipe/TempadUpgradeRecipe",
+      "earth/terrarium/tempad/common/recipe/UpgradeRecipeInput"
+    ],
+    "items": [
+      "earth/terrarium/tempad/common/registries/ModItems"
+    ]
+  },
+  "assets_by_ns": {
+    "minecraft": {
+      "shaders": 3
+    },
+    "tempad": {
+      "textures": 164,
+      "models": 78,
+      "blockstates": 6,
+      "sounds": 6,
+      "lang": 2,
+      "dynamiclights": 1,
+      "icon.png": 1,
+      "sounds.json": 1
+    },
+    "tempad_static": {
+      "lang": 4
+    }
+  },
+  "data_by_ns": {
+    "c": {
+      "tags": 1
+    },
+    "curios": {
+      "tags": 3
+    },
+    "minecraft": {
+      "tags": 2
+    },
+    "neoforge": {
+      "loot_modifiers": 1
+    },
+    "tempad": {
+      "recipe": 29,
+      "advancement": 28,
+      "loot_table": 5,
+      "tags": 4,
+      "advancements": 2,
+      "curios": 2
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 19,
+    "minecraft:crafting_shapeless": 6,
+    "tempad:upgrade": 3,
+    "create:mixing": 1
+  },
+  "lang_en_us_keys": 248,
+  "blockstate_ids_sample": [
+    "tempad:chronomark",
+    "tempad:metronome",
+    "tempad:timedoor_marker",
+    "tempad:timedoor_projector",
+    "tempad:workstation",
+    "tempad:workstation_child"
+  ],
+  "blockstate_count": 6,
+  "item_ids_sample": [
+    "tempad:attached_idle_0",
+    "tempad:attached_idle_1",
+    "tempad:attached_idle_2",
+    "tempad:attached_idle_3",
+    "tempad:attached_idle_4",
+    "tempad:attached_in_use_0",
+    "tempad:attached_in_use_1",
+    "tempad:attached_in_use_2",
+    "tempad:attached_in_use_3",
+    "tempad:attached_in_use_4",
+    "tempad:base_idle_0",
+    "tempad:base_idle_1",
+    "tempad:base_idle_2",
+    "tempad:base_idle_3",
+    "tempad:base_idle_4",
+    "tempad:base_in_use_0",
+    "tempad:base_in_use_1",
+    "tempad:base_in_use_2",
+    "tempad:base_in_use_3",
+    "tempad:base_in_use_4",
+    "tempad:card_wallet",
+    "tempad:card_wallet_full",
+    "tempad:chronomark",
+    "tempad:chronometer",
+    "tempad:chronometer_0",
+    "tempad:chronometer_1",
+    "tempad:chronometer_2",
+    "tempad:chronometer_3",
+    "tempad:chronometer_4",
+    "tempad:chronon_battery",
+    "tempad:chronon_battery_0",
+    "tempad:chronon_battery_1",
+    "tempad:chronon_battery_2",
+    "tempad:chronon_battery_3",
+    "tempad:chronon_battery_4",
+    "tempad:chronon_cell",
+    "tempad:chronon_cell_0",
+    "tempad:chronon_cell_1",
+    "tempad:chronon_cell_2",
+    "tempad:chronon_cell_3",
+    "tempad:chronon_cell_4",
+    "tempad:chronon_generator",
+    "tempad:chronon_generator_0",
+    "tempad:chronon_generator_1",
+    "tempad:chronon_generator_2",
+    "tempad:chronon_generator_3",
+    "tempad:chronon_generator_4",
+    "tempad:creative_chronometer",
+    "tempad:knowledge_projector",
+    "tempad:knowledge_repository_upgrade",
+    "tempad:location_broadcaster",
+    "tempad:location_broadcaster_enabled",
+    "tempad:location_card",
+    "tempad:location_card_written",
+    "tempad:metronome",
+    "tempad:new_location_upgrade",
+    "tempad:player_teleport_upgrade",
+    "tempad:screening_device",
+    "tempad:screening_device_enabled",
+    "tempad:tempad",
+    "tempad:time_steel",
+    "tempad:time_twister",
+    "tempad:timedoor_marker",
+    "tempad:timedoor_projector",
+    "tempad:timedoor_projector_with_card",
+    "tempad:workstation"
+  ],
+  "item_count": 66,
+  "icon_candidates": [],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/resourcefullibkt-neoforge-1.21-2.0.2.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "resourcefullibkt",
+        "displayName": "Resourceful Lib Kotlin",
+        "version": "2.0.2",
+        "license": "MIT",
+        "authors": "ThatGravyBoat, Epic_Oreo",
+        "issueTrackerURL": "https://github.com/Team-Resourceful/ResoucefulLibKt/issues/new/choose",
+        "description": "Team Resourceful Library",
+        "dependencies": []
+      },
+      "total_classes": 14,
+      "top_packages": {
+        "com.teamresourceful.resourcefullibkt.common": 9,
+        "com.teamresourceful.resourcefullibkt.client": 2,
+        "com.teamresourceful.resourcefullibkt.common.json": 2,
+        "architectury_inject_ResourcefulLibKotlin_common_79c75f66bc6d410cb9b88354e3e10b6f_9271e6c67a4034875d81bfd3532c6c1550c40fc031b5ec6dceb5612366d600acresourcefullibkt202devjar": 1
+      },
+      "interesting_classes": {},
+      "assets_by_ns": {},
+      "data_by_ns": {},
+      "recipe_types": {},
+      "lang_en_us_keys": 0,
+      "blockstate_ids_sample": [],
+      "blockstate_count": 0,
+      "item_ids_sample": [],
+      "item_count": 0,
+      "icon_candidates": [],
+      "nested_jars": []
+    },
+    {
+      "jar_entry": "META-INF/jarjar/common-storage-lib-data-neoforge-1.21.1-0.0.7.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "common_storage_lib_data",
+        "displayName": "Common Storage Lib: Data",
+        "version": "0.0.7",
+        "license": "MIT",
+        "authors": "CodexAdrian",
+        "displayURL": "https://modrinth.com/mod/Botarium",
+        "issueTrackerURL": "https://github.com/terrarium-earth/Common-Storage-Lib/issues",
+        "description": "Abstraction for Data Attachments, as well as providing a wrapper around Components to make working with all data easier.",
+        "dependencies": []
+      },
+      "total_classes": 17,
+      "top_packages": {
+        "earth.terrarium.common_storage_lib.data.network": 6,
+        "earth.terrarium.common_storage_lib.data": 5,
+        "earth.terrarium.common_storage_lib.data.sync": 3,
+        "earth.terrarium.common_storage_lib.data.impl": 2,
+        "earth.terrarium.common_storage_lib.data.mixin": 1
+      },
+      "interesting_classes": {
+        "block_entities": [
+          "earth/terrarium/common_storage_lib/data/mixin/BlockEntityMixin",
+          "earth/terrarium/common_storage_lib/data/network/BlockEntitySyncAllPacket",
+          "earth/terrarium/common_storage_lib/data/network/BlockEntitySyncPacket"
+        ],
+        "events": [
+          "earth/terrarium/common_storage_lib/data/mixin/BlockEntityMixin"
+        ],
+        "network": [
+          "earth/terrarium/common_storage_lib/data/network/BlockEntitySyncAllPacket",
+          "earth/terrarium/common_storage_lib/data/network/BlockEntitySyncPacket",
+          "earth/terrarium/common_storage_lib/data/network/EntitySyncAllPacket",
+          "earth/terrarium/common_storage_lib/data/network/EntitySyncPacket",
+          "earth/terrarium/common_storage_lib/data/network/LevelSyncAllPacket",
+          "earth/terrarium/common_storage_lib/data/network/LevelSyncPacket"
+        ]
+      },
+      "assets_by_ns": {},
+      "data_by_ns": {},
+      "recipe_types": {},
+      "lang_en_us_keys": 0,
+      "blockstate_ids_sample": [],
+      "blockstate_count": 0,
+      "item_ids_sample": [],
+      "item_count": 0,
+      "icon_candidates": [],
+      "nested_jars": []
+    },
+    {
+      "jar_entry": "META-INF/jarjar/olympus-neoforge-1.21-1.0.18.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "olympus",
+        "displayName": "Olympus",
+        "version": "1.0.18",
+        "license": "MIT",
+        "authors": "ThatGravyBoat",
+        "displayURL": "https://github.com/terrarium-earth/olympus",
+        "issueTrackerURL": "https://github.com/terrarium-earth/olympus/issues",
+        "description": "Common Components library for Project Odyssey.",
+        "dependencies": [
+          "resourcefullib"
+        ]
+      },
+      "total_classes": 89,
+      "top_packages": {
+        "earth.terrarium.olympus.client.components.color.type": 9,
+        "earth.terrarium.olympus.client.utils": 9,
+        "earth.terrarium.olympus.client.components.renderers": 8,
+        "earth.terrarium.olympus.client.ui": 7,
+        "earth.terrarium.olympus.client.components.map": 6,
+        "earth.terrarium.olympus.client.layouts": 6,
+        "earth.terrarium.olympus.client.shader": 5,
+        "earth.terrarium.olympus.client.ui.modals": 5,
+        "earth.terrarium.olympus.client.shader.builtin": 4,
+        "earth.terrarium.olympus.client.components": 3,
+        "earth.terrarium.olympus.client.components.base": 3,
+        "earth.terrarium.olympus.client.components.buttons": 3,
+        "earth.terrarium.olympus.client.components.textbox.autocomplete": 3,
+        "earth.terrarium.olympus.client.components.base.renderer": 2,
+        "earth.terrarium.olympus.client.components.color": 2,
+        "earth.terrarium.olympus.client.components.compound.radio": 2,
+        "earth.terrarium.olympus.client.components.dropdown": 2,
+        "earth.terrarium.olympus.client.components.string": 2,
+        "earth.terrarium.olympus.client.dialog": 2,
+        "earth.terrarium.olympus.client.ui.context": 2
+      },
+      "interesting_classes": {},
+      "assets_by_ns": {
+        "olympus": {
+          "textures": 124,
+          "lang": 1
+        }
+      },
+      "data_by_ns": {},
+      "recipe_types": {},
+      "lang_en_us_keys": 11,
+      "blockstate_ids_sample": [],
+      "blockstate_count": 0,
+      "item_ids_sample": [],
+      "item_count": 0,
+      "icon_candidates": [],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "tempad-1.21.1-3.0.4-all.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/tempad-1.21.1-3.0.4-all.jar",
+  "size_bytes": 1696464,
+  "sha512": "8f577c902ed0074f7636cda73f61f95a4bab4f4009c6039a3ccfaf5d70fe528ab8b9a88ba1f19548c70caea7f652d8b9fbdfba855b5543c3e660b64bd5b18bef",
+  "asset_policy": "ARR_USE_JAR"
+}

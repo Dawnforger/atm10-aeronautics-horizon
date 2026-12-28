@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "bed",
+  "pattern": [
+    "###",
+    "XXX"
+  ],
+  "key": {
+    "#": "dyenamics:aquamarine_wool",
+    "X": "#minecraft:planks"
+  },
+  "result": {
+    "id": "dyenamics:aquamarine_bed",
+    "count": 1
+  }
+}

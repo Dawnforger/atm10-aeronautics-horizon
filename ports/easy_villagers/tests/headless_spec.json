@@ -1,0 +1,47 @@
+{
+  "mod_id": "easy_villagers",
+  "namespaces": [
+    "easy_villagers"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "easyvillagers info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocks=8/8"
+    },
+    {
+      "action": "command",
+      "cmd": "easyvillagers config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "breed=1200t"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s easy_villagers:villager 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "easy_villagers:villager",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 90 0 easy_villagers:breeder replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 90, 0],
+      "block": "easy_villagers:breeder"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*easy_villagers",
+    "panicked at.*easy_villagers",
+    "Part is attached twice"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "mod_id": "refurbished_furniture",
+  "namespaces": [
+    "refurbished_furniture"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "rf status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "449 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "rf recipes refurbished_furniture:workbench_constructing"
+    },
+    {
+      "action": "assert_message",
+      "contains": "444"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p refurbished_furniture:wrench 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p refurbished_furniture:cheese_toastie 4"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 refurbished_furniture:light_electricity_generator"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 3 64 0 refurbished_furniture:white_lamp"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 5 64 0 refurbished_furniture:oak_chair"
+    },
+    {
+      "action": "command",
+      "cmd": "rf power"
+    },
+    {
+      "action": "assert_message",
+      "contains": "radius=80"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*refurbished_furniture",
+    "panicked at.*refurbished_furniture",
+    "Part is attached twice",
+    "unregistered serializer"
+  ]
+}

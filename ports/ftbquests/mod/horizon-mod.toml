@@ -1,0 +1,20 @@
+id = "ftbquests"
+name = "FTB Quests"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of FTB Quests (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["FTB Team", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "ftbquests"
+version = "2101.1.30"
+sha512 = "4e38fe5167004e386189483ff2018ce1910720f3068f082f616a25c8183101d7633fbe029cf85067d652e423c9317ef0e6774cdd73f4d9bc48e15e3b33e060d5"
+url = "https://mediafilez.forgecdn.net/files/8589/821/ftb-quests-neoforge-2101.1.30.jar"
+take = ["assets/ftbquests", "assets/minecraft/atlases"]

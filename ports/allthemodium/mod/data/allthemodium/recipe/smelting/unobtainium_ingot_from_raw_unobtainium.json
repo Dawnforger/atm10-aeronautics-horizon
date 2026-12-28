@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "allthemodium:raw_unobtainium",
+  "result": {
+    "id": "allthemodium:unobtainium_ingot"
+  },
+  "experience": 2.0,
+  "cookingtime": 200
+}

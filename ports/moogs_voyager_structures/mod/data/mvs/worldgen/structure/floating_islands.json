@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:jigsaw",
+  "start_pool": "mvs:nature/floating_islands",
+  "size": 1,
+  "biomes": "#mvs:c/is_overworld",
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "start_height": {
+    "absolute": 60
+  },
+  "spawn_overrides": {},
+  "horizon:piece_limited": {
+    "library": "moogs"
+  },
+  "horizon:enhanced_terrain_adaptation": {
+    "kernel_size": 0,
+    "kernel_distance": 0,
+    "top": "none",
+    "bottom": "none",
+    "rigid_junctions": false
+  }
+}

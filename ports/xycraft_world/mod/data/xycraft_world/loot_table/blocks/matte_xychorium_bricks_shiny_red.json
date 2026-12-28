@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xycraft_world:matte_xychorium_bricks_shiny_red"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "xycraft_world:blocks/matte_xychorium_bricks_shiny_red"
+}

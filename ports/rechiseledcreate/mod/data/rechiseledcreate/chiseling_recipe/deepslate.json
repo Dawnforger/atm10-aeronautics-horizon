@@ -1,0 +1,77 @@
+{
+  "type": "rechiseledcreate:chiseling",
+  "source_family": "rechiseledcreate:deepslate",
+  "overwrite": false,
+  "entries": [
+    {
+      "block": "minecraft:deepslate",
+      "connecting_block": null,
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:cut_deepslate",
+      "connecting_block": null,
+      "slab": "create:cut_deepslate_slab",
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": "create:cut_deepslate_stairs",
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:cut_deepslate_bricks",
+      "connecting_block": null,
+      "slab": "create:cut_deepslate_brick_slab",
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": "create:cut_deepslate_brick_stairs",
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:layered_deepslate",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:deepslate_pillar",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:polished_cut_deepslate",
+      "connecting_block": "rechiseledcreate:deepslate_cut_polished_connecting",
+      "slab": "create:polished_cut_deepslate_slab",
+      "slab_halves": 1,
+      "connecting_slab": "rechiseledcreate:deepslate_cut_polished_slab_connecting",
+      "connecting_slab_halves": 1,
+      "stairs": "create:polished_cut_deepslate_stairs",
+      "connecting_stairs": "rechiseledcreate:deepslate_cut_polished_stairs_connecting"
+    },
+    {
+      "block": "create:small_deepslate_bricks",
+      "connecting_block": "rechiseledcreate:deepslate_cut_small_brick_connecting",
+      "slab": "create:small_deepslate_brick_slab",
+      "slab_halves": 1,
+      "connecting_slab": "rechiseledcreate:deepslate_cut_small_brick_slab_connecting",
+      "connecting_slab_halves": 1,
+      "stairs": "create:small_deepslate_brick_stairs",
+      "connecting_stairs": "rechiseledcreate:deepslate_cut_small_brick_stairs_connecting"
+    }
+  ]
+}

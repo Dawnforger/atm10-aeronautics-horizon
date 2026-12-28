@@ -1,0 +1,79 @@
+{
+  "mod_id": "simplemagnets",
+  "namespaces": [
+    "simplemagnets",
+    "curios"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "tp @s 0 64 0"
+    },
+    {
+      "action": "command",
+      "cmd": "clear @s"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s simplemagnets:basicmagnet 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "simplemagnets:basicmagnet",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s simplemagnets:advancedmagnet 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "simplemagnets:advancedmagnet",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "simplemagnets toggle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ON"
+    },
+    {
+      "action": "command",
+      "cmd": "simplemagnets status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Magnet"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 64 0 simplemagnets:basic_demagnetization_coil"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 64,
+      "z": 0,
+      "contains": "basic_demagnetization_coil"
+    },
+    {
+      "action": "command",
+      "cmd": "simplemagnets coil info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Demagnetization Coil"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*simplemagnets",
+    "panicked at.*simplemagnets",
+    "refused.*simplemagnets"
+  ]
+}

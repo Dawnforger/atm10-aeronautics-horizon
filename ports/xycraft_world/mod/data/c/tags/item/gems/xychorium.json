@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "xycraft_world:xychorium_gem_blue",
+    "xycraft_world:xychorium_gem_dark",
+    "xycraft_world:xychorium_gem_green",
+    "xycraft_world:xychorium_gem_light",
+    "xycraft_world:xychorium_gem_red"
+  ]
+}

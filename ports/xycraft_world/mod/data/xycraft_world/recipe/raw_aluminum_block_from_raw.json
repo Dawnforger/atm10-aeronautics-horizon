@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RRR",
+    "RRR",
+    "RRR"
+  ],
+  "key": {
+    "R": "#c:raw_materials/aluminum"
+  },
+  "result": {
+    "id": "xycraft_world:raw_aluminum_block",
+    "count": 1
+  }
+}

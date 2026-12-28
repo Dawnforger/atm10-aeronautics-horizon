@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R G",
+    " B ",
+    "W K"
+  ],
+  "key": {
+    "R": "minecraft:red_dye",
+    "G": "minecraft:green_dye",
+    "B": "minecraft:blue_dye",
+    "W": "minecraft:black_dye",
+    "K": "minecraft:white_dye"
+  },
+  "result": {
+    "id": "camol:camo_item",
+    "count": 4
+  }
+}

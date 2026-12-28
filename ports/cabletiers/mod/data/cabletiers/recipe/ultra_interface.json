@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DMD",
+    "MAM",
+    "DMD"
+  ],
+  "key": {
+    "A": "refinedstorage:advanced_processor",
+    "D": "minecraft:diamond_block",
+    "M": "cabletiers:elite_interface"
+  },
+  "result": {
+    "id": "cabletiers:ultra_interface",
+    "count": 1
+  }
+}

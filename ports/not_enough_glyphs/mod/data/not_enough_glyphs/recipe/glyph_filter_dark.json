@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:torch",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_filter_dark",
+    "count": 1
+  }
+}

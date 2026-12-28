@@ -1,0 +1,8 @@
+{
+  "template": "minecraft:totem_of_undying",
+  "max_stack_size": 1,
+  "rarity": "rare",
+  "components": {
+    "minecraft:max_damage": 3
+  }
+}

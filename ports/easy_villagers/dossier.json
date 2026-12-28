@@ -1,0 +1,193 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "easy_villagers",
+    "displayName": "Easy Villagers",
+    "version": "1.21.1-1.1.49",
+    "license": "All rights reserved",
+    "authors": "Max Henkel",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/easy-villagers",
+    "issueTrackerURL": "https://github.com/henkelmax/easy-villagers/issues",
+    "description": "Easy Villagers",
+    "dependencies": [
+      "jade",
+      "jei",
+      "theoneprobe"
+    ]
+  },
+  "total_classes": 209,
+  "top_packages": {
+    "de.maxhenkel.easyvillagers.blocks": 27,
+    "de.maxhenkel.easyvillagers.gui": 26,
+    "de.maxhenkel.easyvillagers.corelib.inventory": 14,
+    "de.maxhenkel.easyvillagers.blocks.tileentity": 13,
+    "de.maxhenkel.easyvillagers.blocks.tileentity.render": 10,
+    "de.maxhenkel.easyvillagers.items.render": 10,
+    "de.maxhenkel.easyvillagers.corelib.client": 9,
+    "de.maxhenkel.easyvillagers.corelib.client.obj": 9,
+    "de.maxhenkel.easyvillagers": 8,
+    "de.maxhenkel.easyvillagers.corelib": 7,
+    "de.maxhenkel.easyvillagers.corelib.tag": 6,
+    "de.maxhenkel.easyvillagers.events": 5,
+    "de.maxhenkel.easyvillagers.corelib.block": 5,
+    "de.maxhenkel.easyvillagers.corelib.death": 5,
+    "de.maxhenkel.easyvillagers.corelib.helpers": 5,
+    "de.maxhenkel.easyvillagers.datacomponents": 4,
+    "de.maxhenkel.easyvillagers.integration.waila": 4,
+    "de.maxhenkel.easyvillagers.net": 4,
+    "de.maxhenkel.easyvillagers.corelib.blockentity": 4,
+    "de.maxhenkel.easyvillagers.corelib.config": 3
+  },
+  "interesting_classes": {
+    "config": [
+      "de/maxhenkel/easyvillagers/ClientConfig",
+      "de/maxhenkel/easyvillagers/ServerConfig",
+      "de/maxhenkel/easyvillagers/corelib/config/ConfigBase",
+      "de/maxhenkel/easyvillagers/corelib/config/DynamicConfig"
+    ],
+    "events": [
+      "de/maxhenkel/easyvillagers/MultiItemStackHandler",
+      "de/maxhenkel/easyvillagers/OutputItemHandler",
+      "de/maxhenkel/easyvillagers/events/BlockEvents",
+      "de/maxhenkel/easyvillagers/events/GuiEvents",
+      "de/maxhenkel/easyvillagers/events/ModSoundEvents",
+      "de/maxhenkel/easyvillagers/events/VillagerEvents",
+      "de/maxhenkel/easyvillagers/gui/VillagerItemStackHandler",
+      "de/maxhenkel/easyvillagers/integration/waila/HUDHandlerBreeder",
+      "de/maxhenkel/easyvillagers/integration/waila/HUDHandlerConverter",
+      "de/maxhenkel/easyvillagers/integration/waila/HUDHandlerVillager",
+      "de/maxhenkel/easyvillagers/corelib/death/DeathEvents",
+      "de/maxhenkel/easyvillagers/corelib/death/PlayerDeathEvent",
+      "de/maxhenkel/easyvillagers/corelib/inventory/RestrictedItemStackHandler"
+    ],
+    "blocks": [
+      "de/maxhenkel/easyvillagers/blocks/ModBlocks",
+      "de/maxhenkel/easyvillagers/corelib/block/BlockUtils",
+      "de/maxhenkel/easyvillagers/corelib/block/DirectionalVoxelShape",
+      "de/maxhenkel/easyvillagers/corelib/block/IItemBlock",
+      "de/maxhenkel/easyvillagers/corelib/block/VoxelUtils"
+    ],
+    "block_entities": [
+      "de/maxhenkel/easyvillagers/blocks/tileentity/AutoTraderTileentity",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/BreederTileentity",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/ConverterTileentity",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/FakeWorldTileentity",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/FarmerTileentity",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/IncubatorTileentity",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/InventoryViewerTileentity",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/IronFarmTileentity",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/ModTileEntities",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/SyncableTileentity",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/TraderTileentity",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/TraderTileentityBase",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/VillagerTileentity",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/render/AutoTraderRenderer",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/render/BlockRendererBase",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/render/BreederRenderer",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/render/ConverterRenderer",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/render/FarmerRenderer",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/render/IncubatorRenderer",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/render/InventoryViewerRenderer",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/render/IronFarmRenderer",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/render/TraderRenderer",
+      "de/maxhenkel/easyvillagers/blocks/tileentity/render/VillagerRendererBase",
+      "de/maxhenkel/easyvillagers/datacomponents/VillagerBlockEntityData",
+      "de/maxhenkel/easyvillagers/loottable/CopyBlockEntityData",
+      "de/maxhenkel/easyvillagers/corelib/blockentity/IClientTickableBlockEntity",
+      "de/maxhenkel/easyvillagers/corelib/blockentity/IServerTickableBlockEntity",
+      "de/maxhenkel/easyvillagers/corelib/blockentity/ITickableBlockEntity",
+      "de/maxhenkel/easyvillagers/corelib/blockentity/SimpleBlockEntityTicker",
+      "de/maxhenkel/easyvillagers/corelib/inventory/ContainerFactoryTileEntity",
+      "de/maxhenkel/easyvillagers/corelib/inventory/TileEntityContainerProvider"
+    ],
+    "entities": [
+      "de/maxhenkel/easyvillagers/entity/EasyVillagerEntity",
+      "de/maxhenkel/easyvillagers/corelib/entity/EntityUtils"
+    ],
+    "menus_screens": [
+      "de/maxhenkel/easyvillagers/gui/ArrowButton",
+      "de/maxhenkel/easyvillagers/gui/AutoTraderContainer",
+      "de/maxhenkel/easyvillagers/gui/AutoTraderScreen",
+      "de/maxhenkel/easyvillagers/gui/BreederContainer",
+      "de/maxhenkel/easyvillagers/gui/BreederScreen",
+      "de/maxhenkel/easyvillagers/gui/Containers",
+      "de/maxhenkel/easyvillagers/gui/ConverterContainer",
+      "de/maxhenkel/easyvillagers/gui/ConverterScreen",
+      "de/maxhenkel/easyvillagers/gui/CycleTradesButton",
+      "de/maxhenkel/easyvillagers/gui/FoodSlot",
+      "de/maxhenkel/easyvillagers/gui/IncubatorContainer",
+      "de/maxhenkel/easyvillagers/gui/IncubatorScreen",
+      "de/maxhenkel/easyvillagers/gui/InputOutputContainer",
+      "de/maxhenkel/easyvillagers/gui/InputOutputScreen",
+      "de/maxhenkel/easyvillagers/gui/InventoryViewerContainer",
+      "de/maxhenkel/easyvillagers/gui/InventoryViewerScreen",
+      "de/maxhenkel/easyvillagers/gui/OutputContainer",
+      "de/maxhenkel/easyvillagers/gui/OutputScreen",
+      "de/maxhenkel/easyvillagers/gui/VillagerContainerBase",
+      "de/maxhenkel/easyvillagers/gui/VillagerConvertSlot",
+      "de/maxhenkel/easyvillagers/gui/VillagerIncubateSlot",
+      "de/maxhenkel/easyvillagers/gui/VillagerInventorySlot",
+      "de/maxhenkel/easyvillagers/gui/VillagerItemStackHandler"
+    ],
+    "items": [
+      "de/maxhenkel/easyvillagers/items/ModItems",
+      "de/maxhenkel/easyvillagers/corelib/item/ItemUtils",
+      "de/maxhenkel/easyvillagers/corelib/item/NonNullListCollector"
+    ]
+  },
+  "assets_by_ns": {
+    "easy_villagers": {
+      "models": 18,
+      "lang": 16,
+      "blockstates": 8,
+      "textures": 8,
+      "sounds.json": 1
+    }
+  },
+  "data_by_ns": {
+    "easy_villagers": {
+      "loot_table": 7,
+      "recipe": 7,
+      "tags": 1
+    },
+    "minecraft": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 7
+  },
+  "lang_en_us_keys": 32,
+  "blockstate_ids_sample": [
+    "easy_villagers:auto_trader",
+    "easy_villagers:breeder",
+    "easy_villagers:converter",
+    "easy_villagers:farmer",
+    "easy_villagers:incubator",
+    "easy_villagers:inventory_viewer",
+    "easy_villagers:iron_farm",
+    "easy_villagers:trader"
+  ],
+  "blockstate_count": 8,
+  "item_ids_sample": [
+    "easy_villagers:auto_trader",
+    "easy_villagers:breeder",
+    "easy_villagers:converter",
+    "easy_villagers:farmer",
+    "easy_villagers:incubator",
+    "easy_villagers:inventory_viewer",
+    "easy_villagers:iron_farm",
+    "easy_villagers:trader",
+    "easy_villagers:villager"
+  ],
+  "item_count": 9,
+  "icon_candidates": [
+    "icon.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "easy-villagers-neoforge-1.21.1-1.1.49.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/easy-villagers-neoforge-1.21.1-1.1.49.jar",
+  "size_bytes": 456636,
+  "sha512": "8d74ed2130cc8b5b07b71378abb645f2e6326580b5f3a8ceb5ab3ae7be8a80d17b2e9afb302b82173d572f65e415696786de58676968c818879731404e23806e",
+  "asset_policy": "ARR_USE_JAR"
+}

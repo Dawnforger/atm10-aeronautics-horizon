@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "block": "domum_ornamentum:vanilla_trapdoors_compat",
+              "type": "minecraft:copy_state",
+              "properties": [
+                "type"
+              ]
+            }
+          ],
+          "name": "domum_ornamentum:vanilla_trapdoors_compat"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "domum_ornamentum:blocks/vanilla_trapdoors_compat"
+}

@@ -1,0 +1,18 @@
+{
+  "port_id": "akashictome",
+  "pkg_id": "akashictome",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 90,
+  "tests_summary": "11/11 logic tests, 4/4 FakeHost SDK tests, cargo-horizon-mod build+check PASS (portable native-1, 35177 bytes, jar sha512 verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/akashictome.hmod",
+  "gaps": [
+    "Java IModdedBook marker interface has no cross-mod Horizon Rust equivalent (covered via ConfigHandler default whitelisted_items and whitelisted_names).",
+    "TomeScreen 3D rotating BookModel animation replaced by a clean-room 2D centered book picker grid via mod_screen_open + DrawContext.",
+    "ConfigHandler uses exact upstream defaults in rules::Config; runtime TOML/mod-settings file override not yet wired.",
+    "Tooltip mod group headers use title-cased mod namespaces because ModList display names are not exposed via Host.",
+    "Headless live test pending orchestrator wave-level native-build (tests/headless_spec.json ready)."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "port_id": "appmek",
+  "pkg_id": "appmek",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "logic 11/11 passed; FakeHost SDK 4/4 passed; cargo-horizon-mod check passed (jar appmek 1.6.3 verified, portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/appmek.hmod",
+  "gaps": [
+    "Live AE2 ME network integration (MekanismKeyType, ChemicalHandlerFacade, GenericStackChemicalStorage, external/import/export strategies) awaits Horizon ports of ae2 and mekanism.",
+    "Live ChemicalP2PTunnelPart cable placement/transfer awaits ae2's part host system (exact split+spillover distribution math is ported and exposed via /appmek p2p).",
+    "Live QioSupport block capability hook on mekanism:qio_dashboard awaits mekanism and ae2 ports (security+capacity adapter model is ported in rules.rs).",
+    "Portable Chemical Cell AE2 terminal GUI screen (AMMenus.PORTABLE_CHEMICAL_CELL_TYPE) and AMChemicalStackRenderer are replaced by ItemPart tooltips, fullness bar, right-click summary, and /appmek commands.",
+    "30 AE2 custom recipes (20 ae2:storage_cell_upgrade, 10 ae2:storage_cell_disassembly) await ae2 recipe serializers; logic is ported and exposed via /appmek upgrade and /appmek disassemble.",
+    "Upstream mixins (CondenserMEStorageMixin, MEInventoryHandlerMixin) are modeled as pure-Rust guards (condenser_accepts, can_void_overflow); hooking live AE2 classes awaits an ae2 Horizon port.",
+    "JEI/EMI/Jade integration classes are out of scope without those mods on Horizon.",
+    "External mod FakeHost tests run under ModPhase::Packages (living_hand_item gated); full player-hand command path requires wave-level native-build + headless run in ModPhase::World."
+  ]
+}

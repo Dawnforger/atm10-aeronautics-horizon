@@ -1,0 +1,20 @@
+{
+  "port_id": "livingthings",
+  "pkg_id": "livingthings",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 72,
+  "tests_summary": "8/8 logic unit tests, 3/3 FakeHost SDK tests, content build (21 entities, 1 block, 37 items, 18 recipes, 11 tags, 25 biome/structure spawn modifiers, 21 loot tables), cargo-horizon-mod build+check PASS (79112 B, portable, ARR jar verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/livingthings.hmod",
+  "gaps": [
+    "Custom 3D entity models/animations/renderers (entities inherit Horizon vanilla living templates via data/<ns>/horizon/entity_type/*.json; ARR assets layered only via [[jar]]).",
+    "Custom Java AI goals (e.g., AncientBlazeChargeUpGoal fireball-deflection invulnerability counter, PeacockDestroyCropBlocks, ShroomiePlantMushroomGoal, OstrichEntity LayEggGoal, Flamingo LiftLegsGoal, aquatic steering).",
+    "Shark (1.05) and Mantaray (1.0) aquatic speed multipliers capped to 0.50 on minecraft:guardian template for playable land/water movement.",
+    "Entity variants, gender, and random scaling (IGenderedMob, IMobVariants, IScaleableMob) and Nether Knight named weapon equipment/drops.",
+    "OstrichNestBlock random_tick uses LevelWriteHost which lacks day_time, so incubation uses the exact 1/175 fallback roll from OstrichNestBlock.canGrow (dusk boost 0.6<tod<0.7 is modeled and unit-tested in rules.rs).",
+    "Patchouli Lexicon GUI not ported (clean-room in-game chat guide implemented on Lexicon right-click and /livingthings info/list/ritual).",
+    "Ancient Blaze boss bar and Baby Ender Dragon collar/taming/custom dragon fireball projectile are not yet wired to custom Horizon entity parts."
+  ]
+}

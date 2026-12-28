@@ -1,0 +1,276 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "farmingforblockheads",
+    "displayName": "Farming for Blockheads",
+    "version": "21.1.14",
+    "license": "All Rights Reserved",
+    "authors": "BlayTheNinth",
+    "displayURL": "https://mods.twelveiterations.com/minecraft/farming-for-blockheads",
+    "issueTrackerURL": "https://github.com/TwelveIterations/FarmingForBlockheads/issues",
+    "description": "Adds a seed market with a search bar and a scrolling grid and more farming utilities.",
+    "dependencies": [
+      "balm"
+    ]
+  },
+  "total_classes": 81,
+  "top_packages": {
+    "net.blay09.mods.farmingforblockheads.api": 9,
+    "net.blay09.mods.farmingforblockheads.menu": 8,
+    "net.blay09.mods.farmingforblockheads.registry": 8,
+    "net.blay09.mods.farmingforblockheads": 7,
+    "net.blay09.mods.farmingforblockheads.block.entity": 6,
+    "net.blay09.mods.farmingforblockheads.block": 5,
+    "net.blay09.mods.farmingforblockheads.client": 5,
+    "net.blay09.mods.farmingforblockheads.client.render": 4,
+    "net.blay09.mods.farmingforblockheads.entity": 4,
+    "net.blay09.mods.farmingforblockheads.network": 4,
+    "net.blay09.mods.farmingforblockheads.recipe": 4,
+    "net.blay09.mods.farmingforblockheads.compat.emi": 3,
+    "net.blay09.mods.farmingforblockheads.compat.jei": 3,
+    "net.blay09.mods.farmingforblockheads.item": 3,
+    "net.blay09.mods.farmingforblockheads.tag": 2,
+    "net.blay09.mods.farmingforblockheads.client.gui.screen": 1,
+    "net.blay09.mods.farmingforblockheads.client.gui.widget": 1,
+    "net.blay09.mods.farmingforblockheads.compat": 1,
+    "net.blay09.mods.farmingforblockheads.loot": 1,
+    "net.blay09.mods.farmingforblockheads.mixin": 1
+  },
+  "interesting_classes": {
+    "config": [
+      "net/blay09/mods/farmingforblockheads/FarmingForBlockheadsConfig",
+      "net/blay09/mods/farmingforblockheads/FarmingForBlockheadsConfigData"
+    ],
+    "events": [
+      "net/blay09/mods/farmingforblockheads/FarmlandHandler",
+      "net/blay09/mods/farmingforblockheads/api/FeedingTroughEvent",
+      "net/blay09/mods/farmingforblockheads/api/IMarketRegistryDefaultHandler",
+      "net/blay09/mods/farmingforblockheads/mixin/FarmBlockAccessor"
+    ],
+    "blocks": [
+      "net/blay09/mods/farmingforblockheads/block/ChickenNestBlock",
+      "net/blay09/mods/farmingforblockheads/block/FeedingTroughBlock",
+      "net/blay09/mods/farmingforblockheads/block/FertilizedFarmlandBlock",
+      "net/blay09/mods/farmingforblockheads/block/MarketBlock",
+      "net/blay09/mods/farmingforblockheads/block/ModBlocks",
+      "net/blay09/mods/farmingforblockheads/block/entity/ChickenNestBlockEntity",
+      "net/blay09/mods/farmingforblockheads/block/entity/FeedingTroughBlockEntity",
+      "net/blay09/mods/farmingforblockheads/block/entity/MarketBlockEntity",
+      "net/blay09/mods/farmingforblockheads/block/entity/ModBlockEntities"
+    ],
+    "block_entities": [
+      "net/blay09/mods/farmingforblockheads/block/entity/ChickenNestBlockEntity",
+      "net/blay09/mods/farmingforblockheads/block/entity/FeedingTroughBlockEntity",
+      "net/blay09/mods/farmingforblockheads/block/entity/MarketBlockEntity"
+    ],
+    "entities": [
+      "net/blay09/mods/farmingforblockheads/block/entity/ChickenNestBlockEntity",
+      "net/blay09/mods/farmingforblockheads/block/entity/FeedingTroughBlockEntity",
+      "net/blay09/mods/farmingforblockheads/block/entity/MarketBlockEntity",
+      "net/blay09/mods/farmingforblockheads/block/entity/ModBlockEntities",
+      "net/blay09/mods/farmingforblockheads/entity/MerchantEntity",
+      "net/blay09/mods/farmingforblockheads/entity/MerchantGoal",
+      "net/blay09/mods/farmingforblockheads/entity/ModEntities"
+    ],
+    "menus_screens": [
+      "net/blay09/mods/farmingforblockheads/client/gui/screen/MarketScreen",
+      "net/blay09/mods/farmingforblockheads/client/gui/widget/MarketFilterButton",
+      "net/blay09/mods/farmingforblockheads/menu/FakeSlot",
+      "net/blay09/mods/farmingforblockheads/menu/MarketBasketSlot",
+      "net/blay09/mods/farmingforblockheads/menu/MarketListingSlot",
+      "net/blay09/mods/farmingforblockheads/menu/MarketMenu",
+      "net/blay09/mods/farmingforblockheads/menu/MarketPaymentSlot",
+      "net/blay09/mods/farmingforblockheads/menu/ModMenus"
+    ],
+    "items": [
+      "net/blay09/mods/farmingforblockheads/item/FertilizerItem",
+      "net/blay09/mods/farmingforblockheads/item/ModItems"
+    ],
+    "network": [
+      "net/blay09/mods/farmingforblockheads/network/ChickenNestEffectMessage",
+      "net/blay09/mods/farmingforblockheads/network/MarketCategoriesMessage",
+      "net/blay09/mods/farmingforblockheads/network/MarketPutInBasketMessage",
+      "net/blay09/mods/farmingforblockheads/network/ModNetworking"
+    ],
+    "recipes": [
+      "net/blay09/mods/farmingforblockheads/recipe/MarketRecipe",
+      "net/blay09/mods/farmingforblockheads/recipe/ModRecipes"
+    ]
+  },
+  "assets_by_ns": {
+    "farmingforblockheads": {
+      "models": 25,
+      "textures": 18,
+      "lang": 9,
+      "blockstates": 8,
+      "sounds.json": 1,
+      "sounds": 1
+    }
+  },
+  "data_by_ns": {
+    "actuallyadditions": {
+      "market_presets": 1
+    },
+    "ars_elemental": {
+      "market_presets": 2
+    },
+    "ars_nouveau": {
+      "market_presets": 2
+    },
+    "betterendforge": {
+      "market_presets": 4
+    },
+    "betternether": {
+      "market_presets": 4
+    },
+    "biomesoplenty": {
+      "market_presets": 4
+    },
+    "biomeswevegone": {
+      "market_presets": 3
+    },
+    "buzzier_bees": {
+      "market_presets": 1
+    },
+    "byg": {
+      "market_presets": 3
+    },
+    "c": {
+      "tags": 1
+    },
+    "cinderscapes": {
+      "market_presets": 2
+    },
+    "corn_delight": {
+      "market_presets": 2
+    },
+    "create": {
+      "market_presets": 1
+    },
+    "croptopia": {
+      "market_presets": 2
+    },
+    "culturaldelights": {
+      "market_presets": 2
+    },
+    "endergetic": {
+      "market_presets": 1
+    },
+    "expandeddelight": {
+      "market_presets": 2
+    },
+    "extradelight": {
+      "market_presets": 2
+    },
+    "farmersdelight": {
+      "market_presets": 5
+    },
+    "farmingforblockheads": {
+      "recipe": 751,
+      "loot_table": 8,
+      "tags": 8,
+      "advancement": 6,
+      "market_categories": 4,
+      "market_presets": 1
+    },
+    "fruitsdelight": {
+      "market_presets": 2
+    },
+    "ic2": {
+      "market_presets": 1
+    },
+    "minecolonies": {
+      "market_presets": 1
+    },
+    "minecraft": {
+      "recipe": 65,
+      "market_presets": 10,
+      "tags": 3
+    },
+    "minecraft_earth_mod": {
+      "market_presets": 1
+    },
+    "mynethersdelight": {
+      "market_presets": 1
+    },
+    "nethers_delight": {
+      "market_presets": 1
+    },
+    "outer_end": {
+      "market_presets": 1
+    },
+    "pamhc2crops": {
+      "market_presets": 1
+    },
+    "pamhc2trees": {
+      "market_presets": 1
+    },
+    "quark": {
+      "market_presets": 1
+    },
+    "rusticdelight": {
+      "market_presets": 2
+    },
+    "simplefarming": {
+      "market_presets": 2
+    },
+    "supplementaries": {
+      "market_presets": 1
+    },
+    "theabyss": {
+      "market_presets": 2
+    },
+    "thermal": {
+      "market_presets": 1
+    },
+    "trailandtales_delight": {
+      "market_presets": 2
+    },
+    "tropicraft": {
+      "market_presets": 4
+    },
+    "twilightforest": {
+      "market_presets": 3
+    },
+    "youkaishomecoming": {
+      "market_presets": 2
+    }
+  },
+  "recipe_types": {
+    "farmingforblockheads:market": 810,
+    "minecraft:crafting_shaped": 6
+  },
+  "lang_en_us_keys": 55,
+  "blockstate_ids_sample": [
+    "farmingforblockheads:chicken_nest",
+    "farmingforblockheads:feeding_trough",
+    "farmingforblockheads:fertilized_farmland_healthy",
+    "farmingforblockheads:fertilized_farmland_healthy_stable",
+    "farmingforblockheads:fertilized_farmland_rich",
+    "farmingforblockheads:fertilized_farmland_rich_stable",
+    "farmingforblockheads:fertilized_farmland_stable",
+    "farmingforblockheads:market"
+  ],
+  "blockstate_count": 8,
+  "item_ids_sample": [
+    "farmingforblockheads:chicken_nest",
+    "farmingforblockheads:feeding_trough",
+    "farmingforblockheads:fertilized_farmland_healthy",
+    "farmingforblockheads:fertilized_farmland_healthy_stable",
+    "farmingforblockheads:fertilized_farmland_rich",
+    "farmingforblockheads:fertilized_farmland_rich_stable",
+    "farmingforblockheads:fertilized_farmland_stable",
+    "farmingforblockheads:green_fertilizer",
+    "farmingforblockheads:market",
+    "farmingforblockheads:red_fertilizer",
+    "farmingforblockheads:yellow_fertilizer"
+  ],
+  "item_count": 11,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "farmingforblockheads-neoforge-1.21.1-21.1.14.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/farmingforblockheads-neoforge-1.21.1-21.1.14.jar",
+  "size_bytes": 895570,
+  "sha512": "38628c6d662081c8c21a3316e3219ac1f353f7ed8084c316c6d039e955b1631963a5b48cc255b6650aa909b280d39e4af5a21e933b4e9e69486b0ca3414dc205",
+  "asset_policy": "ARR_USE_JAR"
+}

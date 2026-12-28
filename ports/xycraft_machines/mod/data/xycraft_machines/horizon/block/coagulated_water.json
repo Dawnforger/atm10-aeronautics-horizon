@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:blue_ice",
+  "item": true,
+  "properties": {
+    "hardness": 1.5,
+    "explosion_resistance": 3.0,
+    "sounds": "minecraft:glass"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "starbunclemania:fluid_jar",
+    "minecraft:amethyst_block"
+  ],
+  "result": {
+    "id": "starbunclemania:source_condenser",
+    "count": 1
+  }
+}

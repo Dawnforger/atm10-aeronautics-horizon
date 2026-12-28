@@ -1,0 +1,69 @@
+{
+  "mod_id": "naturescompass",
+  "namespaces": [
+    "naturescompass"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s naturescompass:naturescompass 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "naturescompass:naturescompass",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "naturescompass config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "allowTeleport=true"
+    },
+    {
+      "action": "command",
+      "cmd": "naturescompass list temperature"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Biomes sorted by Temperature"
+    },
+    {
+      "action": "command",
+      "cmd": "naturescompass info minecraft:cherry_grove"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cherry Grove"
+    },
+    {
+      "action": "command",
+      "cmd": "naturescompass search minecraft:plains"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:plains"
+    },
+    {
+      "action": "command",
+      "cmd": "naturescompass status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Status:"
+    },
+    {
+      "action": "command",
+      "cmd": "naturescompass reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Reset to Inactive"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*naturescompass",
+    "panicked at.*naturescompass"
+  ]
+}

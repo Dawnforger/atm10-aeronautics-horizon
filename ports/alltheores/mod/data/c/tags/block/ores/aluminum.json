@@ -1,0 +1,18 @@
+{
+  "values": [
+    "alltheores:aluminum_ore",
+    "alltheores:deepslate_aluminum_ore",
+    {
+      "id": "alltheores:end_aluminum_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:nether_aluminum_ore",
+      "required": false
+    },
+    {
+      "id": "alltheores:other_aluminum_ore",
+      "required": false
+    }
+  ]
+}

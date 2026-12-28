@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": "xycraft_world:xychorium_gem_light"
+  },
+  "result": {
+    "id": "xycraft_world:xychorium_storage_light",
+    "count": 1
+  }
+}

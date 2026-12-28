@@ -1,0 +1,174 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "modularbees",
+    "displayName": "ModularBees",
+    "version": "1.21.1-3.4-neoforge",
+    "license": "LGPL-3.0",
+    "authors": "GlodBlock",
+    "description": "Multiblock beehive for ProductiveBees",
+    "dependencies": [
+      "glodium",
+      "kubejs",
+      "productivebees"
+    ]
+  },
+  "total_classes": 222,
+  "top_packages": {
+    "com.glodblock.github.modularbees.util": 34,
+    "com.glodblock.github.modularbees.client.gui": 13,
+    "com.glodblock.github.modularbees.common.inventory": 12,
+    "com.glodblock.github.modularbees.common.tileentities.hive": 12,
+    "com.glodblock.github.modularbees.container": 11,
+    "com.glodblock.github.modularbees.common.blocks.hive": 10,
+    "com.glodblock.github.modularbees.client.util": 8,
+    "com.glodblock.github.modularbees.common.blocks.centrifuge": 8,
+    "com.glodblock.github.modularbees.common.tileentities.centrifuge": 8,
+    "com.glodblock.github.modularbees.container.base": 8,
+    "com.glodblock.github.modularbees.client.gui.elements": 7,
+    "com.glodblock.github.modularbees.client.model": 7,
+    "com.glodblock.github.modularbees.common.recipe": 6,
+    "com.glodblock.github.modularbees.jei": 6,
+    "com.glodblock.github.modularbees.mixins": 6,
+    "com.glodblock.github.modularbees.xmod.ae.tileentities": 6,
+    "com.glodblock.github.modularbees.common.tileentities.base": 5,
+    "com.glodblock.github.modularbees.dynamic": 5,
+    "com.glodblock.github.modularbees.network": 5,
+    "com.glodblock.github.modularbees.common.blocks.base": 4
+  },
+  "interesting_classes": {
+    "menus_screens": [
+      "com/glodblock/github/modularbees/client/gui/elements/BeeDisplay",
+      "com/glodblock/github/modularbees/client/gui/elements/EnergyDisplay",
+      "com/glodblock/github/modularbees/client/gui/elements/FluidTankDisplay",
+      "com/glodblock/github/modularbees/client/gui/elements/IconButton",
+      "com/glodblock/github/modularbees/client/gui/elements/ProcessDisplay",
+      "com/glodblock/github/modularbees/client/gui/MBAlvearyGui",
+      "com/glodblock/github/modularbees/client/gui/MBBaseGui",
+      "com/glodblock/github/modularbees/client/gui/MBBeeExtractorGui",
+      "com/glodblock/github/modularbees/client/gui/MBDragonGui",
+      "com/glodblock/github/modularbees/client/gui/MBFeederGui",
+      "com/glodblock/github/modularbees/client/gui/MBGearboxGui",
+      "com/glodblock/github/modularbees/client/gui/MBHeaterGui",
+      "com/glodblock/github/modularbees/client/gui/MBImportGui",
+      "com/glodblock/github/modularbees/client/gui/MBModularBeehiveGui",
+      "com/glodblock/github/modularbees/client/gui/MBModularCentrifugeGui",
+      "com/glodblock/github/modularbees/client/gui/MBOverclockerGui",
+      "com/glodblock/github/modularbees/client/gui/MBTreaterGui",
+      "com/glodblock/github/modularbees/container/base/ContainerMBBase",
+      "com/glodblock/github/modularbees/container/base/ContainerMBMachine",
+      "com/glodblock/github/modularbees/container/base/MBGuiHandler",
+      "com/glodblock/github/modularbees/container/ContainerMBAlveary",
+      "com/glodblock/github/modularbees/container/ContainerMBBeeExtractor",
+      "com/glodblock/github/modularbees/container/ContainerMBDragon",
+      "com/glodblock/github/modularbees/container/ContainerMBFeeder",
+      "com/glodblock/github/modularbees/container/ContainerMBGearbox",
+      "com/glodblock/github/modularbees/container/ContainerMBHeater",
+      "com/glodblock/github/modularbees/container/ContainerMBImport",
+      "com/glodblock/github/modularbees/container/ContainerMBModularBeehive",
+      "com/glodblock/github/modularbees/container/ContainerMBModularCentrifuge",
+      "com/glodblock/github/modularbees/container/ContainerMBOverclocker",
+      "com/glodblock/github/modularbees/container/ContainerMBTreater",
+      "com/glodblock/github/modularbees/container/slot/DisplaySlot",
+      "com/glodblock/github/modularbees/container/slot/MBInventorySlot",
+      "com/glodblock/github/modularbees/xmod/ae/container/ContainerMEExport",
+      "com/glodblock/github/modularbees/xmod/ae/container/ContainerMEImport",
+      "com/glodblock/github/modularbees/xmod/ae/gui/MEExportGUI",
+      "com/glodblock/github/modularbees/xmod/ae/gui/MEImportGUI"
+    ],
+    "events": [
+      "com/glodblock/github/modularbees/client/MBClientRegistryHandler",
+      "com/glodblock/github/modularbees/common/caps/EnergyHandlerHost",
+      "com/glodblock/github/modularbees/common/caps/FluidHandlerHost",
+      "com/glodblock/github/modularbees/common/caps/ItemHandlerHost",
+      "com/glodblock/github/modularbees/common/MBRegistryHandler",
+      "com/glodblock/github/modularbees/container/base/MBGuiHandler",
+      "com/glodblock/github/modularbees/jei/GhostSlotHandler",
+      "com/glodblock/github/modularbees/mixins/AbstractContainerScreenMixin",
+      "com/glodblock/github/modularbees/mixins/BeeDataMixin",
+      "com/glodblock/github/modularbees/mixins/ItemBlockCardboardBoxMixin",
+      "com/glodblock/github/modularbees/mixins/MBMixinConfig",
+      "com/glodblock/github/modularbees/mixins/ModelManagerMixin",
+      "com/glodblock/github/modularbees/mixins/NeoForgeClientXplatImplMixin",
+      "com/glodblock/github/modularbees/network/MBNetworkHandler"
+    ],
+    "config": [
+      "com/glodblock/github/modularbees/common/MBConfig",
+      "com/glodblock/github/modularbees/mixins/MBMixinConfig"
+    ],
+    "recipes": [
+      "com/glodblock/github/modularbees/common/recipe/ElectrodeRecipe",
+      "com/glodblock/github/modularbees/common/recipe/TreaterRecipe"
+    ],
+    "network": [
+      "com/glodblock/github/modularbees/network/CMBGenericPacket",
+      "com/glodblock/github/modularbees/network/MBNetworkHandler",
+      "com/glodblock/github/modularbees/network/SMBFieldAutoUpdate",
+      "com/glodblock/github/modularbees/network/SMBGenericPacket",
+      "com/glodblock/github/modularbees/network/SMBHighlighter"
+    ],
+    "blocks": [
+      "com/glodblock/github/modularbees/util/RotorBlocks"
+    ]
+  },
+  "assets_by_ns": {
+    "modularbees": {
+      "textures": 56,
+      "patchouli_books": 51,
+      "models": 24,
+      "lang": 5,
+      "blockstates": 1
+    }
+  },
+  "data_by_ns": {
+    "c": {
+      "tags": 1
+    },
+    "industrialforegoingsouls": {
+      "tags": 1
+    },
+    "justdirethings": {
+      "tags": 1
+    },
+    "minecraft": {
+      "tags": 2
+    },
+    "modularbees": {
+      "recipe": 45,
+      "advancement": 30,
+      "kubejs": 2,
+      "patchouli_books": 1
+    },
+    "tiab": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 21,
+    "minecraft:crafting_shapeless": 9,
+    "modularbees:treater_food": 8,
+    "modularbees:overclocker_electrode": 4,
+    "productivebees:bottler": 1,
+    "productivebees:centrifuge": 1,
+    "minecraft:smithing_transform": 1
+  },
+  "lang_en_us_keys": 59,
+  "blockstate_ids_sample": [
+    "modularbees:dragon_breath"
+  ],
+  "blockstate_count": 1,
+  "item_ids_sample": [
+    "modularbees:dragon_breath_bucket",
+    "modularbees:guide_book"
+  ],
+  "item_count": 2,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "ModularBees-1.21.1-3.4-neoforge.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ModularBees-1.21.1-3.4-neoforge.jar",
+  "size_bytes": 575830,
+  "sha512": "5b51faf4262a4054921036f9f580bc80c9030d95fa004144477f5db80bed30323513fd4e59e101e0abe4f592bdc9d7ecab7869b1134ee05e289f76dc38dc124f",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

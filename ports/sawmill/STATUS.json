@@ -1,0 +1,19 @@
+{
+  "port_id": "sawmill",
+  "pkg_id": "sawmill",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 72,
+  "tests_summary": "10/10 logic tests, 5/5 FakeHost SDK tests, content build + use-jar verified, .hmod built & checked (33228 B, nightly-portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/sawmill.hmod",
+  "gaps": [
+    "ARR_USE_JAR: client-only [[jar]] layer (--take assets/sawmill) supplies original textures/models/sounds/lang on clients; dedicated servers and headless runs omit the jar, so Carpenter work_sound is omitted from ProfessionDefinition to prevent UnknownSound refusal.",
+    "Custom WoodcuttingScreen GUI (sawmill_search.png / wide layout / live text search box) replaced by a server-authoritative 54-slot chest menu (open_menu + menu_clicked) with paging, 1x/MAX mode, and live filter toggles (planks_only_one, allow_non_blocks, allow_non_variants).",
+    "Dynamic recipe scanning across arbitrary modded WoodTypeRegistry / RecipeManager entries (upstream Moonlight + RecipeManagerMixin) is replaced by a deterministic pure-Rust catalog covering all 12 vanilla wood families (oak, spruce, birch, jungle, acacia, dark_oak, mangrove, cherry, pale_oak, bamboo, crimson, warped), pairwise log conversions, bamboo mosaic, and non-variant wood recipes.",
+    "Carpenter villager profession & POI (sawmill:carpenter -> sawmill:sawmill) are registered natively via register_villager_professions, and all 14 trades (12 vanilla + 2 optional Supplementaries compat) are modeled in rules.rs and shown via /sawmill trades, but biome-aware dynamic Moonlight trade listings are not yet bound as Horizon trade-set JSON.",
+    "Village carpenter house structures (13 upstream .nbt files, 3 chest loot tables, Repurposed Structures compat) are not copied under ARR_USE_JAR and are not injected into village jigsaw pools (spawn weights are modeled in rules.rs).",
+    "Third-party integrations (JEI, EMI, REI, KubeJS recipe schema, Create Mechanical Saw compat) are out of scope."
+  ]
+}

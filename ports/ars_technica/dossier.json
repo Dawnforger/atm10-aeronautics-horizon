@@ -1,0 +1,387 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ars_technica",
+    "displayName": "Ars Technica",
+    "version": "2.7.6",
+    "license": "GNU Lesser General Public License v3.0",
+    "authors": "zeroregard",
+    "issueTrackerURL": "http://my.issue.tracker/",
+    "description": "This Ars Nouveau/Create add-on integrates machinery into magic. Become the Technomancer to build faster and summon entities that magically transform items.",
+    "dependencies": [
+      "ars_nouveau",
+      "create"
+    ]
+  },
+  "total_classes": 206,
+  "top_packages": {
+    "com.zeroregard.ars_technica.helpers": 20,
+    "com.zeroregard.ars_technica.glyphs": 19,
+    "com.zeroregard.ars_technica.mixin": 18,
+    "com.zeroregard.ars_technica.datagen": 16,
+    "com.zeroregard.ars_technica.client.entity": 13,
+    "com.zeroregard.ars_technica.registry": 12,
+    "com.zeroregard.ars_technica.block": 11,
+    "com.zeroregard.ars_technica.entity": 10,
+    "com.zeroregard.ars_technica.armor": 9,
+    "com.zeroregard.ars_technica.network": 9,
+    "com.zeroregard.ars_technica.entity.fusion": 7,
+    "com.zeroregard.ars_technica.client.gui": 7,
+    "com.zeroregard.ars_technica": 6,
+    "com.zeroregard.ars_technica.api": 4,
+    "com.zeroregard.ars_technica.client.particles": 4,
+    "com.zeroregard.ars_technica.client.item": 4,
+    "com.zeroregard.ars_technica.client.block": 4,
+    "com.zeroregard.ars_technica.helpers.mixin.droppers": 4,
+    "com.zeroregard.ars_technica.ponder": 4,
+    "com.zeroregard.ars_technica.item": 3
+  },
+  "interesting_classes": {
+    "config": [
+      "com/zeroregard/ars_technica/Config",
+      "com/zeroregard/ars_technica/network/ConfigureSourceMotorPacket"
+    ],
+    "events": [
+      "com/zeroregard/ars_technica/mixin/ContainmentJarMixin",
+      "com/zeroregard/ars_technica/mixin/SchematicannonMixin",
+      "com/zeroregard/ars_technica/mixin/ArcaneWrenchPartialItemModelRendererMixin",
+      "com/zeroregard/ars_technica/mixin/RuneTileMixin",
+      "com/zeroregard/ars_technica/mixin/GlyphItemMixin",
+      "com/zeroregard/ars_technica/mixin/BacktankUtilMixin",
+      "com/zeroregard/ars_technica/mixin/RuneBlockMixin",
+      "com/zeroregard/ars_technica/mixin/GuiSpellBookMixin",
+      "com/zeroregard/ars_technica/mixin/ArcaneWrenchEnchantingApparatusRecipeMixin",
+      "com/zeroregard/ars_technica/mixin/CraftingButtonMixin",
+      "com/zeroregard/ars_technica/mixin/RelayBlockMixin",
+      "com/zeroregard/ars_technica/mixin/AnimatedMagicArmorMixin",
+      "com/zeroregard/ars_technica/mixin/PedestalMixin",
+      "com/zeroregard/ars_technica/mixin/GlyphButtonMixin",
+      "com/zeroregard/ars_technica/mixin/TurretMixin",
+      "com/zeroregard/ars_technica/mixin/CrushingCategoryMixin",
+      "com/zeroregard/ars_technica/mixin/ArcaneWrenchItemStackMixin",
+      "com/zeroregard/ars_technica/mixin/EffectCrushMixin",
+      "com/zeroregard/ars_technica/client/ClientHandler",
+      "com/zeroregard/ars_technica/client/events/SpyMonocleEvents",
+      "com/zeroregard/ars_technica/client/ClientEvents",
+      "com/zeroregard/ars_technica/events/LootTableEvents",
+      "com/zeroregard/ars_technica/events/DocumentationEvents",
+      "com/zeroregard/ars_technica/events/DamageEvents",
+      "com/zeroregard/ars_technica/helpers/mixin/IArsTechnicaWrenchAdjustable",
+      "com/zeroregard/ars_technica/helpers/mixin/droppers/IDropper",
+      "com/zeroregard/ars_technica/helpers/mixin/droppers/DefaultItemDropper",
+      "com/zeroregard/ars_technica/helpers/mixin/droppers/PedestalDropper",
+      "com/zeroregard/ars_technica/helpers/mixin/droppers/ContainmentJarDropper",
+      "com/zeroregard/ars_technica/helpers/mixin/ArsTechnicaWrenchable",
+      "com/zeroregard/ars_technica/helpers/MixingRecipeHelpers"
+    ],
+    "entities": [
+      "com/zeroregard/ars_technica/entity/ArcanePackEntity",
+      "com/zeroregard/ars_technica/entity/Colorable",
+      "com/zeroregard/ars_technica/entity/ArcaneWhirlEntity",
+      "com/zeroregard/ars_technica/entity/fusion/ArcaneFusionType",
+      "com/zeroregard/ars_technica/entity/fusion/AllArcaneFusionTypes",
+      "com/zeroregard/ars_technica/entity/fusion/ArcaneFusionParticles",
+      "com/zeroregard/ars_technica/entity/fusion/fluids/FluidSourceProvider",
+      "com/zeroregard/ars_technica/entity/fusion/fluids/ArcaneFusionFluids",
+      "com/zeroregard/ars_technica/entity/fusion/ArcaneFusionEntity",
+      "com/zeroregard/ars_technica/entity/ArcaneProcessEntity",
+      "com/zeroregard/ars_technica/entity/ArcaneCompactEntity",
+      "com/zeroregard/ars_technica/entity/AbstractDensificationEntity",
+      "com/zeroregard/ars_technica/entity/ArcaneHammerEntity",
+      "com/zeroregard/ars_technica/entity/ItemProjectileEntity",
+      "com/zeroregard/ars_technica/entity/ArcanePolishEntity",
+      "com/zeroregard/ars_technica/entity/ArcanePressEntity",
+      "com/zeroregard/ars_technica/client/entity/ArcanePolishModel",
+      "com/zeroregard/ars_technica/client/entity/ArcaneHammerModel",
+      "com/zeroregard/ars_technica/client/entity/ArcaneFusionEntityRenderer",
+      "com/zeroregard/ars_technica/client/entity/ArcaneHammerEntityRenderer",
+      "com/zeroregard/ars_technica/client/entity/GenericRenderer",
+      "com/zeroregard/ars_technica/client/entity/ArcanePolishEntityRenderer",
+      "com/zeroregard/ars_technica/client/entity/ArcanePressModel",
+      "com/zeroregard/ars_technica/client/entity/ItemProjectileRenderer",
+      "com/zeroregard/ars_technica/client/entity/ArcaneWhirlModel",
+      "com/zeroregard/ars_technica/client/entity/ArcanePressEntityRenderer",
+      "com/zeroregard/ars_technica/client/entity/ArcaneEntityRendererBase",
+      "com/zeroregard/ars_technica/client/entity/ArcaneWhirlEntityRenderer",
+      "com/zeroregard/ars_technica/client/entity/ArcaneFusionModel"
+    ],
+    "block_entities": [
+      "com/zeroregard/ars_technica/entity/ItemProjectileEntity",
+      "com/zeroregard/ars_technica/block/SourceMotorBlockEntity"
+    ],
+    "items": [
+      "com/zeroregard/ars_technica/item/TransmutationFocus",
+      "com/zeroregard/ars_technica/item/SpyMonocle",
+      "com/zeroregard/ars_technica/item/PressurePerk",
+      "com/zeroregard/ars_technica/client/item/ArcaneWrenchRenderer",
+      "com/zeroregard/ars_technica/client/item/TransmutationTurretItemRenderer",
+      "com/zeroregard/ars_technica/client/item/SpyMonocleCurioRenderer"
+    ],
+    "blocks": [
+      "com/zeroregard/ars_technica/block/TransmutationTurretBlock",
+      "com/zeroregard/ars_technica/block/PreciseRelayTile",
+      "com/zeroregard/ars_technica/block/SourceMotorGenerator",
+      "com/zeroregard/ars_technica/block/TransmutationTurretTile",
+      "com/zeroregard/ars_technica/block/PreciseRelayRenderer",
+      "com/zeroregard/ars_technica/block/SourceMotorBlock",
+      "com/zeroregard/ars_technica/block/SourceMotorBlockEntity",
+      "com/zeroregard/ars_technica/block/SourceMotorRenderer",
+      "com/zeroregard/ars_technica/block/PreciseRelay",
+      "com/zeroregard/ars_technica/client/block/AllPartialModels",
+      "com/zeroregard/ars_technica/client/block/TransmutationTurretRenderer",
+      "com/zeroregard/ars_technica/client/block/ArcaneSchematiccannonRenderer"
+    ],
+    "network": [
+      "com/zeroregard/ars_technica/network/TicksUntilChargePacket",
+      "com/zeroregard/ars_technica/network/ParticleEffectPacket",
+      "com/zeroregard/ars_technica/network/CustomCooldownPacket",
+      "com/zeroregard/ars_technica/network/ATPackets",
+      "com/zeroregard/ars_technica/network/TechnomancerNearbyPacket",
+      "com/zeroregard/ars_technica/network/ConfigureSourceMotorPacket",
+      "com/zeroregard/ars_technica/network/NetworkManager"
+    ],
+    "menus_screens": [
+      "com/zeroregard/ars_technica/client/gui/documentation/ProcessingGlyphsPage",
+      "com/zeroregard/ars_technica/client/gui/documentation/ProcessingIntroWithGlyphsPage",
+      "com/zeroregard/ars_technica/client/gui/documentation/GlyphDocTooltipHelper",
+      "com/zeroregard/ars_technica/client/gui/RuneTileScreen",
+      "com/zeroregard/ars_technica/client/gui/SpellCompositeContext",
+      "com/zeroregard/ars_technica/client/gui/SourceMotorScreen",
+      "com/zeroregard/ars_technica/client/gui/AllGuiTextures",
+      "com/zeroregard/ars_technica/client/gui/RelayTileScreen",
+      "com/zeroregard/ars_technica/client/gui/CooldownScreen",
+      "com/zeroregard/ars_technica/client/gui/RenderableScrollInput"
+    ]
+  },
+  "assets_by_ns": {
+    "ars_nouveau": {
+      "textures": 1
+    },
+    "ars_technica": {
+      "textures": 124,
+      "models": 43,
+      "sounds": 21,
+      "geo": 8,
+      "animations": 5,
+      "blockstates": 3,
+      "lang": 2,
+      "particles": 1,
+      "ponder": 1,
+      "sounds.json": 1
+    }
+  },
+  "data_by_ns": {
+    "allthearcanistgear": {
+      "tags": 4
+    },
+    "ars_nouveau": {
+      "tags": 5,
+      "advancement": 5
+    },
+    "ars_technica": {
+      "recipe": 61,
+      "advancement": 6,
+      "loot_table": 1,
+      "jukebox_song": 1
+    },
+    "c": {
+      "tags": 6
+    },
+    "create_enchantment_industry": {
+      "recipe": 2
+    },
+    "curios": {
+      "tags": 2
+    },
+    "minecraft": {
+      "tags": 11
+    },
+    "starbunclemania": {
+      "recipe": 1
+    }
+  },
+  "recipe_types": {
+    "sauce:armor_upgrade": 24,
+    "ars_nouveau:dye": 12,
+    "ars_nouveau:glyph": 11,
+    "ars_nouveau:enchanting_apparatus": 8,
+    "minecraft:crafting_shapeless": 4,
+    "minecraft:crafting_shaped": 2,
+    "create_enchantment_industry:grinding": 2,
+    "create:mixing": 1
+  },
+  "lang_en_us_keys": 169,
+  "blockstate_ids_sample": [
+    "ars_technica:precise_relay",
+    "ars_technica:source_motor",
+    "ars_technica:transmutation_turret"
+  ],
+  "blockstate_count": 3,
+  "item_ids_sample": [
+    "ars_technica:arcane_gear",
+    "ars_technica:artificer_cap",
+    "ars_technica:artificer_pants",
+    "ars_technica:artificer_shoes",
+    "ars_technica:artificer_tunic",
+    "ars_technica:blank_disc",
+    "ars_technica:calibrated_precision_mechanism",
+    "ars_technica:gargantuan_experience_gem",
+    "ars_technica:giant_experience_gem",
+    "ars_technica:glyph_apply",
+    "ars_technica:glyph_carve",
+    "ars_technica:glyph_fuse",
+    "ars_technica:glyph_insert",
+    "ars_technica:glyph_obliterate",
+    "ars_technica:glyph_pack",
+    "ars_technica:glyph_polish",
+    "ars_technica:glyph_press",
+    "ars_technica:glyph_superheat",
+    "ars_technica:glyph_telefeast",
+    "ars_technica:glyph_whirl",
+    "ars_technica:machinaguard_boots",
+    "ars_technica:machinaguard_chestplate",
+    "ars_technica:machinaguard_helmet",
+    "ars_technica:machinaguard_leggings",
+    "ars_technica:mark_of_technomancy",
+    "ars_technica:pocket_factory",
+    "ars_technica:runic_spanner",
+    "ars_technica:source_motor",
+    "ars_technica:spy_monocle",
+    "ars_technica:technomancer_boots",
+    "ars_technica:technomancer_chestplate",
+    "ars_technica:technomancer_helmet",
+    "ars_technica:technomancer_leggings",
+    "ars_technica:thread_pressure",
+    "ars_technica:transmutation_focus",
+    "ars_technica:transmutation_turret"
+  ],
+  "item_count": 36,
+  "icon_candidates": [],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/sauce-1.21.1-0.0.16.46.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "sauce",
+        "displayName": "Sauce Library",
+        "version": "${file.jarVersion}",
+        "license": "GNU Lesser General Public License v3.0",
+        "authors": "Alexthw.",
+        "issueTrackerURL": "http://my.issue.tracker/",
+        "description": "Library mod for Ars Nouveau addons, adding common code and functionality as well as liquified source for Ars Nouveau.\n\nGoes well with nuggets!",
+        "dependencies": [
+          "ars_nouveau"
+        ]
+      },
+      "total_classes": 74,
+      "top_packages": {
+        "com.alexthw.sauce.datagen": 10,
+        "com.alexthw.sauce.util": 8,
+        "com.alexthw.sauce": 6,
+        "com.alexthw.sauce.api.item": 6,
+        "com.alexthw.sauce.mixin": 6,
+        "com.alexthw.sauce.common.fluid": 5,
+        "com.alexthw.sauce.common.block": 4,
+        "com.alexthw.sauce.common.recipe": 4,
+        "com.alexthw.sauce.common.item": 4,
+        "com.alexthw.sauce.event": 4,
+        "com.alexthw.sauce.common.recipe.jei": 3,
+        "com.alexthw.sauce.common.entity": 3,
+        "com.alexthw.sauce.api": 3,
+        "com.alexthw.sauce.registry": 2,
+        "com.alexthw.sauce.client": 2,
+        "com.alexthw.sauce.api.item.components": 2,
+        "com.alexthw.sauce.documentation": 1,
+        "com.alexthw.sauce.api.spell_style": 1
+      },
+      "interesting_classes": {
+        "config": [
+          "com/alexthw/sauce/SauceConfig"
+        ],
+        "blocks": [
+          "com/alexthw/sauce/common/block/FocusEnhancedSpellTurret",
+          "com/alexthw/sauce/common/block/FocusEnhancedSpellTurretTile"
+        ],
+        "recipes": [
+          "com/alexthw/sauce/common/recipe/CharmChargingRecipe",
+          "com/alexthw/sauce/common/recipe/ElementalArmorRecipe",
+          "com/alexthw/sauce/common/recipe/jei/ElementalUpgradeRecipeCategory",
+          "com/alexthw/sauce/common/recipe/jei/JeiSaucePlugin",
+          "com/alexthw/sauce/common/recipe/jei/CharmChargingRecipeCategory"
+        ],
+        "entities": [
+          "com/alexthw/sauce/common/entity/EnthrallUtil",
+          "com/alexthw/sauce/common/entity/FollowOwnerGoal",
+          "com/alexthw/sauce/common/entity/ThrallTargetGoal"
+        ],
+        "items": [
+          "com/alexthw/sauce/common/item/SchoolCasterTome",
+          "com/alexthw/sauce/common/item/ExampleCosmetic",
+          "com/alexthw/sauce/common/item/NecroEssence",
+          "com/alexthw/sauce/api/item/IElementalArmor",
+          "com/alexthw/sauce/api/item/ISchoolBangle",
+          "com/alexthw/sauce/api/item/components/SchoolCasterTomeData",
+          "com/alexthw/sauce/api/item/components/CharmData",
+          "com/alexthw/sauce/api/item/ISchoolFocus",
+          "com/alexthw/sauce/api/item/ISchoolProvider",
+          "com/alexthw/sauce/api/item/SpellPrismLens",
+          "com/alexthw/sauce/api/item/AbstractCharm"
+        ],
+        "events": [
+          "com/alexthw/sauce/event/DamageEventHandler",
+          "com/alexthw/sauce/event/GenericEventHandler",
+          "com/alexthw/sauce/event/ClientEventHandler",
+          "com/alexthw/sauce/event/AttributeEventHandler",
+          "com/alexthw/sauce/api/WrappedExtractedItemHandler",
+          "com/alexthw/sauce/mixin/LivingEntityMixin",
+          "com/alexthw/sauce/mixin/DocumentationMixin",
+          "com/alexthw/sauce/mixin/EntityMixin",
+          "com/alexthw/sauce/mixin/SpellSchoolAccessor",
+          "com/alexthw/sauce/mixin/EntityOrbitMixin",
+          "com/alexthw/sauce/mixin/TurretAccessor"
+        ]
+      },
+      "assets_by_ns": {
+        "ars_nouveau": {
+          "textures": 3
+        },
+        "sauce": {
+          "textures": 11,
+          "models": 4,
+          "sounds.json": 1,
+          "lang": 1,
+          "blockstates": 1
+        }
+      },
+      "data_by_ns": {
+        "ars_nouveau": {
+          "tags": 1
+        },
+        "sauce": {
+          "tags": 4,
+          "banner_pattern": 1
+        }
+      },
+      "recipe_types": {},
+      "lang_en_us_keys": 55,
+      "blockstate_ids_sample": [
+        "sauce:source_fluid_block"
+      ],
+      "blockstate_count": 1,
+      "item_ids_sample": [
+        "sauce:anima_essence",
+        "sauce:glyph_test",
+        "sauce:source_fluid_bucket",
+        "sauce:star_hat"
+      ],
+      "item_count": 4,
+      "icon_candidates": [],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "ars_technica-1.21.1-2.7.6.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ars_technica-1.21.1-2.7.6.jar",
+  "size_bytes": 3691171,
+  "sha512": "5b2e8f46fde75912e5e83fd1871b4d7fad1b020794939b1f564e3d55bc11593074a362d34866be71788524d8fe544b4fb39bd92eab5da1bf9f55c8f517dcc281",
+  "asset_policy": "ARR_USE_JAR"
+}

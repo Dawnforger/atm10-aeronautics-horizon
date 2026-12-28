@@ -1,0 +1,19 @@
+id = "hellish_trials"
+name = "Hellish Trials"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Hellish Trials (ARR). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["Aureljz, Kaapre", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "hellish_trials"
+version = "1.0.5"
+sha512 = "1a8034fab1a8e8240fcf69eed2d65428ea2a20bb4da51cba9104a8bc267cb70de3472014b1c74a351755fd9f8ce8c70c51629387f5c587ad38344855aee1529e"
+take = ["data/hellish_trials"]

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "tempad:item/new_location_upgrade"
+  }
+}

@@ -1,0 +1,6716 @@
+{
+  "blocks": {
+    "bat_awake": {
+      "cls": "AwakeBat",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.6
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "bat_doormat": {
+      "cls": "SixDirectionalCarpet",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "bat_sleeping": {
+      "cls": "SleepingBat",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.6
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "bat_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "bat_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "bat_wall_deco_3": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "bell_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "bell_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "bell_wall_deco_3": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "bell_wall_deco_4": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "bells_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "bells_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "big_blue_present": {
+      "cls": "BigPresent",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "big_cyan_present": {
+      "cls": "BigPresent",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "big_dark_blue_present": {
+      "cls": "BigPresent",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "big_green_present": {
+      "cls": "BigPresent",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "big_magenta_present": {
+      "cls": "BigPresent",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "big_purple_present": {
+      "cls": "BigPresent",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "big_red_present": {
+      "cls": "BigPresent",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "big_yellow_present": {
+      "cls": "BigPresent",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "black_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_candy_cane_block": {
+      "cls": "Block",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "blue_candy_cane_slab": {
+      "cls": "SlabBlock",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "type"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "blue_candy_cane_slim": {
+      "cls": "SlimCane",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "part"
+      ],
+      "orient": "opposite",
+      "flammable": false
+    },
+    "blue_candy_cane_stairs": {
+      "cls": "StairBlock",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "half",
+        "shape"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "blue_cube_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_decorated_christmas_tree_base": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_decorated_christmas_tree_bottom": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_decorated_christmas_tree_middle": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_decorated_christmas_tree_top": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_garland_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_garland_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_ornament": {
+      "cls": "Ornament",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "blue_ornament_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_ornament_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_present": {
+      "cls": "Present",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_stocking": {
+      "cls": "Stockings",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.5
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "blue_tiny_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "bottom_garland_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "bottom_garland_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "brown_oak_leaves": {
+      "cls": "BlockInit$4",
+      "copy": "OAK_LEAVES",
+      "sound_block": null,
+      "strength": null,
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": true
+    },
+    "brown_oak_leaves_carpet": {
+      "cls": "SixDirectionalLeaves",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": true
+    },
+    "brown_stocking": {
+      "cls": "Stockings",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.5
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "candy_cane_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "carved_evil_pumpkin": {
+      "cls": "CarvedPumpkinBlock",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        1.0,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "carved_friendly_pumpkin": {
+      "cls": "CarvedPumpkinBlock",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        1.0,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "carved_screaming_pumpkin": {
+      "cls": "CarvedPumpkinBlock",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        1.0,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "carved_shocked_pumpkin": {
+      "cls": "CarvedPumpkinBlock",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        1.0,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "carved_smile_pumpkin": {
+      "cls": "CarvedPumpkinBlock",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        1.0,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "cat_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "chaotic_cobweb": {
+      "cls": "WebBlock",
+      "copy": null,
+      "sound_block": null,
+      "strength": [
+        0.3,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": true,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "christmas_tree_base": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "christmas_tree_bottom": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "christmas_tree_middle": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "christmas_tree_top": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "colorful_cube_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "colorful_decorated_christmas_tree_base": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "colorful_decorated_christmas_tree_bottom": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "colorful_decorated_christmas_tree_middle": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "colorful_decorated_christmas_tree_top": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "colorful_garland_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "colorful_garland_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "colorful_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "colorful_tiny_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "cornered_cobweb": {
+      "cls": "WebBlock",
+      "copy": null,
+      "sound_block": null,
+      "strength": [
+        0.3,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": true,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "couple_bells": {
+      "cls": "CoupleBells",
+      "copy": null,
+      "sound_block": "minecraft:iron_block",
+      "strength": [
+        1.0,
+        1.5
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": true,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_blue_presents": {
+      "cls": "CouplePresents",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_blue_stockings": {
+      "cls": "Stockings",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.5
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_brown_stockings": {
+      "cls": "Stockings",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.5
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_cyan_presents": {
+      "cls": "CouplePresents",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_dark_blue_presents": {
+      "cls": "CouplePresents",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_green_presents": {
+      "cls": "CouplePresents",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_green_stockings": {
+      "cls": "Stockings",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.5
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_magenta_presents": {
+      "cls": "CouplePresents",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_purple_presents": {
+      "cls": "CouplePresents",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_red_presents": {
+      "cls": "CouplePresents",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_red_stockings": {
+      "cls": "Stockings",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.5
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_white_stockings": {
+      "cls": "Stockings",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.5
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "couple_yellow_presents": {
+      "cls": "CouplePresents",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "cyan_ornament": {
+      "cls": "Ornament",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "cyan_present": {
+      "cls": "Present",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "dark_blue_present": {
+      "cls": "Present",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "fairy_garland_wall_deco": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "flat_dirt_gravestone": {
+      "cls": "FlatGravestone",
+      "copy": null,
+      "sound_block": "minecraft:stone",
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": true,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "flat_gravestone": {
+      "cls": "FlatGravestone",
+      "copy": null,
+      "sound_block": "minecraft:stone",
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": true,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "garland_blue_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "garland_colorful_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "garland_green_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "garland_orange_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "garland_purple_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "garland_red_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "garland_wall_deco": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "garland_yellow_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "ghost": {
+      "cls": "Ghost",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "ghost_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "ghost_doormat": {
+      "cls": "SixDirectionalCarpet",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "ghost_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "ghost_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "golden_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "gravestone": {
+      "cls": "Gravestone",
+      "copy": null,
+      "sound_block": "minecraft:stone",
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": true,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "gray_ornament": {
+      "cls": "Ornament",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "green_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_candy_cane_block": {
+      "cls": "Block",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "green_candy_cane_slab": {
+      "cls": "SlabBlock",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "type"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "green_candy_cane_slim": {
+      "cls": "SlimCane",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "part"
+      ],
+      "orient": "opposite",
+      "flammable": false
+    },
+    "green_candy_cane_stairs": {
+      "cls": "StairBlock",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "half",
+        "shape"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "green_cube_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_decorated_christmas_tree_base": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_decorated_christmas_tree_bottom": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_decorated_christmas_tree_middle": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_decorated_christmas_tree_top": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_garland_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_garland_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_ornament": {
+      "cls": "Ornament",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "green_ornament_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_ornament_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_present": {
+      "cls": "Present",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_stocking": {
+      "cls": "Stockings",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.5
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "green_tiny_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "ground_skeleton": {
+      "cls": "Ground_Skeleton",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "half_cobweb": {
+      "cls": "WebBlock",
+      "copy": null,
+      "sound_block": null,
+      "strength": [
+        0.3,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": true,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "hanging_cobweb": {
+      "cls": "WebBlock",
+      "copy": null,
+      "sound_block": null,
+      "strength": [
+        0.3,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": true,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "happy_ghost": {
+      "cls": "Happy_Ghost",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "haunting_ghost": {
+      "cls": "Haunting_Ghost",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "hay_wheelbarrow": {
+      "cls": "WheelBarrow",
+      "copy": null,
+      "sound_block": null,
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "horizontal_garland_wall_deco": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "icicle": {
+      "cls": "CrossTextureBlock",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "icicle_big": {
+      "cls": "CrossTextureBlock",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "icicle_sharp": {
+      "cls": "CrossTextureBlock",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "icicle_straight": {
+      "cls": "CrossTextureBlock",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "icicle_thick": {
+      "cls": "CrossTextureBlock",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "large_pumpkin": {
+      "cls": "Large_Pumpkin",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.6,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "laying_hay_bale": {
+      "cls": "LayingHay",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.3,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "light_blue_ornament": {
+      "cls": "Ornament",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "lit_evil_pumpkin": {
+      "cls": "CarvedPumpkinBlock",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        1.0,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "lit_friendly_pumpkin": {
+      "cls": "CarvedPumpkinBlock",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        1.0,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "lit_screaming_pumpkin": {
+      "cls": "CarvedPumpkinBlock",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        1.0,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "lit_shocked_pumpkin": {
+      "cls": "CarvedPumpkinBlock",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        1.0,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "lit_smile_pumpkin": {
+      "cls": "CarvedPumpkinBlock",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        1.0,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "magenta_ornament": {
+      "cls": "Ornament",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "magenta_present": {
+      "cls": "Present",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "medium_pumpkin": {
+      "cls": "Medium_Pumpkin",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.6,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "mistletoe": {
+      "cls": "CrossTextureBlock",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "mixed_oak_leaves": {
+      "cls": "BlockInit$5",
+      "copy": "OAK_LEAVES",
+      "sound_block": null,
+      "strength": null,
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": true
+    },
+    "mixed_oak_leaves_carpet": {
+      "cls": "SixDirectionalLeaves",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": true
+    },
+    "orange_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "orange_cube_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "orange_oak_leaves": {
+      "cls": "BlockInit$2",
+      "copy": "OAK_LEAVES",
+      "sound_block": null,
+      "strength": null,
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": true
+    },
+    "orange_oak_leaves_carpet": {
+      "cls": "SixDirectionalLeaves",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": true
+    },
+    "orange_ornament": {
+      "cls": "Ornament",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "orange_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "orange_tiny_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "orn_blue_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "orn_blue_wavy_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "orn_golden_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "orn_golden_wavy_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "orn_red_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "orn_red_wavy_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "orn_silver_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "orn_silver_wavy_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "outlined_cobweb": {
+      "cls": "WebBlock",
+      "copy": null,
+      "sound_block": null,
+      "strength": [
+        0.3,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": true,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "pair_of_potions": {
+      "cls": "Pair_Of_Potions",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "pair_of_pumpkins": {
+      "cls": "Pair_Of_Pumpkins",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.6,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "pile_of_birch_wood": {
+      "cls": "PileWood",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.6,
+        0.8
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "pile_of_oak_wood": {
+      "cls": "PileWood",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.6,
+        0.8
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "pile_of_spruce_wood": {
+      "cls": "PileWood",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.6,
+        0.8
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "pine_bottom": {
+      "cls": "Pine",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "pine_middle": {
+      "cls": "Pine",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "pine_top": {
+      "cls": "Pine",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "pink_ornament": {
+      "cls": "Ornament",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "present_doormat": {
+      "cls": "SixDirectionalCarpet",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "present_wall_deco": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "pumpkin_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "pumpkin_doormat": {
+      "cls": "SixDirectionalCarpet",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "pumpkin_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "pumpkin_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "pumpkin_wheelbarrow": {
+      "cls": "WheelBarrow",
+      "copy": null,
+      "sound_block": null,
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "purple_cube_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "purple_decorated_christmas_tree_base": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "purple_decorated_christmas_tree_bottom": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "purple_decorated_christmas_tree_middle": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "purple_decorated_christmas_tree_top": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "purple_garland_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "purple_garland_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "purple_ornament": {
+      "cls": "Ornament",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "purple_ornament_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "purple_ornament_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "purple_present": {
+      "cls": "Present",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "purple_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "purple_tiny_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "pyramid_cobweb": {
+      "cls": "SixDirectionalWeb",
+      "copy": null,
+      "sound_block": null,
+      "strength": [
+        0.3,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": true,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "red_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_candy_cane_block": {
+      "cls": "Block",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "red_candy_cane_slab": {
+      "cls": "SlabBlock",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "type"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "red_candy_cane_slim": {
+      "cls": "SlimCane",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "part"
+      ],
+      "orient": "opposite",
+      "flammable": false
+    },
+    "red_candy_cane_stairs": {
+      "cls": "StairBlock",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "half",
+        "shape"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "red_cube_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_decorated_christmas_tree_base": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_decorated_christmas_tree_bottom": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_decorated_christmas_tree_middle": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_decorated_christmas_tree_top": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_garland_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_garland_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_oak_leaves": {
+      "cls": "BlockInit$3",
+      "copy": "OAK_LEAVES",
+      "sound_block": null,
+      "strength": null,
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": true
+    },
+    "red_oak_leaves_carpet": {
+      "cls": "SixDirectionalLeaves",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": true
+    },
+    "red_ornament": {
+      "cls": "Ornament",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "red_ornament_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_ornament_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_present": {
+      "cls": "Present",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_stocking": {
+      "cls": "Stockings",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.5
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "red_tiny_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "reindeer_doormat": {
+      "cls": "SixDirectionalCarpet",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "santa_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "santa_hat_wall_deco": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "scarecrow": {
+      "cls": "Scarecrow",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.3,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "silver_ornament": {
+      "cls": "Ornament",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "single_bell": {
+      "cls": "JingleBell",
+      "copy": null,
+      "sound_block": "minecraft:iron_block",
+      "strength": [
+        1.0,
+        1.5
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": true,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "single_potion": {
+      "cls": "Single_Potion",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "sitting_skeleton": {
+      "cls": "Sitting_Skeleton",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "skeleton_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "slanted_gravestone": {
+      "cls": "SlantedGravestone",
+      "copy": null,
+      "sound_block": "minecraft:stone",
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": true,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "small_gravestone": {
+      "cls": "SmallGravestone",
+      "copy": null,
+      "sound_block": "minecraft:stone",
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": true,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "small_pumpkin": {
+      "cls": "Small_Pumpkin",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.6,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "snow_covered_pine_bottom": {
+      "cls": "Pine",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "snow_covered_pine_middle": {
+      "cls": "Pine",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "snow_covered_pine_top": {
+      "cls": "Pine",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "snowman": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:snow_block",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "snowman_bottom": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:snow_block",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "snowman_ear_muffs": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:snow_block",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "snowman_grinch": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:snow_block",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "snowman_with_pan": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:snow_block",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "snowman_with_santa_hat": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:snow_block",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "snowman_with_top_hat": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:snow_block",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "snowman_with_ushanka": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:snow_block",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "snowy_fern": {
+      "cls": "TallGrassBlock",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.0,
+        0.0
+      ],
+      "no_occ": false,
+      "no_col": true,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "snowy_grass": {
+      "cls": "TallGrassBlock",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.0,
+        0.0
+      ],
+      "no_occ": false,
+      "no_col": true,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "snowy_grass_block": {
+      "cls": "GrassBlock",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.6,
+        0.6
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "snowy_oak_leaves": {
+      "cls": "BlockInit$6",
+      "copy": "OAK_LEAVES",
+      "sound_block": null,
+      "strength": null,
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": true
+    },
+    "snowy_oak_leaves_carpet": {
+      "cls": "SixDirectionalLeaves",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": true
+    },
+    "snowy_pine_bottom": {
+      "cls": "Pine",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "snowy_pine_middle": {
+      "cls": "Pine",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "snowy_pine_top": {
+      "cls": "Pine",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "snowy_spruce_leaves": {
+      "cls": "BlockInit$7",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": null,
+      "strength": null,
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": true
+    },
+    "snowy_spruce_leaves_carpet": {
+      "cls": "SixDirectionalLeaves",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": true
+    },
+    "snowy_tall_fern": {
+      "cls": "DoublePlantBlock",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.0,
+        0.0
+      ],
+      "no_occ": false,
+      "no_col": true,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "half"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "snowy_tall_grass": {
+      "cls": "DoublePlantBlock",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.0,
+        0.0
+      ],
+      "no_occ": false,
+      "no_col": true,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "half"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "sock_doormat": {
+      "cls": "SixDirectionalCarpet",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "spider_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "spider_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "spider_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "spooky_cobweb": {
+      "cls": "WebBlock",
+      "copy": null,
+      "sound_block": null,
+      "strength": [
+        0.3,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": true,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "square_gravestone": {
+      "cls": "SquareGravestone",
+      "copy": null,
+      "sound_block": "minecraft:stone",
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": true,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "standing_broomstick": {
+      "cls": "StandingBroom",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.3,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "standing_hay_bale": {
+      "cls": "StandingHay",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.3,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "standing_rake": {
+      "cls": "StandingRake",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.3,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "standing_shovel": {
+      "cls": "StandingShovel",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.4,
+        0.6
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "star_wall_deco": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "stars_wall_deco": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "stocking_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "stocking_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "stone_cross": {
+      "cls": "Cross",
+      "copy": null,
+      "sound_block": "minecraft:stone",
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": true,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "tall_gravestone": {
+      "cls": "TallGravestone",
+      "copy": null,
+      "sound_block": "minecraft:stone",
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": true,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "three_potions": {
+      "cls": "Three_Potions",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "three_pumpkins": {
+      "cls": "Three_Pumpkins",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.6,
+        1.0
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "tree_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "tree_doormat": {
+      "cls": "SixDirectionalCarpet",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "triangle_cobweb": {
+      "cls": "WebBlock",
+      "copy": null,
+      "sound_block": null,
+      "strength": [
+        0.3,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": true,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "unmeltable_snow": {
+      "cls": "UnmeltableSnowLayer",
+      "copy": null,
+      "sound_block": "minecraft:snow_block",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": true,
+      "ignited": false,
+      "bs_props": [
+        "layers"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "vertical_garland_wall_deco": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "wavy_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "wavy_garland_blue_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "wavy_garland_colorful_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "wavy_garland_green_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "wavy_garland_orange_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "wavy_garland_purple_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "wavy_garland_red_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "wavy_garland_yellow_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_balloon": {
+      "cls": "Balloon",
+      "copy": null,
+      "sound_block": "minecraft:brain_coral_block",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "white_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_garland_blue_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_garland_colorful_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_garland_green_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_garland_orange_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_garland_purple_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_garland_red_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_garland_yellow_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_orn_blue_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_orn_blue_wavy_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_orn_golden_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_orn_golden_wavy_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_orn_red_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_orn_red_wavy_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_orn_silver_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_orn_silver_wavy_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_stocking": {
+      "cls": "Stockings",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.5
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "white_wavy_garland": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_wavy_garland_blue_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_wavy_garland_colorful_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_wavy_garland_green_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_wavy_garland_orange_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_wavy_garland_purple_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_wavy_garland_red_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "white_wavy_garland_yellow_lights": {
+      "cls": "Garland",
+      "copy": "SPRUCE_LEAVES",
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "shape"
+      ],
+      "orient": "horizontal",
+      "flammable": false
+    },
+    "witch_cauldron": {
+      "cls": "WitchCauldron",
+      "copy": null,
+      "sound_block": "minecraft:iron_block",
+      "strength": [
+        0.3,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "witch_hat": {
+      "cls": "WitchHat",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.3,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "witch_hat_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "witch_hat_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "wooden_cross": {
+      "cls": "Cross",
+      "copy": null,
+      "sound_block": "minecraft:stone",
+      "strength": [
+        0.6,
+        1.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": true,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "wooden_sled": {
+      "cls": "PileWood",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.4,
+        0.6
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "wreath_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "wreath_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "yellow_candy_cane_block": {
+      "cls": "Block",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": false
+    },
+    "yellow_candy_cane_slab": {
+      "cls": "SlabBlock",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "type"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "yellow_candy_cane_slim": {
+      "cls": "SlimCane",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "part"
+      ],
+      "orient": "opposite",
+      "flammable": false
+    },
+    "yellow_candy_cane_stairs": {
+      "cls": "StairBlock",
+      "copy": null,
+      "sound_block": "minecraft:bone_block",
+      "strength": [
+        0.7,
+        0.7
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "half",
+        "shape"
+      ],
+      "orient": "none",
+      "flammable": false
+    },
+    "yellow_cube_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "yellow_decorated_christmas_tree_base": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "yellow_decorated_christmas_tree_bottom": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "yellow_decorated_christmas_tree_middle": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "yellow_decorated_christmas_tree_top": {
+      "cls": "Snowman",
+      "copy": null,
+      "sound_block": "minecraft:oak_planks",
+      "strength": [
+        0.8,
+        1.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "yellow_garland_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "yellow_garland_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "yellow_oak_leaves": {
+      "cls": "BlockInit$1",
+      "copy": "OAK_LEAVES",
+      "sound_block": null,
+      "strength": null,
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [],
+      "orient": "none",
+      "flammable": true
+    },
+    "yellow_oak_leaves_carpet": {
+      "cls": "SixDirectionalLeaves",
+      "copy": null,
+      "sound_block": "minecraft:grass_block",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": true
+    },
+    "yellow_ornament": {
+      "cls": "Ornament",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.2,
+        0.4
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "face",
+        "facing"
+      ],
+      "orient": "face_attached",
+      "flammable": false
+    },
+    "yellow_ornament_wall_deco_1": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "yellow_ornament_wall_deco_2": {
+      "cls": "WallDecoration",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.2,
+        0.2
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "yellow_present": {
+      "cls": "Present",
+      "copy": null,
+      "sound_block": "minecraft:white_wool",
+      "strength": [
+        0.4,
+        0.3
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 0,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "yellow_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    },
+    "yellow_tiny_string_lights": {
+      "cls": "StringLights",
+      "copy": null,
+      "sound_block": "minecraft:glass",
+      "strength": [
+        0.1,
+        0.1
+      ],
+      "no_occ": false,
+      "no_col": false,
+      "light": 15,
+      "req_tool": false,
+      "ignited": false,
+      "bs_props": [
+        "facing",
+        "twinkle"
+      ],
+      "orient": "clockwise",
+      "flammable": false
+    }
+  },
+  "toggle_info_items": [
+    "bat_awake",
+    "bat_sleeping",
+    "blue_stocking",
+    "brown_stocking",
+    "couple_blue_stockings",
+    "couple_brown_stockings",
+    "couple_green_stockings",
+    "couple_red_stockings",
+    "couple_white_stockings",
+    "ghost",
+    "green_stocking",
+    "happy_ghost",
+    "haunting_ghost",
+    "red_stocking",
+    "white_stocking"
+  ],
+  "tabs": {
+    "mcwholidays": {
+      "title": "Macaw's Holidays - Halloween",
+      "icon": "mcwholidays:large_pumpkin",
+      "items": [
+        "mcwholidays:small_pumpkin",
+        "mcwholidays:medium_pumpkin",
+        "mcwholidays:large_pumpkin",
+        "mcwholidays:pair_of_pumpkins",
+        "mcwholidays:three_pumpkins",
+        "mcwholidays:single_potion",
+        "mcwholidays:pair_of_potions",
+        "mcwholidays:three_potions",
+        "mcwholidays:wooden_cross",
+        "mcwholidays:stone_cross",
+        "mcwholidays:gravestone",
+        "mcwholidays:square_gravestone",
+        "mcwholidays:small_gravestone",
+        "mcwholidays:flat_gravestone",
+        "mcwholidays:tall_gravestone",
+        "mcwholidays:slanted_gravestone",
+        "mcwholidays:flat_dirt_gravestone",
+        "mcwholidays:ghost",
+        "mcwholidays:witch_hat",
+        "mcwholidays:yellow_oak_leaves_carpet",
+        "mcwholidays:orange_oak_leaves_carpet",
+        "mcwholidays:red_oak_leaves_carpet",
+        "mcwholidays:brown_oak_leaves_carpet",
+        "mcwholidays:mixed_oak_leaves_carpet",
+        "mcwholidays:yellow_oak_leaves",
+        "mcwholidays:orange_oak_leaves",
+        "mcwholidays:red_oak_leaves",
+        "mcwholidays:brown_oak_leaves",
+        "mcwholidays:mixed_oak_leaves",
+        "mcwholidays:carved_friendly_pumpkin",
+        "mcwholidays:lit_friendly_pumpkin",
+        "mcwholidays:carved_screaming_pumpkin",
+        "mcwholidays:lit_screaming_pumpkin",
+        "mcwholidays:carved_evil_pumpkin",
+        "mcwholidays:lit_evil_pumpkin",
+        "mcwholidays:carved_shocked_pumpkin",
+        "mcwholidays:lit_shocked_pumpkin",
+        "mcwholidays:carved_smile_pumpkin",
+        "mcwholidays:lit_smile_pumpkin",
+        "mcwholidays:bat_doormat",
+        "mcwholidays:ghost_doormat",
+        "mcwholidays:pumpkin_doormat",
+        "mcwholidays:pumpkin_balloon",
+        "mcwholidays:orange_balloon",
+        "mcwholidays:black_balloon",
+        "mcwholidays:skeleton_balloon",
+        "mcwholidays:ghost_balloon",
+        "mcwholidays:spider_balloon",
+        "mcwholidays:standing_rake",
+        "mcwholidays:standing_broomstick",
+        "mcwholidays:standing_hay_bale",
+        "mcwholidays:laying_hay_bale",
+        "mcwholidays:pumpkin_wheelbarrow",
+        "mcwholidays:hay_wheelbarrow",
+        "mcwholidays:scarecrow",
+        "mcwholidays:bat_sleeping",
+        "mcwholidays:witch_cauldron",
+        "mcwholidays:ground_skeleton",
+        "mcwholidays:sitting_skeleton",
+        "mcwholidays:half_cobweb",
+        "mcwholidays:triangle_cobweb",
+        "mcwholidays:outlined_cobweb",
+        "mcwholidays:hanging_cobweb",
+        "mcwholidays:spooky_cobweb",
+        "mcwholidays:cornered_cobweb",
+        "mcwholidays:chaotic_cobweb",
+        "mcwholidays:pyramid_cobweb",
+        "mcwholidays:pumpkin_wall_deco_1",
+        "mcwholidays:pumpkin_wall_deco_2",
+        "mcwholidays:spider_wall_deco_1",
+        "mcwholidays:spider_wall_deco_2",
+        "mcwholidays:witch_hat_wall_deco_1",
+        "mcwholidays:witch_hat_wall_deco_2",
+        "mcwholidays:cat_wall_deco_1",
+        "mcwholidays:bat_wall_deco_1",
+        "mcwholidays:bat_wall_deco_2",
+        "mcwholidays:bat_wall_deco_3",
+        "mcwholidays:ghost_wall_deco_1",
+        "mcwholidays:ghost_wall_deco_2"
+      ]
+    },
+    "christmas": {
+      "title": "Macaw's Holidays - Christmas",
+      "icon": "mcwholidays:big_red_present",
+      "items": [
+        "mcwholidays:snowy_grass",
+        "mcwholidays:snowy_fern",
+        "mcwholidays:snowy_tall_grass",
+        "mcwholidays:snowy_tall_fern",
+        "mcwholidays:snowy_grass_block",
+        "mcwholidays:snowy_oak_leaves",
+        "mcwholidays:snowy_oak_leaves_carpet",
+        "mcwholidays:snowy_spruce_leaves",
+        "mcwholidays:snowy_spruce_leaves_carpet",
+        "mcwholidays:pine_top",
+        "mcwholidays:pine_middle",
+        "mcwholidays:pine_bottom",
+        "mcwholidays:snowy_pine_top",
+        "mcwholidays:snowy_pine_middle",
+        "mcwholidays:snowy_pine_bottom",
+        "mcwholidays:snow_covered_pine_top",
+        "mcwholidays:snow_covered_pine_middle",
+        "mcwholidays:snow_covered_pine_bottom",
+        "mcwholidays:christmas_tree_top",
+        "mcwholidays:christmas_tree_middle",
+        "mcwholidays:christmas_tree_bottom",
+        "mcwholidays:christmas_tree_base",
+        "mcwholidays:blue_decorated_christmas_tree_top",
+        "mcwholidays:blue_decorated_christmas_tree_middle",
+        "mcwholidays:blue_decorated_christmas_tree_bottom",
+        "mcwholidays:blue_decorated_christmas_tree_base",
+        "mcwholidays:red_decorated_christmas_tree_top",
+        "mcwholidays:red_decorated_christmas_tree_middle",
+        "mcwholidays:red_decorated_christmas_tree_bottom",
+        "mcwholidays:red_decorated_christmas_tree_base",
+        "mcwholidays:green_decorated_christmas_tree_top",
+        "mcwholidays:green_decorated_christmas_tree_middle",
+        "mcwholidays:green_decorated_christmas_tree_bottom",
+        "mcwholidays:green_decorated_christmas_tree_base",
+        "mcwholidays:yellow_decorated_christmas_tree_top",
+        "mcwholidays:yellow_decorated_christmas_tree_middle",
+        "mcwholidays:yellow_decorated_christmas_tree_bottom",
+        "mcwholidays:yellow_decorated_christmas_tree_base",
+        "mcwholidays:purple_decorated_christmas_tree_top",
+        "mcwholidays:purple_decorated_christmas_tree_middle",
+        "mcwholidays:purple_decorated_christmas_tree_bottom",
+        "mcwholidays:purple_decorated_christmas_tree_base",
+        "mcwholidays:colorful_decorated_christmas_tree_top",
+        "mcwholidays:colorful_decorated_christmas_tree_middle",
+        "mcwholidays:colorful_decorated_christmas_tree_bottom",
+        "mcwholidays:colorful_decorated_christmas_tree_base",
+        "mcwholidays:garland",
+        "mcwholidays:wavy_garland",
+        "mcwholidays:orn_golden_garland",
+        "mcwholidays:orn_golden_wavy_garland",
+        "mcwholidays:orn_silver_garland",
+        "mcwholidays:orn_silver_wavy_garland",
+        "mcwholidays:orn_red_garland",
+        "mcwholidays:orn_red_wavy_garland",
+        "mcwholidays:orn_blue_garland",
+        "mcwholidays:orn_blue_wavy_garland",
+        "mcwholidays:garland_colorful_lights",
+        "mcwholidays:wavy_garland_colorful_lights",
+        "mcwholidays:garland_blue_lights",
+        "mcwholidays:wavy_garland_blue_lights",
+        "mcwholidays:garland_green_lights",
+        "mcwholidays:wavy_garland_green_lights",
+        "mcwholidays:garland_red_lights",
+        "mcwholidays:wavy_garland_red_lights",
+        "mcwholidays:garland_orange_lights",
+        "mcwholidays:wavy_garland_orange_lights",
+        "mcwholidays:garland_yellow_lights",
+        "mcwholidays:wavy_garland_yellow_lights",
+        "mcwholidays:garland_purple_lights",
+        "mcwholidays:wavy_garland_purple_lights",
+        "mcwholidays:white_garland",
+        "mcwholidays:white_wavy_garland",
+        "mcwholidays:white_orn_golden_garland",
+        "mcwholidays:white_orn_golden_wavy_garland",
+        "mcwholidays:white_orn_silver_garland",
+        "mcwholidays:white_orn_silver_wavy_garland",
+        "mcwholidays:white_orn_red_garland",
+        "mcwholidays:white_orn_red_wavy_garland",
+        "mcwholidays:white_orn_blue_garland",
+        "mcwholidays:white_orn_blue_wavy_garland",
+        "mcwholidays:white_garland_colorful_lights",
+        "mcwholidays:white_wavy_garland_colorful_lights",
+        "mcwholidays:white_garland_blue_lights",
+        "mcwholidays:white_wavy_garland_blue_lights",
+        "mcwholidays:white_garland_green_lights",
+        "mcwholidays:white_wavy_garland_green_lights",
+        "mcwholidays:white_garland_red_lights",
+        "mcwholidays:white_wavy_garland_red_lights",
+        "mcwholidays:white_garland_orange_lights",
+        "mcwholidays:white_wavy_garland_orange_lights",
+        "mcwholidays:white_garland_yellow_lights",
+        "mcwholidays:white_wavy_garland_yellow_lights",
+        "mcwholidays:white_garland_purple_lights",
+        "mcwholidays:white_wavy_garland_purple_lights",
+        "mcwholidays:colorful_string_lights",
+        "mcwholidays:green_string_lights",
+        "mcwholidays:red_string_lights",
+        "mcwholidays:blue_string_lights",
+        "mcwholidays:purple_string_lights",
+        "mcwholidays:orange_string_lights",
+        "mcwholidays:yellow_string_lights",
+        "mcwholidays:colorful_cube_string_lights",
+        "mcwholidays:green_cube_string_lights",
+        "mcwholidays:red_cube_string_lights",
+        "mcwholidays:blue_cube_string_lights",
+        "mcwholidays:purple_cube_string_lights",
+        "mcwholidays:orange_cube_string_lights",
+        "mcwholidays:yellow_cube_string_lights",
+        "mcwholidays:colorful_tiny_string_lights",
+        "mcwholidays:green_tiny_string_lights",
+        "mcwholidays:red_tiny_string_lights",
+        "mcwholidays:blue_tiny_string_lights",
+        "mcwholidays:purple_tiny_string_lights",
+        "mcwholidays:orange_tiny_string_lights",
+        "mcwholidays:yellow_tiny_string_lights",
+        "mcwholidays:red_candy_cane_block",
+        "mcwholidays:red_candy_cane_stairs",
+        "mcwholidays:red_candy_cane_slab",
+        "mcwholidays:blue_candy_cane_block",
+        "mcwholidays:blue_candy_cane_stairs",
+        "mcwholidays:blue_candy_cane_slab",
+        "mcwholidays:green_candy_cane_block",
+        "mcwholidays:green_candy_cane_stairs",
+        "mcwholidays:green_candy_cane_slab",
+        "mcwholidays:yellow_candy_cane_block",
+        "mcwholidays:yellow_candy_cane_stairs",
+        "mcwholidays:yellow_candy_cane_slab",
+        "mcwholidays:red_candy_cane_slim",
+        "mcwholidays:blue_candy_cane_slim",
+        "mcwholidays:green_candy_cane_slim",
+        "mcwholidays:yellow_candy_cane_slim",
+        "mcwholidays:couple_green_presents",
+        "mcwholidays:green_present",
+        "mcwholidays:big_green_present",
+        "mcwholidays:couple_red_presents",
+        "mcwholidays:red_present",
+        "mcwholidays:big_red_present",
+        "mcwholidays:couple_blue_presents",
+        "mcwholidays:blue_present",
+        "mcwholidays:big_blue_present",
+        "mcwholidays:couple_dark_blue_presents",
+        "mcwholidays:dark_blue_present",
+        "mcwholidays:big_dark_blue_present",
+        "mcwholidays:couple_yellow_presents",
+        "mcwholidays:yellow_present",
+        "mcwholidays:big_yellow_present",
+        "mcwholidays:couple_cyan_presents",
+        "mcwholidays:cyan_present",
+        "mcwholidays:big_cyan_present",
+        "mcwholidays:couple_purple_presents",
+        "mcwholidays:purple_present",
+        "mcwholidays:big_purple_present",
+        "mcwholidays:couple_magenta_presents",
+        "mcwholidays:magenta_present",
+        "mcwholidays:big_magenta_present",
+        "mcwholidays:snowman_bottom",
+        "mcwholidays:snowman_with_pan",
+        "mcwholidays:snowman_with_santa_hat",
+        "mcwholidays:snowman_grinch",
+        "mcwholidays:snowman_ear_muffs",
+        "mcwholidays:snowman_with_ushanka",
+        "mcwholidays:snowman_with_top_hat",
+        "mcwholidays:snowman",
+        "mcwholidays:present_doormat",
+        "mcwholidays:reindeer_doormat",
+        "mcwholidays:tree_doormat",
+        "mcwholidays:sock_doormat",
+        "mcwholidays:white_balloon",
+        "mcwholidays:red_balloon",
+        "mcwholidays:green_balloon",
+        "mcwholidays:golden_balloon",
+        "mcwholidays:tree_balloon",
+        "mcwholidays:santa_balloon",
+        "mcwholidays:candy_cane_balloon",
+        "mcwholidays:red_ornament",
+        "mcwholidays:orange_ornament",
+        "mcwholidays:yellow_ornament",
+        "mcwholidays:green_ornament",
+        "mcwholidays:cyan_ornament",
+        "mcwholidays:light_blue_ornament",
+        "mcwholidays:blue_ornament",
+        "mcwholidays:purple_ornament",
+        "mcwholidays:magenta_ornament",
+        "mcwholidays:pink_ornament",
+        "mcwholidays:gray_ornament",
+        "mcwholidays:silver_ornament",
+        "mcwholidays:single_bell",
+        "mcwholidays:couple_bells",
+        "mcwholidays:red_stocking",
+        "mcwholidays:white_stocking",
+        "mcwholidays:blue_stocking",
+        "mcwholidays:green_stocking",
+        "mcwholidays:brown_stocking",
+        "mcwholidays:pile_of_oak_wood",
+        "mcwholidays:pile_of_spruce_wood",
+        "mcwholidays:pile_of_birch_wood",
+        "mcwholidays:wooden_sled",
+        "mcwholidays:standing_shovel",
+        "mcwholidays:mistletoe",
+        "mcwholidays:icicle",
+        "mcwholidays:icicle_big",
+        "mcwholidays:icicle_thick",
+        "mcwholidays:icicle_straight",
+        "mcwholidays:icicle_sharp",
+        "mcwholidays:bell_wall_deco_1",
+        "mcwholidays:bell_wall_deco_2",
+        "mcwholidays:bell_wall_deco_3",
+        "mcwholidays:bell_wall_deco_4",
+        "mcwholidays:bells_wall_deco_1",
+        "mcwholidays:bells_wall_deco_2",
+        "mcwholidays:present_wall_deco",
+        "mcwholidays:santa_hat_wall_deco",
+        "mcwholidays:stocking_wall_deco_1",
+        "mcwholidays:stocking_wall_deco_2",
+        "mcwholidays:wreath_wall_deco_1",
+        "mcwholidays:wreath_wall_deco_2",
+        "mcwholidays:star_wall_deco",
+        "mcwholidays:stars_wall_deco",
+        "mcwholidays:garland_wall_deco",
+        "mcwholidays:fairy_garland_wall_deco",
+        "mcwholidays:colorful_garland_wall_deco_1",
+        "mcwholidays:colorful_garland_wall_deco_2",
+        "mcwholidays:red_garland_wall_deco_1",
+        "mcwholidays:red_garland_wall_deco_2",
+        "mcwholidays:blue_garland_wall_deco_1",
+        "mcwholidays:blue_garland_wall_deco_2",
+        "mcwholidays:green_garland_wall_deco_1",
+        "mcwholidays:green_garland_wall_deco_2",
+        "mcwholidays:yellow_garland_wall_deco_1",
+        "mcwholidays:yellow_garland_wall_deco_2",
+        "mcwholidays:purple_garland_wall_deco_1",
+        "mcwholidays:purple_garland_wall_deco_2",
+        "mcwholidays:horizontal_garland_wall_deco",
+        "mcwholidays:vertical_garland_wall_deco",
+        "mcwholidays:bottom_garland_wall_deco_1",
+        "mcwholidays:bottom_garland_wall_deco_2",
+        "mcwholidays:red_ornament_wall_deco_1",
+        "mcwholidays:red_ornament_wall_deco_2",
+        "mcwholidays:blue_ornament_wall_deco_1",
+        "mcwholidays:blue_ornament_wall_deco_2",
+        "mcwholidays:green_ornament_wall_deco_1",
+        "mcwholidays:green_ornament_wall_deco_2",
+        "mcwholidays:yellow_ornament_wall_deco_1",
+        "mcwholidays:yellow_ornament_wall_deco_2",
+        "mcwholidays:purple_ornament_wall_deco_1",
+        "mcwholidays:purple_ornament_wall_deco_2",
+        "mcwholidays:candy_cane",
+        "mcwholidays:unmeltable_snow"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "template": "minecraft:oak_stairs",
+  "item": true,
+  "properties": {
+    "hardness": 2.0,
+    "explosion_resistance": 2.0,
+    "sounds": "minecraft:quartz_block",
+    "requires_tool": false,
+    "occludes": false,
+    "light": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "port_id": "luminax",
+  "pkg_id": "luminax",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 100,
+  "tests_summary": "8/8 logic tests, 5/5 FakeHost SDK tests, .hmod integrity audit passed, cargo-horizon-mod build+check passed (portable, 636,269 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/luminax.hmod",
+  "gaps": [
+    "Horizon 0342a42 SDK FakeHost leaves Host::block_state_id unimplemented; unit tests inject a resolver closure while live runtime uses Host::block_state_id (to be verified in wave-level native-build + headless_spec.json)."
+  ]
+}

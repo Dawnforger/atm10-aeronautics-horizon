@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:cyan_stained_glass_pane",
+  "properties": {
+    "sounds": "minecraft:glass",
+    "hardness": 0.3,
+    "explosion_resistance": 0.3,
+    "map_color": 23
+  },
+  "item": true
+}

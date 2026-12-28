@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "potionsmaster:pestle",
+    "minecraft:ender_pearl",
+    "potionsmaster:tile_mortar"
+  ],
+  "result": {
+    "id": "potionsmaster:ender_powder",
+    "count": 1
+  }
+}

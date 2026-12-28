@@ -1,0 +1,21 @@
+{
+  "port_id": "createpropulsion",
+  "pkg_id": "createpropulsion",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "logic: 15/15 passed; FakeHost SDK: 4/4 passed; check.sh: OK (736,485B portable native .hmod)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/createpropulsion.hmod",
+  "gaps": [
+    "Sable rigid-body physics force application and moving contraption assembly (Sable absent on Horizon 0342a42); assembler/contraption tools perform bounded 6-connected BFS scan",
+    "29 of 47 recipes skipped (create:crushing/mixing/splashing/cutting/deploying/item_application/pressing or external mod ingredients)",
+    "Platinum ore worldgen: configured_feature uses 1.21.1 format (left out by 26.3/26.4.1 loader warning) and NeoForge biome modifiers are unsupported",
+    "Custom flowing fluid blocks (turpentine, coral, oxidizer) not registered; buckets fill machines directly on right-click",
+    "In-memory machine state keyed by (dim, pos) is not yet persisted to block entity NBT across restarts",
+    "Client-side custom plume shaders/Pinwheel rendering, Ponder scenes, ComputerCraft peripherals, and NeoForge Mixins not ported",
+    "Upstream jar omits LICENSE file (MIT declared in META-INF/neoforge.mods.toml; attribution preserved in NOTICE) and omits cable_spool.png (clean-room 16x16 texture generated)",
+    "SDK FakeHost leaves Backend::level_best_neighbor_signal unimplemented; live redstone updates use BlockPart::neighbor_changed on server"
+  ]
+}

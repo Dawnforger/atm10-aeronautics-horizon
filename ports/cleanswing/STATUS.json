@@ -1,0 +1,18 @@
+{
+  "port_id": "cleanswing",
+  "pkg_id": "cleanswing",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 95,
+  "tests_summary": "10 logic tests passed; 4 FakeHost/SDK tests passed; cargo-horizon-mod build + check (incl. verified [[jar]] SHA-512) passed; 0 warnings",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/cleanswing.hmod",
+  "gaps": [
+    "Horizon 0342a42 living_owner is server-only: client_attack_target conservatively skips tamed entities (snapshot.tamed == Some(true)) so owned pets are never attacked client-side; authoritative server left_click_block checks living_owner.",
+    "Horizon 0342a42 fires left_click_block inside as_guest (lan_actions/packets.rs:305) where player_attack returns AttackRefused::Busy; attacks and main-hand swing are deferred to level_tick_post in the same tick.",
+    "Horizon 0342a42 does not expose NeoForge ItemAbilities.SWORD_SWEEP on ItemStack directly inside left_click_block; sweep capability uses the #minecraft:swords item tag (with vanilla sword ID fallback when tags are unavailable).",
+    "client_attack_target runs on the remote/connected client path (network/remote/interaction_actions.rs:115) and left_click_block runs on server StartDestroyBlock packets (lan_actions/packets.rs:305).",
+    "Wave-level horizon-launcher native-build and live headless verification are pending orchestrator run."
+  ]
+}

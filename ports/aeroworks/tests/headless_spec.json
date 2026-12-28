@@ -1,0 +1,86 @@
+{
+  "mod_id": "aeroworks",
+  "namespaces": [
+    "aeroworks"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p aeroworks:wheel_module 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~ ~ ~2 aeroworks:control_desk"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~2 ~ ~2 aeroworks:gyroscope"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~4 ~ ~2 aeroworks:mechanical_servo"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~6 ~ ~2 aeroworks:stepper_servo"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~8 ~ ~2 aeroworks:joystick"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks version"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Create: Aeroworks Horizon port"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks modules"
+    },
+    {
+      "action": "assert_message",
+      "contains": "34 total"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "aeroworks status:"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks transform aeroworks:red_wheel_module minecraft:copper_ingot"
+    },
+    {
+      "action": "assert_message",
+      "contains": "aeroworks:copper_wheel_module"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks gyro 0 64 0 256"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Level"
+    },
+    {
+      "action": "command",
+      "cmd": "aeroworks inspect 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "output=15"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*aeroworks",
+    "panicked at.*aeroworks",
+    "Part is attached twice",
+    "unregistered recipe serializer"
+  ]
+}

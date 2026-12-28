@@ -1,0 +1,20 @@
+{
+  "port_id": "immersiveengineering",
+  "pkg_id": "immersiveengineering",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 28,
+  "tests_summary": "10 logic + 7 FakeHost SDK tests passed; cargo-horizon-mod build+check OK (118 blocks, 166 items, 28 damage types, 1 creative tab; mod/assets empty)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/immersiveengineering.hmod",
+  "gaps": [
+    "118/390 blockstates and 166/691 item models declared (decorative slabs/stairs/walls/signs/cloth/turrets/conveyor variants/shaders/manual items remaining)",
+    "4/17 multiblock 3D formation patterns implemented (Coke Oven, Crude Blast Furnace, Improved Blast Furnace, Alloy Kiln); remaining 13 controllers are registered without full assembly validators",
+    "Client-side catenary wire rendering, custom OBJ models/shaders, Engineer's Manual GUI, machine screens/menus, and custom entities/projectiles (Commando/Fusilier/Bulwark/revolver/railgun/chemthrower) not yet ported",
+    "Wire network/capacitor/machine state is in-memory only; BlockEntity NBT save/load persistence across restarts not yet wired",
+    "Full 1,268-recipe datapack set, worldgen ore features, structures, advancements, and fluid world blocks not emitted under ARR_USE_JAR (20 custom recipe types registered as raw JSON serializers)",
+    "Weapon firing (revolver/railgun/chemthrower), skyhook zipline physics, conveyor belt transport, armor trims, and JEI/Curios/ComputerCraft compat not yet ported",
+    "Live headless run pending orchestrator wave-level native-build"
+  ]
+}

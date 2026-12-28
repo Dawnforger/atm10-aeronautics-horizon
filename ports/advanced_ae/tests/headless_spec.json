@@ -1,0 +1,50 @@
+{
+  "mod_id": "advanced_ae",
+  "namespaces": [
+    "advanced_ae",
+    "ae2",
+    "curios"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "aae info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Advanced AE v0.1.0-alpha.1"
+    },
+    {
+      "action": "command",
+      "cmd": "aae reaction list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "quantum_alloy"
+    },
+    {
+      "action": "command",
+      "cmd": "aae qc check 5 5 5 4 4 1 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "5 GiB"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p advanced_ae:quantum_alloy 4"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p advanced_ae:quantum_helmet 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~ ~ ~2 advanced_ae:quantum_core"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*advanced_ae",
+    "panicked at.*advanced_ae"
+  ]
+}

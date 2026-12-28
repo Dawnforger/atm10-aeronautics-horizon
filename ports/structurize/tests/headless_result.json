@@ -1,0 +1,97 @@
+{
+  "mod_id": "structurize",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-dbd2c2c33b96/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded blueprints (1): big_well\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='big_well' matched=True seen=['Loaded blueprints (1): big_well', 'Loaded blueprints (1): big_well']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"That's a 4 by 5 blocks square\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='4 by 5 blocks square' matched=True seen=['Loaded blueprints (1): big_well', 'Loaded blueprints (1): big_well', \"That's a 4 by 5 blocks square\", \"That's a 4 by 5 blocks square\", 'Loaded blueprints (1): big_well']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Build Tool] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 70, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Added tag 'groundlevel' to (0, 71, 0) on anchor (0, 70, 0).\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='groundlevel' matched=True seen=[\"Added tag 'groundlevel' to (0, 71, 0) on anchor (0, 70, 0).\", 'Changed the block at 0, 70, 0', 'Gave 1 [Build Tool] to Player93151', \"That's a 4 by 5 blocks square\", 'Loaded blueprints (1): big_well']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Tag Anchor (0, 70, 0): (0,1,0): [groundlevel]\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='groundlevel' matched=True seen=[\"Added tag 'groundlevel' to (0, 71, 0) on anchor (0, 70, 0).\", 'Changed the block at 0, 70, 0', 'Gave 1 [Build Tool] to Player93151', \"That's a 4 by 5 blocks square\", 'Loaded blueprints (1): big_well']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Queued solid cube (27 blocks) at (5, 70, 5) [op #1].\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='27 blocks' matched=True seen=[\"Added tag 'groundlevel' to (0, 71, 0) on anchor (0, 70, 0).\", 'Changed the block at 0, 70, 0', 'Gave 1 [Build Tool] to Player93151', \"That's a 4 by 5 blocks square\", 'Loaded blueprints (1): big_well']"
+    },
+    {
+      "step": "12:wait",
+      "ok": true,
+      "detail": "slept 0.5s"
+    },
+    {
+      "step": "13:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:stone\",\"loaded\":true,\"pos\":[5,70,5],\"state\":\"minecraft:stone\"}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Adding undo of operation #1 to processing.\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_message",
+      "ok": true,
+      "detail": "needle='Adding undo' matched=True seen=[\"Added tag 'groundlevel' to (0, 71, 0) on anchor (0, 70, 0).\", 'Changed the block at 0, 70, 0', 'Gave 1 [Build Tool] to Player93151', \"That's a 4 by 5 blocks square\", 'Loaded blueprints (1): big_well']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 4 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/ed12e56f7d62eddb\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5000 images in 4796 places (204 repeats share one)\nHorizon: block sprites: 1327 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.44s\nload pack tables: 0.52s\nload items: 0.65s\nHorizon: resources loaded in 0.7s; 37852 block states, 1696 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-structurize-1244396-54183.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 292.702443ms\nHorizon: live features ready in 351.939958ms\nHorizon: network recipes key: mods=b0c71c features=fcf011 packs=9be437 resources=b963b5 defaults=32831a recipes=ddcd9f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=cd413f features=1a0503 packs=861bb0 resources=4da8c6 defaults=b40543 recipes=1c4782\nHorizon: the network recipes are built (16 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.84
+}

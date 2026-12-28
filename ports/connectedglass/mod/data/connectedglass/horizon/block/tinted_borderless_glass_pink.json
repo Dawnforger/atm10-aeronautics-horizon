@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:tinted_glass",
+  "item": true,
+  "properties": {
+    "hardness": 0.3,
+    "explosion_resistance": 0.3,
+    "sounds": "minecraft:glass",
+    "occludes": false,
+    "requires_tool": false
+  }
+}

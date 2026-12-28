@@ -1,0 +1,89 @@
+{
+  "mod_id": "mahoutsukai",
+  "namespaces": [
+    "mahoutsukai"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s mahoutsukai:dagger 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mahoutsukai:dagger",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s mahoutsukai:scroll_boundary_drain_life 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mahoutsukai:scroll_boundary_drain_life",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 70 0 mahoutsukai:mana_circuit"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 70, 0],
+      "contains": "mahoutsukai:mana_circuit"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 70 0 mahoutsukai:mahoujin"
+    },
+    {
+      "action": "assert_block",
+      "pos": [1, 70, 0],
+      "contains": "mahoutsukai:mahoujin"
+    },
+    {
+      "action": "command",
+      "cmd": "addmaxmahou 1000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Max Mahou is now 1100"
+    },
+    {
+      "action": "command",
+      "cmd": "addmahou 500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Mahou is now 600/1100"
+    },
+    {
+      "action": "command",
+      "cmd": "mahoukodoku 30"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set Kodoku to 30"
+    },
+    {
+      "action": "command",
+      "cmd": "mahoustatus"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Mahou 600/1100"
+    },
+    {
+      "action": "command",
+      "cmd": "mahoucancel"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cancelled"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*mahoutsukai",
+    "panicked at.*mahoutsukai",
+    "Part is attached twice"
+  ]
+}

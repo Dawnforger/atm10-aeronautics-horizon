@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "aeroworks:item/throttle_quadrant_module"
+  }
+}

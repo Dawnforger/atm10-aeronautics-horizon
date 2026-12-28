@@ -1,0 +1,10 @@
+{
+  "name": "apothic_attributes.sundering",
+  "effects": [
+    {
+      "id": "apothic_attributes:sundering",
+      "duration": 1800,
+      "amplifier": 1
+    }
+  ]
+}

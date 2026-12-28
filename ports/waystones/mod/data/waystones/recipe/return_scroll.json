@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": "minecraft:ink_sac",
+    "G": "minecraft:gold_nugget",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    "GEG",
+    "PPP"
+  ],
+  "result": {
+    "id": "waystones:return_scroll",
+    "count": 3
+  }
+}

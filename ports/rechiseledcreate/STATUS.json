@@ -1,0 +1,21 @@
+{
+  "port_id": "rechiseledcreate",
+  "pkg_id": "rechiseledcreate",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 78,
+  "tests_summary": "16/16 logic tests passed (0 warnings), 6/6 FakeHost SDK tests passed (0 warnings), build_content clean-room (242 blocks, 25 families, 242 item defs), cargo-horizon-mod build+check OK (portable, 315666 bytes, ARR [[jar]] verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/rechiseledcreate.hmod",
+  "gaps": [
+    "Create kinetic shaft network and Flywheel/Visual rotating renderers (MechanicalChiselRenderer, MechanicalChiselVisual, MechanicalChiselItemRenderer) are absent standalone; speed defaults to 32 RPM and can be set via /rechiseledcreate set_speed <x> <y> <z> <rpm> (stress impact 3.0 SU/RPM recorded in rules).",
+    "Create DirectBeltInputBehaviour/funnel export and SawFilterSlot UI overlay are replaced by Horizon ITEMS capability (insert from all faces except DOWN, extract DOWN), adjacent-container/item-entity ejection, sneak-right-click filter assignment, and /rechiseledcreate set_filter|clear_filter commands.",
+    "MechanicalChiselBlock.updateEntityAfterFallOn (top-surface item entity pickup) and Create PlacementHelper chain placement are not yet wired.",
+    "Upstream mechanical_chisel crafting recipe (create:andesite_casing + rechiseled:chisel) replaced with standalone vanilla recipe (minecraft:andesite + minecraft:iron_ingot + minecraft:stonecutter) because Create/Rechiseled are not loaded standalone.",
+    "ARR_USE_JAR client-only [[jar]] layer supplies assets/rechiseledcreate and assets/minecraft/atlases from player's local jar; mechanical_chisel and stair models still reference create: and rechiseled: parent/texture IDs when those parent jars are absent.",
+    "Fusion connected-texture .png.mcmeta layouts (115 files for *_connecting variants) are not natively rendered by Horizon 0342a42; blocks remain fully functional and distinguishable by ID/recipe.",
+    "Horizon 0342a42 horizon/block/*.json does not accept occludes or skip_same_block_faces fields; window blocks inherit translucency/occlusion from minecraft:glass with declared axis=x/y/z state properties.",
+    "JEI/REI compatibility plugins and Rechiseled interactive chisel GUI integration depend on absent parent mods."
+  ]
+}

@@ -1,0 +1,19 @@
+id = "ae2ct"
+name = "AE2:Crafting Tree"
+version = "0.1.0-alpha.1"
+description = "Unofficial clean-room Horizon port of AE2:Crafting Tree (All Rights Reserved). Implements crafting tree builder, compact/loose layout, missing-only filtering, viewport pan/zoom/navigation, config & settings, tooltips, wire codec, and PNG diagram export."
+authors = ["Neuvillette", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "ae2ct"
+version = "1.21.1-1.1.1"
+sha512 = "e3972c2eadbb643c2be9ad0d4bf409f32c8aa60774084ac7c27593af41be555fc4fceaa7004a6198a14caa8dd878cd7a94a7374408520e3aeaa26231b3470bf6"
+take = ["assets/ae2ct"]

@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:oak_stairs",
+  "properties": {
+    "hardness": 0.7,
+    "explosion_resistance": 0.7,
+    "sounds": "minecraft:bone_block"
+  },
+  "item": true
+}

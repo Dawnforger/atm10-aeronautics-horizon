@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ars_creo:block/starbuncle_wheel"
+    },
+    "facing=south": {
+      "model": "ars_creo:block/starbuncle_wheel",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "ars_creo:block/starbuncle_wheel",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "ars_creo:block/starbuncle_wheel",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "ars_creo:block/starbuncle_wheel",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "ars_creo:block/starbuncle_wheel",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,1737 @@
+{
+  "processors": [
+    {
+      "processor_type": "horizon:spawner_mobs",
+      "mobs": [
+        {
+          "entity": {
+            "id": "minecraft:bogged"
+          },
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "processor_type": "minecraft:rule",
+      "rules": [
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:trial_spawner",
+              "properties": {
+                "trial_spawner_state": "inactive",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:trial_spawner",
+            "properties": {
+              "trial_spawner_state": "inactive",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data",
+              "spawn_data",
+              "cooldown_end_at_tick",
+              "next_mob_spawns_at"
+            ],
+            "data": {
+              "normal_config": "mss:arena/normal",
+              "ominous_config": "mss:arena/ominous"
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:trial_spawner",
+              "properties": {
+                "trial_spawner_state": "inactive",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:trial_spawner",
+            "properties": {
+              "trial_spawner_state": "inactive",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data",
+              "spawn_data",
+              "cooldown_end_at_tick",
+              "next_mob_spawns_at"
+            ],
+            "data": {
+              "normal_config": "mss:arena/normal",
+              "ominous_config": "mss:arena/ominous"
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:trial_spawner",
+              "properties": {
+                "trial_spawner_state": "waiting_for_players",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:trial_spawner",
+            "properties": {
+              "trial_spawner_state": "waiting_for_players",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data",
+              "spawn_data",
+              "cooldown_end_at_tick",
+              "next_mob_spawns_at"
+            ],
+            "data": {
+              "normal_config": "mss:arena/normal",
+              "ominous_config": "mss:arena/ominous"
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:trial_spawner",
+              "properties": {
+                "trial_spawner_state": "waiting_for_players",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:trial_spawner",
+            "properties": {
+              "trial_spawner_state": "waiting_for_players",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data",
+              "spawn_data",
+              "cooldown_end_at_tick",
+              "next_mob_spawns_at"
+            ],
+            "data": {
+              "normal_config": "mss:arena/normal",
+              "ominous_config": "mss:arena/ominous"
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:trial_spawner",
+              "properties": {
+                "trial_spawner_state": "active",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:trial_spawner",
+            "properties": {
+              "trial_spawner_state": "active",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data",
+              "spawn_data",
+              "cooldown_end_at_tick",
+              "next_mob_spawns_at"
+            ],
+            "data": {
+              "normal_config": "mss:arena/normal",
+              "ominous_config": "mss:arena/ominous"
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:trial_spawner",
+              "properties": {
+                "trial_spawner_state": "active",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:trial_spawner",
+            "properties": {
+              "trial_spawner_state": "active",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data",
+              "spawn_data",
+              "cooldown_end_at_tick",
+              "next_mob_spawns_at"
+            ],
+            "data": {
+              "normal_config": "mss:arena/normal",
+              "ominous_config": "mss:arena/ominous"
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:trial_spawner",
+              "properties": {
+                "trial_spawner_state": "waiting_for_reward_ejection",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:trial_spawner",
+            "properties": {
+              "trial_spawner_state": "waiting_for_reward_ejection",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data",
+              "spawn_data",
+              "cooldown_end_at_tick",
+              "next_mob_spawns_at"
+            ],
+            "data": {
+              "normal_config": "mss:arena/normal",
+              "ominous_config": "mss:arena/ominous"
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:trial_spawner",
+              "properties": {
+                "trial_spawner_state": "waiting_for_reward_ejection",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:trial_spawner",
+            "properties": {
+              "trial_spawner_state": "waiting_for_reward_ejection",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data",
+              "spawn_data",
+              "cooldown_end_at_tick",
+              "next_mob_spawns_at"
+            ],
+            "data": {
+              "normal_config": "mss:arena/normal",
+              "ominous_config": "mss:arena/ominous"
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:trial_spawner",
+              "properties": {
+                "trial_spawner_state": "ejecting_reward",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:trial_spawner",
+            "properties": {
+              "trial_spawner_state": "ejecting_reward",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data",
+              "spawn_data",
+              "cooldown_end_at_tick",
+              "next_mob_spawns_at"
+            ],
+            "data": {
+              "normal_config": "mss:arena/normal",
+              "ominous_config": "mss:arena/ominous"
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:trial_spawner",
+              "properties": {
+                "trial_spawner_state": "ejecting_reward",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:trial_spawner",
+            "properties": {
+              "trial_spawner_state": "ejecting_reward",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data",
+              "spawn_data",
+              "cooldown_end_at_tick",
+              "next_mob_spawns_at"
+            ],
+            "data": {
+              "normal_config": "mss:arena/normal",
+              "ominous_config": "mss:arena/ominous"
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:trial_spawner",
+              "properties": {
+                "trial_spawner_state": "cooldown",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:trial_spawner",
+            "properties": {
+              "trial_spawner_state": "cooldown",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data",
+              "spawn_data",
+              "cooldown_end_at_tick",
+              "next_mob_spawns_at"
+            ],
+            "data": {
+              "normal_config": "mss:arena/normal",
+              "ominous_config": "mss:arena/ominous"
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:trial_spawner",
+              "properties": {
+                "trial_spawner_state": "cooldown",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:trial_spawner",
+            "properties": {
+              "trial_spawner_state": "cooldown",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data",
+              "spawn_data",
+              "cooldown_end_at_tick",
+              "next_mob_spawns_at"
+            ],
+            "data": {
+              "normal_config": "mss:arena/normal",
+              "ominous_config": "mss:arena/ominous"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "processor_type": "minecraft:rule",
+      "rules": [
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "north",
+                "vault_state": "inactive",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "north",
+              "vault_state": "inactive",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "north",
+                "vault_state": "inactive",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "north",
+              "vault_state": "inactive",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "north",
+                "vault_state": "active",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "north",
+              "vault_state": "active",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "north",
+                "vault_state": "active",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "north",
+              "vault_state": "active",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "north",
+                "vault_state": "unlocking",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "north",
+              "vault_state": "unlocking",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "north",
+                "vault_state": "unlocking",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "north",
+              "vault_state": "unlocking",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "north",
+                "vault_state": "ejecting",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "north",
+              "vault_state": "ejecting",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "north",
+                "vault_state": "ejecting",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "north",
+              "vault_state": "ejecting",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "south",
+                "vault_state": "inactive",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "south",
+              "vault_state": "inactive",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "south",
+                "vault_state": "inactive",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "south",
+              "vault_state": "inactive",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "south",
+                "vault_state": "active",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "south",
+              "vault_state": "active",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "south",
+                "vault_state": "active",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "south",
+              "vault_state": "active",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "south",
+                "vault_state": "unlocking",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "south",
+              "vault_state": "unlocking",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "south",
+                "vault_state": "unlocking",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "south",
+              "vault_state": "unlocking",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "south",
+                "vault_state": "ejecting",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "south",
+              "vault_state": "ejecting",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "south",
+                "vault_state": "ejecting",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "south",
+              "vault_state": "ejecting",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "west",
+                "vault_state": "inactive",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "west",
+              "vault_state": "inactive",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "west",
+                "vault_state": "inactive",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "west",
+              "vault_state": "inactive",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "west",
+                "vault_state": "active",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "west",
+              "vault_state": "active",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "west",
+                "vault_state": "active",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "west",
+              "vault_state": "active",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "west",
+                "vault_state": "unlocking",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "west",
+              "vault_state": "unlocking",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "west",
+                "vault_state": "unlocking",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "west",
+              "vault_state": "unlocking",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "west",
+                "vault_state": "ejecting",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "west",
+              "vault_state": "ejecting",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "west",
+                "vault_state": "ejecting",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "west",
+              "vault_state": "ejecting",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "east",
+                "vault_state": "inactive",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "east",
+              "vault_state": "inactive",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "east",
+                "vault_state": "inactive",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "east",
+              "vault_state": "inactive",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "east",
+                "vault_state": "active",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "east",
+              "vault_state": "active",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "east",
+                "vault_state": "active",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "east",
+              "vault_state": "active",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "east",
+                "vault_state": "unlocking",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "east",
+              "vault_state": "unlocking",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "east",
+                "vault_state": "unlocking",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "east",
+              "vault_state": "unlocking",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "east",
+                "vault_state": "ejecting",
+                "ominous": "false"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "east",
+              "vault_state": "ejecting",
+              "ominous": "false"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault",
+                "key_item": {
+                  "id": "minecraft:trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "id": "minecraft:vault",
+              "properties": {
+                "facing": "east",
+                "vault_state": "ejecting",
+                "ominous": "true"
+              }
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "id": "minecraft:vault",
+            "properties": {
+              "facing": "east",
+              "vault_state": "ejecting",
+              "ominous": "true"
+            }
+          },
+          "block_entity_modifier": {
+            "type": "horizon:edit",
+            "remove": [
+              "server_data",
+              "shared_data"
+            ],
+            "data": {
+              "config": {
+                "loot_table": "mss:arena/vault_ominous",
+                "key_item": {
+                  "id": "minecraft:ominous_trial_key",
+                  "count": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

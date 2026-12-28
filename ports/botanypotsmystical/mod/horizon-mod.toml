@@ -1,0 +1,18 @@
+id = "botanypotsmystical"
+name = "BotanyPots-Mystical"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of BotanyPots-Mystical (LGPL v2.1). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["Darkhax", "Dawnforger (Horizon port)"]
+license = "LGPL-2.1-only"
+homepage = "https://www.curseforge.com/minecraft/mc-mods/botan-pots-mystical-agriculture-compat"
+issues = "https://github.com/Darkhax-Minecraft/Botany-Pots-Mystical-Agriculture/issues"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = []
+ported_from = { id = "botanypotsmystical", version = "21.1.12", license = "LGPL-2.1-only", url = "https://www.curseforge.com/minecraft/mc-mods/botan-pots-mystical-agriculture-compat" }
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:repeater",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_contingency_fall",
+    "count": 1
+  }
+}

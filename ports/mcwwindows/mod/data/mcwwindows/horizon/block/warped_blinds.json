@@ -1,0 +1,99 @@
+{
+  "template": "minecraft:oak_planks",
+  "properties": {
+    "sounds": "minecraft:crimson_planks",
+    "occludes": false,
+    "hardness": 0.3,
+    "explosion_resistance": 1.0,
+    "map_color": 56,
+    "push_reaction": "POPPED"
+  },
+  "item": true,
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    },
+    "part": {
+      "type": "enum",
+      "values": [
+        "top",
+        "bottom"
+      ]
+    },
+    "blindsstate": {
+      "type": "enum",
+      "values": [
+        "closed",
+        "open",
+        "raised"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "part": "top",
+    "blindsstate": "open"
+  },
+  "shapes": {
+    "properties": [
+      "facing"
+    ],
+    "values": {
+      "north": [
+        [
+          0.0,
+          0.0,
+          0.75,
+          1.0,
+          1.0,
+          0.99375
+        ]
+      ],
+      "south": [
+        [
+          0.0,
+          0.0,
+          0.00625,
+          1.0,
+          1.0,
+          0.25
+        ]
+      ],
+      "east": [
+        [
+          0.00625,
+          0.0,
+          0.0,
+          0.25,
+          1.0,
+          1.0
+        ]
+      ],
+      "west": [
+        [
+          0.75,
+          0.0,
+          0.0,
+          0.99375,
+          1.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "collision_shapes": {
+    "default": []
+  },
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": 300,
+      "speed_multiplier": 1.0
+    }
+  }
+}

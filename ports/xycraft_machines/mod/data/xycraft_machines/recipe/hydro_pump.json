@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IFI",
+    "WBW",
+    "IPI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "F": "xycraft_machines:port_fluid",
+    "W": "minecraft:water_bucket",
+    "B": "xycraft_machines:machine_base",
+    "P": "minecraft:piston"
+  },
+  "result": {
+    "id": "xycraft_machines:hydro_pump",
+    "count": 1
+  }
+}

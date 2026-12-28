@@ -1,0 +1,18 @@
+{
+  "port_id": "expandedae",
+  "pkg_id": "expandedae",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 52,
+  "tests_summary": "13 logic tests passed, 3 FakeHost SDK tests passed, cargo-horizon-mod build + check passed (portable, 46,890 bytes, 0 ARR assets embedded)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/expandedae.hmod",
+  "gaps": [
+    "External dependencies not yet ported to Horizon 0342a42: ae2, extendedae, megacells, ae2wtlib_api/ae2wtlib, curios, appflux, advancedae, jei, emi. All 41 upstream recipes reference these mods and are intentionally omitted to avoid broken item references.",
+    "25 Java Mixin injections (mixins.expandedae.json) targeting AE2 PatternProviderLogic, CraftingCPUCluster, ControllerValidator, ProcessingEncodingPanel, CPUSelectionList, CraftConfirmScreen, and ModelBakery cannot inject into Java classes on Horizon; equivalent pure-Rust rules are exposed via rules.rs, block/item interactions, and /expandedae commands.",
+    "No live AE2 grid/ME network, storage cell I/O, or cable-bus part attachment API on Horizon 0342a42 yet; exp_pattern_provider, exp_io_port, and colorable_drive persist standalone block-entity state in NBT (eae_state) and expose interactive cycling/upgrades.",
+    "No Curios accessory slot API on Horizon 0342a42 for wireless_exp_encoding_terminal.",
+    "AE2 custom screen JSON layouts (assets/ae2/screens/*), ExpCraftingUnitModelProvider formed connected-texture models, and ExpHighlightHandler world overlay are not yet supported without AE2's client UI framework; client-only [[jar]] layers assets/expandedae from the player's local expandedae-2.1.1.jar."
+  ]
+}

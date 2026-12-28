@@ -1,0 +1,16 @@
+{
+  "template": "minecraft:amethyst_shard",
+  "max_stack_size": 1,
+  "rarity": "rare",
+  "components": {
+    "minecraft:attribute_modifiers": [
+      {
+        "type": "minecraft:knockback_resistance",
+        "id": "ars_elemancy:lava_focus_knockback_resistance",
+        "amount": 0.2,
+        "operation": "add_value",
+        "slot": "offhand"
+      }
+    ]
+  }
+}

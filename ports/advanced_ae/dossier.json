@@ -1,0 +1,451 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "advanced_ae",
+    "displayName": "Advanced AE",
+    "version": "1.6.12-1.21.1",
+    "license": "LGPL-3.0",
+    "authors": "Pedroksl",
+    "displayURL": "https://github.com/pedroksl/AdvancedAE",
+    "issueTrackerURL": "https://github.com/pedroksl/AdvancedAE/issues",
+    "description": "An AE2 addon that adds a lot of utilities and quality of life.",
+    "dependencies": [
+      "ae2",
+      "ae2addonlib",
+      "ae2wtlib",
+      "ae2wtlib_api",
+      "geckolib"
+    ]
+  },
+  "total_classes": 291,
+  "top_packages": {
+    "net.pedroksl.advanced_ae.client.gui": 36,
+    "net.pedroksl.advanced_ae.gui": 22,
+    "net.pedroksl.advanced_ae.common.definitions": 17,
+    "net.pedroksl.advanced_ae.common.logic": 15,
+    "net.pedroksl.advanced_ae.common.helpers": 13,
+    "net.pedroksl.advanced_ae.client.renderer": 12,
+    "net.pedroksl.advanced_ae.network.packet": 12,
+    "net.pedroksl.advanced_ae.datagen": 11,
+    "net.pedroksl.advanced_ae.gui.quantumcomputer": 11,
+    "net.pedroksl.advanced_ae.common.items.armors": 9,
+    "net.pedroksl.advanced_ae.common.parts": 9,
+    "net.pedroksl.advanced_ae.common.items.upgrades": 8,
+    "net.pedroksl.advanced_ae.mixins": 8,
+    "net.pedroksl.advanced_ae.common.blocks": 7,
+    "net.pedroksl.advanced_ae.common.entities": 7,
+    "net.pedroksl.advanced_ae.recipes": 7,
+    "net.pedroksl.advanced_ae.common.inventory": 6,
+    "net.pedroksl.advanced_ae.gui.advpatternprovider": 6,
+    "net.pedroksl.advanced_ae.network.packet.quantumarmor": 6,
+    "net.pedroksl.advanced_ae.common.cluster": 5
+  },
+  "interesting_classes": {
+    "events": [
+      "net/pedroksl/advanced_ae/client/AAEClientPlayerEvents",
+      "net/pedroksl/advanced_ae/events/AAEEntityEvents",
+      "net/pedroksl/advanced_ae/events/AAELivingEntityEvents",
+      "net/pedroksl/advanced_ae/events/AAEPlayerEvents",
+      "net/pedroksl/advanced_ae/mixins/AAEMixinPlugin",
+      "net/pedroksl/advanced_ae/mixins/appflux/MixinAdvPatternProviderLogic",
+      "net/pedroksl/advanced_ae/mixins/appflux/MixinAdvPatternProviderLogicHost",
+      "net/pedroksl/advanced_ae/mixins/appflux/MixinAdvPatternProviderMenu",
+      "net/pedroksl/advanced_ae/mixins/appflux/MixinAdvPatternProviderScreen",
+      "net/pedroksl/advanced_ae/mixins/appflux/MixinSmallAdvPatternProviderScreen",
+      "net/pedroksl/advanced_ae/mixins/client/BuiltInModelHooksAccessor",
+      "net/pedroksl/advanced_ae/mixins/client/ModelBakeryMixin",
+      "net/pedroksl/advanced_ae/mixins/cpu/MixinCraftingCPUMenu",
+      "net/pedroksl/advanced_ae/mixins/cpu/MixinCraftingService",
+      "net/pedroksl/advanced_ae/mixins/MixinContainerPatternModifier",
+      "net/pedroksl/advanced_ae/mixins/MixinEncodedPatternItem",
+      "net/pedroksl/advanced_ae/mixins/MixinIOBusPartInvoker",
+      "net/pedroksl/advanced_ae/mixins/MixinLivingEntity",
+      "net/pedroksl/advanced_ae/mixins/MixinPatternEncodingLogic",
+      "net/pedroksl/advanced_ae/mixins/MixinPatternEncodingTermMenu",
+      "net/pedroksl/advanced_ae/mixins/MixinPatternProviderLogic",
+      "net/pedroksl/advanced_ae/network/AAENetworkHandler"
+    ],
+    "menus_screens": [
+      "net/pedroksl/advanced_ae/client/gui/AdvancedIOBusScreen",
+      "net/pedroksl/advanced_ae/client/gui/AdvPatternEncoderScreen",
+      "net/pedroksl/advanced_ae/client/gui/AdvPatternProviderScreen",
+      "net/pedroksl/advanced_ae/client/gui/AutoCrafterContainerRecord",
+      "net/pedroksl/advanced_ae/client/gui/ImportExportBusScreen",
+      "net/pedroksl/advanced_ae/client/gui/PatternSlot",
+      "net/pedroksl/advanced_ae/client/gui/PortableWorkbenchScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumArmorConfigScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumArmorFilterConfigScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumArmorFilterScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumArmorMagnetScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumArmorNumInputConfigScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumArmorStyleConfigScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumArmorTintScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumComputerScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumCrafterConfigPatternScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumCrafterScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumCrafterTermScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumCrafterWirelessTermScreen",
+      "net/pedroksl/advanced_ae/client/gui/ReactionChamberScreen",
+      "net/pedroksl/advanced_ae/client/gui/SmallAdvPatternProviderScreen",
+      "net/pedroksl/advanced_ae/client/gui/StockExportBusScreen",
+      "net/pedroksl/advanced_ae/client/gui/widgets/AAEIcon",
+      "net/pedroksl/advanced_ae/client/gui/widgets/AAESettingToggleButton",
+      "net/pedroksl/advanced_ae/client/gui/widgets/DirectionInputButton",
+      "net/pedroksl/advanced_ae/gui/AdvancedIOBusMenu",
+      "net/pedroksl/advanced_ae/gui/AdvPatternEncoderMenu",
+      "net/pedroksl/advanced_ae/gui/advpatternprovider/AdvPatternProviderLockReason",
+      "net/pedroksl/advanced_ae/gui/advpatternprovider/AdvPatternProviderMenu",
+      "net/pedroksl/advanced_ae/gui/advpatternprovider/SmallAdvPatternProviderLockReason",
+      "net/pedroksl/advanced_ae/gui/advpatternprovider/SmallAdvPatternProviderMenu",
+      "net/pedroksl/advanced_ae/gui/ImportExportBusMenu",
+      "net/pedroksl/advanced_ae/gui/PortableWorkbenchMenu",
+      "net/pedroksl/advanced_ae/gui/QuantumArmorConfigMenu",
+      "net/pedroksl/advanced_ae/gui/QuantumArmorFilterConfigMenu",
+      "net/pedroksl/advanced_ae/gui/QuantumArmorMagnetMenu",
+      "net/pedroksl/advanced_ae/gui/QuantumArmorNumInputConfigMenu",
+      "net/pedroksl/advanced_ae/gui/QuantumArmorStyleConfigMenu",
+      "net/pedroksl/advanced_ae/gui/QuantumArmorTintMenu",
+      "net/pedroksl/advanced_ae/gui/quantumcomputer/AdvCpuSelectionList"
+    ],
+    "config": [
+      "net/pedroksl/advanced_ae/client/gui/QuantumArmorConfigScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumArmorFilterConfigScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumArmorNumInputConfigScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumArmorStyleConfigScreen",
+      "net/pedroksl/advanced_ae/client/gui/QuantumCrafterConfigPatternScreen",
+      "net/pedroksl/advanced_ae/common/definitions/AAEConfig",
+      "net/pedroksl/advanced_ae/gui/QuantumArmorConfigMenu",
+      "net/pedroksl/advanced_ae/gui/QuantumArmorFilterConfigMenu",
+      "net/pedroksl/advanced_ae/gui/QuantumArmorNumInputConfigMenu",
+      "net/pedroksl/advanced_ae/gui/QuantumArmorStyleConfigMenu",
+      "net/pedroksl/advanced_ae/gui/QuantumCrafterConfigPatternMenu",
+      "net/pedroksl/advanced_ae/network/packet/AAEConfigButtonPacket",
+      "net/pedroksl/advanced_ae/network/packet/PatternConfigServerUpdatePacket"
+    ],
+    "block_entities": [
+      "net/pedroksl/advanced_ae/client/renderer/AAEBlockEntityRenderHelper",
+      "net/pedroksl/advanced_ae/common/entities/AdvCraftingBlockEntity"
+    ],
+    "blocks": [
+      "net/pedroksl/advanced_ae/common/definitions/AAEBlocks"
+    ],
+    "items": [
+      "net/pedroksl/advanced_ae/common/definitions/AAEItems"
+    ],
+    "network": [
+      "net/pedroksl/advanced_ae/network/AAENetworkHandler",
+      "net/pedroksl/advanced_ae/network/packet/AAEConfigButtonPacket",
+      "net/pedroksl/advanced_ae/network/packet/AdvPatternEncoderChangeDirectionPacket",
+      "net/pedroksl/advanced_ae/network/packet/AdvPatternEncoderPacket",
+      "net/pedroksl/advanced_ae/network/packet/ClearQuantumCrafterTerminalPacket",
+      "net/pedroksl/advanced_ae/network/packet/ItemTrackingPacket",
+      "net/pedroksl/advanced_ae/network/packet/KeysPressedPacket",
+      "net/pedroksl/advanced_ae/network/packet/MenuSelectionPacket",
+      "net/pedroksl/advanced_ae/network/packet/PatternConfigServerUpdatePacket",
+      "net/pedroksl/advanced_ae/network/packet/PatternsUpdatePacket",
+      "net/pedroksl/advanced_ae/network/packet/quantumarmor/QuantumArmorMagnetPacket",
+      "net/pedroksl/advanced_ae/network/packet/quantumarmor/QuantumArmorStylePacket",
+      "net/pedroksl/advanced_ae/network/packet/quantumarmor/QuantumArmorUpgradeFilterPacket",
+      "net/pedroksl/advanced_ae/network/packet/quantumarmor/QuantumArmorUpgradeStatePacket",
+      "net/pedroksl/advanced_ae/network/packet/quantumarmor/QuantumArmorUpgradeTogglePacket",
+      "net/pedroksl/advanced_ae/network/packet/quantumarmor/QuantumArmorUpgradeValuePacket",
+      "net/pedroksl/advanced_ae/network/packet/QuantumCrafterTerminalClientAction",
+      "net/pedroksl/advanced_ae/network/packet/QuantumCrafterTerminalPacket",
+      "net/pedroksl/advanced_ae/network/packet/SetStockAmountPacket"
+    ]
+  },
+  "assets_by_ns": {
+    "advanced_ae": {
+      "textures": 148,
+      "models": 110,
+      "ae2guide": 75,
+      "lang": 18,
+      "blockstates": 17,
+      "geo": 2,
+      "animations": 1
+    },
+    "ae2": {
+      "screens": 18,
+      "textures": 12
+    }
+  },
+  "data_by_ns": {
+    "advanced_ae": {
+      "recipe": 104,
+      "advancement": 70,
+      "loot_table": 16,
+      "curios": 2,
+      "tags": 1
+    },
+    "ae2": {
+      "tags": 2
+    },
+    "c": {
+      "tags": 12
+    },
+    "curios": {
+      "tags": 2
+    },
+    "minecraft": {
+      "tags": 11
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 53,
+    "advanced_ae:reaction": 19,
+    "minecraft:crafting_shapeless": 14,
+    "ae2:inscriber": 5,
+    "extendedae:crystal_assembler": 4,
+    "minecraft:stonecutting": 3,
+    "ae2wtlib:combine": 3,
+    "mekanism:crushing": 1,
+    "extendedae:circuit_cutter": 1,
+    "ae2wtlib:upgrade": 1
+  },
+  "lang_en_us_keys": 246,
+  "blockstate_ids_sample": [
+    "advanced_ae:adv_pattern_provider",
+    "advanced_ae:data_entangler",
+    "advanced_ae:quantum_accelerator",
+    "advanced_ae:quantum_alloy_block",
+    "advanced_ae:quantum_alloy_slab",
+    "advanced_ae:quantum_alloy_stairs",
+    "advanced_ae:quantum_alloy_wall",
+    "advanced_ae:quantum_core",
+    "advanced_ae:quantum_crafter",
+    "advanced_ae:quantum_infusion_block",
+    "advanced_ae:quantum_multi_threader",
+    "advanced_ae:quantum_storage_128",
+    "advanced_ae:quantum_storage_256",
+    "advanced_ae:quantum_structure",
+    "advanced_ae:quantum_unit",
+    "advanced_ae:reaction_chamber",
+    "advanced_ae:small_adv_pattern_provider"
+  ],
+  "blockstate_count": 17,
+  "item_ids_sample": [
+    "advanced_ae:adv_pattern_encoder",
+    "advanced_ae:adv_pattern_provider",
+    "advanced_ae:adv_pattern_provider_capacity_upgrade",
+    "advanced_ae:adv_pattern_provider_part",
+    "advanced_ae:adv_pattern_provider_upgrade",
+    "advanced_ae:adv_processing_pattern",
+    "advanced_ae:advanced_io_bus_part",
+    "advanced_ae:attack_speed_card",
+    "advanced_ae:auto_feeding_card",
+    "advanced_ae:auto_stock_card",
+    "advanced_ae:camo_card",
+    "advanced_ae:data_entangler",
+    "advanced_ae:evasion_card",
+    "advanced_ae:flight_card",
+    "advanced_ae:flight_drift_card",
+    "advanced_ae:hp_buffer_card",
+    "advanced_ae:import_export_bus_part",
+    "advanced_ae:jump_height_card",
+    "advanced_ae:lava_immunity_card",
+    "advanced_ae:luck_card",
+    "advanced_ae:magnet_card",
+    "advanced_ae:night_vision_card",
+    "advanced_ae:pick_craft_card",
+    "advanced_ae:portable_workbench_card",
+    "advanced_ae:printed_quantum_processor",
+    "advanced_ae:quantum_accelerator",
+    "advanced_ae:quantum_alloy",
+    "advanced_ae:quantum_alloy_block",
+    "advanced_ae:quantum_alloy_plate",
+    "advanced_ae:quantum_alloy_slab",
+    "advanced_ae:quantum_alloy_stairs",
+    "advanced_ae:quantum_alloy_wall",
+    "advanced_ae:quantum_boots",
+    "advanced_ae:quantum_chestplate",
+    "advanced_ae:quantum_core",
+    "advanced_ae:quantum_crafter",
+    "advanced_ae:quantum_crafter_terminal",
+    "advanced_ae:quantum_helmet",
+    "advanced_ae:quantum_infused_dust",
+    "advanced_ae:quantum_infusion_bucket",
+    "advanced_ae:quantum_leggings",
+    "advanced_ae:quantum_multi_threader",
+    "advanced_ae:quantum_processor",
+    "advanced_ae:quantum_processor_press",
+    "advanced_ae:quantum_storage_128",
+    "advanced_ae:quantum_storage_256",
+    "advanced_ae:quantum_storage_component",
+    "advanced_ae:quantum_structure",
+    "advanced_ae:quantum_unit",
+    "advanced_ae:quantum_upgrade_base",
+    "advanced_ae:reach_card",
+    "advanced_ae:reaction_chamber",
+    "advanced_ae:recharging_card",
+    "advanced_ae:regeneration_card",
+    "advanced_ae:shattered_singularity",
+    "advanced_ae:small_adv_pattern_provider",
+    "advanced_ae:small_adv_pattern_provider_part",
+    "advanced_ae:sprint_speed_card",
+    "advanced_ae:step_assist_card",
+    "advanced_ae:stock_export_bus_part",
+    "advanced_ae:strength_card",
+    "advanced_ae:swim_speed_card",
+    "advanced_ae:throughput_monitor",
+    "advanced_ae:throughput_monitor_configurator",
+    "advanced_ae:walk_speed_card",
+    "advanced_ae:water_breathing_card",
+    "advanced_ae:wireless_quantum_crafter_terminal"
+  ],
+  "item_count": 67,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/ae2addonlib-1.0.3-1.21.1.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "ae2addonlib",
+        "displayName": "AE2AddonLib",
+        "version": "1.0.3-1.21.1",
+        "license": "LGPL-3.0",
+        "authors": "Pedroksl",
+        "description": "A lib that aims to ease the development of AE2 addons.",
+        "dependencies": [
+          "ae2"
+        ]
+      },
+      "total_classes": 92,
+      "top_packages": {
+        "net.pedroksl.ae2addonlib.client.widgets": 28,
+        "net.pedroksl.ae2addonlib.registry": 12,
+        "net.pedroksl.ae2addonlib.util": 11,
+        "net.pedroksl.ae2addonlib.api": 7,
+        "net.pedroksl.ae2addonlib.client.render": 5,
+        "net.pedroksl.ae2addonlib.datagen": 5,
+        "net.pedroksl.ae2addonlib.registry.helpers": 5,
+        "net.pedroksl.ae2addonlib.network.clientPacket": 3,
+        "net.pedroksl.ae2addonlib.network.serverPacket": 3,
+        "net.pedroksl.ae2addonlib.recipes": 3,
+        "net.pedroksl.ae2addonlib": 2,
+        "net.pedroksl.ae2addonlib.client": 2,
+        "net.pedroksl.ae2addonlib.client.screens": 2,
+        "net.pedroksl.ae2addonlib.gui": 2,
+        "net.pedroksl.ae2addonlib.network": 2
+      },
+      "interesting_classes": {
+        "events": [
+          "net/pedroksl/ae2addonlib/api/IFluidTankHandler",
+          "net/pedroksl/ae2addonlib/network/LibNetworkHandler",
+          "net/pedroksl/ae2addonlib/network/NetworkHandler"
+        ],
+        "items": [
+          "net/pedroksl/ae2addonlib/client/widgets/AddonActionItems"
+        ],
+        "menus_screens": [
+          "net/pedroksl/ae2addonlib/gui/OutputDirectionMenu",
+          "net/pedroksl/ae2addonlib/gui/SetAmountMenu"
+        ],
+        "network": [
+          "net/pedroksl/ae2addonlib/network/clientPacket/FluidTankClientAudioPacket",
+          "net/pedroksl/ae2addonlib/network/clientPacket/FluidTankStackUpdatePacket",
+          "net/pedroksl/ae2addonlib/network/clientPacket/OutputDirectionUpdatePacket",
+          "net/pedroksl/ae2addonlib/network/LibNetworkHandler",
+          "net/pedroksl/ae2addonlib/network/NetworkHandler",
+          "net/pedroksl/ae2addonlib/network/serverPacket/AddonConfigButtonPacket",
+          "net/pedroksl/ae2addonlib/network/serverPacket/AddonHotkeyPacket",
+          "net/pedroksl/ae2addonlib/network/serverPacket/FluidTankItemUsePacket"
+        ],
+        "config": [
+          "net/pedroksl/ae2addonlib/network/serverPacket/AddonConfigButtonPacket",
+          "net/pedroksl/ae2addonlib/registry/ConfigRegistry"
+        ],
+        "block_entities": [
+          "net/pedroksl/ae2addonlib/registry/BlockEntityRegistry"
+        ]
+      },
+      "assets_by_ns": {
+        "ae2": {
+          "screens": 2,
+          "textures": 1
+        },
+        "ae2addonlib": {
+          "lang": 9,
+          "textures": 6
+        }
+      },
+      "data_by_ns": {},
+      "recipe_types": {},
+      "lang_en_us_keys": 11,
+      "blockstate_ids_sample": [],
+      "blockstate_count": 0,
+      "item_ids_sample": [],
+      "item_count": 0,
+      "icon_candidates": [],
+      "nested_jars": []
+    },
+    {
+      "jar_entry": "META-INF/jarjar/ae2wtlib_api-19.2.5.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "ae2wtlib_api",
+        "displayName": "AE2WTLib API",
+        "version": "19.2.5",
+        "license": "MIT",
+        "authors": "mari_023, Ridanisaurus",
+        "issueTrackerURL": "https://github.com/Mari023/AE2WirelessTerminalLibrary/issues",
+        "description": "API for adding wireless terminals with easy integration with AE2wtlib.",
+        "dependencies": [
+          "ae2",
+          "ae2wtlib"
+        ]
+      },
+      "total_classes": 39,
+      "top_packages": {
+        "de.mari_023.ae2wtlib.api.terminal": 11,
+        "de.mari_023.ae2wtlib.api": 9,
+        "de.mari_023.ae2wtlib.api.registration": 7,
+        "de.mari_023.ae2wtlib.api.gui": 7,
+        "de.mari_023.ae2wtlib.api.results": 5
+      },
+      "interesting_classes": {
+        "events": [
+          "de/mari_023/ae2wtlib/api/registration/AddTerminalEvent",
+          "de/mari_023/ae2wtlib/api/terminal/WUTHandler"
+        ],
+        "config": [
+          "de/mari_023/ae2wtlib/api/terminal/AE2wtlibConfigManager"
+        ],
+        "menus_screens": [
+          "de/mari_023/ae2wtlib/api/gui/IconButton",
+          "de/mari_023/ae2wtlib/api/gui/ScrollingUpgradesPanel",
+          "de/mari_023/ae2wtlib/api/gui/UpgradeBackground",
+          "de/mari_023/ae2wtlib/api/gui/AE2wtlibSlotSemantics",
+          "de/mari_023/ae2wtlib/api/gui/Icon",
+          "de/mari_023/ae2wtlib/api/gui/package-info"
+        ]
+      },
+      "assets_by_ns": {
+        "ae2": {
+          "screens": 2,
+          "textures": 1
+        },
+        "ae2wtlib_api": {
+          "lang": 4
+        }
+      },
+      "data_by_ns": {},
+      "recipe_types": {},
+      "lang_en_us_keys": 5,
+      "blockstate_ids_sample": [],
+      "blockstate_count": 0,
+      "item_ids_sample": [],
+      "item_count": 0,
+      "icon_candidates": [
+        "icon.png"
+      ],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "AdvancedAE-1.6.12-1.21.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/AdvancedAE-1.6.12-1.21.1.jar",
+  "size_bytes": 4791255,
+  "sha512": "ab61c57355649a967a0bcf6b9413cd6b62728d26e914543b3231eea33bde5571536bd589ae1ac026d46799711508c942284c3419e19ff5d5bf80f1045442f33a",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

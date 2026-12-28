@@ -1,0 +1,10 @@
+{
+  "name": "minecraft.wither",
+  "effects": [
+    {
+      "id": "minecraft:wither",
+      "duration": 1800,
+      "amplifier": 1
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "starbunclemania:fluid_scroll_deny"
+  ],
+  "result": {
+    "id": "starbunclemania:fluid_scroll_deny",
+    "count": 1
+  }
+}

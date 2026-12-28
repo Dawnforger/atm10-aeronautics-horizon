@@ -1,0 +1,92 @@
+{
+  "replace": false,
+  "values": [
+    "everythingcopper:copper_anvil",
+    {
+      "id": "everythingcopper:exposed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:weathered_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:oxidized_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_exposed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_weathered_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_oxidized_copper_anvil",
+      "required": false
+    },
+    "everythingcopper:chipped_copper_anvil",
+    {
+      "id": "everythingcopper:chipped_exposed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:chipped_weathered_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:chipped_oxidized_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_chipped_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_chipped_exposed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_chipped_weathered_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_chipped_oxidized_copper_anvil",
+      "required": false
+    },
+    "everythingcopper:damaged_copper_anvil",
+    {
+      "id": "everythingcopper:damaged_exposed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:damaged_weathered_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:damaged_oxidized_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_damaged_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_damaged_exposed_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_damaged_weathered_copper_anvil",
+      "required": false
+    },
+    {
+      "id": "everythingcopper:waxed_damaged_oxidized_copper_anvil",
+      "required": false
+    }
+  ]
+}

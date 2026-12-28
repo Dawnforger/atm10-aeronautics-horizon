@@ -1,0 +1,20 @@
+{
+  "port_id": "almostunified",
+  "pkg_id": "almostunified",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "18/18 logic unit tests + 5/5 SDK/FakeHost tests + cargo-horizon-mod build & check passed (31937 bytes, SHA-256 89195f882e7dd29ea311b76b36e1a222cb17f2b01bfcd44d5479f85cb4816f81)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/almostunified.hmod",
+  "gaps": [
+    "No Horizon 0342a42 hook to rewrite or remove another data pack's recipe JSON in-place (RecipeManagerMixin, RecipeTransformer, and mod-specific compat recipe unifiers); data_pack_files sits below existing data packs.",
+    "No Horizon 0342a42 TagLoader mutation hook to strip non-target tag members or apply computed tag inheritance after tags bind (custom_tags are injected via data_pack_files; TagInheritancePolicy is implemented and unit-tested in rules.rs).",
+    "No Horizon 0342a42 hook to mutate ConfiguredFeature/PlacedFeature ore targets at load time (WorldGenUnifier, OreConfigurationAccessor, ServerLifecycleHooksMixin, data/almostunified/neoforge/biome_modifier/worldgen.json).",
+    "No recipe-viewer API (JEI/EMI/REI) in Horizon 0342a42 for recipe_viewer_hiding / emi_strict_hiding.",
+    "No isValidRepairItem hook in Horizon 0342a42 for arbitrary vanilla/mod armor and tools (ArmorItemMixin / TieredItemMixin).",
+    "No KubeJS runtime/bindings in Horizon 0342a42 (kubejs.bindings.txt).",
+    "Horizon 0342a42 cargo-horizon-mod check bug: staging strips horizon-mod-api from [dependencies] but not [dev-dependencies], so SDK/FakeHost tests live in tests/sdk/ instead of mod/Cargo.toml."
+  ]
+}

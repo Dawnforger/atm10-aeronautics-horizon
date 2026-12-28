@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:chest",
+    "minecraft:sign",
+    "minecraft:lectern",
+    {
+      "id": "domum_ornamentum:materially_retexturable",
+      "required": false
+    }
+  ]
+}

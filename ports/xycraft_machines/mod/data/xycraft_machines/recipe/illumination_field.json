@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GLG",
+    "GEG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "L": "minecraft:glowstone",
+    "E": "xycraft_machines:port_energy"
+  },
+  "result": {
+    "id": "xycraft_machines:illumination_field",
+    "count": 1
+  }
+}

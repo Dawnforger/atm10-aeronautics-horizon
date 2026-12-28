@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "waystones:dormant_shard",
+    "waystones:attuned_shard",
+    "waystones:deepslate_shard",
+    "waystones:crumbling_attuned_shard"
+  ]
+}

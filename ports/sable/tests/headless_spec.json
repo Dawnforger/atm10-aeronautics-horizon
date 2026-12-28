@@ -1,0 +1,93 @@
+{
+  "mod_id": "sable",
+  "namespaces": [
+    "sable"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "sable spawn platform 2 minecraft:oak_planks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Spawned platform sub-level #1"
+    },
+    {
+      "action": "command",
+      "cmd": "sable name set 1 test_raft"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set name of sub-level to test_raft"
+    },
+    {
+      "action": "command",
+      "cmd": "sable info test_raft"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Sub-level #1 (test_raft)"
+    },
+    {
+      "action": "command",
+      "cmd": "sable physics impulse linear global test_raft 0 10 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "linear impulse"
+    },
+    {
+      "action": "command",
+      "cmd": "sable forceload add test_raft"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added force-loading tickets"
+    },
+    {
+      "action": "command",
+      "cmd": "sable forceload query"
+    },
+    {
+      "action": "assert_message",
+      "contains": "force-loading ticket"
+    },
+    {
+      "action": "command",
+      "cmd": "sable paused true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "physics paused to be true"
+    },
+    {
+      "action": "command",
+      "cmd": "sable debug config substeps 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set substeps_per_tick = 4"
+    },
+    {
+      "action": "command",
+      "cmd": "sable shatter sub_level test_raft"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Shattered sub-level into 4"
+    },
+    {
+      "action": "command",
+      "cmd": "sable remove all"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Removed 4 sub-levels"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*sable",
+    "panicked at.*sable",
+    "Part is attached twice"
+  ]
+}

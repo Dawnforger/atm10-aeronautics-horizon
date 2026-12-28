@@ -1,0 +1,112 @@
+{
+  "mod_id": "connectedglass",
+  "namespaces": [
+    "connectedglass"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s connectedglass:borderless_glass 4"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "connectedglass:borderless_glass",
+      "min": 4
+    },
+    {
+      "action": "command",
+      "cmd": "give @s connectedglass:clear_glass_red_pane 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "connectedglass:clear_glass_red_pane",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "give @s connectedglass:tinted_borderless_glass_blue 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "connectedglass:tinted_borderless_glass_blue",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 70 0 connectedglass:borderless_glass"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 70,
+      "z": 0,
+      "contains": "connectedglass:borderless_glass"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 70 0 connectedglass:clear_glass_red_pane"
+    },
+    {
+      "action": "assert_block",
+      "x": 1,
+      "y": 70,
+      "z": 0,
+      "contains": "connectedglass:clear_glass_red_pane"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 70 0 connectedglass:tinted_borderless_glass_blue"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 70,
+      "z": 0,
+      "contains": "connectedglass:tinted_borderless_glass_blue"
+    },
+    {
+      "action": "command",
+      "cmd": "connectedglass info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "119 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "connectedglass list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "borderless_glass (34)"
+    },
+    {
+      "action": "command",
+      "cmd": "connectedglass inspect connectedglass:clear_glass_red_pane"
+    },
+    {
+      "action": "assert_message",
+      "contains": "#B02E26"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 69 0 minecraft:beacon"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 70 0 connectedglass:borderless_glass_red"
+    },
+    {
+      "action": "assert_block",
+      "x": 4,
+      "y": 70,
+      "z": 0,
+      "contains": "connectedglass:borderless_glass_red"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*connectedglass",
+    "panicked at.*connectedglass",
+    "skipped:.*connectedglass"
+  ]
+}

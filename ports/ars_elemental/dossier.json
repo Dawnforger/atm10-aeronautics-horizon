@@ -1,0 +1,520 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ars_elemental",
+    "displayName": "Ars Elemental",
+    "version": "${file.jarVersion}",
+    "license": "GNU Lesser General Public License v3.0",
+    "authors": "Alexthw",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/ars-elemental-elemental-spell-foci",
+    "issueTrackerURL": "https://github.com/Alexthw46/Ars-Elemental/issues",
+    "description": "This Ars Nouveau add-on is about the Elemental Schools. More spell foci and equips, powering up one of the elemental schools, as well as new glyphs and hidden combos.",
+    "dependencies": [
+      "ars_creo",
+      "ars_nouveau"
+    ]
+  },
+  "total_classes": 353,
+  "top_packages": {
+    "alexthw.ars_elemental.common.glyphs": 34,
+    "alexthw.ars_elemental.datagen": 28,
+    "alexthw.ars_elemental.client": 26,
+    "alexthw.ars_elemental.common.entity.ai": 16,
+    "alexthw.ars_elemental.mixin": 16,
+    "alexthw.ars_elemental.registry": 16,
+    "alexthw.ars_elemental.common.items.armor": 15,
+    "alexthw.ars_elemental.common.mob_effects": 14,
+    "alexthw.ars_elemental.common.blocks.prism": 13,
+    "alexthw.ars_elemental.common.entity.summon": 13,
+    "alexthw.ars_elemental.common.blocks.relays": 12,
+    "alexthw.ars_elemental": 10,
+    "alexthw.ars_elemental.common.entity": 10,
+    "alexthw.ars_elemental.common.entity.spells": 10,
+    "alexthw.ars_elemental.common.entity.mages": 8,
+    "alexthw.ars_elemental.world": 8,
+    "alexthw.ars_elemental.common.items.bangles": 7,
+    "alexthw.ars_elemental.common.items": 7,
+    "alexthw.ars_elemental.common.entity.familiars": 6,
+    "alexthw.ars_elemental.common.glyphs.filters": 6
+  },
+  "interesting_classes": {
+    "events": [
+      "alexthw/ars_elemental/client/ClientEvents",
+      "alexthw/ars_elemental/client/FireEffectHandler",
+      "alexthw/ars_elemental/ConfigHandler",
+      "alexthw/ars_elemental/documentation/DocumentationEvents",
+      "alexthw/ars_elemental/event/DamageEvents",
+      "alexthw/ars_elemental/event/Events",
+      "alexthw/ars_elemental/event/GlyphEvents",
+      "alexthw/ars_elemental/event/ShieldEvents",
+      "alexthw/ars_elemental/event/SummonEvents",
+      "alexthw/ars_elemental/mixin/ChillingPerkMixin",
+      "alexthw/ars_elemental/mixin/CutMixin",
+      "alexthw/ars_elemental/mixin/DynamicLightMixin",
+      "alexthw/ars_elemental/mixin/EntityRenderDispatcherMixin",
+      "alexthw/ars_elemental/mixin/EvaporateMixin",
+      "alexthw/ars_elemental/mixin/FlareMixin",
+      "alexthw/ars_elemental/mixin/FoxInvoker",
+      "alexthw/ars_elemental/mixin/GrowMixin",
+      "alexthw/ars_elemental/mixin/ItemEntityMixin",
+      "alexthw/ars_elemental/mixin/KindlingPerkMixin",
+      "alexthw/ars_elemental/mixin/LightningMixin",
+      "alexthw/ars_elemental/mixin/LivingEntityMixin",
+      "alexthw/ars_elemental/mixin/RitualAwakeningMixin",
+      "alexthw/ars_elemental/mixin/ServerLevelMixin",
+      "alexthw/ars_elemental/mixin/SpellBookTextureMixin",
+      "alexthw/ars_elemental/mixin/ZombieInvoker"
+    ],
+    "entities": [
+      "alexthw/ars_elemental/common/entity/ai/CastGoal",
+      "alexthw/ars_elemental/common/entity/ai/ComboCastGoal",
+      "alexthw/ars_elemental/common/entity/ai/DolphinJumpGoal",
+      "alexthw/ars_elemental/common/entity/ai/FireCannonGoal",
+      "alexthw/ars_elemental/common/entity/ai/FollowBoatGoalM",
+      "alexthw/ars_elemental/common/entity/ai/FollowOwnerGoal",
+      "alexthw/ars_elemental/common/entity/ai/HealSelfCastGoal",
+      "alexthw/ars_elemental/common/entity/ai/HijackTurretGoal",
+      "alexthw/ars_elemental/common/entity/ai/HoverAroundTargetGoal",
+      "alexthw/ars_elemental/common/entity/ai/HybridStrollGoal",
+      "alexthw/ars_elemental/common/entity/ai/MageProjCastingGoal",
+      "alexthw/ars_elemental/common/entity/ai/MermaidAi",
+      "alexthw/ars_elemental/common/entity/ai/MermaidChannelGoal",
+      "alexthw/ars_elemental/common/entity/ai/MermaidJump",
+      "alexthw/ars_elemental/common/entity/ai/ProjCastingGoal",
+      "alexthw/ars_elemental/common/entity/ai/SelfCastGoal",
+      "alexthw/ars_elemental/common/entity/EntityAttributes",
+      "alexthw/ars_elemental/common/entity/familiars/FirenandoFamiliar",
+      "alexthw/ars_elemental/common/entity/familiars/FirenandoHolder",
+      "alexthw/ars_elemental/common/entity/familiars/FlashjackFamiliar",
+      "alexthw/ars_elemental/common/entity/familiars/FlashjackHolder",
+      "alexthw/ars_elemental/common/entity/familiars/MermaidFamiliar",
+      "alexthw/ars_elemental/common/entity/familiars/MermaidHolder",
+      "alexthw/ars_elemental/common/entity/FirenandoEntity",
+      "alexthw/ars_elemental/common/entity/FlashjackEntity",
+      "alexthw/ars_elemental/common/entity/mages/AirMage",
+      "alexthw/ars_elemental/common/entity/mages/EarthMage",
+      "alexthw/ars_elemental/common/entity/mages/EntityMageBase",
+      "alexthw/ars_elemental/common/entity/mages/FireMage",
+      "alexthw/ars_elemental/common/entity/mages/WaterMage",
+      "alexthw/ars_elemental/common/entity/MermaidEntity",
+      "alexthw/ars_elemental/common/entity/spells/EntityCarianPhalanx",
+      "alexthw/ars_elemental/common/entity/spells/EntityGeyser",
+      "alexthw/ars_elemental/common/entity/spells/EntityLavaGeyser",
+      "alexthw/ars_elemental/common/entity/spells/EntityLerpedProjectile",
+      "alexthw/ars_elemental/common/entity/spells/EntityMagnetSpell",
+      "alexthw/ars_elemental/common/entity/spells/EntityMistCloud",
+      "alexthw/ars_elemental/common/entity/spells/EntityWaterJet",
+      "alexthw/ars_elemental/common/entity/spells/FlashLightning",
+      "alexthw/ars_elemental/common/entity/spikes/DripstoneSpikeEntity"
+    ],
+    "config": [
+      "alexthw/ars_elemental/ConfigHandler",
+      "alexthw/ars_elemental/recipe/ConfigCondition"
+    ],
+    "network": [
+      "alexthw/ars_elemental/network/DischargeEffectPacket",
+      "alexthw/ars_elemental/network/NetworkManager",
+      "alexthw/ars_elemental/network/OpenCurioBagPacket"
+    ],
+    "recipes": [
+      "alexthw/ars_elemental/recipe/ConfigCondition",
+      "alexthw/ars_elemental/recipe/HeadCutRecipe",
+      "alexthw/ars_elemental/recipe/jei/JeiElementalPlugin",
+      "alexthw/ars_elemental/recipe/jei/SpellBookUpgradeRecipeCategory",
+      "alexthw/ars_elemental/recipe/NetheriteUpgradeRecipe"
+    ],
+    "items": [
+      "alexthw/ars_elemental/registry/ModItems"
+    ]
+  },
+  "assets_by_ns": {
+    "ars_arsenal": {
+      "textures": 18,
+      "geo": 4
+    },
+    "ars_elemental": {
+      "textures": 242,
+      "models": 225,
+      "blockstates": 31,
+      "geo": 18,
+      "lang": 15,
+      "animations": 5,
+      "particles": 4
+    },
+    "ars_nouveau": {
+      "textures": 84,
+      "geo": 8,
+      "patchouli_books": 2
+    },
+    "curios": {
+      "textures": 2
+    },
+    "minecraft": {
+      "optifine": 1
+    }
+  },
+  "data_by_ns": {
+    "allthearcanistgear": {
+      "tags": 4
+    },
+    "ars_additions": {
+      "tags": 2
+    },
+    "ars_elemental": {
+      "recipe": 182,
+      "worldgen": 56,
+      "loot_table": 29,
+      "tags": 21,
+      "advancement": 17,
+      "damage_type": 6,
+      "curios": 4,
+      "neoforge": 4,
+      "enchantment": 2,
+      "trophies": 2,
+      "structure": 1
+    },
+    "ars_nouveau": {
+      "advancement": 21,
+      "tags": 14
+    },
+    "botany_pots": {
+      "recipe": 1
+    },
+    "c": {
+      "tags": 12
+    },
+    "cobblemon": {
+      "tags": 2
+    },
+    "curios": {
+      "tags": 3
+    },
+    "minecraft": {
+      "tags": 45
+    },
+    "neoforge": {
+      "tags": 2,
+      "data_maps": 1
+    },
+    "sauce": {
+      "tags": 3
+    },
+    "sereneseasons": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "sauce:armor_upgrade": 48,
+    "ars_nouveau:glyph": 39,
+    "ars_nouveau:enchanting_apparatus": 30,
+    "ars_nouveau:imbuement": 16,
+    "minecraft:crafting_shapeless": 13,
+    "ars_nouveau:caster_tome": 12,
+    "ars_elemental:head_cut": 5,
+    "jeed:effect_provider": 5,
+    "minecraft:crafting_shaped": 4,
+    "ars_nouveau:enchantment": 4,
+    "ars_nouveau:crush": 3,
+    "ars_nouveau:dye": 2,
+    "ars_elemental:netherite_upgrade": 1,
+    "botanypots:crop": 1
+  },
+  "lang_en_us_keys": 668,
+  "blockstate_ids_sample": [
+    "ars_elemental:advanced_prism",
+    "ars_elemental:air_relay",
+    "ars_elemental:air_turret",
+    "ars_elemental:air_upstream",
+    "ars_elemental:arc_prism",
+    "ars_elemental:earth_relay",
+    "ars_elemental:earth_turret",
+    "ars_elemental:everfull_urn",
+    "ars_elemental:fire_relay",
+    "ars_elemental:fire_turret",
+    "ars_elemental:flashpine_pod",
+    "ars_elemental:homing_prism",
+    "ars_elemental:magma_upstream",
+    "ars_elemental:manipulation_turret",
+    "ars_elemental:mermaid_rock",
+    "ars_elemental:potted_sparkflower",
+    "ars_elemental:potted_yellow_archwood_sapling",
+    "ars_elemental:source_vines",
+    "ars_elemental:source_vines_plant",
+    "ars_elemental:sparkflower",
+    "ars_elemental:spell_mirror",
+    "ars_elemental:spore_blossom_up",
+    "ars_elemental:stripped_yellow_archwood",
+    "ars_elemental:stripped_yellow_archwood_log",
+    "ars_elemental:water_relay",
+    "ars_elemental:water_turret",
+    "ars_elemental:water_upstream",
+    "ars_elemental:yellow_archwood",
+    "ars_elemental:yellow_archwood_leaves",
+    "ars_elemental:yellow_archwood_log",
+    "ars_elemental:yellow_archwood_sapling"
+  ],
+  "blockstate_count": 31,
+  "item_ids_sample": [
+    "ars_elemental:acceleration_prism_lens",
+    "ars_elemental:advanced_prism",
+    "ars_elemental:air_bangle",
+    "ars_elemental:air_boots",
+    "ars_elemental:air_boots_heavy",
+    "ars_elemental:air_caster_tome",
+    "ars_elemental:air_chestplate",
+    "ars_elemental:air_focus",
+    "ars_elemental:air_focus_3d",
+    "ars_elemental:air_hat",
+    "ars_elemental:air_helmet",
+    "ars_elemental:air_hood",
+    "ars_elemental:air_leggings",
+    "ars_elemental:air_leggings_heavy",
+    "ars_elemental:air_pants",
+    "ars_elemental:air_relay",
+    "ars_elemental:air_robes",
+    "ars_elemental:air_shoes",
+    "ars_elemental:air_tunic",
+    "ars_elemental:air_turret",
+    "ars_elemental:air_upstream",
+    "ars_elemental:anima_bangle",
+    "ars_elemental:anima_caster_tome",
+    "ars_elemental:anima_essence",
+    "ars_elemental:aqua_boots",
+    "ars_elemental:aqua_boots_heavy",
+    "ars_elemental:aqua_chestplate",
+    "ars_elemental:aqua_hat",
+    "ars_elemental:aqua_helmet",
+    "ars_elemental:aqua_hood",
+    "ars_elemental:aqua_leggings",
+    "ars_elemental:aqua_leggings_heavy",
+    "ars_elemental:aqua_pants",
+    "ars_elemental:aqua_robes",
+    "ars_elemental:aqua_shoes",
+    "ars_elemental:aqua_tunic",
+    "ars_elemental:arc_prism_lens",
+    "ars_elemental:base_bangle",
+    "ars_elemental:caster_bag",
+    "ars_elemental:chaining_prism_lens",
+    "ars_elemental:curio_bag",
+    "ars_elemental:debug",
+    "ars_elemental:deceleration_prism_lens",
+    "ars_elemental:earth_bangle",
+    "ars_elemental:earth_boots",
+    "ars_elemental:earth_boots_heavy",
+    "ars_elemental:earth_caster_tome",
+    "ars_elemental:earth_chestplate",
+    "ars_elemental:earth_focus",
+    "ars_elemental:earth_hat",
+    "ars_elemental:earth_helmet",
+    "ars_elemental:earth_hood",
+    "ars_elemental:earth_leggings",
+    "ars_elemental:earth_leggings_heavy",
+    "ars_elemental:earth_pants",
+    "ars_elemental:earth_relay",
+    "ars_elemental:earth_robes",
+    "ars_elemental:earth_shoes",
+    "ars_elemental:earth_tunic",
+    "ars_elemental:earth_turret",
+    "ars_elemental:everfull_urn",
+    "ars_elemental:fire_bangle",
+    "ars_elemental:fire_boots",
+    "ars_elemental:fire_boots_heavy",
+    "ars_elemental:fire_caster_tome",
+    "ars_elemental:fire_chestplate",
+    "ars_elemental:fire_focus",
+    "ars_elemental:fire_hat",
+    "ars_elemental:fire_helmet",
+    "ars_elemental:fire_hood",
+    "ars_elemental:fire_leggings",
+    "ars_elemental:fire_leggings_heavy",
+    "ars_elemental:fire_pants",
+    "ars_elemental:fire_relay",
+    "ars_elemental:fire_robes",
+    "ars_elemental:fire_shoes",
+    "ars_elemental:fire_tunic",
+    "ars_elemental:fire_turret",
+    "ars_elemental:firenando_charm",
+    "ars_elemental:firenando_familiar",
+    "ars_elemental:flashjack_charm",
+    "ars_elemental:flashjack_familiar",
+    "ars_elemental:flashjack_shards",
+    "ars_elemental:flashpine_pod",
+    "ars_elemental:glyph_aerial_filter",
+    "ars_elemental:glyph_aquatic_filter",
+    "ars_elemental:glyph_arc_projectile",
+    "ars_elemental:glyph_bubble_shield",
+    "ars_elemental:glyph_carian_phalanx",
+    "ars_elemental:glyph_cauterize",
+    "ars_elemental:glyph_cavitate",
+    "ars_elemental:glyph_charm",
+    "ars_elemental:glyph_conflagrate",
+    "ars_elemental:glyph_conjure_terrain",
+    "ars_elemental:glyph_discharge",
+    "ars_elemental:glyph_envenom",
+    "ars_elemental:glyph_fiery_filter",
+    "ars_elemental:glyph_geyser",
+    "ars_elemental:glyph_homing_projectile",
+    "ars_elemental:glyph_insect_filter"
+  ],
+  "item_count": 172,
+  "icon_candidates": [
+    "ars_elemental_logo.png"
+  ],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/sauce-1.21.1-0.0.61.100.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "sauce",
+        "displayName": "Sauce Library",
+        "version": "${file.jarVersion}",
+        "license": "GNU Lesser General Public License v3.0",
+        "authors": "Alexthw.",
+        "issueTrackerURL": "http://my.issue.tracker/",
+        "description": "Library mod for Ars Nouveau addons, adding common code and functionality as well as liquified source for Ars Nouveau.\n\nGoes well with nuggets!",
+        "dependencies": [
+          "ars_nouveau"
+        ]
+      },
+      "total_classes": 108,
+      "top_packages": {
+        "com.alexthw.sauce.mixin": 16,
+        "com.alexthw.sauce.datagen": 14,
+        "com.alexthw.sauce.util": 14,
+        "com.alexthw.sauce.common.block": 12,
+        "com.alexthw.sauce": 6,
+        "com.alexthw.sauce.api.item": 6,
+        "com.alexthw.sauce.common.fluid": 5,
+        "com.alexthw.sauce.event": 4,
+        "com.alexthw.sauce.common.recipe": 4,
+        "com.alexthw.sauce.common.item": 4,
+        "com.alexthw.sauce.registry": 4,
+        "com.alexthw.sauce.client": 3,
+        "com.alexthw.sauce.common.recipe.jei": 3,
+        "com.alexthw.sauce.common.entity": 3,
+        "com.alexthw.sauce.api": 3,
+        "com.alexthw.sauce.common.mob_effect": 2,
+        "com.alexthw.sauce.api.item.components": 2,
+        "com.alexthw.sauce.documentation": 1,
+        "com.alexthw.sauce.common.glyphs": 1,
+        "com.alexthw.sauce.api.spell_style": 1
+      },
+      "interesting_classes": {
+        "config": [
+          "com/alexthw/sauce/SauceConfig"
+        ],
+        "events": [
+          "com/alexthw/sauce/mixin/TurretTileMixin",
+          "com/alexthw/sauce/mixin/SourcelinkTileMixin",
+          "com/alexthw/sauce/mixin/SpellSchoolAccessor",
+          "com/alexthw/sauce/mixin/BetterFilters",
+          "com/alexthw/sauce/mixin/LivingEntityMixin",
+          "com/alexthw/sauce/mixin/JarTileMixin",
+          "com/alexthw/sauce/mixin/AliasSpellMap",
+          "com/alexthw/sauce/mixin/TurretAccessor",
+          "com/alexthw/sauce/mixin/EntityMixin",
+          "com/alexthw/sauce/mixin/SplitterRelayTileMixin",
+          "com/alexthw/sauce/mixin/ManaDiscountMixin",
+          "com/alexthw/sauce/mixin/EntityOrbitMixin",
+          "com/alexthw/sauce/mixin/ImbuementChamberTileMixin",
+          "com/alexthw/sauce/mixin/ApparatusPedestalPatch",
+          "com/alexthw/sauce/mixin/RelayTileMixin",
+          "com/alexthw/sauce/mixin/DocumentationMixin",
+          "com/alexthw/sauce/event/GenericEventHandler",
+          "com/alexthw/sauce/event/AttributeEventHandler",
+          "com/alexthw/sauce/event/ClientEventHandler",
+          "com/alexthw/sauce/event/DamageEventHandler",
+          "com/alexthw/sauce/api/WrappedExtractedItemHandler"
+        ],
+        "recipes": [
+          "com/alexthw/sauce/common/recipe/jei/JeiSaucePlugin",
+          "com/alexthw/sauce/common/recipe/jei/ElementalUpgradeRecipeCategory",
+          "com/alexthw/sauce/common/recipe/jei/CharmChargingRecipeCategory",
+          "com/alexthw/sauce/common/recipe/CharmChargingRecipe",
+          "com/alexthw/sauce/common/recipe/ElementalArmorRecipe"
+        ],
+        "blocks": [
+          "com/alexthw/sauce/common/block/DynamicSourceJarTileValve",
+          "com/alexthw/sauce/common/block/DynamicSourceJarTile",
+          "com/alexthw/sauce/common/block/FocusEnhancedSpellTurret",
+          "com/alexthw/sauce/common/block/SourceJarValve",
+          "com/alexthw/sauce/common/block/ArcanePlinthTile",
+          "com/alexthw/sauce/common/block/SourceJarFrame",
+          "com/alexthw/sauce/common/block/FocusEnhancedSpellTurretTile",
+          "com/alexthw/sauce/common/block/SourceJarCore"
+        ],
+        "entities": [
+          "com/alexthw/sauce/common/entity/FollowOwnerGoal",
+          "com/alexthw/sauce/common/entity/ThrallTargetGoal",
+          "com/alexthw/sauce/common/entity/EnthrallUtil"
+        ],
+        "items": [
+          "com/alexthw/sauce/common/item/SchoolCasterTome",
+          "com/alexthw/sauce/common/item/ExampleCosmetic",
+          "com/alexthw/sauce/common/item/NecroEssence",
+          "com/alexthw/sauce/api/item/AbstractCharm",
+          "com/alexthw/sauce/api/item/ISchoolProvider",
+          "com/alexthw/sauce/api/item/ISchoolFocus",
+          "com/alexthw/sauce/api/item/IElementalArmor",
+          "com/alexthw/sauce/api/item/ISchoolBangle",
+          "com/alexthw/sauce/api/item/components/SchoolCasterTomeData",
+          "com/alexthw/sauce/api/item/components/CharmData",
+          "com/alexthw/sauce/api/item/SpellPrismLens"
+        ]
+      },
+      "assets_by_ns": {
+        "ars_nouveau": {
+          "textures": 5
+        },
+        "sauce": {
+          "textures": 19,
+          "models": 12,
+          "blockstates": 5,
+          "lang": 2,
+          "sounds.json": 1
+        }
+      },
+      "data_by_ns": {
+        "ars_nouveau": {
+          "tags": 2
+        },
+        "sauce": {
+          "tags": 5,
+          "recipe": 1,
+          "banner_pattern": 1,
+          "advancement": 1
+        }
+      },
+      "recipe_types": {
+        "minecraft:crafting_shaped": 1
+      },
+      "lang_en_us_keys": 97,
+      "blockstate_ids_sample": [
+        "sauce:arcane_plinth",
+        "sauce:source_fluid_block",
+        "sauce:source_jar_core",
+        "sauce:source_jar_frame",
+        "sauce:source_jar_valve"
+      ],
+      "blockstate_count": 5,
+      "item_ids_sample": [
+        "sauce:anima_essence",
+        "sauce:arcane_plinth",
+        "sauce:glyph_test",
+        "sauce:source_fluid_bucket",
+        "sauce:source_jar_core",
+        "sauce:source_jar_frame",
+        "sauce:source_jar_valve",
+        "sauce:star_hat"
+      ],
+      "item_count": 8,
+      "icon_candidates": [],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "ars_elemental-1.21.1-0.7.10.4.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ars_elemental-1.21.1-0.7.10.4.jar",
+  "size_bytes": 2273778,
+  "sha512": "2fe0ec56a0f67c466e6f8fe4c83c93075eb79b32262baef5a0f98b8474d9b3707fd0c0ad1e7b6c63e64a4f3ddd3a3da3eb4cc8ea5ad9052def21cc2d238a7278",
+  "asset_policy": "ARR_USE_JAR"
+}

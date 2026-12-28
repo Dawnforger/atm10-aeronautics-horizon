@@ -1,0 +1,114 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "explorerscompass",
+    "displayName": "Explorer's Compass",
+    "version": "1.21.1-3.4.0-neoforge",
+    "license": "CC BY-NC-SA 4.0",
+    "authors": "ChaosTheDude",
+    "displayURL": "https://github.com/MattCzyr/ExplorersCompass",
+    "issueTrackerURL": "https://github.com/MattCzyr/ExplorersCompass/issues",
+    "description": "Search for and locate structures anywhere in the world.",
+    "dependencies": []
+  },
+  "total_classes": 36,
+  "top_packages": {
+    "com.chaosthedude.explorerscompass.gui": 6,
+    "com.chaosthedude.explorerscompass.sorting": 6,
+    "com.chaosthedude.explorerscompass.util": 5,
+    "com.chaosthedude.explorerscompass.worker": 5,
+    "com.chaosthedude.explorerscompass.network": 4,
+    "com.chaosthedude.explorerscompass.client": 4,
+    "com.chaosthedude.explorerscompass.config": 3,
+    "com.chaosthedude.explorerscompass": 1,
+    "com.chaosthedude.explorerscompass.registry": 1,
+    "com.chaosthedude.explorerscompass.items": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "com/chaosthedude/explorerscompass/config/ConfigHandler"
+    ],
+    "config": [
+      "com/chaosthedude/explorerscompass/config/ConfigHandler"
+    ],
+    "network": [
+      "com/chaosthedude/explorerscompass/network/TeleportPacket",
+      "com/chaosthedude/explorerscompass/network/SearchForNextPacket",
+      "com/chaosthedude/explorerscompass/network/SyncPacket",
+      "com/chaosthedude/explorerscompass/network/SearchPacket"
+    ],
+    "menus_screens": [
+      "com/chaosthedude/explorerscompass/gui/ExplorersCompassScreen",
+      "com/chaosthedude/explorerscompass/gui/StructureSearchEntry",
+      "com/chaosthedude/explorerscompass/gui/TransparentTextField",
+      "com/chaosthedude/explorerscompass/gui/StructureSearchList",
+      "com/chaosthedude/explorerscompass/gui/GuiWrapper",
+      "com/chaosthedude/explorerscompass/gui/TransparentButton"
+    ]
+  },
+  "assets_by_ns": {
+    "explorerscompass": {
+      "textures": 32,
+      "models": 32,
+      "lang": 11
+    }
+  },
+  "data_by_ns": {
+    "explorerscompass": {
+      "advancement": 4,
+      "recipe": 2
+    },
+    "minecraft": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "crafting_shapeless": 1,
+    "crafting_shaped": 1
+  },
+  "lang_en_us_keys": 68,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "explorerscompass:explorerscompass",
+    "explorerscompass:explorerscompass_00",
+    "explorerscompass:explorerscompass_01",
+    "explorerscompass:explorerscompass_02",
+    "explorerscompass:explorerscompass_03",
+    "explorerscompass:explorerscompass_04",
+    "explorerscompass:explorerscompass_05",
+    "explorerscompass:explorerscompass_06",
+    "explorerscompass:explorerscompass_07",
+    "explorerscompass:explorerscompass_08",
+    "explorerscompass:explorerscompass_09",
+    "explorerscompass:explorerscompass_10",
+    "explorerscompass:explorerscompass_11",
+    "explorerscompass:explorerscompass_12",
+    "explorerscompass:explorerscompass_13",
+    "explorerscompass:explorerscompass_14",
+    "explorerscompass:explorerscompass_15",
+    "explorerscompass:explorerscompass_17",
+    "explorerscompass:explorerscompass_18",
+    "explorerscompass:explorerscompass_19",
+    "explorerscompass:explorerscompass_20",
+    "explorerscompass:explorerscompass_21",
+    "explorerscompass:explorerscompass_22",
+    "explorerscompass:explorerscompass_23",
+    "explorerscompass:explorerscompass_24",
+    "explorerscompass:explorerscompass_25",
+    "explorerscompass:explorerscompass_26",
+    "explorerscompass:explorerscompass_27",
+    "explorerscompass:explorerscompass_28",
+    "explorerscompass:explorerscompass_29",
+    "explorerscompass:explorerscompass_30",
+    "explorerscompass:explorerscompass_31"
+  ],
+  "item_count": 32,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "ExplorersCompass-1.21.1-3.4.0-neoforge.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ExplorersCompass-1.21.1-3.4.0-neoforge.jar",
+  "size_bytes": 174668,
+  "sha512": "a1b2e385aaacb547763441fc23e9a33a0b1d67bd32094cd605ded3fbdd1c7a0e5fc4520fdfa090c29d2d3384b685e3ead91b32d20030e45632c94145ee3ec668",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#cabletiers:elite_disk_interfaces",
+    "minecraft:brown_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cabletiers:brown_elite_disk_interface"
+  }
+}

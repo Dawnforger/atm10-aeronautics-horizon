@@ -1,0 +1,65 @@
+{
+  "mod_id": "logisticsnetworks",
+  "namespaces": [
+    "logisticsnetworks"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "logisticsnetworks status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[LogisticsNetworks]"
+    },
+    {
+      "action": "command",
+      "cmd": "logisticsnetworks create logisticsnetworks:smoke_net"
+    },
+    {
+      "action": "assert_message",
+      "contains": "created network"
+    },
+    {
+      "action": "command",
+      "cmd": "logisticsnetworks attach logisticsnetworks:smoke_net 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "attached node"
+    },
+    {
+      "action": "command",
+      "cmd": "logisticsnetworks info logisticsnetworks:smoke_net"
+    },
+    {
+      "action": "assert_message",
+      "contains": "nodes=1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s logisticsnetworks:wrench 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 64 2 logisticsnetworks:computer"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 64, 2],
+      "block": "logisticsnetworks:computer"
+    },
+    {
+      "action": "command",
+      "cmd": "ln cullNetwork logisticsnetworks:smoke_net"
+    },
+    {
+      "action": "assert_message",
+      "contains": "culled network"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*logisticsnetworks",
+    "panicked at.*logisticsnetworks"
+  ]
+}

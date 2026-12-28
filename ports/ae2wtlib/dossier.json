@@ -1,0 +1,184 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ae2wtlib",
+    "displayName": "AE2WTLib",
+    "version": "19.5.1",
+    "license": "MIT",
+    "authors": "mari_023, Ridanisaurus",
+    "issueTrackerURL": "https://github.com/Mari023/AE2WirelessTerminalLibrary/issues",
+    "description": "Adds Wireless versions of ae2 Terminals with infinite range capabilities.",
+    "dependencies": [
+      "ae2",
+      "ae2wtlib_api",
+      "curios",
+      "extendedae",
+      "megacells"
+    ]
+  },
+  "total_classes": 85,
+  "top_packages": {
+    "de.mari_023.ae2wtlib.wct": 17,
+    "de.mari_023.ae2wtlib": 12,
+    "de.mari_023.ae2wtlib.wct.magnet_card": 10,
+    "de.mari_023.ae2wtlib.networking": 9,
+    "de.mari_023.ae2wtlib.wut.recipe": 7,
+    "de.mari_023.ae2wtlib.mixin": 6,
+    "de.mari_023.ae2wtlib.hotkeys": 5,
+    "de.mari_023.ae2wtlib.wat": 5,
+    "de.mari_023.ae2wtlib.wet": 5,
+    "de.mari_023.ae2wtlib.recipeviewer": 4,
+    "de.mari_023.ae2wtlib.wut.select": 3,
+    "de.mari_023.ae2wtlib.wut": 2
+  },
+  "interesting_classes": {
+    "config": [
+      "de/mari_023/ae2wtlib/AE2wtlibClientConfig",
+      "de/mari_023/ae2wtlib/AE2wtlibConfig"
+    ],
+    "events": [
+      "de/mari_023/ae2wtlib/AE2wtlibEvents",
+      "de/mari_023/ae2wtlib/mixin/AEItemsMixin",
+      "de/mari_023/ae2wtlib/mixin/GuiMixin",
+      "de/mari_023/ae2wtlib/mixin/MinecraftMixin",
+      "de/mari_023/ae2wtlib/mixin/ServerPlayerGameModeMixin",
+      "de/mari_023/ae2wtlib/mixin/ServerPlayerMixin",
+      "de/mari_023/ae2wtlib/mixin/package-info",
+      "de/mari_023/ae2wtlib/wct/CraftingTerminalHandler",
+      "de/mari_023/ae2wtlib/wct/magnet_card/MagnetHandler"
+    ],
+    "items": [
+      "de/mari_023/ae2wtlib/AE2wtlibItems"
+    ],
+    "network": [
+      "de/mari_023/ae2wtlib/networking/AE2wtlibPacket",
+      "de/mari_023/ae2wtlib/networking/CycleTerminalPacket",
+      "de/mari_023/ae2wtlib/networking/PickBlockPacket",
+      "de/mari_023/ae2wtlib/networking/RestockAmountPacket",
+      "de/mari_023/ae2wtlib/networking/SelectTerminalPacket",
+      "de/mari_023/ae2wtlib/networking/TerminalSettingsPacket",
+      "de/mari_023/ae2wtlib/networking/UpdateRestockPacket"
+    ],
+    "recipes": [
+      "de/mari_023/ae2wtlib/wut/recipe/Combine",
+      "de/mari_023/ae2wtlib/wut/recipe/CombineSerializer",
+      "de/mari_023/ae2wtlib/wut/recipe/Common",
+      "de/mari_023/ae2wtlib/wut/recipe/InputHelper",
+      "de/mari_023/ae2wtlib/wut/recipe/Upgrade",
+      "de/mari_023/ae2wtlib/wut/recipe/UpgradeSerializer",
+      "de/mari_023/ae2wtlib/wut/recipe/package-info"
+    ]
+  },
+  "assets_by_ns": {
+    "ae2": {
+      "screens": 7,
+      "textures": 3,
+      "ae2guide": 1
+    },
+    "ae2wtlib": {
+      "lang": 13,
+      "ae2guide": 7,
+      "models": 5,
+      "textures": 5
+    }
+  },
+  "data_by_ns": {
+    "ae2wtlib": {
+      "recipe": 11,
+      "advancement": 10,
+      "tags": 1
+    },
+    "curios": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 4,
+    "ae2wtlib:combine": 3,
+    "ae2wtlib:upgrade": 3,
+    "minecraft:crafting_shapeless": 1
+  },
+  "lang_en_us_keys": 46,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "ae2wtlib:magnet_card",
+    "ae2wtlib:quantum_bridge_card",
+    "ae2wtlib:wireless_pattern_access_terminal",
+    "ae2wtlib:wireless_pattern_encoding_terminal",
+    "ae2wtlib:wireless_universal_terminal"
+  ],
+  "item_count": 5,
+  "icon_candidates": [
+    "icon.png"
+  ],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/de.mari_023.ae2wtlib_api-19.5.1.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "ae2wtlib_api",
+        "displayName": "AE2WTLib API",
+        "version": "19.5.1",
+        "license": "MIT",
+        "authors": "mari_023, Ridanisaurus",
+        "issueTrackerURL": "https://github.com/Mari023/AE2WirelessTerminalLibrary/issues",
+        "description": "API for adding wireless terminals with easy integration with AE2wtlib.",
+        "dependencies": [
+          "ae2",
+          "ae2wtlib"
+        ]
+      },
+      "total_classes": 40,
+      "top_packages": {
+        "de.mari_023.ae2wtlib.api.terminal": 12,
+        "de.mari_023.ae2wtlib.api": 9,
+        "de.mari_023.ae2wtlib.api.gui": 7,
+        "de.mari_023.ae2wtlib.api.registration": 7,
+        "de.mari_023.ae2wtlib.api.results": 5
+      },
+      "interesting_classes": {
+        "menus_screens": [
+          "de/mari_023/ae2wtlib/api/gui/AE2wtlibSlotSemantics",
+          "de/mari_023/ae2wtlib/api/gui/Icon",
+          "de/mari_023/ae2wtlib/api/gui/IconButton",
+          "de/mari_023/ae2wtlib/api/gui/ScrollingUpgradesPanel",
+          "de/mari_023/ae2wtlib/api/gui/UpgradeBackground",
+          "de/mari_023/ae2wtlib/api/gui/package-info"
+        ],
+        "events": [
+          "de/mari_023/ae2wtlib/api/registration/AddTerminalEvent",
+          "de/mari_023/ae2wtlib/api/terminal/WUTHandler"
+        ],
+        "config": [
+          "de/mari_023/ae2wtlib/api/terminal/AE2wtlibConfigManager"
+        ]
+      },
+      "assets_by_ns": {
+        "ae2": {
+          "screens": 2,
+          "textures": 1
+        },
+        "ae2wtlib_api": {
+          "lang": 5
+        }
+      },
+      "data_by_ns": {},
+      "recipe_types": {},
+      "lang_en_us_keys": 5,
+      "blockstate_ids_sample": [],
+      "blockstate_count": 0,
+      "item_ids_sample": [],
+      "item_count": 0,
+      "icon_candidates": [
+        "icon.png"
+      ],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "ae2wtlib-19.5.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ae2wtlib-19.5.1.jar",
+  "size_bytes": 252091,
+  "sha512": "0659d755c6ae91551d30c20b948d5bde0a39b2ae9825b1a4e132f0bbd10e032f18d82b6847261360589f36980ed3597ef6c6947b680523a1de767a9b7953682e",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

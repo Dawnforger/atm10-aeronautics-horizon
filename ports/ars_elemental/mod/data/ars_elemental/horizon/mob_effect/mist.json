@@ -1,0 +1,12 @@
+{
+  "category": "neutral",
+  "color": 13621468,
+  "attribute_modifiers": [
+    {
+      "attribute": "minecraft:follow_range",
+      "id": "ars_elemental:mist",
+      "amount": -0.75,
+      "operation": "add_multiplied_total"
+    }
+  ]
+}

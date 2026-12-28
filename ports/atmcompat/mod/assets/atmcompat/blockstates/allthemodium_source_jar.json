@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "fill=0": {
+      "model": "atmcompat:block/source_jar_fill_0"
+    },
+    "fill=1": {
+      "model": "atmcompat:block/source_jar_fill_1"
+    },
+    "fill=2": {
+      "model": "atmcompat:block/source_jar_fill_2"
+    },
+    "fill=3": {
+      "model": "atmcompat:block/source_jar_fill_3"
+    },
+    "fill=4": {
+      "model": "atmcompat:block/source_jar_fill_4"
+    },
+    "fill=5": {
+      "model": "atmcompat:block/source_jar_fill_5"
+    },
+    "fill=6": {
+      "model": "atmcompat:block/source_jar_fill_6"
+    },
+    "fill=7": {
+      "model": "atmcompat:block/source_jar_fill_7"
+    },
+    "fill=8": {
+      "model": "atmcompat:block/source_jar_fill_8"
+    },
+    "fill=9": {
+      "model": "atmcompat:block/source_jar_fill_9"
+    },
+    "fill=10": {
+      "model": "atmcompat:block/source_jar_fill_10"
+    },
+    "fill=11": {
+      "model": "atmcompat:block/source_jar_fill_11"
+    }
+  }
+}

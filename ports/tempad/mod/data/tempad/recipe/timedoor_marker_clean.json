@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tempad:timedoor_marker"
+  ],
+  "result": {
+    "id": "tempad:timedoor_marker",
+    "count": 1
+  }
+}

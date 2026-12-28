@@ -1,0 +1,21 @@
+{
+  "template": "minecraft:oak_trapdoor",
+  "item": true,
+  "state_properties": {
+    "type": {
+      "type": "enum",
+      "values": [
+        "creeper",
+        "full"
+      ]
+    }
+  },
+  "default_state": {
+    "type": "full"
+  },
+  "properties": {
+    "hardness": 3.0,
+    "explosion_resistance": 3.0,
+    "sounds": "minecraft:oak_planks"
+  }
+}

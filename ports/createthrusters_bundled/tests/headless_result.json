@@ -1,0 +1,72 @@
+{
+  "mod_id": "createthrusters_bundled",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-495c55a1dafc/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.createthrusters_bundled.thruster] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.createthrusters_bundled.diagnostic_tablet] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 69, 1\"],\"ok\":true}"
+    },
+    {
+      "step": "3:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Create Gadgets & Gizmos Bundled (createthrusters_bundled): 51 blocks, 37 items, 40 fuel profiles | base thrust=900 airflow=80 fuel=5.6mB/t max_battery=5000000000FE\"],\"ok\":true}"
+    },
+    {
+      "step": "4:assert_message",
+      "ok": true,
+      "detail": "needle='51 blocks' matched=True seen=['Changed the block at 0, 69, 1', 'Gave 1 [item.createthrusters_bundled.diagnostic_tablet] to Player93151', 'Gave 1 [block.createthrusters_bundled.thruster] to Player93151', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Thruster (100% T4): thrust=14400.0 fuel=100.80mB/t airflow=80.0\"],\"ok\":true}"
+    },
+    {
+      "step": "6:assert_message",
+      "ok": true,
+      "detail": "needle='thrust=14400.0' matched=True seen=['Changed the block at 0, 69, 1', 'Gave 1 [item.createthrusters_bundled.diagnostic_tablet] to Player93151', 'Gave 1 [block.createthrusters_bundled.thruster] to Player93151', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Smart Battery (81 blocks): capacity=5000000000FE\"],\"ok\":true}"
+    },
+    {
+      "step": "8:assert_message",
+      "ok": true,
+      "detail": "needle='capacity=5000000000FE' matched=True seen=['Changed the block at 0, 69, 1', 'Gave 1 [item.createthrusters_bundled.diagnostic_tablet] to Player93151', 'Gave 1 [block.createthrusters_bundled.thruster] to Player93151', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Fuel createthrusters_bundled:oxidized_solid_fuel: burn=3200t weight=1.00 propulsion=1.500 oxidized=true infinite=false\"],\"ok\":true}"
+    },
+    {
+      "step": "10:assert_message",
+      "ok": true,
+      "detail": "needle='burn=3200t' matched=True seen=['Changed the block at 0, 69, 1', 'Gave 1 [item.createthrusters_bundled.diagnostic_tablet] to Player93151', 'Gave 1 [block.createthrusters_bundled.thruster] to Player93151', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 11 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/5afd135c63e49b50\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5239 images in 5048 places (191 repeats share one)\nHorizon: block sprites: 1477 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.56s\nload pack tables: 0.67s\nload items: 0.85s\nHorizon: resources loaded in 0.9s; 40124 block states, 2350 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-createthrusters_bundled-1121909-14229.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 332.233808ms\nHorizon: live features ready in 395.178795ms\nHorizon: network recipes key: mods=548839 features=09a702 packs=be70ca resources=6eeb45 defaults=8db4b7 recipes=348076\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: network recipes key: mods=481eae features=f85c2d packs=7be6e5 resources=64021c defaults=7dfdf6 recipes=82f313\nHorizon: the network recipes are built (165 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.01
+}

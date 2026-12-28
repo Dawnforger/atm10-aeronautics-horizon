@@ -1,0 +1,86 @@
+{
+  "mod_id": "draconicevolution",
+  "namespaces": [
+    "draconicevolution"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "de_info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "51 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "de_core 7"
+    },
+    {
+      "action": "assert_message",
+      "contains": "2.14T OP"
+    },
+    {
+      "action": "command",
+      "cmd": "de_fusion draconicevolution:awakened_draconium_block"
+    },
+    {
+      "action": "assert_message",
+      "contains": "50.00M OP"
+    },
+    {
+      "action": "command",
+      "cmd": "de_reactor charge"
+    },
+    {
+      "action": "assert_message",
+      "contains": "warming_up"
+    },
+    {
+      "action": "command",
+      "cmd": "de_reactor step 250"
+    },
+    {
+      "action": "assert_message",
+      "contains": "2000.0C"
+    },
+    {
+      "action": "command",
+      "cmd": "de_reactor activate"
+    },
+    {
+      "action": "assert_message",
+      "contains": "running"
+    },
+    {
+      "action": "command",
+      "cmd": "de_kaboom 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "radius=10"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p draconicevolution:draconic_chestpiece 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "draconicevolution:draconic_chestpiece",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 90 2 draconicevolution:energy_core replace"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 90, 2],
+      "block": "draconicevolution:energy_core"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*draconicevolution",
+    "panicked at.*draconicevolution"
+  ]
+}

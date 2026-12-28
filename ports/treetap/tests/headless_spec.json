@@ -1,0 +1,63 @@
+{
+  "mod_id": "treetap",
+  "namespaces": [
+    "treetap"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "treetap info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Tree Tap (treetap)"
+    },
+    {
+      "action": "command",
+      "cmd": "treetap recipes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "treetap:water_from_crying_obsidian"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p treetap:tap 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 minecraft:crying_obsidian"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 -1 treetap:tap[facing=north,attached=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 99 -1 treetap:sap_collector[facing=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "treetap inspect 0 100 -1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "treetap:tap[facing=north"
+    },
+    {
+      "action": "command",
+      "cmd": "treetap inspect 0 99 -1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "treetap:sap_collector"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*treetap",
+    "panicked at.*treetap",
+    "Part is attached twice",
+    "unknown sound",
+    "Failed to parse recipe.*treetap"
+  ]
+}

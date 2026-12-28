@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "minecraft:feather",
+    "G": "minecraft:gold_nugget",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    "GFG",
+    "PPP"
+  ],
+  "result": {
+    "id": "waystones:blank_scroll",
+    "count": 3
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:large_fern",
+  "properties": {
+    "hardness": 0.0,
+    "explosion_resistance": 0.0,
+    "sounds": "minecraft:grass_block",
+    "occludes": false
+  },
+  "item": true
+}

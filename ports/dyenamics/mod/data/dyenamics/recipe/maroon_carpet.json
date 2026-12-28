@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "carpet",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": "dyenamics:maroon_wool"
+  },
+  "result": {
+    "id": "dyenamics:maroon_carpet",
+    "count": 3
+  }
+}

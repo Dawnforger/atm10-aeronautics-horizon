@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "herbsandharvest:aged_parmesan"
+  ],
+  "result": {
+    "id": "herbsandharvest:parmesan_wedge",
+    "count": 4
+  }
+}

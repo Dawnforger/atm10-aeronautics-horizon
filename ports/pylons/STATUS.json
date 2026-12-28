@@ -1,0 +1,18 @@
+{
+  "port_id": "pylons",
+  "pkg_id": "pylons",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 88,
+  "tests_summary": "logic: 10/10 pass, FakeHost: 5/5 pass, hmod: 52476 bytes check ok",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/pylons.hmod",
+  "gaps": [
+    "Custom block-entity GUI screens (pylon.png / pylon_energy.png) replaced by right-click/sneak-right-click interaction and /pylons commands",
+    "External mod compat omitted: FTB Teams/Argonauts team auto-whitelisting, Create brittle tag (foreign namespace), and 16 optional harvesting recipes for ars_nouveau/cobblemon/vinery",
+    "Harvester RF energy capability pipe integration not wired (internal energy buffer supported)",
+    "Pylon non-cube voxel shape uses minecraft:glass template pending propertyless shapes table check in native build",
+    "Custom blockstate enabled=true/false visual toggle not needed (upstream blockstates use empty variant)"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "processors": [
+    {
+      "processor_type": "horizon:spawner_mobs",
+      "mobs": [
+        {
+          "entity": {
+            "id": "minecraft:drowned"
+          },
+          "weight": 1.0
+        }
+      ]
+    }
+  ]
+}

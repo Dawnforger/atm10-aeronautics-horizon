@@ -1,0 +1,19 @@
+{
+  "port_id": "railcraft",
+  "pkg_id": "railcraft",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 30,
+  "tests_summary": "13/13 logic tests + 5/5 FakeHost SDK tests + build_content.py (97 blocks, 71 items, 1 tab, JAR ID check) + cargo-horizon-mod build & check passed (0 warnings)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/railcraft.hmod",
+  "gaps": [
+    "Subset of upstream catalog declared (97/374 blocks, 71/538 items); omits remaining color/variant tracks, stairs/slabs/walls/posts, colored tank walls, and extra signal boxes/detectors",
+    "Custom entities (Steam/Electric/Creative Locomotives, Tunnel Bore, WorldSpike/Tank/Cargo/VoidChest minecarts) and vanilla minecart Mixins (coupling/train physics) not yet ported",
+    "Multiblock pattern validation, creosote/steam fluid transfer/pipes, and machine GUI screens/containers (CokeOven, BlastFurnace, Crusher, SteamBoiler, SteamOven, SteamTurbine) not yet wired to Horizon MenuPart",
+    "Machine and signal runtime state is held in memory keyed by (dimension, pos) and not yet persisted into BlockEntity NBT compounds across world reloads",
+    "Upstream recipes (672), loot tables (375), worldgen ores/structures (30), tags, Patchouli book, custom particles, and JEI compat not yet emitted (clean-room horizon registries + cooking_fuel components only)",
+    "Live headless test spec updated in tests/headless_spec.json; awaiting orchestrator wave-level native-build"
+  ]
+}

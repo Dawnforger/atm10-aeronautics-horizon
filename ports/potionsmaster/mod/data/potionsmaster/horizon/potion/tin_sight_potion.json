@@ -1,0 +1,10 @@
+{
+  "name": "tin_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:tin_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "mod_id": "nullscape",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [
+    "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/nullscape.hmod"
+  ],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":4,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Player03943] headless_probe_nullscape\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='headless_probe_nullscape' matched=True seen=['[Player03943] headless_probe_nullscape', '[Player03943] headless_probe_nullscape']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"nullscape:skeleton/1\\\" at 0, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"nullscape:skeleton/1\"' matched=True seen=['[Player03943] headless_probe_nullscape', '[Player03943] headless_probe_nullscape', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player03943] headless_probe_nullscape']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Loaded template \\\"nullscape:rift/start\\\" at 24, 80, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='Loaded template \"nullscape:rift/start\"' matched=True seen=['Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player03943] headless_probe_nullscape', 'Loaded template \"nullscape:rift/start\" at 24, 80, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player03943] headless_probe_nullscape']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Teleported Player03943 to 1500.500000, 100.000000, 1500.500000\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='Teleported' matched=True seen=['Teleported Player03943 to 1500.500000, 100.000000, 1500.500000', 'Player03943 has made the advancement [The End?]', 'Loaded template \"nullscape:rift/start\" at 24, 80, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player03943] headless_probe_nullscape']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The nearest minecraft:end_city is at [896, ~, 2096] (848 blocks away)\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:end_city' matched=True seen=['Teleported Player03943 to 1500.500000, 100.000000, 1500.500000', 'Player03943 has made the advancement [The End?]', 'Loaded template \"nullscape:rift/start\" at 24, 80, 0', 'Loaded template \"nullscape:skeleton/1\" at 0, 80, 0', '[Player03943] headless_probe_nullscape']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Could not find a structure of type \\\"nullscape:dragon_skeleton\\\" nearby\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon Nightly 2026-12-25 \u00b7 0342a42\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /tmp/hzn-hl-nullscape-im3ak295/game/.horizon-cache/mod-content/ffb46fde6fe9f7e5\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 4.02s\nload pack tables: 4.10s\nload items: 4.30s\nHorizon: resources loaded in 4.4s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-nullscape-212822-47673.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=6c4696 features=593a19 packs=b779f7 resources=f6f6d8 defaults=c6178c recipes=edf241\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 1.159506873s\nHorizon: live features ready in 1.202413934s\nHorizon: network recipes key: mods=1e461e features=850221 packs=d7beac resources=2d93b4 defaults=8b99d0 recipes=1d4946\nHorizon: the network recipes are built (29 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\n[12:59:16] [Server thread/INFO]: System chat: Player03943 has made the advancement [The End?]",
+  "elapsed_s": 9.11
+}

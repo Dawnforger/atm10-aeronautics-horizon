@@ -1,0 +1,57 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "oritechsablecompat",
+    "displayName": "Oritech-Sable Compat",
+    "version": "0.2.0-RELEASE",
+    "license": "MIT",
+    "description": "Example mod description.",
+    "dependencies": [
+      "oritech",
+      "sable"
+    ]
+  },
+  "total_classes": 12,
+  "top_packages": {
+    "com.mallowwww.oritechsablecompat.mixin": 9,
+    "com.mallowwww.oritechsablecompat": 3
+  },
+  "interesting_classes": {
+    "config": [
+      "com/mallowwww/oritechsablecompat/Config"
+    ],
+    "events": [
+      "com/mallowwww/oritechsablecompat/mixin/AutoPlayingSoundKeyFrameHandlerMixin",
+      "com/mallowwww/oritechsablecompat/mixin/BlockOutlineRendererMixin",
+      "com/mallowwww/oritechsablecompat/mixin/DirectionExplosionWaveMixin",
+      "com/mallowwww/oritechsablecompat/mixin/EndericLaserBlockEntityMixin",
+      "com/mallowwww/oritechsablecompat/mixin/GenericPipeBlockMixin",
+      "com/mallowwww/oritechsablecompat/mixin/LaserArmRendererMixin",
+      "com/mallowwww/oritechsablecompat/mixin/NuclearExplosionEntityMixin",
+      "com/mallowwww/oritechsablecompat/mixin/NukeBlockMixin",
+      "com/mallowwww/oritechsablecompat/mixin/SubLevelAssemblyHelperMixin"
+    ],
+    "block_entities": [
+      "com/mallowwww/oritechsablecompat/mixin/EndericLaserBlockEntityMixin"
+    ]
+  },
+  "assets_by_ns": {
+    "examplemod": {
+      "lang": 1
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 10,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "oritechsablecompat-0.2.0-RELEASE.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/oritechsablecompat-0.2.0-RELEASE.jar",
+  "size_bytes": 37304,
+  "sha512": "29010facb7f9dab5a3852e4d3584db45b152cbc6e05f5c5f2b8123c678f6561041630c7b819a8162f11b4f2d3b6a88bec31e2b87e7c9c44040402dc73fcc5f34",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

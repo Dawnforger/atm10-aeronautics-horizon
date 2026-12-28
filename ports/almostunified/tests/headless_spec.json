@@ -1,0 +1,52 @@
+{
+  "mod_id": "almostunified",
+  "namespaces": [
+    "almostunified"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "almostunified help"
+    },
+    {
+      "action": "assert_message",
+      "contains": "AlmostUnified Commands"
+    },
+    {
+      "action": "command",
+      "cmd": "almostunified status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "AlmostUnified: tags="
+    },
+    {
+      "action": "command",
+      "cmd": "almostunified lookup minecraft:iron_ingot"
+    },
+    {
+      "action": "assert_message",
+      "contains": "AlmostUnified lookup minecraft:iron_ingot:"
+    },
+    {
+      "action": "command",
+      "cmd": "almostunified tag c:ingots/iron"
+    },
+    {
+      "action": "assert_message",
+      "contains": "AlmostUnified tag #c:ingots/iron:"
+    },
+    {
+      "action": "command",
+      "cmd": "almostunified reload"
+    },
+    {
+      "action": "assert_message",
+      "contains": "AlmostUnified Reloaded:"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*almostunified",
+    "panicked at.*almostunified"
+  ]
+}

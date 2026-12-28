@@ -1,0 +1,78 @@
+{
+  "mod_id": "structurize",
+  "namespaces": [
+    "structurize"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "structurize list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "big_well"
+    },
+    {
+      "action": "command",
+      "cmd": "structurize caliper 0 64 0 3 64 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "4 by 5 blocks square"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p structurize:sceptergold 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 70 0 structurize:blocktagsubstitution"
+    },
+    {
+      "action": "command",
+      "cmd": "structurize tag add 0 70 0 0 71 0 groundlevel"
+    },
+    {
+      "action": "assert_message",
+      "contains": "groundlevel"
+    },
+    {
+      "action": "command",
+      "cmd": "structurize tag list 0 70 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "groundlevel"
+    },
+    {
+      "action": "command",
+      "cmd": "structurize shape cube 5 70 5 3 3 3 minecraft:stone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "27 blocks"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "assert_block",
+      "pos": [5, 70, 5],
+      "is": "minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "structurize undo"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Adding undo"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*structurize",
+    "panicked at.*structurize",
+    "Part is attached twice"
+  ]
+}

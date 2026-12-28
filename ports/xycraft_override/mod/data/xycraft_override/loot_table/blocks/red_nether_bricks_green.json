@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xycraft_override:red_nether_bricks_green"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "xycraft_override:blocks/red_nether_bricks_green"
+}

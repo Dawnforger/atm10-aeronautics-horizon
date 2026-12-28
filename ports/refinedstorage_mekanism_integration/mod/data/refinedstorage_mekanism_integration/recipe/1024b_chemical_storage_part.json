@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PEP",
+    "SRS",
+    "PSP"
+  ],
+  "key": {
+    "P": "refinedstorage:improved_processor",
+    "E": "#c:ingots/osmium",
+    "S": "refinedstorage_mekanism_integration:256b_chemical_storage_part",
+    "R": "mekanism:alloy_reinforced"
+  },
+  "result": {
+    "id": "refinedstorage_mekanism_integration:1024b_chemical_storage_part"
+  }
+}

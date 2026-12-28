@@ -1,0 +1,47 @@
+{
+  "replace": false,
+  "values": [
+    "xycraft_world:geyser",
+    "xycraft_world:glass_viewer_immortal",
+    {
+      "id": "xycraft_world:immortal_aluminum_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_aluminum_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_aluminum_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_aluminum_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_aluminum_red",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_stone_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_stone_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_stone_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_stone_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_stone_red",
+      "required": false
+    }
+  ]
+}

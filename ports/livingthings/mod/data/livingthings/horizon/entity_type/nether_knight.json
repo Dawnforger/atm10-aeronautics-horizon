@@ -1,0 +1,12 @@
+{
+  "template": "minecraft:wither_skeleton",
+  "width": 0.7,
+  "height": 2.3,
+  "allowed_in_peaceful": false,
+  "attributes": {
+    "minecraft:max_health": 180.0,
+    "minecraft:movement_speed": 0.26,
+    "minecraft:attack_damage": 10.0,
+    "minecraft:follow_range": 48.0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "LWL",
+    "LLL"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "W": "minecraft:writable_book"
+  },
+  "result": {
+    "id": "not_enough_glyphs:spell_binder",
+    "count": 1
+  }
+}

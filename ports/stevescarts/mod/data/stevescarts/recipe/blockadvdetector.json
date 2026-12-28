@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "stevescarts",
+  "key": {
+    "#": "#c:ingots/iron",
+    "P": "minecraft:stone_pressure_plate",
+    "X": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "#P#",
+    "#X#",
+    "#P#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stevescarts:blockadvdetector"
+  }
+}

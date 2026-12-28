@@ -1,0 +1,45 @@
+{
+  "mod_id": "ftbfiltersystem",
+  "namespaces": [
+    "ftbfiltersystem"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p ftbfiltersystem:smart_filter 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "smart_filter"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbfiltersystem parse or(item(minecraft:apple)and(block()stack_size(>=4)))"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Root"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbfiltersystem parse item(minecraft:stone)"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Item minecraft:stone"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbfiltersystem cache clear"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Filter cache cleared"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ftbfiltersystem",
+    "panicked at.*ftbfiltersystem",
+    "Unknown item.*ftbfiltersystem:smart_filter"
+  ]
+}

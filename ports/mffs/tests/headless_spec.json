@@ -1,0 +1,71 @@
+{
+  "mod_id": "mffs",
+  "namespaces": [
+    "mffs"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "mffs status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[MFFS] devices="
+    },
+    {
+      "action": "command",
+      "cmd": "mffs calc cube 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocks=98"
+    },
+    {
+      "action": "command",
+      "cmd": "mffs config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fe_per_fortron=400"
+    },
+    {
+      "action": "command",
+      "cmd": "mffs freq random"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Generated frequency: #"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mffs:projector 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mffs:frequency_card 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mffs:cube_mode 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "mffs:projector",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 mffs:projector"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 64, 0],
+      "block": "mffs:projector"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*mffs",
+    "panicked at.*mffs",
+    "Part is attached twice"
+  ]
+}

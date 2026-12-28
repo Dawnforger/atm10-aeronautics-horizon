@@ -1,0 +1,107 @@
+{
+  "mod_id": "aether",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e90478ec1a4a/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='blocks=131' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] eternal_day=false\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='eternal_day=false' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', '[Aether] eternal_day=false', '[Aether] eternal_day=false', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] Set time to 13000 (night)\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='13000' matched=True seen=['[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0', '[Aether] Set time to 13000 (night)', '[Aether] Set time to 13000 (night)', '[Aether] eternal_day=false', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] Added 500, daytime=13502\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='1350' matched=True seen=['[Aether] Added 500, daytime=13502', '[Aether] Added 500, daytime=13502', '[Aether] Set time to 13000 (night)', '[Aether] eternal_day=false', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] Sun Altar whitelist enabled.\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='whitelist enabled' matched=True seen=['[Aether] Sun Altar whitelist enabled.', '[Aether] Added 500, daytime=13502', '[Aether] Set time to 13000 (night)', '[Aether] eternal_day=false', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] Added aether:tester to Sun Altar whitelist.\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='aether:tester' matched=True seen=['[Aether] Sun Altar whitelist enabled.', '[Aether] Added 500, daytime=13502', '[Aether] Set time to 13000 (night)', '[Aether] eternal_day=false', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Aether] enchanting=10 freezing=12 incubation=3 repair_rules=97+\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='enchanting=10' matched=True seen=['[Aether] Sun Altar whitelist enabled.', '[Aether] Added 500, daytime=13502', '[Aether] Set time to 13000 (night)', '[Aether] eternal_day=false', '[Aether] blocks=131 items=165 time=6000 eternal_day=true active_machines=0']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [block.aether.holystone] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [item.aether.ambrosium_shard] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 2 [block.aether.blue_aercloud] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "17:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.aether.life_shard] to Player93151\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 8 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/66604bd97018516a\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4871 images in 4664 places (207 repeats share one)\nHorizon: block sprites: 1448 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.54s\nload pack tables: 0.65s\nload items: 0.85s\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: resources loaded in 0.9s; 43105 block states, 2781 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-aether-1052808-48017.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 150.757414ms\nHorizon: network recipes key: mods=6dc97a features=b328f2 packs=ac0889 resources=b98629 defaults=efdd70 recipes=401faf\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 206.579548ms\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=05f547 features=ba0243 packs=2ab7e5 resources=0037e0 defaults=722130 recipes=1c6060\nHorizon: the network recipes are built (573 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.78
+}

@@ -1,0 +1,208 @@
+{
+  "values": [
+    {
+      "id": "#c:dyes/white",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/light_gray",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/gray",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/black",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/brown",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/red",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/orange",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/yellow",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/lime",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/green",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/cyan",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/light_blue",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/blue",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/purple",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/magenta",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/pink",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/arts_and_crafts_bleached",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_amber",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_aquamarine",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_bubblegum",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_cherenkov",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_conifer",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_fluorescent",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_honey",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_icy_blue",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_lavender",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_maroon",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_mint",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_navy",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_peach",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_persimmon",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_rose",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_spring_green",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_ultramarine",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dyenamics_wine",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_amber",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_aqua",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_beige",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_coral",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_forest",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_ginger",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_indigo",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_maroon",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_mint",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_navy",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_olive",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_rose",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_slate",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_tan",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_teal",
+      "required": false
+    },
+    {
+      "id": "#c:dyes/dye_depot_verdant",
+      "required": false
+    }
+  ]
+}

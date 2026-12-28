@@ -1,0 +1,10 @@
+{
+  "name": "netherite_scrap_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:netherite_scrap_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

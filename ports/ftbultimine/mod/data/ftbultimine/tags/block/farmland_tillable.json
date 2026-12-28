@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:dirt",
+      "required": false
+    },
+    "minecraft:dirt",
+    "minecraft:grass_block",
+    "minecraft:coarse_dirt"
+  ]
+}

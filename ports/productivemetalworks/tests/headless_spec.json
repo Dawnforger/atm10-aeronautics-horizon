@@ -1,0 +1,48 @@
+{
+  "mod_id": "productivemetalworks",
+  "namespaces": [
+    "productivemetalworks"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "pmw info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "44 fluids"
+    },
+    {
+      "action": "command",
+      "cmd": "pmw unit productivemetalworks:molten_iron 920"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1 block, 1 ingot, 2 nugget"
+    },
+    {
+      "action": "command",
+      "cmd": "pmw alloys"
+    },
+    {
+      "action": "assert_message",
+      "contains": "molten_brass"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s productivemetalworks:black_foundry_controller 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s productivemetalworks:molten_iron_bucket 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~ ~ ~2 productivemetalworks:casting_table"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*productivemetalworks",
+    "panicked at.*productivemetalworks"
+  ]
+}

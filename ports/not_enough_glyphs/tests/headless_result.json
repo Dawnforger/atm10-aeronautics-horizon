@@ -1,0 +1,97 @@
+{
+  "mod_id": "not_enough_glyphs",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-63763876b8c0/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Not Enough Glyphs active: glyphs=45 threads=13 effects=3 entities=2 binder_slot=0 binder_dye=purple armed_contingencies=0\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='glyphs=45' matched=True seen=['Not Enough Glyphs active: glyphs=45 threads=13 effects=3 entities=2 binder_slot=0 binder_dye=purple armed_contingencies=0', 'Not Enough Glyphs active: glyphs=45 threads=13 effects=3 entities=2 binder_slot=0 binder_dye=purple armed_contingencies=0']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Chaining (not_enough_glyphs:glyph_chaining) kind=effect tier=2 mana=300 school=manipulation enabled=true \u2014 Chains the remainder of the spell across grouped blocks or living entities.\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='mana=300' matched=True seen=['Not Enough Glyphs active: glyphs=45 threads=13 effects=3 entities=2 binder_slot=0 binder_dye=purple armed_contingencies=0', 'Not Enough Glyphs active: glyphs=45 threads=13 effects=3 entities=2 binder_slot=0 binder_dye=purple armed_contingencies=0', 'Chaining (not_enough_glyphs:glyph_chaining) kind=effect tier=2 mana=300 school=manipulation enabled=true \u2014 Chains the remainder of the spell across grouped blocks or living entities.', 'Chaining (not_enough_glyphs:glyph_chaining) kind=effect tier=2 mana=300 school=manipulation enabled=true \u2014 Chains the remainder of the spell across grouped blocks or living entities.', 'Not Enough Glyphs active: glyphs=45 threads=13 effects=3 entities=2 binder_slot=0 binder_dye=purple armed_contingencies=0']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Spell Binder active slot set to 3\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='slot set to 3' matched=True seen=['Not Enough Glyphs active: glyphs=45 threads=13 effects=3 entities=2 binder_slot=0 binder_dye=purple armed_contingencies=0', 'Spell Binder active slot set to 3', 'Spell Binder active slot set to 3', 'Chaining (not_enough_glyphs:glyph_chaining) kind=effect tier=2 mana=300 school=manipulation enabled=true \u2014 Chains the remainder of the spell across grouped blocks or living entities.', 'Not Enough Glyphs active: glyphs=45 threads=13 effects=3 entities=2 binder_slot=0 binder_dye=purple armed_contingencies=0']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Spell Binder dyed purple\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='dyed purple' matched=True seen=['Spell Binder dyed purple', 'Spell Binder dyed purple', 'Spell Binder active slot set to 3', 'Chaining (not_enough_glyphs:glyph_chaining) kind=effect tier=2 mana=300 school=manipulation enabled=true \u2014 Chains the remainder of the spell across grouped blocks or living entities.', 'Not Enough Glyphs active: glyphs=45 threads=13 effects=3 entities=2 binder_slot=0 binder_dye=purple armed_contingencies=0']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Spell Binder thread attached: not_enough_glyphs:thread_cheap_damage (mana_discount=50 spell_dmg=-3.0 melee_dmg=+0.0 kb=+0.0 crit=0%/+0% wild=0%)\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='mana_discount=50' matched=True seen=['Spell Binder thread attached: not_enough_glyphs:thread_cheap_damage (mana_discount=50 spell_dmg=-3.0 melee_dmg=+0.0 kb=+0.0 crit=0%/+0% wild=0%)', 'Spell Binder dyed purple', 'Spell Binder active slot set to 3', 'Chaining (not_enough_glyphs:glyph_chaining) kind=effect tier=2 mana=300 school=manipulation enabled=true \u2014 Chains the remainder of the spell across grouped blocks or living entities.', 'Not Enough Glyphs active: glyphs=45 threads=13 effects=3 entities=2 binder_slot=0 binder_dye=purple armed_contingencies=0']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Spell Binder cast slot=3 base_mana=120 effective_mana=70 wild_magic_proc=false\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='effective_mana=70' matched=True seen=['Spell Binder thread attached: not_enough_glyphs:thread_cheap_damage (mana_discount=50 spell_dmg=-3.0 melee_dmg=+0.0 kb=+0.0 crit=0%/+0% wild=0%)', 'Spell Binder dyed purple', 'Spell Binder active slot set to 3', 'Chaining (not_enough_glyphs:glyph_chaining) kind=effect tier=2 mana=300 school=manipulation enabled=true \u2014 Chains the remainder of the spell across grouped blocks or living entities.', 'Not Enough Glyphs active: glyphs=45 threads=13 effects=3 entities=2 binder_slot=0 binder_dye=purple armed_contingencies=0']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Armed contingency=fall duration=30s entity=1\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='contingency=fall' matched=True seen=['Spell Binder thread attached: not_enough_glyphs:thread_cheap_damage (mana_discount=50 spell_dmg=-3.0 melee_dmg=+0.0 kb=+0.0 crit=0%/+0% wild=0%)', 'Spell Binder dyed purple', 'Spell Binder active slot set to 3', 'Chaining (not_enough_glyphs:glyph_chaining) kind=effect tier=2 mana=300 school=manipulation enabled=true \u2014 Chains the remainder of the spell across grouped blocks or living entities.', 'Not Enough Glyphs active: glyphs=45 threads=13 effects=3 entities=2 binder_slot=0 binder_dye=purple armed_contingencies=0']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Spell Binder] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 12 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/115ba968e4bfee28\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4846 images in 4649 places (197 repeats share one)\nHorizon: block sprites: 1329 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.67s\nload pack tables: 0.82s\nload items: 1.06s\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nHorizon: resources loaded in 1.1s; 41832 block states, 2073 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-not_enough_glyphs-883050-25128.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 317.735695ms\nHorizon: live features ready in 366.611428ms\nHorizon: network recipes key: mods=8b360d features=9e5aa0 packs=f0b36d resources=6009d0 defaults=74f2df recipes=e7163f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod livingthings: invalid data file data/livingthings/loot_table/entities/seahorse.json skipped: .pools[2].rolls: No key type in minecraft:context_int_provider_type {\"max\":1,\"min\":0}\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nHorizon: network recipes key: mods=49fc71 features=cb42a7 packs=2fbeb7 resources=8f5673 defaults=093083 recipes=4028af\nHorizon: the network recipes are built (137 pack files, inert packs: false)\nrecipes: ars_ocultas:altar skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nrecipes: ars_ocultas:craft_stabilizer_tier4 skipped: recipe serializer occultism:ritual is not registered by any mod\nrecipes: ars_ocultas:gold_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:silver_transmute skipped: recipe serializer ars_nouveau:imbuement is not registered by any mod\nrecipes: ars_ocultas:spirit_attuned_gem skipped: recipe serializer ars_nouveau:enchanting_apparatus is not registered by any mod\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 4.8
+}

@@ -1,0 +1,76 @@
+{
+  "mod_id": "luminax",
+  "namespaces": [
+    "luminax"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "luminax info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "loaded=192/192"
+    },
+    {
+      "action": "command",
+      "cmd": "luminax block luminax:white_luminax_block"
+    },
+    {
+      "action": "assert_message",
+      "contains": "light=15"
+    },
+    {
+      "action": "command",
+      "cmd": "luminax block luminax:dim_cyan_luminax_slab"
+    },
+    {
+      "action": "assert_message",
+      "contains": "light=0"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p luminax:white_luminax_block 4"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "luminax:white_luminax_block",
+      "min": 4
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 90 0 luminax:red_luminax_block"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 90,
+      "z": 0,
+      "contains": "luminax:red_luminax_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 90 0 luminax:dim_blue_luminax_stairs[facing=east,half=bottom,shape=straight]"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "assert_block",
+      "x": 1,
+      "y": 90,
+      "z": 0,
+      "contains": "luminax:dim_blue_luminax_stairs"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*luminax",
+    "panicked at.*luminax",
+    "error.*luminax"
+  ]
+}

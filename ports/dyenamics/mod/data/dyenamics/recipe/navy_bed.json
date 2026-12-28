@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "bed",
+  "pattern": [
+    "###",
+    "XXX"
+  ],
+  "key": {
+    "#": "dyenamics:navy_wool",
+    "X": "#minecraft:planks"
+  },
+  "result": {
+    "id": "dyenamics:navy_bed",
+    "count": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:cocoa",
+  "properties": {
+    "hardness": 0.5,
+    "light": 6,
+    "sounds": "minecraft:oak_planks"
+  },
+  "item": true
+}

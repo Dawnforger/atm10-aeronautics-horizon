@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "#c:ingots/brass",
+    "B": "create:brass_casing",
+    "L": "aeroworks:lever_module"
+  },
+  "pattern": [
+    "ABA",
+    " L "
+  ],
+  "result": {
+    "id": "aeroworks:yoke_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "rechiseledcreate:blocks/veridium_cut_polished_stairs_connecting",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rechiseledcreate:veridium_cut_polished_stairs_connecting"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "replace": false,
+  "values": [
+    "xycraft_world:aluminum_bricks",
+    {
+      "id": "xycraft_world:aluminum_bricks_cloud_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_bricks_cloud_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_bricks_cloud_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_bricks_cloud_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_bricks_cloud_red",
+      "required": false
+    },
+    "xycraft_world:aluminum_ore_deepslate",
+    "xycraft_world:aluminum_ore_kivi",
+    "xycraft_world:aluminum_ore_stone",
+    {
+      "id": "xycraft_world:aluminum_pillar_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_pillar_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_pillar_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_pillar_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_pillar_red",
+      "required": false
+    },
+    "xycraft_world:aluminum_storage",
+    "xycraft_world:aluminum_tiles",
+    {
+      "id": "xycraft_world:aluminum_tiles_cloud_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_tiles_cloud_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_tiles_cloud_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_tiles_cloud_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_tiles_cloud_red",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_trim_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_trim_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_trim_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_trim_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:aluminum_trim_red",
+      "required": false
+    },
+    "xycraft_world:geyser",
+    "xycraft_world:glass_viewer_immortal",
+    {
+      "id": "xycraft_world:immortal_aluminum_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_aluminum_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_aluminum_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_aluminum_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_aluminum_red",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_stone_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_stone_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_stone_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_stone_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:immortal_stone_red",
+      "required": false
+    },
+    "xycraft_world:kivi",
+    "xycraft_world:kivi_bricks",
+    {
+      "id": "xycraft_world:kivi_bricks_cloud_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_bricks_cloud_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_bricks_cloud_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_bricks_cloud_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_bricks_cloud_red",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_pillar_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_pillar_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_pillar_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_pillar_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_pillar_red",
+      "required": false
+    },
+    "xycraft_world:kivi_rajan",
+    "xycraft_world:kivi_tiles",
+    {
+      "id": "xycraft_world:kivi_tiles_cloud_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_tiles_cloud_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_tiles_cloud_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_tiles_cloud_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_tiles_cloud_red",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_trim_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_trim_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_trim_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_trim_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:kivi_trim_red",
+      "required": false
+    },
+    "xycraft_world:raw_aluminum_block",
+    "xycraft_world:smooth_kivi",
+    {
+      "id": "xycraft_world:xychorium_ore_deepslate_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_deepslate_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_deepslate_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_deepslate_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_deepslate_red",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_kivi_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_kivi_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_kivi_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_kivi_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_kivi_red",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_stone_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_stone_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_stone_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_stone_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_stone_red",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_storage_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_storage_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_storage_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_storage_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_storage_red",
+      "required": false
+    }
+  ]
+}

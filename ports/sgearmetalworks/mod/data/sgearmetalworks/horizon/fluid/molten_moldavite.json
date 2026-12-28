@@ -1,0 +1,12 @@
+{
+  "sprite": "sgearmetalworks:block/molten_metal_still",
+  "tint": 4289124643,
+  "light_level": 15,
+  "world": {
+    "tick_delay": 30,
+    "drop_off": 2,
+    "slope_find_distance": 4,
+    "source_conversion": false,
+    "bucket": true
+  }
+}

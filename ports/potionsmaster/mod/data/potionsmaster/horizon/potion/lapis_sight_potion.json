@@ -1,0 +1,10 @@
+{
+  "name": "lapis_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:lapis_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

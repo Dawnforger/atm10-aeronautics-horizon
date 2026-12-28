@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "banner",
+  "pattern": [
+    "###",
+    "###",
+    " | "
+  ],
+  "key": {
+    "#": "dyenamics:aquamarine_wool",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "dyenamics:aquamarine_banner",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "minecraft:redstone_torch",
+    "b": "refinedstorage:importer",
+    "c": "refinedstorage:improved_processor"
+  },
+  "pattern": [
+    " a ",
+    "cbc",
+    " a "
+  ],
+  "result": {
+    "count": 1,
+    "id": "extrastorage:advanced_importer"
+  }
+}

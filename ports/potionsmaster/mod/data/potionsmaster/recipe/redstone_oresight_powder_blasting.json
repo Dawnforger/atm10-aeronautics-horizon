@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": "potionsmaster:redstone_oresight_powder",
+  "result": {
+    "id": "potionsmaster:calcinated_redstone_oresight_powder",
+    "count": 1
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

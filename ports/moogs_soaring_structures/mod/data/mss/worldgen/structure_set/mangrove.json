@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mss:mangrove",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 111136452,
+    "spacing": 112,
+    "separation": 53,
+    "horizon:min_distance_from_world_origin": 250
+  }
+}

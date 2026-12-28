@@ -1,0 +1,10 @@
+{
+  "name": "allthemodium_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:allthemodium_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "refinedstorage_mekanism_integration",
+    "displayName": "Refined Storage - Mekanism Integration",
+    "version": "1.2.0",
+    "license": "MIT",
+    "authors": "Refined Mods",
+    "displayURL": "https://refinedmods.com/refined-storage/addons/mekanism.html",
+    "issueTrackerURL": "https://github.com/refinedmods/refinedstorage-mekanism-integration",
+    "description": "Mekanism integration for Refined Storage.",
+    "dependencies": [
+      "mekanism",
+      "refinedstorage"
+    ]
+  },
+  "total_classes": 57,
+  "top_packages": {
+    "com.refinedmods.refinedstorage.mekanism": 22,
+    "com.refinedmods.refinedstorage.mekanism.grid": 6,
+    "com.refinedmods.refinedstorage.mekanism.storage": 6,
+    "com.refinedmods.refinedstorage.mekanism.externalstorage": 5,
+    "com.refinedmods.refinedstorage.mekanism.content": 5,
+    "com.refinedmods.refinedstorage.mekanism.autocrafting": 3,
+    "com.refinedmods.refinedstorage.mekanism.importer": 3,
+    "com.refinedmods.refinedstorage.mekanism.recipemod": 3,
+    "com.refinedmods.refinedstorage.mekanism.exporter": 2,
+    "com.refinedmods.refinedstorage.mekanism.storagemonitor": 2
+  },
+  "interesting_classes": {
+    "config": [
+      "com/refinedmods/refinedstorage/mekanism/Config"
+    ],
+    "events": [
+      "com/refinedmods/refinedstorage/mekanism/ResourceContainerChemicalHandlerAdapter"
+    ],
+    "blocks": [
+      "com/refinedmods/refinedstorage/mekanism/content/Blocks"
+    ],
+    "items": [
+      "com/refinedmods/refinedstorage/mekanism/content/Items"
+    ]
+  },
+  "assets_by_ns": {
+    "refinedstorage_mekanism_integration": {
+      "models": 20,
+      "lang": 18,
+      "textures": 16,
+      "blockstates": 5
+    }
+  },
+  "data_by_ns": {
+    "minecraft": {
+      "tags": 1
+    },
+    "refinedstorage_mekanism_integration": {
+      "recipe": 22,
+      "loot_table": 5,
+      "advancement": 1,
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 12,
+    "minecraft:crafting_shapeless": 4,
+    "refinedstorage_mekanism_integration:chemical_storage_disk_upgrade": 3,
+    "refinedstorage_mekanism_integration:chemical_storage_block_upgrade": 3
+  },
+  "lang_en_us_keys": 37,
+  "blockstate_ids_sample": [
+    "refinedstorage_mekanism_integration:1024b_chemical_storage_block",
+    "refinedstorage_mekanism_integration:256b_chemical_storage_block",
+    "refinedstorage_mekanism_integration:64b_chemical_storage_block",
+    "refinedstorage_mekanism_integration:8192b_chemical_storage_block",
+    "refinedstorage_mekanism_integration:creative_chemical_storage_block"
+  ],
+  "blockstate_count": 5,
+  "item_ids_sample": [
+    "refinedstorage_mekanism_integration:1024b_chemical_storage_block",
+    "refinedstorage_mekanism_integration:1024b_chemical_storage_disk",
+    "refinedstorage_mekanism_integration:1024b_chemical_storage_part",
+    "refinedstorage_mekanism_integration:256b_chemical_storage_block",
+    "refinedstorage_mekanism_integration:256b_chemical_storage_disk",
+    "refinedstorage_mekanism_integration:256b_chemical_storage_part",
+    "refinedstorage_mekanism_integration:64b_chemical_storage_block",
+    "refinedstorage_mekanism_integration:64b_chemical_storage_disk",
+    "refinedstorage_mekanism_integration:64b_chemical_storage_part",
+    "refinedstorage_mekanism_integration:8192b_chemical_storage_block",
+    "refinedstorage_mekanism_integration:8192b_chemical_storage_disk",
+    "refinedstorage_mekanism_integration:8192b_chemical_storage_part",
+    "refinedstorage_mekanism_integration:creative_chemical_storage_block",
+    "refinedstorage_mekanism_integration:creative_chemical_storage_disk"
+  ],
+  "item_count": 14,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "refinedstorage-mekanism-integration-1.2.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/refinedstorage-mekanism-integration-1.2.0.jar",
+  "size_bytes": 163632,
+  "sha512": "3f61e7433fd054cff36910a97db27c7babe3ce4535571f7ef51e3b107714b0e7cc4c2801c9f980290e2b9a4129eb4a6fce41d0b13bfc0ad4cec332d76c96980f",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

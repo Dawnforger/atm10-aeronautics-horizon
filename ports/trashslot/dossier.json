@@ -1,0 +1,72 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "trashslot",
+    "displayName": "TrashSlot",
+    "version": "21.1.11",
+    "license": "All Rights Reserved",
+    "authors": "BlayTheNinth",
+    "displayURL": "https://mods.twelveiterations.com/minecraft/trashslot",
+    "issueTrackerURL": "https://github.com/TwelveIterations/TrashSlot/issues",
+    "description": "Adds a trash slot to the inventory screen that allows deletion of unwanted items.",
+    "dependencies": [
+      "balm"
+    ]
+  },
+  "total_classes": 47,
+  "top_packages": {
+    "net.blay09.mods.trashslot.api": 12,
+    "net.blay09.mods.trashslot.client": 10,
+    "net.blay09.mods.trashslot": 8,
+    "net.blay09.mods.trashslot.network": 4,
+    "net.blay09.mods.trashslot.client.deletion": 3,
+    "net.blay09.mods.trashslot.client.gui.layout": 3,
+    "net.blay09.mods.trashslot.client.gui": 2,
+    "net.blay09.mods.trashslot.config": 2,
+    "net.blay09.mods.trashslot.compat": 2,
+    "net.blay09.mods.trashslot.tag": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "net/blay09/mods/trashslot/client/TrashSlotGuiHandler",
+      "net/blay09/mods/trashslot/api/ItemUntrashedEvent",
+      "net/blay09/mods/trashslot/api/TrashSlotEmptiedEvent",
+      "net/blay09/mods/trashslot/api/ItemTrashedEvent"
+    ],
+    "menus_screens": [
+      "net/blay09/mods/trashslot/client/gui/layout/ChestContainerLayout",
+      "net/blay09/mods/trashslot/client/gui/layout/SimpleGuiContainerLayout",
+      "net/blay09/mods/trashslot/client/gui/TrashSlotComponent"
+    ],
+    "config": [
+      "net/blay09/mods/trashslot/config/TrashSlotConfig",
+      "net/blay09/mods/trashslot/config/TrashSlotConfigData"
+    ],
+    "network": [
+      "net/blay09/mods/trashslot/network/MessageDeleteFromSlot",
+      "net/blay09/mods/trashslot/network/MessageTrashSlotContent",
+      "net/blay09/mods/trashslot/network/MessageTrashSlotClick",
+      "net/blay09/mods/trashslot/network/ModNetworking"
+    ]
+  },
+  "assets_by_ns": {
+    "trashslot": {
+      "lang": 12,
+      "textures": 2
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 24,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "trashslot-neoforge-1.21.1-21.1.11.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/trashslot-neoforge-1.21.1-21.1.11.jar",
+  "size_bytes": 77535,
+  "sha512": "8e56e3bd91536a3393500c32badcfb43912bc2a262e2d98348e38fe25604973c23e3923c041903b0f64252e5ff3a6ef43e333f71b4c31b127de8c51014dbf9cc",
+  "asset_policy": "ARR_USE_JAR"
+}

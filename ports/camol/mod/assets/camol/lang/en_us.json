@@ -1,0 +1,11 @@
+{
+  "item.camol.camo_item": "Camo",
+  "item.camol.camo_item.tuned": "Camo (%s)",
+  "item.camol.camo_item.tooltip": "Use on a block to disguise it (keeps original collision).",
+  "item.camol.camo_item.tooltip_empty": "Combine with a block in a crafting grid to tune.",
+  "item.camol.solid_camo_item": "Solid Camo",
+  "item.camol.solid_camo_item.tuned": "Solid Camo (%s)",
+  "item.camol.solid_camo_item.tooltip": "Use on a block to disguise it (solid mode).",
+  "item.camol.solid_camo_item.tooltip_empty": "Combine with a block in a crafting grid to tune.",
+  "block.camol.camo_configurator": "Camo Configurator"
+}

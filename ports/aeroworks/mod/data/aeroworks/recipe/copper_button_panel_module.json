@@ -1,0 +1,12 @@
+{
+  "type": "aeroworks:transform_module",
+  "category": "misc",
+  "ingredients": [
+    "aeroworks:button_panel_module",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "aeroworks:copper_button_panel_module",
+    "count": 1
+  }
+}

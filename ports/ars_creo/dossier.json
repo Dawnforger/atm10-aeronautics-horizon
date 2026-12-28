@@ -1,0 +1,91 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ars_creo",
+    "displayName": "Ars Creo",
+    "version": "${file.jarVersion}",
+    "license": "LGPLv3",
+    "authors": "Bailey",
+    "issueTrackerURL": "https://github.com/baileyholl/ars-creo/issues",
+    "description": "A create addon for Ars Nouveau",
+    "dependencies": [
+      "ars_nouveau",
+      "create"
+    ]
+  },
+  "total_classes": 47,
+  "top_packages": {
+    "com.hollingsworth.ars_creo.contraption": 14,
+    "com.hollingsworth.ars_creo.client.render": 8,
+    "com.hollingsworth.ars_creo": 6,
+    "com.hollingsworth.ars_creo.contraption.source": 4,
+    "com.hollingsworth.ars_creo.network": 4,
+    "com.hollingsworth.ars_creo.mixin": 2,
+    "com.hollingsworth.ars_creo.common.display": 2,
+    "com.hollingsworth.ars_creo.common.registry": 2,
+    "com.hollingsworth.ars_creo.common.block": 2,
+    "com.hollingsworth.ars_creo.api": 1,
+    "com.hollingsworth.ars_creo.common": 1,
+    "com.hollingsworth.ars_creo.common.lib": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "com/hollingsworth/ars_creo/client/render/ClientHandler",
+      "com/hollingsworth/ars_creo/mixin/SourceUtilMixin",
+      "com/hollingsworth/ars_creo/mixin/GeoEntityRendererMixin"
+    ],
+    "config": [
+      "com/hollingsworth/ars_creo/CreoConfig"
+    ],
+    "blocks": [
+      "com/hollingsworth/ars_creo/common/block/StarbuncleWheelTile",
+      "com/hollingsworth/ars_creo/common/block/StarbuncleWheelBlock"
+    ],
+    "network": [
+      "com/hollingsworth/ars_creo/network/ACNetworking",
+      "com/hollingsworth/ars_creo/network/PacketUpdateContraption",
+      "com/hollingsworth/ars_creo/network/PacketUpdateJarContraption"
+    ]
+  },
+  "assets_by_ns": {
+    "ars_creo": {
+      "lang": 3,
+      "models": 2,
+      "animations": 1,
+      "textures": 1,
+      "blockstates": 1,
+      "geo": 1
+    }
+  },
+  "data_by_ns": {
+    "ars_creo": {
+      "loot_table": 1,
+      "recipe": 1
+    },
+    "create": {
+      "tags": 1
+    },
+    "minecraft": {
+      "tags": 2
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shapeless": 1
+  },
+  "lang_en_us_keys": 18,
+  "blockstate_ids_sample": [
+    "ars_creo:starbuncle_wheel"
+  ],
+  "blockstate_count": 1,
+  "item_ids_sample": [
+    "ars_creo:starbuncle_wheel"
+  ],
+  "item_count": 1,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "ars_creo-1.21.1-5.4.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ars_creo-1.21.1-5.4.0.jar",
+  "size_bytes": 95973,
+  "sha512": "55204c30088bdfbb8764a50b0bf61aa80aeb234c5200aa5cc35224d1b58940df3e0fbbddc95df5277a60243f1bb8a3f565a0927e956ced1a2147605318a8631b",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

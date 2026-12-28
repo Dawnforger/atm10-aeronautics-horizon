@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "ftbquests:book",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "#c:stones"
+  ],
+  "result": {
+    "id": "ftbquests:book",
+    "count": 1
+  }
+}

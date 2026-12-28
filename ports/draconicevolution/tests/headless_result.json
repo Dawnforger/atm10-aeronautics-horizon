@@ -1,0 +1,107 @@
+{
+  "mod_id": "draconicevolution",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e90478ec1a4a/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='51 blocks' matched=True seen=['Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='2.14T OP' matched=True seen=['Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='50.00M OP' matched=True seen=['Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Reactor entering warming_up state.\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='warming_up' matched=True seen=['Reactor entering warming_up state.', 'Reactor entering warming_up state.', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Stepped reactor 250 ticks -> state=warming_up temp=2000.0C sat=500.00M OP\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='2000.0C' matched=True seen=['Stepped reactor 250 ticks -> state=warming_up temp=2000.0C sat=500.00M OP', 'Reactor entering warming_up state.', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Reactor activated (running).\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='running' matched=True seen=['Stepped reactor 250 ticks -> state=warming_up temp=2000.0C sat=500.00M OP', 'Reactor entering warming_up state.', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"DE Kaboom estimate: radius=10 approx_blocks=4189 equiv_energy=4189000 OP (simulation only; terrain unchanged)\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='radius=10' matched=True seen=['Stepped reactor 250 ticks -> state=warming_up temp=2000.0C sat=500.00M OP', 'Reactor entering warming_up state.', 'Fusion awakened_draconium_block: tier=wyvern energy=50.00M OP catalyst=4x draconicevolution:draconium_block -> 4x draconicevolution:awakened_draconium_block (7 injectors)', 'Energy Core Tier 7: capacity=2.14T OP (2140000000000 OP), stabilizers=advanced (max dist 16)', 'Draconic Evolution: 51 blocks, 133 items (71 modules), 39 fusion recipes, reactor=cold, crystals=0, guardian_defeated=false']"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.draconicevolution.draconic_chestpiece] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_inventory",
+      "ok": true,
+      "detail": "draconicevolution:draconic_chestpiece count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"dracon"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 90, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"draconicevolution:energy_core\",\"loaded\":true,\"pos\":[0,90,2],\"state\":\"draconicevolution:energy_core\"}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 8 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/66604bd97018516a\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4871 images in 4664 places (207 repeats share one)\nHorizon: block sprites: 1448 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.58s\nload pack tables: 0.69s\nload items: 0.88s\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: resources loaded in 0.9s; 43105 block states, 2781 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-draconicevolution-1052808-58200.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 322.511104ms\nHorizon: live features ready in 389.428083ms\nHorizon: network recipes key: mods=6dc97a features=b328f2 packs=ac0889 resources=b98629 defaults=efdd70 recipes=401faf\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=05f547 features=ba0243 packs=2ab7e5 resources=0037e0 defaults=722130 recipes=1c6060\nHorizon: the network recipes are built (573 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.66
+}

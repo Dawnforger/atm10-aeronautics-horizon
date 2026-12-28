@@ -1,0 +1,14 @@
+{
+  "type": "botanypots:block_derived_crop",
+  "block": "eternal_starlight:cradlewood_sapling",
+  "render_options": {
+    "rotation": "X_180"
+  },
+  "grow_time": 2400,
+  "drops": [
+    {
+      "type": "botanypots:loot_table",
+      "table_id": "botanytrees:tree_drops/eternal_starlight/cradlewood"
+    }
+  ]
+}

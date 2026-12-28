@@ -1,0 +1,65 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "xycraft_world:xychorium_ore_deepslate_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_deepslate_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_deepslate_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_deepslate_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_deepslate_red",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_kivi_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_kivi_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_kivi_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_kivi_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_kivi_red",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_stone_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_stone_dark",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_stone_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_stone_light",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:xychorium_ore_stone_red",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "mod_id": "createpropulsion",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-065217adfc49/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Create Propulsion: Simulated | blocks=30 items=14 liquid_fuels=24 solid_fuels=13 tracked(thrusters=0 coral_gens=0 burners=0 stirling=0 tx=0 tilt=0)\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='blocks=30' matched=True seen=['Create Propulsion: Simulated | blocks=30 items=14 liquid_fuels=24 solid_fuels=13 tracked(thrusters=0 coral_gens=0 burners=0 stirling=0 tx=0 tilt=0)', 'Create Propulsion: Simulated | blocks=30 items=14 liquid_fuels=24 solid_fuels=13 tracked(thrusters=0 coral_gens=0 burners=0 stirling=0 tx=0 tilt=0)']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Fuel createpropulsion:turpentine: thrust=1x consumption=1x required_mod=none\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='thrust=1x' matched=True seen=['Create Propulsion: Simulated | blocks=30 items=14 liquid_fuels=24 solid_fuels=13 tracked(thrusters=0 coral_gens=0 burners=0 stirling=0 tx=0 tilt=0)', 'Create Propulsion: Simulated | blocks=30 items=14 liquid_fuels=24 solid_fuels=13 tracked(thrusters=0 coral_gens=0 burners=0 stirling=0 tx=0 tilt=0)', 'Fuel createpropulsion:turpentine: thrust=1x consumption=1x required_mod=none', 'Fuel createpropulsion:turpentine: thrust=1x consumption=1x required_mod=none', 'Create Propulsion: Simulated | blocks=30 items=14 liquid_fuels=24 solid_fuels=13 tracked(thrusters=0 coral_gens=0 burners=0 stirling=0 tx=0 tilt=0)']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Thrust(base=533.33, power=15/15, empty=5/10) = 266.67 units (0.267 kN)\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='266.6' matched=True seen=['Create Propulsion: Simulated | blocks=30 items=14 liquid_fuels=24 solid_fuels=13 tracked(thrusters=0 coral_gens=0 burners=0 stirling=0 tx=0 tilt=0)', 'Thrust(base=533.33, power=15/15, empty=5/10) = 266.67 units (0.267 kN)', 'Thrust(base=533.33, power=15/15, empty=5/10) = 266.67 units (0.267 kN)', 'Fuel createpropulsion:turpentine: thrust=1x consumption=1x required_mod=none', 'Create Propulsion: Simulated | blocks=30 items=14 liquid_fuels=24 solid_fuels=13 tracked(thrusters=0 coral_gens=0 burners=0 stirling=0 tx=0 tilt=0)']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Coral Generator | fluid=createpropulsion:coral rate=16 FE/mB consumption=10 mB/t tank=8000 mB energy=1000000 FE\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='16 FE/mB' matched=True seen=['Coral Generator | fluid=createpropulsion:coral rate=16 FE/mB consumption=10 mB/t tank=8000 mB energy=1000000 FE', 'Coral Generator | fluid=createpropulsion:coral rate=16 FE/mB consumption=10 mB/t tank=8000 mB energy=1000000 FE', 'Thrust(base=533.33, power=15/15, empty=5/10) = 266.67 units (0.267 kN)', 'Fuel createpropulsion:turpentine: thrust=1x consumption=1x required_mod=none', 'Create Propulsion: Simulated | blocks=30 items=14 liquid_fuels=24 solid_fuels=13 tracked(thrusters=0 coral_gens=0 burners=0 stirling=0 tx=0 tilt=0)']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Solid fuel minecraft:coal: thrust=1x consumption=0.4x burn_ticks=4000 particle=flame\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='burn_ticks=4000' matched=True seen=['Solid fuel minecraft:coal: thrust=1x consumption=0.4x burn_ticks=4000 particle=flame', 'Coral Generator | fluid=createpropulsion:coral rate=16 FE/mB consumption=10 mB/t tank=8000 mB energy=1000000 FE', 'Thrust(base=533.33, power=15/15, empty=5/10) = 266.67 units (0.267 kN)', 'Fuel createpropulsion:turpentine: thrust=1x consumption=1x required_mod=none', 'Create Propulsion: Simulated | blocks=30 items=14 liquid_fuels=24 solid_fuels=13 tracked(thrusters=0 coral_gens=0 burners=0 stirling=0 tx=0 tilt=0)']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Atmosphere minecraft:overworld at y=63: pressure=1.2250 (sea_level=63, height=200, gravity=9.81)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='1.2250' matched=True seen=['Solid fuel minecraft:coal: thrust=1x consumption=0.4x burn_ticks=4000 particle=flame', 'Coral Generator | fluid=createpropulsion:coral rate=16 FE/mB consumption=10 mB/t tank=8000 mB energy=1000000 FE', 'Thrust(base=533.33, power=15/15, empty=5/10) = 266.67 units (0.267 kN)', 'Fuel createpropulsion:turpentine: thrust=1x consumption=1x required_mod=none', 'Create Propulsion: Simulated | blocks=30 items=14 liquid_fuels=24 solid_fuels=13 tracked(thrusters=0 coral_gens=0 burners=0 stirling=0 tx=0 tilt=0)']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Thruster] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_inventory",
+      "ok": true,
+      "detail": "createpropulsion:thruster count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:thruster\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"createpropulsion:thruster[facing=north,multi=false]\"}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:coral_generator\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"createpropulsion:coral_generator[facing=north]\"}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createpropulsion:platinum_ore\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"createpropulsion:platinum_ore\"}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon: the network recipes are built (0 pack files, inert packs: true)\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=20e1dd features=77cfa2 packs=31b6c5 resources=0a3130 defaults=e710c9 recipes=286560\nHorizon: the network recipes are built (1328 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nmod aeroworks: invalid data file data/aeroworks/recipe/button_module.json skipped: recipe data/aeroworks/recipe/button_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/button_panel_module.json skipped: recipe data/aeroworks/recipe/button_panel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/control_desk.json skipped: recipe data/aeroworks/recipe/control_desk.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/control_stand.json skipped: recipe data/aeroworks/recipe/control_stand.json: A: unknown item create:redstone_link\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_desk.json skipped: recipe data/aeroworks/recipe/copycat_control_desk.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/copycat_control_stand.json skipped: recipe data/aeroworks/recipe/copycat_control_stand.json: ingredients: unknown item create:copycat_panel\nmod aeroworks: invalid data file data/aeroworks/recipe/gyroscope.json skipped: recipe data/aeroworks/recipe/gyroscope.json: ingredients: unknown item create:flywheel\nmod aeroworks: invalid data file data/aeroworks/recipe/joystick_module.json skipped: recipe data/aeroworks/recipe/joystick_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/lever_module.json skipped: recipe data/aeroworks/recipe/lever_module.json: A: unknown item create:analog_lever\nmod aeroworks: invalid data file data/aeroworks/recipe/mechanical_servo.json skipped: recipe data/aeroworks/recipe/mechanical_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/pedal_module.json skipped: recipe data/aeroworks/recipe/pedal_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/stepper_servo.json skipped: recipe data/aeroworks/recipe/stepper_servo.json: A: unknown item create:precision_mechanism\nmod aeroworks: invalid data file data/aeroworks/recipe/wheel_module.json skipped: recipe data/aeroworks/recipe/wheel_module.json: B: unknown item create:brass_casing\nmod aeroworks: invalid data file data/aeroworks/recipe/yoke_module.json skipped: recipe data/aeroworks/recipe/yoke_module.json: B: unknown item create:brass_casing\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\n[22:36:37] [Server thread/INFO]: System chat: Player93151 has made the advancement [Fuel Propulsion]\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 5.27
+}

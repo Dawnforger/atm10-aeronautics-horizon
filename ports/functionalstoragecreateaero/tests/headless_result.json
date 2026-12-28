@@ -1,0 +1,77 @@
+{
+  "mod_id": "functionalstoragecreateaero",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e90478ec1a4a/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[fsca] types=(functionalstoragecreateaero:functional_drawer, functionalstoragecreateaero:functional_fluid_drawer) relocatable=44 (std=33, compacting=4, fluid=6, ender=1) left_clicks=0 highlights=0 assembly_active=false last_move=0ctrl/0drawers\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='relocatable=44' matched=True seen=['[fsca] types=(functionalstoragecreateaero:functional_drawer, functionalstoragecreateaero:functional_fluid_drawer) relocatable=44 (std=33, compacting=4, fluid=6, ender=1) left_clicks=0 highlights=0 assembly_active=false last_move=0ctrl/0drawers']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[fsca] relocatable_drawers=44 standard=33 compacting=4 fluid=6 ender=1 first=functionalstorage:oak_4 last=functionalstorage:framed_simple_compacting_drawer\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='standard=33 compacting=4 fluid=6 ender=1' matched=True seen=['[fsca] types=(functionalstoragecreateaero:functional_drawer, functionalstoragecreateaero:functional_fluid_drawer) relocatable=44 (std=33, compacting=4, fluid=6, ender=1) left_clicks=0 highlights=0 assembly_active=false last_move=0ctrl/0drawers', '[fsca] relocatable_drawers=44 standard=33 compacting=4 fluid=6 ender=1 first=functionalstorage:oak_4 last=functionalstorage:framed_simple_compacting_drawer', '[fsca] relocatable_drawers=44 standard=33 compacting=4 fluid=6 ender=1 first=functionalstorage:oak_4 last=functionalstorage:framed_simple_compacting_drawer', '[fsca] types=(functionalstoragecreateaero:functional_drawer, functionalstoragecreateaero:functional_fluid_drawer) relocatable=44 (std=33, compacting=4, fluid=6, ender=1) left_clicks=0 highlights=0 assembly_active=false last_move=0ctrl/0drawers']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[fsca] block=functionalstorage:oak_4 relocatable=true item_mounted=true fluid_mounted=false\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='relocatable=true item_mounted=true fluid_mounted=false' matched=True seen=['[fsca] relocatable_drawers=44 standard=33 compacting=4 fluid=6 ender=1 first=functionalstorage:oak_4 last=functionalstorage:framed_simple_compacting_drawer', '[fsca] types=(functionalstoragecreateaero:functional_drawer, functionalstoragecreateaero:functional_fluid_drawer) relocatable=44 (std=33, compacting=4, fluid=6, ender=1) left_clicks=0 highlights=0 assembly_active=false last_move=0ctrl/0drawers', '[fsca] block=functionalstorage:oak_4 relocatable=true item_mounted=true fluid_mounted=false', '[fsca] relocatable_drawers=44 standard=33 compacting=4 fluid=6 ender=1 first=functionalstorage:oak_4 last=functionalstorage:framed_simple_compacting_drawer', '[fsca] types=(functionalstoragecreateaero:functional_drawer, functionalstoragecreateaero:functional_fluid_drawer) relocatable=44 (std=33, compacting=4, fluid=6, ender=1) left_clicks=0 highlights=0 assembly_active=false last_move=0ctrl/0drawers']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[fsca] block=functionalstorage:ender_drawer relocatable=true item_mounted=false fluid_mounted=false\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='relocatable=true item_mounted=false fluid_mounted=false' matched=True seen=['[fsca] types=(functionalstoragecreateaero:functional_drawer, functionalstoragecreateaero:functional_fluid_drawer) relocatable=44 (std=33, compacting=4, fluid=6, ender=1) left_clicks=0 highlights=0 assembly_active=false last_move=0ctrl/0drawers', '[fsca] block=functionalstorage:ender_drawer relocatable=true item_mounted=false fluid_mounted=false', '[fsca] block=functionalstorage:oak_4 relocatable=true item_mounted=true fluid_mounted=false', '[fsca] relocatable_drawers=44 standard=33 compacting=4 fluid=6 ender=1 first=functionalstorage:oak_4 last=functionalstorage:framed_simple_compacting_drawer', '[fsca] types=(functionalstoragecreateaero:functional_drawer, functionalstoragecreateaero:functional_fluid_drawer) relocatable=44 (std=33, compacting=4, fluid=6, ender=1) left_clicks=0 highlights=0 assembly_active=false last_move=0ctrl/0drawers']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[fsca] sim max_stack=64 mult=2.00 big_limit=128 compact2_cap=1152 compact3_cap=10368\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='big_limit=128 compact2_cap=1152 compact3_cap=10368' matched=True seen=['[fsca] sim max_stack=64 mult=2.00 big_limit=128 compact2_cap=1152 compact3_cap=10368', '[fsca] block=functionalstorage:ender_drawer relocatable=true item_mounted=false fluid_mounted=false', '[fsca] block=functionalstorage:oak_4 relocatable=true item_mounted=true fluid_mounted=false', '[fsca] relocatable_drawers=44 standard=33 compacting=4 fluid=6 ender=1 first=functionalstorage:oak_4 last=functionalstorage:framed_simple_compacting_drawer', '[fsca] types=(functionalstoragecreateaero:functional_drawer, functionalstoragecreateaero:functional_fluid_drawer) relocatable=44 (std=33, compacting=4, fluid=6, ender=1) left_clicks=0 highlights=0 assembly_active=false last_move=0ctrl/0drawers']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[fsca] hit local=(0.750,0.750,0.020) slot=0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='slot=0' matched=True seen=['[fsca] sim max_stack=64 mult=2.00 big_limit=128 compact2_cap=1152 compact3_cap=10368', '[fsca] block=functionalstorage:ender_drawer relocatable=true item_mounted=false fluid_mounted=false', '[fsca] block=functionalstorage:oak_4 relocatable=true item_mounted=true fluid_mounted=false', '[fsca] relocatable_drawers=44 standard=33 compacting=4 fluid=6 ender=1 first=functionalstorage:oak_4 last=functionalstorage:framed_simple_compacting_drawer', '[fsca] types=(functionalstoragecreateaero:functional_drawer, functionalstoragecreateaero:functional_fluid_drawer) relocatable=44 (std=33, compacting=4, fluid=6, ender=1) left_clicks=0 highlights=0 assembly_active=false last_move=0ctrl/0drawers']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 8 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/66604bd97018516a\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4871 images in 4664 places (207 repeats share one)\nHorizon: block sprites: 1448 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.53s\nload pack tables: 0.63s\nload items: 0.82s\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: resources loaded in 0.9s; 43105 block states, 2781 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-functionalstoragecreateaero-1052808-66866.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 125.529153ms\nHorizon: network recipes key: mods=6dc97a features=b328f2 packs=ac0889 resources=b98629 defaults=efdd70 recipes=401faf\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 165.469341ms\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=05f547 features=ba0243 packs=2ab7e5 resources=0037e0 defaults=722130 recipes=1c6060\nHorizon: the network recipes are built (573 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 3.54
+}

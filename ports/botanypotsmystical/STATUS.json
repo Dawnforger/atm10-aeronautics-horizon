@@ -1,0 +1,17 @@
+{
+  "port_id": "botanypotsmystical",
+  "pkg_id": "botanypotsmystical",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 78,
+  "tests_summary": "11/11 logic tests + 6/6 FakeHost SDK tests passed; cargo-horizon-mod build & check passed (portable, 75726 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/botanypotsmystical.hmod",
+  "gaps": [
+    "Horizon forbids two mods from owning the same namespace (`content::clash`); moved 154 mystical_crop recipes to `data/botanypotsmystical/recipe/` and contributed `botanypots:tags/item/soil/dirt` and 12 `botanypots:block_derived_soil` recipes via `Hooks::data_pack_files` instead of declaring `namespaces = [\"botanypots\"]`.",
+    "Bookshelf `bookshelf:load_conditions` (`block_exists`, `item_exists`) is not natively evaluated by Horizon 0342a42; stripped from normalized recipe JSONs and retained as metadata in generated `mod/src/data_catalog.rs`.",
+    "No cross-mod Java SPI (`BotanyPotsPlugin`, `MysticalAgricultureAPI.getCropRegistry()`, `ModConfigs`, `MysticalSeedsItem`) in Horizon 0342a42; MysticalCrop resolution, secondary-chance math, MA config defaults, and MysticalCropGenerator are implemented in clean-room Rust (`rules.rs`) and exposed via `/botanypotsmystical` commands, pending live interop with `botanypots` and `mysticalagriculture` ports.",
+    "BotanyPots `AgingDisplayState` / `BasicCrop.Properties` / `SimpleDropProvider` runtime registration requires direct BotanyPots API interop once the `botanypots` port exposes a cross-mod contract."
+  ]
+}

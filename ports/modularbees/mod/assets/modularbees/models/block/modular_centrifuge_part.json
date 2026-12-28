@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "modularbees:block/centrifuge_end",
+    "bottom": "modularbees:block/centrifuge_end",
+    "side": "modularbees:block/centrifuge_side",
+    "particle": "modularbees:block/centrifuge_side"
+  }
+}

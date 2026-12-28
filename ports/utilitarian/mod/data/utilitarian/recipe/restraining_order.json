@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:black_dye",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "utilitarian:restraining_order",
+    "count": 1
+  }
+}

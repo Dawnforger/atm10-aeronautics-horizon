@@ -1,0 +1,24 @@
+{
+  "template": "minecraft:stone",
+  "properties": {
+    "hardness": 0.2,
+    "explosion_resistance": 0.4,
+    "sounds": "minecraft:glass",
+    "occludes": false
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north"
+  },
+  "item": true
+}

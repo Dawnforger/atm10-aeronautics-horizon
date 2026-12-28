@@ -1,0 +1,80 @@
+{
+  "mod_id": "enderrf",
+  "namespaces": [
+    "enderrf"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "enderrf status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "enderrf:"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf battery set \"red:green:blue\" 50000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "50000/100000 FE"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf battery get \"red:green:blue\""
+    },
+    {
+      "action": "assert_message",
+      "contains": "cmp=8"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf flask set \"cyan:cyan:cyan\" mekanism:steam 16000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "16000/64000 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s enderrf:ender_battery 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s enderrf:ender_flask 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 enderrf:ender_battery"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf at 0 64 0 info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ender Battery"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf at 0 64 0 mode"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Output"
+    },
+    {
+      "action": "command",
+      "cmd": "enderrf at 0 64 0 freq red green blue"
+    },
+    {
+      "action": "assert_message",
+      "contains": "red/green/blue"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*enderrf",
+    "panicked at.*enderrf"
+  ]
+}

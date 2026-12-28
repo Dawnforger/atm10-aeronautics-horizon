@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "tempad:item/card_wallet_full"
+  }
+}

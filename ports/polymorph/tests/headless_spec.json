@@ -1,0 +1,44 @@
+{
+  "mod_id": "polymorph",
+  "namespaces": [
+    "polymorph"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "polymorph status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Polymorph status:"
+    },
+    {
+      "action": "command",
+      "cmd": "polymorph conflicts"
+    },
+    {
+      "action": "assert_message",
+      "contains": "potential conflicts"
+    },
+    {
+      "action": "command",
+      "cmd": "polymorph block select 0 64 0 minecraft:iron_ingot_from_smelting_iron_ore"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:iron_ingot_from_smelting_iron_ore"
+    },
+    {
+      "action": "command",
+      "cmd": "polymorph block clear 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cleared Polymorph recipe selection"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*polymorph",
+    "panicked at.*polymorph"
+  ]
+}

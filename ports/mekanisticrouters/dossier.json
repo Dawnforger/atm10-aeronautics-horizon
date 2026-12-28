@@ -1,0 +1,72 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "mekanisticrouters",
+    "displayName": "Mekanistic Routers",
+    "version": "1.2.0",
+    "license": "MIT",
+    "authors": "Matyrobbrt",
+    "description": "Modular Routers - Mekanism Addon",
+    "dependencies": [
+      "modularrouters"
+    ]
+  },
+  "total_classes": 23,
+  "top_packages": {
+    "com.matyrobbrt.mekanisticrouters.item": 10,
+    "com.matyrobbrt.mekanisticrouters.client": 6,
+    "com.matyrobbrt.mekanisticrouters": 3,
+    "com.matyrobbrt.mekanisticrouters.data": 2,
+    "com.matyrobbrt.mekanisticrouters.jei": 1,
+    "com.matyrobbrt.mekanisticrouters.mixin": 1
+  },
+  "interesting_classes": {
+    "items": [
+      "com/matyrobbrt/mekanisticrouters/item/ChemicalModule1",
+      "com/matyrobbrt/mekanisticrouters/item/ChemicalModule2",
+      "com/matyrobbrt/mekanisticrouters/item/ChemicalRefillModule",
+      "com/matyrobbrt/mekanisticrouters/item/ChemicalSettings",
+      "com/matyrobbrt/mekanisticrouters/item/ChemicalUpgrade"
+    ],
+    "events": [
+      "com/matyrobbrt/mekanisticrouters/mixin/FilterAccess"
+    ],
+    "config": [
+      "com/matyrobbrt/mekanisticrouters/MRConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "mekanisticrouters": {
+      "models": 4,
+      "textures": 4,
+      "lang": 1
+    }
+  },
+  "data_by_ns": {
+    "mekanisticrouters": {
+      "advancement": 5,
+      "recipe": 5
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 3,
+    "minecraft:crafting_shapeless": 2
+  },
+  "lang_en_us_keys": 13,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "mekanisticrouters:chemical_module_mk1",
+    "mekanisticrouters:chemical_module_mk2",
+    "mekanisticrouters:chemical_refill_module",
+    "mekanisticrouters:chemical_upgrade"
+  ],
+  "item_count": 4,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "mekanisticrouters-1.2.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/mekanisticrouters-1.2.0.jar",
+  "size_bytes": 248261,
+  "sha512": "8227a33b4949528f3d0b6c99ff0ab26461a8b51efb66b3304da61bd2d6f3aa7e6ff9674ea76ee4eb47837c403823bbc214e674abad34eda489254603d10f8056",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

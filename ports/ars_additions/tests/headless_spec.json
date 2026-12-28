@@ -1,0 +1,60 @@
+{
+  "mod_id": "ars_additions",
+  "namespaces": [
+    "ars_additions"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ars_additions status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ars Additions OK"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ars_additions:fire_resistance_charm"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ars_additions:fire_resistance_charm",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "ars_additions charms"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Emberward"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_additions source add 2500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "2500/10000"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 ars_additions:ender_source_jar"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 64,
+      "z": 0,
+      "contains": "ars_additions:ender_source_jar"
+    },
+    {
+      "action": "command",
+      "cmd": "ars-chunks"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ars_additions",
+    "panicked at.*ars_additions"
+  ]
+}

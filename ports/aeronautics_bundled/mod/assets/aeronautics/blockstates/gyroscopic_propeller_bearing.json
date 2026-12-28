@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "aeronautics:block/gyroscopic_propeller_bearing"
+    }
+  }
+}

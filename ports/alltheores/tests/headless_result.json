@@ -1,0 +1,57 @@
+{
+  "mod_id": "alltheores",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-6cabd8196cb4/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":13,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"AllTheOres: 144 blocks (85 ores, 36 storage, 23 molten), 358 items (5 ore hammers, 209 materials), 17 ore features (51 biome modifiers).\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='AllTheOres: 144 blocks (85 ores, 36 storage, 23 molten), 358 items' matched=True seen=['AllTheOres: 144 blocks (85 ores, 36 storage, 23 molten), 358 items (5 ore hammers, 209 materials), 17 ore features (51 biome modifiers).', 'AllTheOres: 144 blocks (85 ores, 36 storage, 23 molten), 358 items (5 ore hammers, 209 materials), 17 ore features (51 biome modifiers).']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"AllTheOres hammers: copper_ore_hammer (64 uses), iron_ore_hammer (96 uses), bronze_ore_hammer (128 uses), invar_ore_hammer (192 uses), platinum_ore_hammer (256 uses)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='platinum_ore_hammer (256 uses)' matched=True seen=['AllTheOres: 144 blocks (85 ores, 36 storage, 23 molten), 358 items (5 ore hammers, 209 materials), 17 ore features (51 biome modifiers).', 'AllTheOres: 144 blocks (85 ores, 36 storage, 23 molten), 358 items (5 ore hammers, 209 materials), 17 ore features (51 biome modifiers).', 'AllTheOres hammers: copper_ore_hammer (64 uses), iron_ore_hammer (96 uses), bronze_ore_hammer (128 uses), invar_ore_hammer (192 uses), platinum_ore_hammer (256 uses)', 'AllTheOres hammers: copper_ore_hammer (64 uses), iron_ore_hammer (96 uses), bronze_ore_hammer (128 uses), invar_ore_hammer (192 uses), platinum_ore_hammer (256 uses)', 'AllTheOres: 144 blocks (85 ores, 36 storage, 23 molten), 358 items (5 ore hammers, 209 materials), 17 ore features (51 biome modifiers).']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"AllTheOres ore 'uranium': tier=iron, Y=-64..=16, vein=24, count=2/chunk, variants=5\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='tier=iron, Y=-64..=16, vein=24, count=2/chunk' matched=True seen=['AllTheOres: 144 blocks (85 ores, 36 storage, 23 molten), 358 items (5 ore hammers, 209 materials), 17 ore features (51 biome modifiers).', \"AllTheOres ore 'uranium': tier=iron, Y=-64..=16, vein=24, count=2/chunk, variants=5\", \"AllTheOres ore 'uranium': tier=iron, Y=-64..=16, vein=24, count=2/chunk, variants=5\", 'AllTheOres hammers: copper_ore_hammer (64 uses), iron_ore_hammer (96 uses), bronze_ore_hammer (128 uses), invar_ore_hammer (192 uses), platinum_ore_hammer (256 uses)', 'AllTheOres: 144 blocks (85 ores, 36 storage, 23 molten), 358 items (5 ore hammers, 209 materials), 17 ore features (51 biome modifiers).']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.alltheores.copper_ore_hammer] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "recipes: create_dragons_plus:mixing/brown_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/brown_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/cyan_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/gray_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_fluid skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: create_dragons_plus:mixing/green_dye_from_item skipped: recipe serializer create:mixing is not registered by any mod\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nHorizon: a native mod's command was left out: `enderrf battery set <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf battery add <freq:text> <amount:integer>`: a text argument must be last\nHorizon: a native mod's command was left out: `enderrf flask set <freq:text> <chemical:word> <amount:integer>`: a text argument must be last\nHorizon: network recipes key: mods=d7d8ca features=8722b2 packs=329b70 resources=200aab defaults=240202 recipes=47189f\nHorizon: the network recipes are built (10690 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:gems/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:nether_stars\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:dusts/fluix\"\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.68
+}

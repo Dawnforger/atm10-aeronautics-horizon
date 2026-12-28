@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": "minecraft:obsidian",
+    "S": "minecraft:red_nether_bricks",
+    "W": "waystones:warp_stone"
+  },
+  "pattern": [
+    " S ",
+    "SWS",
+    "OOO"
+  ],
+  "result": {
+    "id": "waystones:red_nether_bricks_waystone",
+    "count": 1
+  }
+}

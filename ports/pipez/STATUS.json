@@ -1,0 +1,20 @@
+{
+  "port_id": "pipez",
+  "pkg_id": "pipez",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 72,
+  "tests_summary": "15/15 logic unit tests pass, 4/4 FakeHost SDK tests pass, content build + cargo-horizon-mod build/check pass (0 warnings)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/pipez.hmod",
+  "gaps": [
+    "Custom ExtractScreen and FilterScreen container GUIs are not ported; configuration uses wrench, upgrade right-click, filter destination tool, and /pipez commands.",
+    "pipez:gas_pipe has no live chemical transfer or crafting recipe because Horizon 0342a42 lacks a Mekanism chemical capability and mekanism:alloy_infused.",
+    "pipez:copy_components (5 recipes) and pipez:clear_components (1 recipe) custom crafting serializers are not yet implemented.",
+    "Dynamic PipeRenderer extracting-cap overlay and per-arm collision boxes are not yet implemented (5/16..11/16 core voxel shape + arm state properties are active).",
+    "Upgrade/filter destination tool item hover tooltips and custom NBT data component migration from upstream 1.21.1 pipez:item/fluid/energy/gas components are not ported.",
+    "ServerConfig TOML overrides are not wired; exact ATM10A 1.2.31 default transfer rates and speeds are compiled in.",
+    "JEI, Jade, and The One Probe integrations are absent in Horizon 0342a42."
+  ]
+}

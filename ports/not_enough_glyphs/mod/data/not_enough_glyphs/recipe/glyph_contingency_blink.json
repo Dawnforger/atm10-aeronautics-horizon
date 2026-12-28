@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:repeater",
+    "minecraft:ender_pearl"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_contingency_blink",
+    "count": 1
+  }
+}

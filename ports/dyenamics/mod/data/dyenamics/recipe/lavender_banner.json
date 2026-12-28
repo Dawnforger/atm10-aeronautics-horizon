@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "banner",
+  "pattern": [
+    "###",
+    "###",
+    " | "
+  ],
+  "key": {
+    "#": "dyenamics:lavender_wool",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "dyenamics:lavender_banner",
+    "count": 1
+  }
+}

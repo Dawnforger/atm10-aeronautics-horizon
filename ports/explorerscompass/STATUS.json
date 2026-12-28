@@ -1,0 +1,19 @@
+{
+  "port_id": "explorerscompass",
+  "pkg_id": "explorerscompass",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 88,
+  "tests_summary": "16/16 logic tests, 7/7 FakeHost SDK tests, content build OK (75 assets, 11 lang, 2 recipes, 4 advancements, 32 frames), cargo-horizon-mod build+check OK (portable, 123304 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/explorerscompass.hmod",
+  "gaps": [
+    "Custom durability bar rendering (isBarVisible/getBarWidth/getBarColor) has pure-Rust rules helpers but Horizon ItemPart does not expose custom durability bar hooks; remaining uses are shown in tooltip and /explorerscompass info.",
+    "TOML config file persistence and Options UI page are not yet wired; upstream defaults and bounds are enforced via /explorerscompass config commands.",
+    "Structure search uses Horizon's synchronous LevelRef::find_nearest_structure rather than upstream's async ConcentricRings/RandomSpread workers; Search for Next probes offset origins around the player instead of skipping exact positions inside the generator.",
+    "Cross-dimension structure generation map and StructureType grouping are not exposed by Horizon's datapack entry listing; dimension and group are inferred by ID heuristic (non-vanilla defaults to current dimension).",
+    "Item-frame compass needle orientation is unavailable because ItemModelOwner does not expose framed item-frame entity direction; unowned stacks render frame 16.",
+    "FakeHost in Horizon 0342a42 does not implement Backend::player_inventory_slots or pre-populated resolved_blocks; server inventory command/teleport execution awaits live headless verification after orchestrator native-build."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "mod_id": "nullscape",
+  "namespaces": [
+    "nullscape"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "say headless_probe_nullscape"
+    },
+    {
+      "action": "assert_message",
+      "contains": "headless_probe_nullscape"
+    },
+    {
+      "action": "command",
+      "cmd": "place template nullscape:skeleton/1 0 80 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"nullscape:skeleton/1\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template nullscape:rift/start 24 80 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"nullscape:rift/start\""
+    },
+    {
+      "action": "command",
+      "cmd": "execute in minecraft:the_end run tp @s 1500 100 1500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Teleported"
+    },
+    {
+      "action": "command",
+      "cmd": "locate structure minecraft:end_city"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:end_city"
+    },
+    {
+      "action": "command",
+      "cmd": "locate structure nullscape:dragon_skeleton"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*nullscape",
+    "panicked at",
+    "invalid world generation field",
+    "could not open minecraft:the_end",
+    "live features unavailable",
+    "invalid data file"
+  ]
+}

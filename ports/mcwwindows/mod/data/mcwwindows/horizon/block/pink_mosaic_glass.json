@@ -1,0 +1,25 @@
+{
+  "template": "minecraft:pink_stained_glass",
+  "properties": {
+    "sounds": "minecraft:glass",
+    "occludes": false,
+    "hardness": 0.3,
+    "explosion_resistance": 0.3,
+    "map_color": 20
+  },
+  "item": true,
+  "state_properties": {
+    "part": {
+      "type": "enum",
+      "values": [
+        "base",
+        "top",
+        "middle",
+        "bottom"
+      ]
+    }
+  },
+  "default_state": {
+    "part": "base"
+  }
+}

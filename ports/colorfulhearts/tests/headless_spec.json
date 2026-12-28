@@ -1,0 +1,44 @@
+{
+  "mod_id": "colorfulhearts",
+  "namespaces": [
+    "colorfulhearts"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "colorfulhearts status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Colorful Hearts: enabled=true"
+    },
+    {
+      "action": "command",
+      "cmd": "colorfulhearts preview 85 100 16"
+    },
+    {
+      "action": "assert_message",
+      "contains": "rows=2"
+    },
+    {
+      "action": "command",
+      "cmd": "colorfulhearts toggle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "enabled = false"
+    },
+    {
+      "action": "command",
+      "cmd": "colorfulhearts reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "reset to defaults"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*colorfulhearts",
+    "panicked at.*colorfulhearts"
+  ]
+}

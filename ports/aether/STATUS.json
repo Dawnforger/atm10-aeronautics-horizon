@@ -1,0 +1,22 @@
+{
+  "port_id": "aether",
+  "pkg_id": "aether",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 52,
+  "tests_summary": "15/15 logic + 6/6 FakeHost SDK + build & check green (jar aether 1.5.10 4b004daed6d0 verified; 347 .hmod entries, 0 assets, 0 foreign ns, 0 bad loot/cond/c-tag)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/aether.hmod",
+  "gaps": [
+    "Custom entities & boss fights (Slider, Valkyrie Queen, Sun Spirit, Moa, Aerbunny, Aerwhale, Swet, Zephyr, Cockatrice, Aechor Plant, Mimic, Sentry, Sheepuff, Phyg, Flying Cow, Whirlwind, Fire Minion) use vanilla placeholders/spawn eggs until custom entity models & AI APIs are ported.",
+    "Bronze, Silver, and Gold dungeon structure generation is not yet placed by SkylandsGenerator (dungeon rules/block sets/keys/traps are implemented).",
+    "Dedicated Accessories/Curios slot UI & active passive accessory effects (gloves/rings/pendants/capes/shield of repulsion/iron bubble/regeneration stone/golden feather) require an accessory-slot API not in Horizon 0342a42.",
+    "Altar, Freezer, and Incubator use right-click interaction & chat status rather than custom GUI screens/recipe books; Sun Altar uses chat feedback rather than SunAltarScreen; Book of Lore UI and Valkyrie Queen dialogue screen are not implemented.",
+    "Gravitite tool right-click shifts eligible blocks upward by 1 block instead of spawning a FloatingBlockEntity.",
+    "Present loot functions aether:spawn_tnt and aether:spawn_xp were stripped from block loot tables (aether:double_drops is reimplemented in Hooks::loot_drops).",
+    "Vampire Blade lifesteal is computed in rules.rs but not yet applied to the attacker inside living_incoming_damage (no ServerHost heal handle on LevelRandomHost).",
+    "Life Shard max-health target is tracked per player via ItemPart/commands, pending persistent attribute modifier write API on PlayerRef.",
+    "horizon-mod.toml [[jar]] pins the official Modrinth aether 1.5.10 SHA-512 (4b004daed6d0..., 40,223,909 B) so `cargo-horizon-mod check` verifies cleanly; the local ATM10A jar is the same-size CurseForge build (6265af9d4bb6..., 40,223,909 B)."
+  ]
+}

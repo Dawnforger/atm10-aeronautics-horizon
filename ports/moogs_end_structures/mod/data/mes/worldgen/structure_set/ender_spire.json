@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mes:ender_spire",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 132545875,
+    "spacing": 76,
+    "separation": 63,
+    "horizon:min_distance_from_world_origin": 1000
+  }
+}

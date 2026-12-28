@@ -1,0 +1,81 @@
+{
+  "mod_id": "ftbquests",
+  "namespaces": [
+    "ftbquests"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p ftbquests:book 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ftbquests:book",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ftbquests:screen_1 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ftbquests:screen_1",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 ftbquests:detector"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "contains": "ftbquests:detector"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbquests status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Horizon Quests"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbquests check 0000000000004001"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Checked task 0000000000004001"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbquests claim_all"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Claimed "
+    },
+    {
+      "action": "command",
+      "cmd": "ftbquests stage add horizon_alpha"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added stage 'horizon_alpha'"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbquests crate starter"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "ftbquests:lootcrate",
+      "min": 1
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ftbquests",
+    "panicked at.*ftbquests",
+    "Part is attached twice"
+  ]
+}

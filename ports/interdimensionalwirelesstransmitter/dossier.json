@@ -1,0 +1,117 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "interdimensionalwirelesstransmitter",
+    "displayName": "Interdimensional Wireless Transmitter",
+    "version": "1.21.1-0.1.5",
+    "license": "MIT",
+    "authors": "Ultramega",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/interdimensional-wireless-transmitter",
+    "issueTrackerURL": "https://github.com/starforcraft/Interdimensional-Wireless-Transmitter/issues",
+    "description": "Interdimensional Wireless Transmitter is an addon for Refined Storage which adds a cross-dimensional transmitter with infinite range.",
+    "dependencies": [
+      "refinedstorage"
+    ]
+  },
+  "total_classes": 48,
+  "top_packages": {
+    "com.ultramega.interdimensionalwirelesstransmitter.common": 11,
+    "com.ultramega.interdimensionalwirelesstransmitter.common.interdimensionalwirelesstransmitter": 9,
+    "com.ultramega.interdimensionalwirelesstransmitter.neoforge": 9,
+    "com.ultramega.interdimensionalwirelesstransmitter.neoforge.datagen": 7,
+    "com.ultramega.interdimensionalwirelesstransmitter.common.registry": 6,
+    "com.ultramega.interdimensionalwirelesstransmitter.neoforge.datagen.loot": 3,
+    "com.ultramega.interdimensionalwirelesstransmitter.neoforge.datagen.recipe": 3
+  },
+  "interesting_classes": {
+    "config": [
+      "com/ultramega/interdimensionalwirelesstransmitter/common/Config",
+      "com/ultramega/interdimensionalwirelesstransmitter/neoforge/ConfigImpl"
+    ],
+    "block_entities": [
+      "com/ultramega/interdimensionalwirelesstransmitter/common/interdimensionalwirelesstransmitter/InterdimensionalWirelessTransmitterBlockEntity"
+    ],
+    "blocks": [
+      "com/ultramega/interdimensionalwirelesstransmitter/common/registry/Blocks"
+    ],
+    "items": [
+      "com/ultramega/interdimensionalwirelesstransmitter/common/registry/CreativeModeTabItems",
+      "com/ultramega/interdimensionalwirelesstransmitter/common/registry/Items"
+    ],
+    "recipes": [
+      "com/ultramega/interdimensionalwirelesstransmitter/neoforge/datagen/recipe/package-info",
+      "com/ultramega/interdimensionalwirelesstransmitter/neoforge/datagen/recipe/RecoloringRecipeProvider"
+    ]
+  },
+  "assets_by_ns": {
+    "interdimensionalwirelesstransmitter": {
+      "models": 34,
+      "textures": 18,
+      "blockstates": 16,
+      "lang": 3
+    }
+  },
+  "data_by_ns": {
+    "interdimensionalwirelesstransmitter": {
+      "advancement": 17,
+      "recipe": 17,
+      "loot_table": 16,
+      "tags": 1
+    },
+    "minecraft": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shapeless": 16,
+    "minecraft:crafting_shaped": 1
+  },
+  "lang_en_us_keys": 10,
+  "blockstate_ids_sample": [
+    "interdimensionalwirelesstransmitter:black_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:blue_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:brown_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:cyan_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:gray_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:green_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:light_gray_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:lime_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:magenta_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:orange_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:pink_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:purple_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:red_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:white_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:yellow_interdimensional_wireless_transmitter"
+  ],
+  "blockstate_count": 16,
+  "item_ids_sample": [
+    "interdimensionalwirelesstransmitter:black_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:blue_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:brown_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:cyan_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:gray_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:green_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:light_gray_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:lime_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:magenta_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:orange_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:pink_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:purple_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:red_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:white_interdimensional_wireless_transmitter",
+    "interdimensionalwirelesstransmitter:yellow_interdimensional_wireless_transmitter"
+  ],
+  "item_count": 16,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "interdimensionalwirelesstransmitter-neoforge-1.21.1-0.1.5.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/interdimensionalwirelesstransmitter-neoforge-1.21.1-0.1.5.jar",
+  "size_bytes": 141867,
+  "sha512": "7cb1ccf0af474c6229610e3aab81ea671d46e5380577ea194c4a9da80fa9a7eb0b318624faabeb708d82cde6129a4b43fdb4ec9eecebda1839a5d46e6f60e57d",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

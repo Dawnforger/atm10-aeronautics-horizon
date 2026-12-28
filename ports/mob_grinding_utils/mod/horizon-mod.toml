@@ -1,0 +1,20 @@
+id = "mob_grinding_utils"
+name = "Mob Grinding Utils"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Mob Grinding Utils (All rights reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["vadis365, flanks255", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "mob_grinding_utils"
+version = "1.1.10+mc1.21.1"
+sha512 = "c26927f18957b270b1135c2121ef818a0b90370c5308d87295c2d69292f63dd467b8703af827df3bbd243c59f0f93ba60c4bae731826df319115326816a56e4f"
+url = "https://mediafilez.forgecdn.net/files/6804/869/mob_grinding_utils-1.1.10%2Bmc1.21.1.jar"
+take = ["assets/mob_grinding_utils"]

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "eDr",
+    " T "
+  ],
+  "key": {
+    "G": "minecraft:tinted_glass",
+    "e": "minecraft:emerald",
+    "D": "minecraft:compass",
+    "r": "minecraft:redstone",
+    "T": "tempad:time_steel"
+  },
+  "result": {
+    "id": "tempad:screening_device",
+    "count": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "apothic_attributes.flying",
+  "effects": [
+    {
+      "id": "apothic_attributes:flying",
+      "duration": 36000
+    }
+  ]
+}

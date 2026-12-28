@@ -1,0 +1,19 @@
+id = "ftbessentials"
+name = "FTB Essentials"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of FTB Essentials (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["FTB Team", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "ftbessentials"
+version = "2101.1.10"
+sha512 = "430dfff9d26840d3b08c07dc819deab5c93f3619b83d03b98d448213b4fc9ea87b44680522d55b954fbe5e29d5d05306e6fc0be77bfcdbbef96c4322115ad3dd"
+take = ["assets/ftbessentials"]

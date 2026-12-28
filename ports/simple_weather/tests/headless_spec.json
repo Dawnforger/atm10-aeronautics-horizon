@@ -1,0 +1,60 @@
+{
+  "mod_id": "simple_weather",
+  "namespaces": [
+    "simple_weather"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "simpleweather status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[simple_weather] enabled=true count=4500/7875"
+    },
+    {
+      "action": "command",
+      "cmd": "simpleweather set rain_range 32"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[simple_weather] rain_range=32"
+    },
+    {
+      "action": "command",
+      "cmd": "simpleweather get rain_range"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[simple_weather] rain_range=32"
+    },
+    {
+      "action": "command",
+      "cmd": "simpleweather toggle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[simple_weather] override_weather=false"
+    },
+    {
+      "action": "command",
+      "cmd": "simpleweather reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[simple_weather] reset to defaults"
+    },
+    {
+      "action": "command",
+      "cmd": "sw get rain_range"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[simple_weather] rain_range=22"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*simple_weather",
+    "panicked at.*simple_weather"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IHI",
+    "SBS",
+    "ISI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "S": "mysticalagriculture:soulium_ingot",
+    "H": "mysticalagriculture:awakening_altar",
+    "B": "mysticalagriculture:machine_frame"
+  },
+  "result": {
+    "id": "mysticalautomation:awakening_altarnator"
+  },
+  "category": "misc"
+}

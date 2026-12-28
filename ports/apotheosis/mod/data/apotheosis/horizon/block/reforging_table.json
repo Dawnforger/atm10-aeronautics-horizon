@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:smithing_table",
+  "item": true,
+  "properties": {
+    "hardness": 4.0,
+    "explosion_resistance": 1200.0,
+    "sounds": "minecraft:nether_bricks",
+    "requires_tool": false
+  }
+}

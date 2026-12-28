@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "SWS",
+    " S "
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "W": "minecraft:black_wool"
+  },
+  "result": {
+    "id": "starbunclemania:star_hat",
+    "count": 1
+  }
+}

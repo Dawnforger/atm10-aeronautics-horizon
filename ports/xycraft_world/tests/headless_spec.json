@@ -1,0 +1,57 @@
+{
+  "mod_id": "xycraft_world",
+  "namespaces": [
+    "xycraft_world"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "xycraft_world info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "332 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_world catalog lamps"
+    },
+    {
+      "action": "assert_message",
+      "contains": "xycraft_world/lamps: 113 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_world lamp_power 12"
+    },
+    {
+      "action": "assert_message",
+      "contains": "normal=12"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_world lamp_power 12"
+    },
+    {
+      "action": "assert_message",
+      "contains": "inverted=3"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p xycraft_world:aluminum_ingot 4"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~ ~ ~2 xycraft_world:lamp_rgb_glowing_red"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~1 ~ ~2 xycraft_world:glass_viewer_immortal"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*xycraft_world",
+    "panicked at.*xycraft_world",
+    "native blocks and items of xycraft_world"
+  ]
+}

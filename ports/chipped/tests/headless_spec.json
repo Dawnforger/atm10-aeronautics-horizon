@@ -1,0 +1,57 @@
+{
+  "mod_id": "chipped",
+  "namespaces": [
+    "chipped"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "chipped info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "6981 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "chipped palette minecraft:stone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mason_table"
+    },
+    {
+      "action": "command",
+      "cmd": "chipped lookup chipped:big_lantern"
+    },
+    {
+      "action": "assert_message",
+      "contains": "light=15"
+    },
+    {
+      "action": "command",
+      "cmd": "chipped bench chipped:mason_table"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Mason Table"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p chipped:chisel 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p chipped:stone_mini_tiles 16"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 chipped:mason_table"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*chipped",
+    "panicked at.*chipped",
+    "native blocks and items of chipped"
+  ]
+}

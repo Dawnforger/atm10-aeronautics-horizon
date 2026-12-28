@@ -1,0 +1,15 @@
+{
+  "name": "1_side_pool",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mss:1_21_0/leaf_hollow_side",
+        "processors": "mss:spawners/leaf_hollow",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

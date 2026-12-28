@@ -1,0 +1,23 @@
+id = "aether"
+name = "The Aether"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of The Aether (Assets: All Rights Reserved; Code: LGPL-3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior, wiring client-only assets from the player's local jar."
+authors = ["AlphaMode, baguchi, bconlon, Blodhgarm, Burning Cactus, Drullkus, Hugo Payn, Jaryt, Katie 'Oz' Payn, quek, Raptor, reetam, RENREN, sunsette", "Dawnforger (Horizon port)"]
+license = "LGPL-3.0"
+homepage = "https://modrinth.com/mod/aether"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = []
+ported_from = { id = "aether", version = "1.5.10", license = "Assets: All Rights Reserved; Code: LGPL-3.0", url = "https://modrinth.com/mod/aether" }
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "aether"
+version = "1.5.10"
+sha512 = "6265af9d4bb6595db11909bbe0c8a17898f6630e1ef98b1930d3d7d61a90921fa76f26422535242f284155c6301559312933453d3866b2f480f0110a8a1d07b1"
+take = ["assets/aether", "assets/minecraft/atlases"]

@@ -1,0 +1,41 @@
+{
+  "template": "minecraft:copper_block",
+  "item": true,
+  "state_properties": {
+    "conduit": {
+      "type": "enum",
+      "values": [
+        "idle",
+        "awakened"
+      ]
+    },
+    "waterlogged": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "conduit": "idle",
+    "waterlogged": "false"
+  },
+  "state_light": {
+    "properties": [
+      "conduit"
+    ],
+    "values": {
+      "idle": 8,
+      "awakened": 15
+    }
+  },
+  "shapes": {
+    "default": [
+      [
+        0.0625,
+        0.0,
+        0.0625,
+        0.9375,
+        0.875,
+        0.9375
+      ]
+    ]
+  }
+}

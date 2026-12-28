@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "domum_ornamentum:vanilla_doors_compat",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "modifier": [
+            {
+              "block": "domum_ornamentum:vanilla_doors_compat",
+              "type": "minecraft:copy_state",
+              "properties": [
+                "type"
+              ]
+            }
+          ],
+          "name": "domum_ornamentum:vanilla_doors_compat"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "domum_ornamentum:blocks/vanilla_doors_compat"
+}

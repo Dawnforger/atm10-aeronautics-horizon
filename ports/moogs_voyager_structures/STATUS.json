@@ -1,0 +1,17 @@
+{
+  "port_id": "moogs_voyager_structures",
+  "pkg_id": "moogs_voyager_structures",
+  "mode": "content",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 95,
+  "tests_summary": "5/5 logic tests pass; check.sh pass (197707B .hmod, jar mvs 5.1.3 SHA-512 verified); headless_test_runner.py pass (12/12 steps, 0 log errors); exhaustive live check: 130/130 structures registered, 32/32 loot tables OK; live Overworld locate+place verified for mvs:cathedral, mvs:acacia_log_pile, mvs:ocean_tower, mvs:well",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/moogs_voyager_structures.hmod",
+  "gaps": [
+    "ARR_USE_JAR strictly enforced: assets/mvs/icon.png and assets/mvs/lang/en_us.json (7 ModMenu/link keys) are not bundled in the .hmod; 355 .nbt structure templates and 4 original biome tags are loaded from the player's local jar via [[jar]].",
+    "No runtime config for Moog's Structure Lib spacing multiplier (baked to upstream default 1.65x matching Horizon horizon-port-pack/src/worldgen.rs:92) or data/mvs/moogs_structures/replace_vanilla.json metadata.",
+    "Clean-room #mvs:c/* biome tags cover vanilla Minecraft 26.4.1 biomes and #minecraft:* tags only; modded biomes from other mods will not automatically join them.",
+    "Note: upstream jar metadata (neoforge.mods.toml, mods.toml, fabric.mod.json, quilt.mod.json) declares LGPL-3.0-only; ARR_USE_JAR was still enforced strictly."
+  ]
+}

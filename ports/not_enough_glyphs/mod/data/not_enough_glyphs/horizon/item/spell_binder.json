@@ -1,0 +1,5 @@
+{
+  "template": "minecraft:writable_book",
+  "max_stack_size": 1,
+  "rarity": "uncommon"
+}

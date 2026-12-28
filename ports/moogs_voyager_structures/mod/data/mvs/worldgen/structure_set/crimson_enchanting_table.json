@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mvs:crimson_enchanting_table",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 836845261,
+    "spacing": 127,
+    "separation": 96,
+    "horizon:min_distance_from_world_origin": 150
+  }
+}

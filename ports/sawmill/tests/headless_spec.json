@@ -1,0 +1,73 @@
+{
+  "mod_id": "sawmill",
+  "namespaces": [
+    "sawmill"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "sawmill stats"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Universal Sawmill: 12 wood families"
+    },
+    {
+      "action": "command",
+      "cmd": "sawmill config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_discount=0.35"
+    },
+    {
+      "action": "command",
+      "cmd": "sawmill recipes minecraft:oak_log"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "sawmill trades"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Carpenter trades (12 active"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p minecraft:oak_log 4"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "command",
+      "cmd": "sawmill cut minecraft:oak_log minecraft:oak_planks 2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "2x minecraft:oak_log into 8x minecraft:oak_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 sawmill:sawmill"
+    },
+    {
+      "action": "command",
+      "cmd": "execute if block 0 100 0 sawmill:sawmill run say sawmill_block_placed_ok"
+    },
+    {
+      "action": "assert_message",
+      "contains": "sawmill_block_placed_ok"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*sawmill",
+    "panicked at.*sawmill",
+    "native blocks and items of sawmill:"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "itemGroup.ae2importexportcard",
+  "icon": "ae2importexportcard:import_card",
+  "items": [
+    "ae2importexportcard:import_card",
+    "ae2importexportcard:export_card",
+    "ae2importexportcard:block_picker_card"
+  ]
+}

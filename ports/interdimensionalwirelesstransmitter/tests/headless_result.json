@@ -1,0 +1,102 @@
+{
+  "mod_id": "interdimensionalwirelesstransmitter",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-295fc9920f55/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Interdimensional Wireless Transmitter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_inventory",
+      "ok": true,
+      "detail": "interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"interd"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Red Interdimensional Wireless Transmitter] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_inventory",
+      "ok": true,
+      "detail": "interdimensionalwirelesstransmitter:red_interdimensional_wireless_transmitter count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"interd"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 64, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter\",\"loaded\":true,\"pos\":[2,64,2],\"state\":\"interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter[active=true,direction=down]\"}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"IWT status: 1/1 active | Range: Infinite | Energy: 100 FE/t (100 FE/t each)\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='1/1 active' matched=True seen=['IWT status: 1/1 active | Range: Infinite | Energy: 100 FE/t (100 FE/t each)', 'IWT status: 1/1 active | Range: Infinite | Energy: 100 FE/t (100 FE/t each)', 'Changed the block at 2, 64, 2', 'Gave 1 [Red Interdimensional Wireless Transmitter] to Player93151', 'Gave 1 [Interdimensional Wireless Transmitter] to Player93151']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Wireless range in minecraft:overworld: Infinite (1 active transmitter(s))\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Infinite' matched=True seen=['Wireless range in minecraft:overworld: Infinite (1 active transmitter(s))', 'IWT status: 1/1 active | Range: Infinite | Energy: 100 FE/t (100 FE/t each)', 'Changed the block at 2, 64, 2', 'Gave 1 [Red Interdimensional Wireless Transmitter] to Player93151', 'Gave 1 [Interdimensional Wireless Transmitter] to Player93151']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set IWT energy usage to 250 FE/t per active transmitter.\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='250 FE/t' matched=True seen=['Wireless range in minecraft:overworld: Infinite (1 active transmitter(s))', 'IWT status: 1/1 active | Range: Infinite | Energy: 100 FE/t (100 FE/t each)', 'Changed the block at 2, 64, 2', 'Gave 1 [Red Interdimensional Wireless Transmitter] to Player93151', 'Gave 1 [Interdimensional Wireless Transmitter] to Player93151']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set transmitter at [2, 64, 2] in minecraft:overworld to High (Inactive).\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='High' matched=True seen=['Wireless range in minecraft:overworld: Infinite (1 active transmitter(s))', 'IWT status: 1/1 active | Range: Infinite | Energy: 100 FE/t (100 FE/t each)', 'Changed the block at 2, 64, 2', 'Gave 1 [Red Interdimensional Wireless Transmitter] to Player93151', 'Gave 1 [Interdimensional Wireless Transmitter] to Player93151']"
+    },
+    {
+      "step": "14:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter\",\"loaded\":true,\"pos\":[2,64,2],\"state\":\"interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter[active=false,direction=down]\"}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Set transmitter at [2, 64, 2] in minecraft:overworld to Ignore (Infinite).\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter\",\"loaded\":true,\"pos\":[2,64,2],\"state\":\"interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter[active=true,direction=down]\"}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/6b6ec4b332a5ad06\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4862 images in 4671 places (191 repeats share one)\nHorizon: block sprites: 1369 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.51s\nload pack tables: 0.62s\nload items: 0.80s\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: resources loaded in 0.9s; 39999 block states, 2107 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-interdimensionalwirelesstransmitter-796622-98899.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 341.759339ms\nHorizon: live features ready in 406.409537ms\nHorizon: network recipes key: mods=d11083 features=4eae3b packs=b10a59 resources=2425a2 defaults=efa5b4 recipes=8a61fb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nHorizon: network recipes key: mods=7d8338 features=f786ae packs=d033b9 resources=3087f7 defaults=6021fb recipes=8e53e7\nHorizon: the network recipes are built (327 pack files, inert packs: false)\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 5.6
+}

@@ -1,0 +1,6 @@
+{
+  "type": "camol:simple_camo_crafting",
+  "camo_item": {
+    "id": "camol:camo_item"
+  }
+}

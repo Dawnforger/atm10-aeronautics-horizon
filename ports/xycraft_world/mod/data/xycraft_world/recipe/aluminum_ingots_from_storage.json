@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "xycraft_world:aluminum_storage"
+  ],
+  "result": {
+    "id": "xycraft_world:aluminum_ingot",
+    "count": 9
+  }
+}

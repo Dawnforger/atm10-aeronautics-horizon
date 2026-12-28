@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "EPE",
+    "NNN"
+  ],
+  "key": {
+    "N": "allthemodium:allthemodium_nugget",
+    "E": "minecraft:ender_pearl",
+    "P": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "allthemodium:teleport_pad",
+    "count": 1
+  }
+}

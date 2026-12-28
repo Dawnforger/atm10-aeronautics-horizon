@@ -1,0 +1,144 @@
+{
+  "replace": false,
+  "values": [
+    "xycraft_world:glass_viewer",
+    "xycraft_world:glass_viewer_dark",
+    "xycraft_world:glass_viewer_dire",
+    "xycraft_world:glass_viewer_glowing",
+    "xycraft_world:glass_viewer_glowing_clear",
+    "xycraft_world:glass_viewer_immortal",
+    "xycraft_world:glass_viewer_phantom",
+    "xycraft_world:glass_viewer_phantom_dark",
+    "xycraft_world:glass_viewer_phantom_glowing",
+    "xycraft_world:glass_viewer_reinforced",
+    {
+      "id": "xycraft_world:glass_viewer_rgb_black",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_brown",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_cyan",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_black",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_brown",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_cyan",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_gray",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_light_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_light_gray",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_lime",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_magenta",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_orange",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_pink",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_purple",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_red",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_white",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_glowing_yellow",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_gray",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_green",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_light_blue",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_light_gray",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_lime",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_magenta",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_orange",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_pink",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_purple",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_red",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_white",
+      "required": false
+    },
+    {
+      "id": "xycraft_world:glass_viewer_rgb_yellow",
+      "required": false
+    },
+    "xycraft_world:glass_viewer_silicon"
+  ]
+}

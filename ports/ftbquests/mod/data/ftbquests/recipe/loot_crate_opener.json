@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "ftbquests:loot_crate_opener",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "PBP",
+    "PPP"
+  ],
+  "key": {
+    "B": "minecraft:book",
+    "P": "#minecraft:planks",
+    "C": "minecraft:stone_pickaxe"
+  },
+  "result": {
+    "id": "ftbquests:loot_crate_opener",
+    "count": 1
+  }
+}

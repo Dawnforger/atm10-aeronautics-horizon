@@ -1,0 +1,66 @@
+{
+  "mod_id": "structory_towers",
+  "namespaces": [
+    "structory_towers"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "place template structory_towers:lighthouse 0 70 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"structory_towers:lighthouse\""
+    },
+    {
+      "action": "command",
+      "cmd": "place template structory_towers:farmer_outpost 40 70 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Loaded template \"structory_towers:farmer_outpost\""
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot structory_towers:top/ocean_pillar_top"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Dropped"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot structory_towers:basic/forager_basic"
+    },
+    {
+      "action": "command",
+      "cmd": "loot give @s loot structory_towers:potions/darkness"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Potion"
+    },
+    {
+      "action": "command",
+      "cmd": "function structory_towers:fix_pillager"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Running function structory_towers:fix_pillager"
+    },
+    {
+      "action": "command",
+      "cmd": "say headless_probe_structory_towers"
+    },
+    {
+      "action": "assert_message",
+      "contains": "headless_probe_structory_towers"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*structory_towers",
+    "panicked at.*structory_towers",
+    "panicked at",
+    "not read: the world generator does not read this file"
+  ]
+}

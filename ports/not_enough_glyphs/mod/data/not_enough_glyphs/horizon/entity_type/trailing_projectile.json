@@ -1,0 +1,5 @@
+{
+  "template": "minecraft:snowball",
+  "item": "not_enough_glyphs:glyph_trail",
+  "damage": 0.0
+}

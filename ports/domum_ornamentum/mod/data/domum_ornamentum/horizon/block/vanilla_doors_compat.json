@@ -1,0 +1,23 @@
+{
+  "template": "minecraft:oak_door",
+  "item": true,
+  "state_properties": {
+    "type": {
+      "type": "enum",
+      "values": [
+        "full",
+        "port_manteau",
+        "vertically_striped",
+        "waffle"
+      ]
+    }
+  },
+  "default_state": {
+    "type": "full"
+  },
+  "properties": {
+    "hardness": 3.0,
+    "explosion_resistance": 3.0,
+    "sounds": "minecraft:oak_planks"
+  }
+}

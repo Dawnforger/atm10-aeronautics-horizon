@@ -1,0 +1,81 @@
+{
+  "mod_id": "wirelesschargers",
+  "namespaces": [
+    "wirelesschargers"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s wirelesschargers:basic_wireless_block_charger 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "wirelesschargers:basic_wireless_block_charger",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s wirelesschargers:advanced_wireless_player_charger 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "wirelesschargers:advanced_wireless_player_charger",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 wirelesschargers:basic_wireless_block_charger"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 64,
+      "z": 0,
+      "contains": "wirelesschargers:basic_wireless_block_charger"
+    },
+    {
+      "action": "command",
+      "cmd": "wirelesschargers info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Basic Wireless Block Charger"
+    },
+    {
+      "action": "command",
+      "cmd": "wirelesschargers charge 0 64 0 5000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "5,000 FE"
+    },
+    {
+      "action": "command",
+      "cmd": "wirelesschargers status 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "5,000 FE / 25,000 FE"
+    },
+    {
+      "action": "command",
+      "cmd": "wirelesschargers mode 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "High (On with Signal)"
+    },
+    {
+      "action": "command",
+      "cmd": "wirelesschargers highlight 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "highlight area is now ON"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*wirelesschargers",
+    "panicked at.*wirelesschargers"
+  ]
+}

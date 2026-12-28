@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": "connectedglass:clear_glass_cyan_pane"
+  },
+  "result": {
+    "id": "connectedglass:scratched_glass_cyan_pane",
+    "count": 4
+  }
+}

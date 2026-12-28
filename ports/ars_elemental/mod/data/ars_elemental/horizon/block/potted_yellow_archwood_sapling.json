@@ -1,0 +1,8 @@
+{
+  "template": "minecraft:potted_oak_sapling",
+  "properties": {
+    "hardness": 0.0,
+    "sounds": "minecraft:stone"
+  },
+  "item": false
+}

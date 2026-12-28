@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IOI",
+    "OBO",
+    "IOI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "O": "minecraft:obsidian",
+    "B": "xycraft_machines:machine_base"
+  },
+  "result": {
+    "id": "xycraft_machines:fluid_void",
+    "count": 1
+  }
+}

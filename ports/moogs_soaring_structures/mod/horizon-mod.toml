@@ -1,0 +1,19 @@
+id = "moogs_soaring_structures"
+name = "Moog's Soaring Structures"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Moog's Soaring Structures (mss 2.2.0). Layers structure templates, loot tables, biome tags, and trial spawner configs from the player's local jar and converts moogs_structures worldgen definitions to Horizon 26.4.1 format."
+authors = ["FinnDog", "Dawnforger (Horizon port)"]
+credits = "Structures built by Phantax"
+license = "LGPL-3.0"
+homepage = "https://www.curseforge.com/minecraft/mc-mods/mss-moogs-soaring-structures"
+issues = "https://github.com/FinnSetchell/MoogsSoaringStructures/issues"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = ["mss"]
+
+[[jar]]
+id = "mss"
+version = "2.2.0"
+sha512 = "1460cbb932e8f39c00bc7f980322696107c965094e00b9a05aa6b4ce6bc9babff5c3444b2135b8a6e7b88285dabbe3426cc4780fd1e3a8b64cc1b2cd8adb9dca"
+take = ["data/mss/structure", "data/mss/loot_table", "data/mss/tags/worldgen", "data/mss/trial_spawner", "assets/mss"]

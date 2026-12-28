@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ECE",
+    "BPB",
+    "VDV"
+  ],
+  "key": {
+    "B": "minecraft:gold_block",
+    "C": "minecraft:writable_book",
+    "D": "minecraft:oak_sign",
+    "E": "minecraft:redstone",
+    "P": "minecraft:comparator",
+    "V": "minecraft:barrel"
+  },
+  "result": {
+    "id": "createdeliveryrequired:contractor",
+    "count": 1
+  }
+}

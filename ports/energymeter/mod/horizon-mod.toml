@@ -1,0 +1,19 @@
+id = "energymeter"
+name = "Energy Meter"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Energy Meter (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["Almost Reliable", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "energymeter"
+version = "1.21.1-0.5.3"
+sha512 = "1fc6c79a0ec35c3847aab7511b97f52c8bb4c1ba7171ae70162f1ef57ab0b412fc80f5bbeab90dd07b31ee27175bd084173952acb7153303bf11799cf0b955ca"
+take = ["assets/energymeter"]

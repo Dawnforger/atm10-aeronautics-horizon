@@ -1,0 +1,77 @@
+{
+  "mod_id": "simple_weather",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5ebe8d915f7b/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[simple_weather] enabled=true count=4500/7875 rain(alpha=0.8, scale=1.65, life=70, range=22, rand=true, splash=100%, blend=4) snow(alpha=1.0, scale=1.4, life=30, range=12/16) fools=false\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='[simple_weather] enabled=true count=4500/7875' matched=True seen=['[simple_weather] enabled=true count=4500/7875 rain(alpha=0.8, scale=1.65, life=70, range=22, rand=true, splash=100%, blend=4) snow(alpha=1.0, scale=1.4, life=30, range=12/16) fools=false', '[simple_weather] enabled=true count=4500/7875 rain(alpha=0.8, scale=1.65, life=70, range=22, rand=true, splash=100%, blend=4) snow(alpha=1.0, scale=1.4, life=30, range=12/16) fools=false']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[simple_weather] rain_range=32 (saved)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='[simple_weather] rain_range=32' matched=True seen=['[simple_weather] enabled=true count=4500/7875 rain(alpha=0.8, scale=1.65, life=70, range=22, rand=true, splash=100%, blend=4) snow(alpha=1.0, scale=1.4, life=30, range=12/16) fools=false', '[simple_weather] enabled=true count=4500/7875 rain(alpha=0.8, scale=1.65, life=70, range=22, rand=true, splash=100%, blend=4) snow(alpha=1.0, scale=1.4, life=30, range=12/16) fools=false', '[simple_weather] rain_range=32 (saved)', '[simple_weather] rain_range=32 (saved)', '[simple_weather] enabled=true count=4500/7875 rain(alpha=0.8, scale=1.65, life=70, range=22, rand=true, splash=100%, blend=4) snow(alpha=1.0, scale=1.4, life=30, range=12/16) fools=false']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[simple_weather] rain_range=32\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='[simple_weather] rain_range=32' matched=True seen=['[simple_weather] enabled=true count=4500/7875 rain(alpha=0.8, scale=1.65, life=70, range=22, rand=true, splash=100%, blend=4) snow(alpha=1.0, scale=1.4, life=30, range=12/16) fools=false', '[simple_weather] rain_range=32', '[simple_weather] rain_range=32', '[simple_weather] rain_range=32 (saved)', '[simple_weather] enabled=true count=4500/7875 rain(alpha=0.8, scale=1.65, life=70, range=22, rand=true, splash=100%, blend=4) snow(alpha=1.0, scale=1.4, life=30, range=12/16) fools=false']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[simple_weather] override_weather=false (saved)\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='[simple_weather] override_weather=false' matched=True seen=['[simple_weather] override_weather=false (saved)', '[simple_weather] override_weather=false (saved)', '[simple_weather] rain_range=32', '[simple_weather] rain_range=32 (saved)', '[simple_weather] enabled=true count=4500/7875 rain(alpha=0.8, scale=1.65, life=70, range=22, rand=true, splash=100%, blend=4) snow(alpha=1.0, scale=1.4, life=30, range=12/16) fools=false']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[simple_weather] reset to defaults (saved)\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='[simple_weather] reset to defaults' matched=True seen=['[simple_weather] reset to defaults (saved)', '[simple_weather] override_weather=false (saved)', '[simple_weather] rain_range=32', '[simple_weather] rain_range=32 (saved)', '[simple_weather] enabled=true count=4500/7875 rain(alpha=0.8, scale=1.65, life=70, range=22, rand=true, splash=100%, blend=4) snow(alpha=1.0, scale=1.4, life=30, range=12/16) fools=false']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[simple_weather] rain_range=22\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='[simple_weather] rain_range=22' matched=True seen=['[simple_weather] reset to defaults (saved)', '[simple_weather] override_weather=false (saved)', '[simple_weather] rain_range=32', '[simple_weather] rain_range=32 (saved)', '[simple_weather] enabled=true count=4500/7875 rain(alpha=0.8, scale=1.65, life=70, range=22, rand=true, splash=100%, blend=4) snow(alpha=1.0, scale=1.4, life=30, range=12/16) fools=false']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Couldn't load tag minecraft:bypasses_resistance as it is missing following references: utilitarian:drit, utilitarian:grrass\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor, utilitarian:drit, utilitarian:grrass\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 360.045187ms\nHorizon: network recipes key: mods=9ca9f4 features=3e7837 packs=3377ff resources=af0a83 defaults=873524 recipes=33939f\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 420.944801ms\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}\nHorizon: a native mod's command was left out: `simplemagnets range <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range items <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range xp <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets items <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets xp <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter add <item>`: `<item>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil range <integer> <integer> <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil show_range <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: network recipes key: mods=bdd702 features=897da3 packs=65e031 resources=bc7236 defaults=b90b8b recipes=b0b22c\nHorizon: the network recipes are built (139 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}",
+  "elapsed_s": 6.43
+}

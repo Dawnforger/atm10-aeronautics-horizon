@@ -1,0 +1,19 @@
+id = "sophisticatedbackpacks"
+name = "Sophisticated Backpacks"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Sophisticated Backpacks (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["P3pp3rF1y, Ridanisaurus", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "sophisticatedbackpacks"
+version = "3.26.17"
+sha512 = "1f743fe07ea72fc655dfdb5cbfdf706cbb49b308adf287c5b0003459a0b98af61104ebec20d2fb9f7692e4ad4b9de3e1a1418b3546ff543f8c08d77b78436288"
+take = ["assets/sophisticatedbackpacks"]

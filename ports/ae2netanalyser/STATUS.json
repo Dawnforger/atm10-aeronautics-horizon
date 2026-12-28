@@ -1,0 +1,18 @@
+{
+  "port_id": "ae2netanalyser",
+  "pkg_id": "ae2netanalyser",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 72,
+  "tests_summary": "13 logic tests passed + 3 FakeHost SDK tests passed; cargo-horizon-mod build & check passed with 0 warnings (SHA-256 7bcd50d2e6d58b7993a8c097b451af15f3f6e79c5fcd55ba6d175d3d085d2d25)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ae2netanalyser.hmod",
+  "gaps": [
+    "AE2 runtime grid API (IGrid, IGridNode, IGridConnection, TickManagerService) is not yet ported in Horizon 0342a42; network scanning uses a deterministic adjacent ae2:* block BFS fallback and MixinTickManagerService bytecode injection is unavailable (RequestBox::accept_tick is ready for AE2 integration).",
+    "AE2 MenuOpener/JSON screen framework (ContainerAnalyser, ContainerProfiler, assets/ae2/screens/*.json) is unavailable in Horizon 0342a42; config uses right-click mode cycling and /ae2net commands (mode, size, channel, color, reset, profile start/cancel/filter, scan, clear, status).",
+    "Crafting recipe data/ae2netanalyser/recipe/analyser.json references ae2:logic_processor and ae2:sky_dust, which require AE2 to be loaded for survival crafting.",
+    "Multiplayer custom-payload sync packets (SNetworkDataUpdate, SProfileDataUpdate, CAnalyserConfigSave, CTickConfigSave, etc.) are deferred; overlays render locally via render_level_stage + WorldDrawContext.",
+    "ae2guide documentation pages and PNGs are extracted verbatim under assets/ae2netanalyser/ae2guide/ awaiting GuideME support."
+  ]
+}

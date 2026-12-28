@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:leather"
+  },
+  "pattern": [
+    "# #"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aether:leather_gloves"
+  }
+}

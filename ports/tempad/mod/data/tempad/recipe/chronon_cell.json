@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ici",
+    "rAr",
+    "ici"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "c": "minecraft:copper_ingot",
+    "r": "minecraft:redstone",
+    "A": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "tempad:chronon_cell",
+    "count": 1
+  }
+}

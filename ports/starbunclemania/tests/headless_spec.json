@@ -1,0 +1,52 @@
+{
+  "mod_id": "starbunclemania",
+  "namespaces": [
+    "starbunclemania"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "starbunclemania status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Starbunclemania status:"
+    },
+    {
+      "action": "command",
+      "cmd": "starbunclemania rate minecraft:lava"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1.6"
+    },
+    {
+      "action": "command",
+      "cmd": "starbunclemania direction north"
+    },
+    {
+      "action": "assert_message",
+      "contains": "NORTH"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p starbunclemania:direction_scroll 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 starbunclemania:fluid_jar"
+    },
+    {
+      "action": "command",
+      "cmd": "starbunclemania scroll_allow minecraft:water"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:water"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*starbunclemania",
+    "panicked at.*starbunclemania"
+  ]
+}

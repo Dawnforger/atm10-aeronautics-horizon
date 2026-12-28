@@ -1,0 +1,19 @@
+{
+  "port_id": "alltheores",
+  "pkg_id": "alltheores",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 88,
+  "tests_summary": "8/8 logic tests, 7/7 FakeHost SDK tests, content build (23 fluids, 17 features, 17 placed, 121 loot, 343 tags, 378 recipes, 358 creative tab items), cargo-horizon-mod build+check PASSED with 0 warnings (jar SHA-512 verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/alltheores.hmod",
+  "gaps": [
+    "666 cross-mod machine recipes deferred (immersiveengineering, mekanism, enderio, actuallyadditions serializers not loaded); all standalone vanilla crafting/smelting/blasting recipes are ported (378 files).",
+    "ATOMekanismRegistry chemical slurries require Mekanism's Chemical API (not present); all 52 Mekanism processing items (dirty dusts, clumps, shards, crystals) are registered.",
+    "ore_uranium_placed_mining and allthemodium:ancient_stone ore target depend on ATM/AllTheModium dimensions and tags (not present); all 17 ore features and 51 overworld/nether/end biome modifiers are registered in 26.4.1 worldgen/feature/ format.",
+    "Upstream 1.21.1 jar supplies textures/models/blockstates/lang via [[jar]] (ARR_USE_JAR, take=['assets/alltheores']), verified by SHA-512 against mediafilez.forgecdn.net; 1.21.4+ assets/alltheores/items/*.json wrappers are not in the 1.21.1 jar.",
+    "SetBlockMessageFilter (Log4j filter) is N/A in Horizon; JEI/EMI compat plugins deferred until recipe viewer mods are present.",
+    "Recipe-unlock advancements (372 files) not generated; ore/hammer/fluid gameplay is unaffected."
+  ]
+}

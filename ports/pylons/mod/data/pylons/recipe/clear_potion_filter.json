@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "pylons",
+  "ingredients": [
+    "pylons:potion_filter"
+  ],
+  "result": {
+    "id": "pylons:potion_filter",
+    "count": 1
+  }
+}

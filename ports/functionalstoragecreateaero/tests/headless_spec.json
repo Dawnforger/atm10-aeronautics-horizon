@@ -1,0 +1,60 @@
+{
+  "mod_id": "functionalstoragecreateaero",
+  "namespaces": [
+    "functionalstoragecreateaero"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "fsca status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "relocatable=44"
+    },
+    {
+      "action": "command",
+      "cmd": "fsca list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "standard=33 compacting=4 fluid=6 ender=1"
+    },
+    {
+      "action": "command",
+      "cmd": "fsca check functionalstorage:oak_4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "relocatable=true item_mounted=true fluid_mounted=false"
+    },
+    {
+      "action": "command",
+      "cmd": "fsca check functionalstorage:ender_drawer"
+    },
+    {
+      "action": "assert_message",
+      "contains": "relocatable=true item_mounted=false fluid_mounted=false"
+    },
+    {
+      "action": "command",
+      "cmd": "fsca sim_slot 64 2.0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "big_limit=128 compact2_cap=1152 compact3_cap=10368"
+    },
+    {
+      "action": "command",
+      "cmd": "fsca hit 0.75 0.75 0.02"
+    },
+    {
+      "action": "assert_message",
+      "contains": "slot=0"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*functionalstoragecreateaero",
+    "panicked at.*functionalstoragecreateaero"
+  ]
+}

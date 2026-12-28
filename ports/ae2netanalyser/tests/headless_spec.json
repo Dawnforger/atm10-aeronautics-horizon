@@ -1,0 +1,77 @@
+{
+  "mod_id": "ae2netanalyser",
+  "namespaces": [
+    "ae2netanalyser",
+    "ae2"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ae2net status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "AE2NetworkAnalyzer"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2net mode p2p"
+    },
+    {
+      "action": "assert_message",
+      "contains": "P2P"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2net size 0.6"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0.60"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2net channel x2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "x2 Channels"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2net profile start 10"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Run profile for 10 seconds."
+    },
+    {
+      "action": "command",
+      "cmd": "ae2net profile cancel"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Profile cancelled."
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ae2netanalyser:network_analyser 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ae2netanalyser:tick_analyser 1"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2net reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Reset Color complete."
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ae2netanalyser",
+    "panicked at.*ae2netanalyser"
+  ]
+}

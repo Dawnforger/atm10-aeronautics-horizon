@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mss:red_sand",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 887444382,
+    "spacing": 234,
+    "separation": 119,
+    "horizon:min_distance_from_world_origin": 250
+  }
+}

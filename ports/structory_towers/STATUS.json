@@ -1,0 +1,20 @@
+{
+  "port_id": "structory_towers",
+  "pkg_id": "structory_towers",
+  "mode": "content",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 72,
+  "tests_summary": "5/5 logic tests pass; cargo-horizon-mod build+check pass (536 B, verified [[jar]] layer, 0 upstream files bundled); headless_test_runner 13/13 steps pass + real-worldgen probe located 15/17 overworld structures and placed structory_towers:lighthouse",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/structory_towers.hmod",
+  "gaps": [
+    "Horizon 0342a42 loot codec skips 37/49 Structory: Towers loot tables from [[jar]] with 'No key type in minecraft:context_int_provider_type' / 'context_float_provider_type' because upstream uses shorthand {\"min\": X, \"max\": Y} without \"type\": \"minecraft:uniform\" on rolls/bonus_rolls (and toadstool.json pools[1].rolls has malformed {\"max\":0,\"min\":{\"max\":8,\"min\":4}}). Cannot redistribute patched loot tables inside .hmod due to ARR_USE_JAR / Stardust Labs License.",
+    "Horizon 0342a42 [[jar]] passive layer ignores pack.mcmeta overlays (6 files): 1-21-5-overlay replaces minecraft:hide_additional_tooltip with minecraft:tooltip_display in 4 potion loot tables (base tables still load and drop potions); 1-21-11-overlay updates ocean_pillar_top.json (golden_axe -> golden_spear) and ocean_pillar.nbt (adds zombie_nautilus).",
+    "Horizon 0342a42 tag_exists() in commands/mod.rs only checks vanilla resources and world datapacks, not [[jar]] data layers, so '/locate structure #structory_towers:any_tower' reports tag not found (direct '/locate structure structory_towers:<id>' works).",
+    "Upstream jar omits structory_towers:book/pillager_{1,2,3} referenced by template_pool/random_pillager_book.json, and structure NBTs contain optional structory:waystone / waystones:* / fwaystones:* jigsaw markers.",
+    "structory_towers:wizard_tower targets #structory_towers:terralith_forests (all optional Terralith biomes), so it does not spawn without Terralith installed.",
+    "structory_towers:small_firetower was not found nearby in seed-42 overworld /locate probe; birch_biomes.json uses unqualified 'birch_forest' and 'old_growth_birch_forest'.",
+    "data/c/worldgen/structure_icons.json excluded from [[jar]] take list because Horizon logs 'not read: the world generator does not read this file from mods'."
+  ]
+}

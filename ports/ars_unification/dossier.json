@@ -1,0 +1,85 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ars_unification",
+    "displayName": "Ars Unification",
+    "version": "1.2.23",
+    "license": "GNU LGPL 3.0",
+    "authors": "Qther",
+    "displayURL": "https://github.com/Vonr/Ars-Unification",
+    "issueTrackerURL": "https://github.com/Vonr/Ars-Unification/issues",
+    "description": "Lets Ars Nouveau take recipes from other mods.",
+    "dependencies": [
+      "actuallyadditions",
+      "ae2",
+      "ars_nouveau",
+      "ars_technica",
+      "emi",
+      "enderio_machines",
+      "farmersdelight",
+      "immersiveengineering",
+      "integrateddynamics",
+      "jei",
+      "mekanism",
+      "modern_industrialization",
+      "not_enough_glyphs",
+      "occultism",
+      "oritech"
+    ]
+  },
+  "total_classes": 58,
+  "top_packages": {
+    "dev.qther.ars_unification.recipe": 11,
+    "dev.qther.ars_unification.processors.crush": 10,
+    "dev.qther.ars_unification": 5,
+    "dev.qther.ars_unification.util": 5,
+    "dev.qther.ars_unification.client.emi": 4,
+    "dev.qther.ars_unification.client.jei": 4,
+    "dev.qther.ars_unification.processors.cut": 4,
+    "dev.qther.ars_unification.processors": 3,
+    "dev.qther.ars_unification.mixin.ars_nouveau": 3,
+    "dev.qther.ars_unification.client.datagen": 2,
+    "dev.qther.ars_unification.processors.press": 2,
+    "dev.qther.ars_unification.setup.registry": 2,
+    "dev.qther.ars_unification.compat": 1,
+    "dev.qther.ars_unification.mixin.neg": 1,
+    "dev.qther.ars_unification.mixin": 1
+  },
+  "interesting_classes": {
+    "config": [
+      "dev/qther/ars_unification/Config"
+    ],
+    "events": [
+      "dev/qther/ars_unification/mixin/neg/EffectFlattenMixin",
+      "dev/qther/ars_unification/mixin/ars_nouveau/EffectCutMixin",
+      "dev/qther/ars_unification/mixin/ars_nouveau/AbstractEffectMixin",
+      "dev/qther/ars_unification/mixin/ars_nouveau/AbstractSpellPartMixin",
+      "dev/qther/ars_unification/mixin/RecipeManagerAccessor"
+    ],
+    "recipes": [
+      "dev/qther/ars_unification/recipe/PressRecipe",
+      "dev/qther/ars_unification/recipe/RecipeWrapper",
+      "dev/qther/ars_unification/recipe/IRandomOutputRecipe",
+      "dev/qther/ars_unification/recipe/CutRecipe"
+    ]
+  },
+  "assets_by_ns": {
+    "ars_unification": {
+      "lang": 3
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 11,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "ars_unification-1.2.23.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ars_unification-1.2.23.jar",
+  "size_bytes": 120451,
+  "sha512": "e1da13185d03936adc9fc96162348081c7b788bdf77175758b26b805198d129ab9de761324b21afd6bdf76f1af2ad51b954dcea05389c0fa91e80d8c87a83498",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

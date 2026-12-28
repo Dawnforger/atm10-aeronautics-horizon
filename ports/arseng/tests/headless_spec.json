@@ -1,0 +1,52 @@
+{
+  "mod_id": "arseng",
+  "namespaces": [
+    "arseng"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "arseng status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "AE/Source"
+    },
+    {
+      "action": "command",
+      "cmd": "arseng convert 10"
+    },
+    {
+      "action": "assert_message",
+      "contains": "160.0 AE"
+    },
+    {
+      "action": "command",
+      "cmd": "arseng p2p spell 2 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "speed=0.70"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p arseng:source_storage_cell_1k 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1k ME Source Storage Cell"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p arseng:me_source_jar 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ME Source Jar"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*arseng",
+    "panicked at.*arseng"
+  ]
+}

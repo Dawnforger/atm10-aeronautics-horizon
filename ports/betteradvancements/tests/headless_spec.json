@@ -1,0 +1,52 @@
+{
+  "mod_id": "betteradvancements",
+  "namespaces": [
+    "betteradvancements"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "betteradvancements status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[Better Advancements] v0.4.3-alpha.1"
+    },
+    {
+      "action": "command",
+      "cmd": "betteradvancements config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "default_completed_icon_color = #DBA213"
+    },
+    {
+      "action": "command",
+      "cmd": "betteradvancements set ui_scaling 75"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Set ui_scaling = 75"
+    },
+    {
+      "action": "command",
+      "cmd": "betteradvancements cycle lines"
+    },
+    {
+      "action": "assert_message",
+      "contains": "lines = Direct"
+    },
+    {
+      "action": "command",
+      "cmd": "betteradvancements progress"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[Better Advancements]"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*betteradvancements",
+    "panicked at.*betteradvancements"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "mod_id": "livingthings",
+  "namespaces": [
+    "livingthings"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "livingthings"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Living Things Field Guide (20 mobs)"
+    },
+    {
+      "action": "command",
+      "cmd": "livingthings list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ancient_blaze"
+    },
+    {
+      "action": "command",
+      "cmd": "livingthings info livingthings:ostrich"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Ostrich Nest"
+    },
+    {
+      "action": "command",
+      "cmd": "livingthings ritual"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Purpur Pillar"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s livingthings:ostrich_egg 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s livingthings:ancient_helmet 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~ ~ ~2 livingthings:ostrich_nest[egg=true,hatch=1]"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*livingthings",
+    "panicked at.*livingthings"
+  ]
+}

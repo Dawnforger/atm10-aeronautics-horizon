@@ -1,0 +1,54 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "polyeng",
+    "displayName": "Polymorphic Energistics",
+    "version": "0.4.1",
+    "license": "LGPLv3.0",
+    "authors": "90",
+    "displayURL": "https://github.com/62832/PolymorphicEnergistics",
+    "issueTrackerURL": "https://github.com/62832/PolymorphicEnergistics/issues",
+    "description": "Polymorph support for Applied Energistics 2.",
+    "dependencies": [
+      "ae2",
+      "polymorph"
+    ]
+  },
+  "total_classes": 10,
+  "top_packages": {
+    "gripe._90.polyeng.mixin": 5,
+    "gripe._90.polyeng.widget": 3,
+    "gripe._90.polyeng.integration": 1,
+    "gripe._90.polyeng": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "gripe/_90/polyeng/mixin/AbstractRecipesWidgetAccessor",
+      "gripe/_90/polyeng/mixin/AEBaseMenuAccessor",
+      "gripe/_90/polyeng/mixin/CraftingTermMenuMixin",
+      "gripe/_90/polyeng/mixin/PatternEncodingTermMenuMixin",
+      "gripe/_90/polyeng/mixin/MEStorageScreenMixin"
+    ]
+  },
+  "assets_by_ns": {
+    "polyeng": {
+      "textures": 6
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [
+    "icon.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "polyeng-0.4.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/polyeng-0.4.1.jar",
+  "size_bytes": 20130,
+  "sha512": "7a2838f275ea229177b188632d482959408ab0caef274dd39bf4e33f49967d382137536127f75817649d58b3616b50b0d2fd0afff0d75eb86cdd947043a60694",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

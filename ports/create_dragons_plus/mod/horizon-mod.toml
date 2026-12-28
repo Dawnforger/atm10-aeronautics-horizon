@@ -1,0 +1,16 @@
+id = "create_dragons_plus"
+name = "Create: Dragons Plus"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of Create: Dragons Plus (LGPL-3.0-or-later). Adds Dragon's Breath & Dye world fluids, Dragon's Breath Cauldron, Fluid Hatch, Fragile Fluid Tanks, Blaze Upgrade Smithing Template, Bulk Freezing/Ending/Coloring rules, and /cdp diagnostics."
+authors = ["DragonsPlus", "Dawnforger (Horizon port)"]
+license = "LGPL-3.0-or-later"
+homepage = "https://github.com/DragonsPlusMinecraft/CreateDragonsPlus"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = []
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"

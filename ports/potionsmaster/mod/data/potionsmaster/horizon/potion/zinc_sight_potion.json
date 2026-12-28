@@ -1,0 +1,10 @@
+{
+  "name": "zinc_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:zinc_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

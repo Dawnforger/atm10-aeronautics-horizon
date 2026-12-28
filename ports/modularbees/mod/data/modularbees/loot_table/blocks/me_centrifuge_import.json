@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "modularbees:me_centrifuge_import"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "modularbees:blocks/me_centrifuge_import"
+}

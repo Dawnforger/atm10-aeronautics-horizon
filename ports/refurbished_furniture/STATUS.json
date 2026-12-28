@@ -1,0 +1,22 @@
+{
+  "port_id": "refurbished_furniture",
+  "pkg_id": "refurbished_furniture",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 42,
+  "tests_summary": "11 logic tests passed, 5 FakeHost SDK tests passed, cargo-horizon-mod build + check (native + wasm32, portable, 482 API items) passed; 449 blocks, 23 standalone items, 9 custom recipe serializers, 0 ARR media files in .hmod",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/refurbished_furniture.hmod",
+  "gaps": [
+    "License split: LICENSE_refurbished_furniture is MIT but ASSETS_LICENSE_refurbished_furniture is '(c)2024 MrCrayfish. All Rights Reserved'. Assets (textures/models/sounds/lang/particles/atlases/font) are wired via [[jar]] (use-jar --take assets/refurbished_furniture) and never copied into mod/assets/ or .hmod; only 26.4.1 items/*.json model pointers are generated.",
+    "CurseForge-only [[jar]]: refurbished_furniture-neoforge-1.21.1-1.0.22.jar is not indexed on Modrinth by SHA-512, so `horizon-mod check <file.hmod>` exits with 'not found by SHA-512' until a CurseForge CDN `url` is supplied. Project-level `horizon-mod check` passes cleanly.",
+    "Custom GUI screens not yet ported (Workbench, Electricity Generator, Stove, Microwave, Freezer, PostBox, Mailbox, Recycle Bin, Door Mat painter, Computer OS & apps); /rf status|power|link|recipes|craft|mail|recycle|fluid commands provide server interaction fallback.",
+    "Custom BlockEntity renderers & overlays not yet ported (electricity link cables, NodeIndicatorOverlay HUD, spinning ceiling fan blades, food flip animation, water fill rendering).",
+    "Seating currently teleports the player onto the chair/sofa/stool/toilet rather than mounting a dedicated Seat entity.",
+    "Trampoline uses minecraft:slime_block template for vanilla bounce; pure-Rust trampoline_bounce_velocity rule (maxBounceHeight=8.0) is implemented and unit-tested but not yet hooked to a custom fall/velocity event.",
+    "Two-block Fridge/Freezer paired placement not yet ported (dark_freezer/light_freezer have item=false).",
+    "Custom particle types (4 defs) and 702 advancements (1.21.1 trigger schemas) skipped; foreign compat namespaces (carryon, farmersdelight, backpacked) excluded to avoid shared-namespace collisions.",
+    "ModContainer does not implement Default in Horizon 0342a42, so cargo-horizon-mod check notes a forward-compatibility warning on the struct literal at src/lib.rs:852."
+  ]
+}

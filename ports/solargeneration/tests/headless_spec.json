@@ -1,0 +1,57 @@
+{
+  "mod_id": "solargeneration",
+  "namespaces": [
+    "solargeneration"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "solargen info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "SolarGeneration"
+    },
+    {
+      "action": "command",
+      "cmd": "solargen stats"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ultimate: 262144 FE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p solargeneration:solar_panel_leadstone 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p solargeneration:solar_helmet_ultimate 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 solargeneration:solar_panel_hardened"
+    },
+    {
+      "action": "command",
+      "cmd": "solargen panel 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Hardened Solar Panel"
+    },
+    {
+      "action": "command",
+      "cmd": "solargen sun"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Sun @"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*solargeneration",
+    "panicked at.*solargeneration",
+    "refused.*solargeneration"
+  ]
+}

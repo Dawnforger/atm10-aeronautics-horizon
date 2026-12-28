@@ -1,0 +1,64 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "retrofactorymanager",
+    "displayName": "Retro Factory Manager",
+    "version": "1.0.4",
+    "license": "MIT",
+    "authors": "Saereth",
+    "displayURL": "https://github.com/breakinblocks/RetroSFM",
+    "issueTrackerURL": "https://github.com/breakinblocks/RetroSFM/issues",
+    "description": "A visual blueprint-style program editor for Super Factory Manager.",
+    "dependencies": [
+      "sfm"
+    ]
+  },
+  "total_classes": 55,
+  "top_packages": {
+    "com.breakinblocks.retrofactorymanager.data": 28,
+    "com.breakinblocks.retrofactorymanager.client.gui": 17,
+    "com.breakinblocks.retrofactorymanager.client": 2,
+    "com.breakinblocks.retrofactorymanager.common": 2,
+    "com.breakinblocks.retrofactorymanager.datagen": 2,
+    "com.breakinblocks.retrofactorymanager.integration": 2,
+    "com.breakinblocks.retrofactorymanager": 1,
+    "com.breakinblocks.retrofactorymanager.config": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "com/breakinblocks/retrofactorymanager/client/RFMDefaultEditorHandler"
+    ],
+    "menus_screens": [
+      "com/breakinblocks/retrofactorymanager/client/gui/NodeLayout",
+      "com/breakinblocks/retrofactorymanager/client/gui/NodeSummaries",
+      "com/breakinblocks/retrofactorymanager/client/gui/RFMBlueprintEditorScreen",
+      "com/breakinblocks/retrofactorymanager/client/gui/RFMEditorConfigScreenTweaks",
+      "com/breakinblocks/retrofactorymanager/client/gui/RFMEditorSwitcher"
+    ],
+    "config": [
+      "com/breakinblocks/retrofactorymanager/client/gui/RFMEditorConfigScreenTweaks",
+      "com/breakinblocks/retrofactorymanager/config/RFMConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "retrofactorymanager": {
+      "lang": 2
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 148,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "retrofactorymanager-1.21.1-1.0.4.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/retrofactorymanager-1.21.1-1.0.4.jar",
+  "size_bytes": 332715,
+  "sha512": "186a862fbc8a99c3456f1f8b97d970c3b8a0c0ef05012d44d2d0a87ed5160577098f39880aaa2e5bf85bcd24ff91731a0a5d672000d5c34035f34164af8153e3",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

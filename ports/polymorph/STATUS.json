@@ -1,0 +1,19 @@
+{
+  "port_id": "polymorph",
+  "pkg_id": "polymorph",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 82,
+  "tests_summary": "10/10 logic tests + 4/4 FakeHost SDK tests + 22 assets extracted + .hmod & native .so check passed (portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/polymorph.hmod",
+  "gaps": [
+    "No Java Mixin integrations for third-party recipe viewers/benches (JEI/EMI/REI/FastBench) or Java PolymorphApi plugin registry; Horizon's crafting_recipe_choice hook automatically covers vanilla and Horizon mod crafting menus.",
+    "CraftingRecipeChoiceEvent provides crafter: Option<[i32; 3]> without a dimension id, and ClientHost::screen_pos() returns Option<[i32; 3]> without a dimension id, so persistent block keys from those two hooks default to minecraft:overworld.",
+    "Furnace/smoker/blast furnace live output preview before burn completion has no dedicated Horizon hook; persistent block choices apply on cook finish via prepare_block_craft.",
+    "SmithingTransform substitution in prepare_smithing_result constructs the replacement ItemStack without copying arbitrary base item components/enchantments; SmithingTrim conflict preview shows the base stack icon.",
+    "/polymorph conflicts runs synchronously on the server command thread rather than CompletableFuture.runAsync because ServerHost is borrowed for the hook call.",
+    "Headless test spec (tests/headless_spec.json) is updated with real /polymorph commands and awaits the orchestrator's wave-level horizon-launcher native-build."
+  ]
+}

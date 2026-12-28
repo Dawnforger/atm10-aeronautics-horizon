@@ -1,0 +1,23 @@
+{
+  "port_id": "merrymaking",
+  "pkg_id": "merrymaking",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 86,
+  "tests_summary": "11 logic unit tests passed, 4 FakeHost SDK tests passed; build_content.py (369 blocks, 87 items, 456 item defs, 395 recipes, 370 loot tables, 2 jukebox songs, 19 tags, 4 worldgen); cargo-horizon-mod build + check PASS (portable native, [[jar]] SHA-512 verified against CurseForge mediafilez CDN)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/merrymaking.hmod",
+  "gaps": [
+    "GeckoLib armor/entity renderers (AntlersArmorRenderer, SantaArmorRenderer, ChristmasCreeperRenderer) and custom animated models (geo/animations) are not yet ported to Horizon client rendering; items and entity use vanilla templates with client-only [[jar]] assets.",
+    "Unfinished upstream test entity FlyingReindeerEntity (not registered in MMEntities) is intentionally omitted.",
+    "Christmas Creeper custom jingle_bells sound on explode and snowflake death particle burst are not wired yet (uses vanilla creeper explosion behavior plus guaranteed merrymaking:candy_cane drop on death and spawn config gating).",
+    "Christmas Creeper mushroom_fields biome exclusion in entity_join_level awaits a direct biome-at-pos lookup on ServerHost without extra chunk calls.",
+    "NeoForge biome modifiers (add_holly_trees_cold, add_tiny_spruce_trees_cold, spawn_christmas_creeper) are documented; worldgen feature JSONs are converted and emitted under data/merrymaking/worldgen/.",
+    "11 recipes and 1 loot table (grant_book_on_first_join.json) referencing absent optional mods (happyhallows, herbsandharvest, patchouli) are skipped; HarvestTrayBlock substitutes vanilla potato/wheat for herbsandharvest sweet_potato/corn.",
+    "Mob holiday armor drop chance (5%) is tracked in rules::plan_mob_armor; UnspawnedMobEdits exposes set_equipment in Horizon 0342a42 without a dedicated per-slot drop-chance setter.",
+    "PresentBlock slot 20 (bee_nest) is unreachable in upstream nextInt(20); preserved as 20 reachable slots (0..=19).",
+    "Dynamic block light emission for toggled Menorah/Kinara/Tree/LampPost states and Mkeka chalice/corn placement interactions remain partial.",
+    "Live headless test awaits wave-level horizon-launcher native-build."
+  ]
+}

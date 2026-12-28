@@ -1,0 +1,15 @@
+{
+  "name": "mvs:small_pillager_tower/start_pool",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_9/small_pillager_tower",
+        "processors": "mvs:spawners/pillager",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

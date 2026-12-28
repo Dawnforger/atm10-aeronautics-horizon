@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:paper",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:thread_wild_magic",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "camol:item/camo_item",
+    "layer1": "camol:item/camo_item_tuned"
+  }
+}

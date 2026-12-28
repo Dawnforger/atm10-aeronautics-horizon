@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "not_enough_glyphs:item/missile",
+    "layer1": "not_enough_glyphs:item/propagator_base"
+  }
+}

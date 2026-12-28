@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "mekanism:thermal_evaporation_block",
+      "required": false
+    },
+    {
+      "id": "mekanism:thermal_evaporation_controller",
+      "required": false
+    },
+    {
+      "id": "mekanism:thermal_evaporation_valve",
+      "required": false
+    }
+  ]
+}

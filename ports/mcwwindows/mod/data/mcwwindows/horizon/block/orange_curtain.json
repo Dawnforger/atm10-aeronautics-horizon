@@ -1,0 +1,102 @@
+{
+  "template": "minecraft:white_wool",
+  "properties": {
+    "sounds": "minecraft:white_wool",
+    "occludes": false,
+    "hardness": 0.0,
+    "explosion_resistance": 0.0,
+    "map_color": 15,
+    "push_reaction": "POPPED",
+    "ignited_by_lava": true
+  },
+  "item": true,
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    },
+    "tied": {
+      "type": "enum",
+      "values": [
+        "none",
+        "left",
+        "right",
+        "half_right_tie",
+        "half_right",
+        "half_right_bottom",
+        "half_left_tie",
+        "half_left",
+        "half_left_bottom",
+        "single",
+        "half_single",
+        "base_wave",
+        "base_half_wave"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "tied": "none"
+  },
+  "shapes": {
+    "properties": [
+      "facing"
+    ],
+    "values": {
+      "north": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.125,
+          1.0,
+          1.0
+        ]
+      ],
+      "south": [
+        [
+          0.875,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "east": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.125
+        ]
+      ],
+      "west": [
+        [
+          0.0,
+          0.0,
+          0.875,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "collision_shapes": {
+    "default": []
+  },
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": 300,
+      "speed_multiplier": 1.0
+    }
+  }
+}

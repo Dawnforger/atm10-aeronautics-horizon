@@ -1,0 +1,49 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "refinedstorage_curios_integration",
+    "displayName": "Refined Storage - Curios Integration",
+    "version": "1.0.0",
+    "license": "MIT",
+    "authors": "Refined Mods",
+    "displayURL": "https://refinedmods.com/refined-storage/addons/curios.html",
+    "issueTrackerURL": "https://github.com/refinedmods/refinedstorage-curios-integration",
+    "description": "Curios integration for Refined Storage.",
+    "dependencies": [
+      "curios",
+      "refinedstorage"
+    ]
+  },
+  "total_classes": 5,
+  "top_packages": {
+    "com.refinedmods.refinedstorage.curios": 5
+  },
+  "interesting_classes": {},
+  "assets_by_ns": {
+    "refinedstorage_curios_integration": {
+      "textures": 1,
+      "lang": 1
+    }
+  },
+  "data_by_ns": {
+    "curios": {
+      "tags": 1
+    },
+    "refinedstorage_curios_integration": {
+      "curios": 2
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 1,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "refinedstorage-curios-integration-1.0.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/refinedstorage-curios-integration-1.0.0.jar",
+  "size_bytes": 11177,
+  "sha512": "7cbf5101e2a402f8c1482534b59d5392305e174cb2f2a366b752e181b1c3a77b0c614c40453ee562c3ffef764ed4d83b82cd34d9af71f12dddc459148cb9f564",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

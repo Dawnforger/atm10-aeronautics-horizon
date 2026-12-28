@@ -1,0 +1,12 @@
+{
+  "template": "minecraft:snow",
+  "properties": {
+    "hardness": 0.1,
+    "explosion_resistance": 0.1,
+    "sounds": "minecraft:snow_block",
+    "requires_tool": true,
+    "random_ticks": false,
+    "occludes": false
+  },
+  "item": true
+}

@@ -1,0 +1,19 @@
+{
+  "port_id": "createthrusters_bundled",
+  "pkg_id": "createthrusters_bundled",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 38,
+  "tests_summary": "17 logic + 4 FakeHost SDK passed; 51 blocks, 37 items, 51 loot tables, 35 recipes, 9 BlockEntityParts, 4 ItemParts, 10 commands; .hmod 92935B portable & ARR-clean",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/createthrusters_bundled.hmod",
+  "gaps": [
+    "ARR_USE_JAR: zero upstream textures/models/sounds/lang bundled; blocks/items use clean-room vanilla templates (outer jar is a JarJar wrapper so use-jar --take cannot expose nested META-INF/jarjar/createthrusters assets directly)",
+    "No Create/Sable/Simulated native ports in Horizon 0342a42: rotational SU torque networks, sub-level ship physics thrust forces, and gyroscope sub-level orientation feeds cannot bind directly",
+    "Custom GLSL thruster plume shaders, live CCTV camera feed textures, and Ponder 3D scenes are outside Horizon 0342a42 mod API",
+    "Interactive Advanced Contraption Controller V2 node-graph UI and Smart Tablet app ecosystem are not yet implemented (graph validation rules and node cap 512 are ported)",
+    "264 upstream NeoForge Mixins (createthrusters: 165, gadgetsngizmos: 99), Curios/Accessories slots, and ComputerCraft Lua peripherals (53 files) are not supported by Horizon 0342a42 mod API",
+    "Foreign-namespace recipes (create:*, tfmg:*, oritech:*, ad_astra:*) are represented via clean-room vanilla crafting recipes and fuel lookup table entries rather than foreign data/<ns>/ files"
+  ]
+}

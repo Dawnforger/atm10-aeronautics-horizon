@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "TKT",
+    " B "
+  ],
+  "key": {
+    "G": "minecraft:tinted_glass",
+    "T": "tempad:time_steel",
+    "K": "minecraft:clock",
+    "B": "tempad:chronon_battery"
+  },
+  "result": {
+    "id": "tempad:chronometer",
+    "count": 1
+  }
+}

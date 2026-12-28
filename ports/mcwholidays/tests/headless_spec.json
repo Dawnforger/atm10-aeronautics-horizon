@@ -1,0 +1,46 @@
+{
+  "mod_id": "mcwholidays",
+  "namespaces": [
+    "mcwholidays"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "mcwholidays info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "334 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwholidays lookup mcwholidays:ghost"
+    },
+    {
+      "action": "assert_message",
+      "contains": "toggle->mcwholidays:happy_ghost"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p mcwholidays:candy_cane 4"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 mcwholidays:ghost[facing=east]"
+    },
+    {
+      "action": "command",
+      "cmd": "mcwholidays toggle 0 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mcwholidays:happy_ghost"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*mcwholidays",
+    "panicked at.*mcwholidays",
+    "Part is attached twice",
+    "unknown sound block"
+  ]
+}

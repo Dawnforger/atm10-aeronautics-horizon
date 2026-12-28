@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:guardian",
+  "width": 0.75,
+  "height": 0.45,
+  "allowed_in_peaceful": true,
+  "attributes": {
+    "minecraft:max_health": 10.0,
+    "minecraft:movement_speed": 0.5
+  }
+}

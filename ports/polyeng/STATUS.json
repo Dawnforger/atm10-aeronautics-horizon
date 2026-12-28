@@ -1,0 +1,16 @@
+{
+  "port_id": "polyeng",
+  "pkg_id": "polyeng",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 82,
+  "tests_summary": "10 logic tests passed; 6 FakeHost SDK tests passed; cargo-horizon-mod build + check OK (portable, 0 warnings)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/polyeng.hmod",
+  "gaps": [
+    "No Java Mixin injection into appeng.menu.me.items.CraftingTermMenu, PatternEncodingTermMenu, or MEStorageScreen (replaced with Horizon crafting_recipe_choice, player.crafting_changed, screen_init_post_v2, screen_mouse_button_pressed_pre, gui_render_post, and /polyeng commands)",
+    "No linked native AE2, AE2WTLib, or Polymorph API crates (PolymorphWidgets.registerWidget / AbstractRecipesWidgetAccessor / AEBaseMenuAccessor / WCTMenu instanceof unavailable); detected dynamically via ctx.mods() and coexists non-destructively with polymorph",
+    "LoopContext in crafting_recipe_choice does not expose item_key_id(&ItemKey), so conflict grid signatures hash width + recipe IDs and ItemKey values are stored separately in lib.rs for DrawContext::item rendering"
+  ]
+}

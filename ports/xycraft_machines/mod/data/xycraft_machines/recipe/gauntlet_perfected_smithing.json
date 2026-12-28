@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "xycraft_machines:gauntlet_improved",
+  "addition": "minecraft:netherite_ingot",
+  "result": {
+    "id": "xycraft_machines:gauntlet_perfected",
+    "count": 1
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "crafting_on_a_stick",
+    "displayName": "Crafting On A Stick",
+    "version": "1.21.0.6",
+    "license": "GNU GENERAL PUBLIC LICENSE",
+    "authors": "OfekN",
+    "displayURL": "https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick",
+    "issueTrackerURL": "https://github.com/OfekN-mods/crafting-on-a-stick/issues",
+    "description": "This mod adds multiple workbenches on a stick:\n - Crafting Table\n - Anvil\n - Loom\n - Grindstone\n - Grindstone\n - Cartography Table\n - Cartography Table\n - Stonecutter\n - Smithing Table",
+    "dependencies": []
+  },
+  "total_classes": 42,
+  "top_packages": {
+    "com.ofekn.crafting_on_a_stick": 18,
+    "com.ofekn.crafting_on_a_stick.client": 11,
+    "com.ofekn.crafting_on_a_stick.api": 5,
+    "com.ofekn.crafting_on_a_stick.integration": 4,
+    "com.ofekn.crafting_on_a_stick.network": 4
+  },
+  "interesting_classes": {
+    "config": [
+      "com/ofekn/crafting_on_a_stick/COASConfig"
+    ],
+    "items": [
+      "com/ofekn/crafting_on_a_stick/ModItems"
+    ],
+    "events": [
+      "com/ofekn/crafting_on_a_stick/client/ClientModEvents",
+      "com/ofekn/crafting_on_a_stick/network/COASPacketHandler"
+    ],
+    "network": [
+      "com/ofekn/crafting_on_a_stick/network/COASPacketHandler",
+      "com/ofekn/crafting_on_a_stick/network/SBOpen",
+      "com/ofekn/crafting_on_a_stick/network/package-info"
+    ]
+  },
+  "assets_by_ns": {
+    "crafting_on_a_stick": {
+      "lang": 19,
+      "textures": 10,
+      "models": 9
+    }
+  },
+  "data_by_ns": {
+    "crafting_on_a_stick": {
+      "recipe": 18,
+      "curios": 2
+    },
+    "curios": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 9,
+    "minecraft:crafting_shapeless": 9
+  },
+  "lang_en_us_keys": 14,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "crafting_on_a_stick:anvil",
+    "crafting_on_a_stick:cartography_table",
+    "crafting_on_a_stick:chipped_anvil",
+    "crafting_on_a_stick:crafting_table",
+    "crafting_on_a_stick:damaged_anvil",
+    "crafting_on_a_stick:grindstone",
+    "crafting_on_a_stick:loom",
+    "crafting_on_a_stick:smithing_table",
+    "crafting_on_a_stick:stonecutter"
+  ],
+  "item_count": 9,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "crafting_on_a_stick-1.21.0.6.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/crafting_on_a_stick-1.21.0.6.jar",
+  "size_bytes": 78732,
+  "sha512": "cc8c9ab6a3f8ba41787771bbdf3c7610fec7ae4640febb11c5a9b139abbde4e230e19df34543f324e81cb33b4329efac1e7c40dbf467fbd1b51444fb8d681d86",
+  "asset_policy": "ARR_USE_JAR"
+}

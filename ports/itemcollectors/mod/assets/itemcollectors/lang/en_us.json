@@ -1,0 +1,11 @@
+{
+  "block.itemcollectors.basic_collector": "Basic Item Collector",
+  "block.itemcollectors.advanced_collector": "Advanced Item Collector",
+  "item.itemcollectors.basic_collector": "Basic Item Collector",
+  "item.itemcollectors.advanced_collector": "Advanced Item Collector",
+  "itemcollectors.basic_collector.info.range": "Max collection range: %s blocks",
+  "itemcollectors.advancement.basic_collector.title": "Basic Item Collector",
+  "itemcollectors.advancement.basic_collector.description": "Craft a Basic Item Collector",
+  "itemcollectors.advancement.advanced_collector.title": "Advanced Item Collector",
+  "itemcollectors.advancement.advanced_collector.description": "Craft an Advanced Item Collector"
+}

@@ -1,0 +1,13 @@
+id = "createthrusters_bundled"
+name = "Create Gadgets & Gizmos Bundled"
+version = "0.1.0-alpha.1"
+description = "Unofficial clean-room Horizon port of Create Gadgets & Gizmos Bundled (All Rights Reserved upstream; zero ARR assets bundled). Implements thruster propulsion, upgrades, fuel profiles, alternator/motor kinetics math, smart battery/tank scaling, bearings, gyroscope links, scissor pistons, and diagnostics."
+authors = ["Rieno", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"

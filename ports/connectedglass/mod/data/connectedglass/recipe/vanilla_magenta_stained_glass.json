@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": "connectedglass:scratched_glass_magenta"
+  },
+  "result": {
+    "id": "minecraft:magenta_stained_glass",
+    "count": 4
+  }
+}

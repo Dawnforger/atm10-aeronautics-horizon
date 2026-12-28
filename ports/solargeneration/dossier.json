@@ -1,0 +1,116 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "solargeneration",
+    "displayName": "SolarGeneration",
+    "version": "7.0.3",
+    "license": "GNU AGPLv3",
+    "authors": "Edivad99",
+    "issueTrackerURL": "https://github.com/Edivad99/SolarGeneration/issues",
+    "description": "A way to generate FE from the sun",
+    "dependencies": [
+      "edivadlib"
+    ]
+  },
+  "total_classes": 38,
+  "top_packages": {
+    "edivad.solargeneration.datagen": 11,
+    "edivad.solargeneration.tools": 7,
+    "edivad.solargeneration.setup": 3,
+    "edivad.solargeneration.tags": 3,
+    "edivad.solargeneration.network.packet": 2,
+    "edivad.solargeneration": 2,
+    "edivad.solargeneration.client.screen": 2,
+    "edivad.solargeneration.blocks": 2,
+    "edivad.solargeneration.blockentity": 2,
+    "edivad.solargeneration.menu": 2,
+    "edivad.solargeneration.items": 2
+  },
+  "interesting_classes": {
+    "network": [
+      "edivad/solargeneration/network/packet/package-info",
+      "edivad/solargeneration/network/packet/UpdateSolarPanel"
+    ],
+    "menus_screens": [
+      "edivad/solargeneration/client/screen/SolarPanelScreen",
+      "edivad/solargeneration/client/screen/package-info",
+      "edivad/solargeneration/menu/package-info",
+      "edivad/solargeneration/menu/SolarPanelMenu"
+    ],
+    "items": [],
+    "block_entities": [
+      "edivad/solargeneration/blockentity/package-info",
+      "edivad/solargeneration/blockentity/SolarPanelBlockEntity"
+    ]
+  },
+  "assets_by_ns": {
+    "solargeneration": {
+      "textures": 39,
+      "models": 31,
+      "blockstates": 7,
+      "lang": 5
+    }
+  },
+  "data_by_ns": {
+    "c": {
+      "tags": 1
+    },
+    "minecraft": {
+      "tags": 3
+    },
+    "solargeneration": {
+      "advancement": 46,
+      "recipe": 31,
+      "loot_table": 7,
+      "tags": 2
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 17,
+    "minecraft:crafting_shapeless": 14
+  },
+  "lang_en_us_keys": 61,
+  "blockstate_ids_sample": [
+    "solargeneration:solar_panel_advanced",
+    "solargeneration:solar_panel_hardened",
+    "solargeneration:solar_panel_leadstone",
+    "solargeneration:solar_panel_redstone",
+    "solargeneration:solar_panel_resonant",
+    "solargeneration:solar_panel_signalum",
+    "solargeneration:solar_panel_ultimate"
+  ],
+  "blockstate_count": 7,
+  "item_ids_sample": [
+    "solargeneration:lapis_shard",
+    "solargeneration:photovoltaic_cell",
+    "solargeneration:solar_core_advanced",
+    "solargeneration:solar_core_hardened",
+    "solargeneration:solar_core_leadstone",
+    "solargeneration:solar_core_redstone",
+    "solargeneration:solar_core_resonant",
+    "solargeneration:solar_core_signalum",
+    "solargeneration:solar_core_ultimate",
+    "solargeneration:solar_helmet_advanced",
+    "solargeneration:solar_helmet_hardened",
+    "solargeneration:solar_helmet_leadstone",
+    "solargeneration:solar_helmet_redstone",
+    "solargeneration:solar_helmet_resonant",
+    "solargeneration:solar_helmet_signalum",
+    "solargeneration:solar_helmet_ultimate",
+    "solargeneration:solar_panel_advanced",
+    "solargeneration:solar_panel_hardened",
+    "solargeneration:solar_panel_leadstone",
+    "solargeneration:solar_panel_redstone",
+    "solargeneration:solar_panel_resonant",
+    "solargeneration:solar_panel_signalum",
+    "solargeneration:solar_panel_ultimate"
+  ],
+  "item_count": 23,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "SolarGeneration-1.21.1-7.0.3.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/SolarGeneration-1.21.1-7.0.3.jar",
+  "size_bytes": 164556,
+  "sha512": "ce1dae7c43a1876cba23faf7065fea1556bac47291c9f4c37291d6e01945ef4adfab5ff745a66153c02e516791c35c9d5fc4b393c3df161d4553e1090d0891db",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

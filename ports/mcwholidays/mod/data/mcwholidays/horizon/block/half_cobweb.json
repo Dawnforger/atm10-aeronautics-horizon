@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:cobweb",
+  "properties": {
+    "hardness": 0.3,
+    "explosion_resistance": 0.3,
+    "occludes": false
+  },
+  "item": true
+}

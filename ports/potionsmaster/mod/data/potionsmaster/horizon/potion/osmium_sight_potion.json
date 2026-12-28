@@ -1,0 +1,10 @@
+{
+  "name": "osmium_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:osmium_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

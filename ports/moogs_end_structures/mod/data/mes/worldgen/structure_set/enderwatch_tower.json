@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mes:enderwatch_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 336251487,
+    "spacing": 69,
+    "separation": 20,
+    "horizon:min_distance_from_world_origin": 1000
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "PBP",
+    "IPI"
+  ],
+  "key": {
+    "I": "xycraft_machines:port_item",
+    "P": "minecraft:hopper",
+    "B": "xycraft_machines:machine_base"
+  },
+  "result": {
+    "id": "xycraft_machines:item_io",
+    "count": 1
+  }
+}

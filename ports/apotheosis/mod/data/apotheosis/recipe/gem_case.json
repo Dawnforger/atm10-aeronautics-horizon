@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "BEB",
+    "BNB"
+  ],
+  "key": {
+    "B": "minecraft:basalt",
+    "E": "apotheosis:gem_cutting_table",
+    "G": "minecraft:glass",
+    "N": "minecraft:ender_chest"
+  },
+  "result": {
+    "id": "apotheosis:gem_case",
+    "count": 1
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "mod_id": "attributefix",
+  "namespaces": [
+    "attributefix"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "attributefix list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Widened 5 attributes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_health [1..1000000]"
+    },
+    {
+      "action": "command",
+      "cmd": "attributefix info minecraft:generic.max_health"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:max_health"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:max_health base set 2000"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:max_health base get"
+    },
+    {
+      "action": "assert_message",
+      "contains": "2000"
+    },
+    {
+      "action": "command",
+      "cmd": "attribute @s minecraft:max_health base set 20"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*attributefix",
+    "panicked at.*attributefix",
+    "mod attributefix widens the bounds"
+  ]
+}

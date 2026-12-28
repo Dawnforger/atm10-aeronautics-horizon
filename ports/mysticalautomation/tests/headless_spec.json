@@ -1,0 +1,44 @@
+{
+  "mod_id": "mysticalautomation",
+  "namespaces": [
+    "mysticalautomation"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "mysticalautomation status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "7 machines registered"
+    },
+    {
+      "action": "command",
+      "cmd": "mysticalautomation recipes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:wheat_seeds"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s mysticalautomation:farmer 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 mysticalautomation:farmer[facing=north,running=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "mysticalautomation machines"
+    },
+    {
+      "action": "assert_message",
+      "contains": "awakening_altarnator"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*mysticalautomation",
+    "panicked at.*mysticalautomation"
+  ]
+}

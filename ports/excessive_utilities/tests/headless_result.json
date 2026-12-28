@@ -1,0 +1,77 @@
+{
+  "mod_id": "excessive_utilities",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e90478ec1a4a/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Excessive Utilities] Active | Mills: 9 | Generators: 17 | Spikes: 7 | Drums: 6 | GP Red Coal: 4.0 | Rainbow: 25000000 FE/t\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='Excessive Utilities' matched=True seen=['[Excessive Utilities] Active | Mills: 9 | Generators: 17 | Spikes: 7 | Drums: 6 | GP Red Coal: 4.0 | Rainbow: 25000000 FE/t', '[Excessive Utilities] Active | Mills: 9 | Generators: 17 | Spikes: 7 | Drums: 6 | GP Red Coal: 4.0 | Rainbow: 25000000 FE/t']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Excessive Utilities] GP: 0.0/0.0 (100% eff, OK) | Mills: 0 | Group size: 1\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='GP:' matched=True seen=['[Excessive Utilities] Active | Mills: 9 | Generators: 17 | Spikes: 7 | Drums: 6 | GP Red Coal: 4.0 | Rainbow: 25000000 FE/t', '[Excessive Utilities] Active | Mills: 9 | Generators: 17 | Spikes: 7 | Drums: 6 | GP Red Coal: 4.0 | Rainbow: 25000000 FE/t', '[Excessive Utilities] GP: 0.0/0.0 (100% eff, OK) | Mills: 0 | Group size: 1', '[Excessive Utilities] GP: 0.0/0.0 (100% eff, OK) | Mills: 0 | Group size: 1', '[Excessive Utilities] Active | Mills: 9 | Generators: 17 | Spikes: 7 | Drums: 6 | GP Red Coal: 4.0 | Rainbow: 25000000 FE/t']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.excessive_utilities.power_manager] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.excessive_utilities.unstable_ingot] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "7:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Excessive Utilities] Cursed state set to true\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Cursed state set to true' matched=True seen=['Changed the block at 0, 64, 0', 'Gave 1 [item.excessive_utilities.unstable_ingot] to Player93151', 'Gave 1 [item.excessive_utilities.power_manager] to Player93151', '[Excessive Utilities] GP: 0.0/0.0 (100% eff, OK) | Mills: 0 | Group size: 1', '[Excessive Utilities] Active | Mills: 9 | Generators: 17 | Spikes: 7 | Drums: 6 | GP Red Coal: 4.0 | Rainbow: 25000000 FE/t']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 8 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/66604bd97018516a\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4871 images in 4664 places (207 repeats share one)\nHorizon: block sprites: 1448 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.55s\nload pack tables: 0.65s\nload items: 0.83s\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: resources loaded in 0.9s; 43105 block states, 2781 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-excessive_utilities-1052808-62859.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 365.169606ms\nHorizon: network recipes key: mods=6dc97a features=b328f2 packs=ac0889 resources=b98629 defaults=efdd70 recipes=401faf\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 428.327174ms\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=05f547 features=ba0243 packs=2ab7e5 resources=0037e0 defaults=722130 recipes=1c6060\nHorizon: the network recipes are built (573 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 4.01
+}

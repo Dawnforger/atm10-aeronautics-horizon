@@ -1,0 +1,88 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "ftbteams",
+    "displayName": "FTB Teams",
+    "version": "2101.1.10",
+    "license": "All Rights Reserved",
+    "authors": "FTB Team",
+    "issueTrackerURL": "https://go.ftb.team/support-mod-issues",
+    "description": "FTB Teams adds ability to create your own teams that can be used for quests etc.",
+    "dependencies": [
+      "architectury",
+      "ftblibrary"
+    ]
+  },
+  "total_classes": 131,
+  "top_packages": {
+    "dev.ftb.mods.ftbteams.client.gui": 34,
+    "dev.ftb.mods.ftbteams.api.property": 26,
+    "dev.ftb.mods.ftbteams.data": 22,
+    "dev.ftb.mods.ftbteams.net": 15,
+    "dev.ftb.mods.ftbteams.api.event": 14,
+    "dev.ftb.mods.ftbteams.api": 9,
+    "dev.ftb.mods.ftbteams": 3,
+    "dev.ftb.mods.ftbteams.api.client": 2,
+    "dev.ftb.mods.ftbteams.client": 2,
+    "dev.ftb.mods.ftbteams.neoforge": 2,
+    "architectury_inject_FTBTeams121_common_8398905a4d6a419a8e489951fc7e3f58_07d49edeb1e7f5375db394665932fc8ceafc1e709d536833f97ba698e6e52ce0ftbteams2101110devjar": 1,
+    "dev.ftb.mods.ftbteams.config": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "dev/ftb/mods/ftbteams/api/CustomPartyCreationHandler",
+      "dev/ftb/mods/ftbteams/api/event/ClientTeamPropertiesChangedEvent",
+      "dev/ftb/mods/ftbteams/api/event/PlayerChangedTeamEvent",
+      "dev/ftb/mods/ftbteams/api/event/PlayerJoinedPartyTeamEvent",
+      "dev/ftb/mods/ftbteams/api/event/PlayerLeftPartyTeamEvent",
+      "dev/ftb/mods/ftbteams/api/event/PlayerLoggedInAfterTeamEvent",
+      "dev/ftb/mods/ftbteams/api/event/PlayerTransferredTeamOwnershipEvent",
+      "dev/ftb/mods/ftbteams/api/event/TeamAllyEvent",
+      "dev/ftb/mods/ftbteams/api/event/TeamCollectPropertiesEvent",
+      "dev/ftb/mods/ftbteams/api/event/TeamCreatedEvent",
+      "dev/ftb/mods/ftbteams/api/event/TeamEvent",
+      "dev/ftb/mods/ftbteams/api/event/TeamInfoEvent",
+      "dev/ftb/mods/ftbteams/api/event/TeamManagerEvent",
+      "dev/ftb/mods/ftbteams/api/event/TeamPropertiesChangedEvent",
+      "dev/ftb/mods/ftbteams/api/event/package-info"
+    ],
+    "config": [
+      "dev/ftb/mods/ftbteams/config/ServerConfig"
+    ],
+    "menus_screens": [
+      "dev/ftb/mods/ftbteams/client/gui/AllyScreen",
+      "dev/ftb/mods/ftbteams/client/gui/BaseInvitationScreen",
+      "dev/ftb/mods/ftbteams/client/gui/CreatePartyButton",
+      "dev/ftb/mods/ftbteams/client/gui/CreatePartyScreen",
+      "dev/ftb/mods/ftbteams/client/gui/InvitationSetup",
+      "dev/ftb/mods/ftbteams/client/gui/InviteScreen",
+      "dev/ftb/mods/ftbteams/client/gui/InvitedButton",
+      "dev/ftb/mods/ftbteams/client/gui/MemberButton",
+      "dev/ftb/mods/ftbteams/client/gui/MyTeamScreen"
+    ],
+    "commands": [
+      "dev/ftb/mods/ftbteams/data/FTBTeamsCommands"
+    ]
+  },
+  "assets_by_ns": {
+    "ftbteams": {
+      "lang": 11,
+      "textures": 7,
+      "sidebar_buttons": 2
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 107,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "ftb-teams-neoforge-2101.1.10.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ftb-teams-neoforge-2101.1.10.jar",
+  "size_bytes": 302712,
+  "sha512": "203269a3ef53b47f497ab621527c78e7ff1912c488cab9247d68df5fb01f6212530f9929599befca302889257bf3cd6dba9b9ee9070f1ef51785f1e44774639f",
+  "asset_policy": "ARR_USE_JAR"
+}

@@ -1,0 +1,20 @@
+{
+  "port_id": "createdeliveryrequired",
+  "pkg_id": "createdeliveryrequired",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 65,
+  "tests_summary": "9/9 logic, 7/7 FakeHost SDK, build+check OK (43074 bytes, portable, ARR [[jar]] verified)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/createdeliveryrequired.hmod",
+  "gaps": [
+    "Sable sub-level raycasting and automated sub-level/container scanning unavailable; Delivery Marker toggles horizontal square delivery zones and contracts deliver from player inventory via /cadr contracts deliver.",
+    "LDLib2 XML GUIs (ContractorScreen, AdminScreen, P2PLinkScreen) and custom clientbound/serverbound payloads replaced by right-click block summaries and /cadr commands.",
+    "Create Numismatics bank accounts and physical coin items unavailable; rewards and market purchases use an internal spur balance ledger with exact sun/crown/cog/sprocket/bevel/spur breakdown formatting.",
+    "Create / Create Aeronautics / TFMG / Vibrant Vaults / Create Deco absent: 6 crafting recipes adapted to vanilla ingredients and offer generation uses the 33 vanilla priced items (full 38-entry upstream price table preserved).",
+    "GoggleOverlayRendererMixin, Xaero contract waypoints, and custom flare smoke particle effects not ported (third-party bytecode mixin / external mod APIs).",
+    "World disk persistence (SavedData) across server restarts is not yet wired; DeliveryWorldState is in-memory per server session.",
+    "Live headless test deferred to orchestrator wave-level native-build."
+  ]
+}

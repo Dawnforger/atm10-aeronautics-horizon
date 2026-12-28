@@ -1,0 +1,92 @@
+{
+  "mod_id": "integratedterminals",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-295fc9920f55/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='[IntegratedTerminals] Ready' matched=True seen=['[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Created network #1.\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='Created network #1' matched=True seen=['[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='Deposited 16x minecraft:iron_ingot' matched=True seen=['[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:iron_ingot x16' matched=True seen=['[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[IntegratedTerminals] Queued crafting job #1 on network #1: integratedterminals:menril_glass x2.\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='Queued crafting job #1' matched=True seen=['[IntegratedTerminals] Queued crafting job #1 on network #1: integratedterminals:menril_glass x2.', '[IntegratedTerminals] Network #1 (1 matches): minecraft:iron_ingot x16', '[IntegratedTerminals] Deposited 16x minecraft:iron_ingot into network #1 (total: 16).', '[IntegratedTerminals] Created network #1.', '[IntegratedTerminals] Ready | networks=0 | total_rate=0 FE/t | storage_cost=2 FE/t | crafting_cost=1 FE/t | max_instances=512 | max_tree=64']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 69, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 69, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 69, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 69, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Portable Storage Terminal] to Player93151\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 13 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/6b6ec4b332a5ad06\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4862 images in 4671 places (191 repeats share one)\nHorizon: block sprites: 1369 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.62s\nload pack tables: 2.73s\nload items: 2.91s\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: resources loaded in 3.0s; 39999 block states, 2107 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-integratedterminals-796622-92245.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=d11083 features=4eae3b packs=b10a59 resources=2425a2 defaults=efa5b4 recipes=8a61fb\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 706.51296ms\nHorizon: live features ready in 769.007977ms\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nHorizon: network recipes key: mods=7d8338 features=f786ae packs=d033b9 resources=3087f7 defaults=6021fb recipes=8e53e7\nHorizon: the network recipes are built (327 pack files, inert packs: false)\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nCouldn't parse data file 'interdimensionalwirelesstransmitter:interdimensional_wireless_transmitter': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected\nmod interdimensionalwirelesstransmitter: invalid data file data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json skipped: recipe data/interdimensionalwirelesstransmitter/recipe/interdimensional_wireless_transmitter.json: W: unknown item refinedstorage:wireless_transmitter\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_module_mk1.json skipped: recipe data/mekanisticrouters/recipe/chemical_module_mk1.json: M: unknown item modularrouters:blank_module\nmod mekanisticrouters: invalid data file data/mekanisticrouters/recipe/chemical_upgrade.json skipped: recipe data/mekanisticrouters/recipe/chemical_upgrade.json: M: unknown item modularrouters:blank_upgrade\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.65
+}

@@ -1,0 +1,39 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "moogs_structures",
+    "dependencies": []
+  },
+  "total_classes": 0,
+  "top_packages": {},
+  "interesting_classes": {},
+  "assets_by_ns": {
+    "mss": {
+      "icon.png": 1,
+      "lang": 1
+    }
+  },
+  "data_by_ns": {
+    "mss": {
+      "worldgen": 179,
+      "structure": 131,
+      "loot_table": 28,
+      "tags": 15,
+      "trial_spawner": 2,
+      "moogs_structures": 1
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 7,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "MoogsSoaringStructures-universal-1.21-2.2.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/MoogsSoaringStructures-universal-1.21-2.2.0.jar",
+  "size_bytes": 5022443,
+  "sha512": "1460cbb932e8f39c00bc7f980322696107c965094e00b9a05aa6b4ce6bc9babff5c3444b2135b8a6e7b88285dabbe3426cc4780fd1e3a8b64cc1b2cd8adb9dca",
+  "asset_policy": "ARR_USE_JAR"
+}

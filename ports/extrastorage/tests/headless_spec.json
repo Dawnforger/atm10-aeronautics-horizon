@@ -1,0 +1,61 @@
+{
+  "mod_id": "extrastorage",
+  "namespaces": [
+    "extrastorage"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "extrastorage info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "14 blocks, 18 items"
+    },
+    {
+      "action": "command",
+      "cmd": "extrastorage crafter netherite 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "speed=125x, slots=81"
+    },
+    {
+      "action": "command",
+      "cmd": "extrastorage storage 16384k"
+    },
+    {
+      "action": "assert_message",
+      "contains": "16384000"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s extrastorage:iron_crafter 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 extrastorage:iron_crafter[active=true,direction=north]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 extrastorage:block_256k"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 100 0 extrastorage:advanced_importer[direction=up]"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s extrastorage:disk_16384k 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s extrastorage:neural_processor 1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*extrastorage",
+    "panicked at.*extrastorage",
+    "both use the namespace"
+  ]
+}

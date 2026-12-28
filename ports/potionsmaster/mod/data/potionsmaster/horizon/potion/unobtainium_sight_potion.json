@@ -1,0 +1,10 @@
+{
+  "name": "unobtainium_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:unobtainium_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

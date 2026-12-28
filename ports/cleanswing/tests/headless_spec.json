@@ -1,0 +1,75 @@
+{
+  "mod_id": "cleanswing",
+  "namespaces": [
+    "cleanswing"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "setblock 0 99 0 minecraft:grass_block replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 99 0 minecraft:stone replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 minecraft:short_grass replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 minecraft:torch replace"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 100,
+      "z": 0,
+      "contains": "short_grass"
+    },
+    {
+      "action": "assert_block",
+      "x": 1,
+      "y": 100,
+      "z": 0,
+      "contains": "torch"
+    },
+    {
+      "action": "command",
+      "cmd": "execute if block 1 100 0 #cleanswing:ignore_block run say cs_ignore_tag_ok"
+    },
+    {
+      "action": "command",
+      "cmd": "execute unless block 0 100 0 #cleanswing:ignore_block run say cs_grass_not_ignored_ok"
+    },
+    {
+      "action": "wait",
+      "seconds": 0.5
+    },
+    {
+      "action": "assert_message",
+      "contains": "cs_ignore_tag_ok"
+    },
+    {
+      "action": "assert_message",
+      "contains": "cs_grass_not_ignored_ok"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 minecraft:air replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 minecraft:air replace"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*cleanswing",
+    "panicked at.*cleanswing",
+    "Unknown block tag.*cleanswing:ignore_block"
+  ]
+}

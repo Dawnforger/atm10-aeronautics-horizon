@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GAG",
+    " G "
+  ],
+  "key": {
+    "G": "xycraft_world:xychorium_gem_light",
+    "A": "xycraft_world:aluminum_storage"
+  },
+  "result": {
+    "id": "xycraft_world:immortal_aluminum_light",
+    "count": 4
+  }
+}

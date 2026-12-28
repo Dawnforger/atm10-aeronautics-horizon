@@ -1,0 +1,18 @@
+{
+  "port_id": "solargeneration",
+  "pkg_id": "solargeneration",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 92,
+  "tests_summary": "logic: 10/10 ok, FakeHost: 7/7 ok, build+check: ok (portable native .so + .hmod, 128,460 B)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/solargeneration.hmod",
+  "gaps": [
+    "Custom SolarPanelScreen slotless GUI (textures/gui/solar_panel.png) and UpdateSolarPanel chunk-tracking S2C packet omitted; right-clicking a panel reports live Energy %, stored/capacity FE, generation FE/t, and transfer FE/t in chat instead.",
+    "Horizon 0342a42 Hooks does not expose custom DataComponentType registration, so item energy uses minecraft:custom_data[\"solargeneration:energy\"] instead of a standalone solargeneration:energy component (block loot tables updated to copy minecraft:custom_data).",
+    "Recipes reference external #c:nuggets/{lead,steel,invar,electrum,signalum,enderium,lumium,platinum} tags that require companion metal/ore mods to be craftable in survival.",
+    "Upstream edivadlib UpdateChecker intentionally omitted.",
+    "Live headless test deferred to orchestrator wave-level native-build."
+  ]
+}

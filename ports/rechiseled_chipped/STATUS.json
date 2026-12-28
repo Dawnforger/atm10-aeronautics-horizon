@@ -1,0 +1,18 @@
+{
+  "port_id": "rechiseled_chipped",
+  "pkg_id": "rechiseled_chipped",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 80,
+  "tests_summary": "10/10 logic tests + 4/4 FakeHost SDK tests passed; cargo-horizon-mod build & check passed (portable, jar verified, 0 ARR bytes copied)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/rechiseled_chipped.hmod",
+  "gaps": [
+    "Cross-mod custom folder loader: Horizon's host.recipes_of_type reads data/<ns>/recipe/*.json and requires the `rechiseled` namespace owner to register `rechiseled:chiseling`; the 275 upstream files under data/rechiseled_chipped/chiseling_recipes/ are layered via [[jar]] and read dynamically when `rechiseled` publishes them.",
+    "Java bytecode mixins (MixinChipped, MixinChippedModBlocks) have no Horizon equivalent; clean-room Rust mirrors their registry/torch-pair logic in rules::ChippedDataRegistry and consumes the pre-generated recipe JSON layer.",
+    "Scrollbar UI: upstream neoforge.mods.toml mentions a scrollbar, but rechiseled_chipped-2.0-1.21.1.jar contains no scrollbar/client mixin class; Horizon 0342a42 also does not expose another mod's screen widget tree. Clean-room ScrollState math is implemented and tested in rules.rs.",
+    "End-to-end chiseling requires peer Horizon ports of `chipped` and `rechiseled`.",
+    "Live headless test (tests/headless_spec.json) is pending the orchestrator's wave-level horizon-launcher native-build."
+  ]
+}

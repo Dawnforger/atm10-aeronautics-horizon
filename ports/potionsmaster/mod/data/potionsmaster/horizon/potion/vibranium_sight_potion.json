@@ -1,0 +1,10 @@
+{
+  "name": "vibranium_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:vibranium_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

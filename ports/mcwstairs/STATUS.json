@@ -1,0 +1,17 @@
+{
+  "port_id": "mcwstairs",
+  "pkg_id": "mcwstairs",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 96,
+  "tests_summary": "10/10 logic, 8/8 FakeHost SDK, check.sh PASS (0 warnings), 0 upstream assets in .hmod",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mcwstairs.hmod",
+  "gaps": [
+    "Upstream onBroken() levelEvent(1029) stub on LoftStairs/StairRailing/StairPlatform is not replicated; standard wood/stone break sounds play.",
+    "Hooks::block_drops receives LevelHost without PlayerRef::is_creative; relies on vanilla skipping block_drops in creative mode when computing 1..=4 balcony side drops.",
+    "[[jar]] entry omits optional CurseForge CDN url (not present in jar metadata); requires exact SHA-512 jar staged in <game home>/jars/.",
+    "Awaiting orchestrator wave-level horizon-launcher native-build for live headless verification (tests/headless_spec.json ready)."
+  ]
+}

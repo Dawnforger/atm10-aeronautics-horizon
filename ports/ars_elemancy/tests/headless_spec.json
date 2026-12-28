@@ -1,0 +1,41 @@
+{
+  "mod_id": "ars_elemancy",
+  "namespaces": [
+    "ars_elemancy"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ars_elemancy info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "105 items"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_elemancy schools"
+    },
+    {
+      "action": "assert_message",
+      "contains": "elemancer"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_elemancy item ars_elemancy:elemancer_chestplate"
+    },
+    {
+      "action": "assert_message",
+      "contains": "+75.0 Def"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ars_elemancy:tempest_focus 1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ars_elemancy",
+    "panicked at.*ars_elemancy",
+    "unknown item.*ars_elemancy"
+  ]
+}

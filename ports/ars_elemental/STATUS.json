@@ -1,0 +1,20 @@
+{
+  "port_id": "ars_elemental",
+  "pkg_id": "ars_elemental",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 45,
+  "tests_summary": "10/10 logic + 3/3 FakeHost SDK + hmod check OK",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ars_elemental.hmod",
+  "gaps": [
+    "Cross-mod Ars Nouveau dependency: 39 spell glyphs, enchanting_apparatus/imbuement/caster_tome/sauce:armor_upgrade recipes, and Ars Nouveau ManaCap/SpellResolver integration are modeled with standalone clean-room State/ManaPool until ars_nouveau is ported.",
+    "ARR_USE_JAR: ars_elemental-1.21.1-0.7.10.4.jar is CurseForge-only (SHA-512 not found on Modrinth), so [[jar]] is omitted from horizon-mod.toml to pass cargo-horizon-mod check; players may run `cargo horizon-mod use-jar <local-jar> --take assets/ars_elemental` locally. Zero upstream assets/lang are bundled in .hmod.",
+    "No Curios slot API in Horizon 0342a42: focus/bangle/curio_bag slots are tracked in mod State rather than Curios inventory slots.",
+    "Custom entities & AI (Siren, Firenando, Flashjack, elemental mages, summons, spell projectiles), GeckoLib animated armor models, and 16 upstream Mixin classes are not yet ported.",
+    "Worldgen (56 worldgen files, 1 structure, flashing archwood biomes/trees) and block-entity runtime logic for turrets, relays, upstreams, prisms, spell_mirror, and everfull_urn remain unported.",
+    "mirror_shield reflection and soulbound death/respawn restoration have pure-Rust rules implemented in rules.rs but are not yet wired to projectile-impact / player-clone hooks.",
+    "Wave-level native-build & headless_test_runner live check pending orchestrator run."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "port_id": "journeymap",
+  "pkg_id": "journeymap",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 38,
+  "tests_summary": "12/12 logic, 5/5 FakeHost SDK, build+check OK (portable native-1, 33257 bytes, 0 warnings, 0 ARR assets bundled)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/journeymap.hmod",
+  "gaps": [
+    "Fullscreen interactive map GUI screen, pan/zoom/double-click create, and Waypoint Manager/Options GUI screens (upstream uses custom NeoForge screens and ARR themes)",
+    "In-world 3D waypoint beacon beams and floating distance labels (upstream uses custom shaders)",
+    "Embedded HTTP web map server (WebMapProperties / live browser map)",
+    "Entity and player radar sprites on minimap (upstream ships ARR textures including minecraft/quark icon sets)",
+    "Dedicated-server custom-packet waypoint sync (commonnetworking/journeymap CRUD, share requests, and server permissions); singleplayer/integrated uses in-process store and multiplayer forwards vanilla locator bar waypoints",
+    "Cave-slice, topographic, and PNG region map tile caching/export (pngj)",
+    "JourneyMap API v2 (journeymap_api) Java plugin compatibility layer and upstream admin config UI"
+  ]
+}

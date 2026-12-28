@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iTi",
+    "CAC",
+    "iTi"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "T": "tempad:time_steel",
+    "C": "tempad:chronon_cell",
+    "A": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "tempad:chronon_battery",
+    "count": 1
+  }
+}

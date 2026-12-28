@@ -1,0 +1,163 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "extrastorage",
+    "displayName": "ExtraStorage",
+    "version": "5.1.0",
+    "license": "GNU AGPLv3",
+    "authors": "Edivad99",
+    "issueTrackerURL": "https://github.com/Edivad99/ExtraStorage/issues",
+    "description": "ExtraStorage adds new blocks to Refined Storage",
+    "dependencies": [
+      "edivadlib",
+      "refinedstorage"
+    ]
+  },
+  "total_classes": 107,
+  "top_packages": {
+    "edivad.extrastorage.autocrafting.advancedautocrafter": 20,
+    "edivad.extrastorage.setup": 13,
+    "edivad.extrastorage.storage.advancedstorageblock": 10,
+    "edivad.extrastorage.data": 7,
+    "edivad.extrastorage.advancedexporter": 7,
+    "edivad.extrastorage.advancedimporter": 6,
+    "edivad.extrastorage.compat.jade": 6,
+    "edivad.extrastorage.tools": 4,
+    "edivad.extrastorage.data.recipes": 4,
+    "edivad.extrastorage.network.to_client": 3,
+    "edivad.extrastorage.storage.expandedstoragedisk": 3,
+    "edivad.extrastorage.storage": 3,
+    "edivad.extrastorage.data.models": 3,
+    "edivad.extrastorage.data.loot.pack": 3,
+    "edivad.extrastorage.data.advancements": 3,
+    "edivad.extrastorage.network.to_server": 2,
+    "edivad.extrastorage.network": 2,
+    "edivad.extrastorage.data.recipes.builder": 2,
+    "edivad.extrastorage": 2,
+    "edivad.extrastorage.loottable": 2
+  },
+  "interesting_classes": {
+    "block_entities": [
+      "edivad/extrastorage/autocrafting/advancedautocrafter/AdvancedAutocrafterBlockEntity",
+      "edivad/extrastorage/storage/advancedstorageblock/AdvancedStorageBlockBlockEntity",
+      "edivad/extrastorage/advancedimporter/AdvancedImporterBlockEntity",
+      "edivad/extrastorage/advancedexporter/AdvancedExporterBlockEntity"
+    ],
+    "network": [
+      "edivad/extrastorage/network/to_server/AdvancedAutocrafterNameChangePacket",
+      "edivad/extrastorage/network/to_server/package-info",
+      "edivad/extrastorage/network/to_client/AdvancedAutocrafterNameUpdatePacket",
+      "edivad/extrastorage/network/to_client/AdvancedAutocrafterLockedUpdatePacket",
+      "edivad/extrastorage/network/to_client/package-info",
+      "edivad/extrastorage/network/PacketHandler",
+      "edivad/extrastorage/network/package-info"
+    ],
+    "events": [
+      "edivad/extrastorage/network/PacketHandler"
+    ],
+    "blocks": [
+      "edivad/extrastorage/setup/ESBlocks"
+    ],
+    "items": [
+      "edivad/extrastorage/setup/ESItems"
+    ],
+    "config": [
+      "edivad/extrastorage/setup/Config"
+    ]
+  },
+  "assets_by_ns": {
+    "extrastorage": {
+      "models": 47,
+      "textures": 45,
+      "blockstates": 14,
+      "lang": 8
+    }
+  },
+  "data_by_ns": {
+    "c": {
+      "tags": 1
+    },
+    "carryon": {
+      "tags": 1
+    },
+    "extrastorage": {
+      "recipe": 56,
+      "advancement": 40,
+      "loot_table": 14,
+      "advancements": 3,
+      "tags": 1
+    },
+    "mekanism": {
+      "tags": 1
+    },
+    "refinedstorage": {
+      "tags": 44
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 31,
+    "extrastorage:upgrade_recipe": 16,
+    "minecraft:crafting_shapeless": 8,
+    "minecraft:smelting": 1
+  },
+  "lang_en_us_keys": 46,
+  "blockstate_ids_sample": [
+    "extrastorage:advanced_exporter",
+    "extrastorage:advanced_importer",
+    "extrastorage:block_1024k",
+    "extrastorage:block_1048576b_fluid",
+    "extrastorage:block_16384b_fluid",
+    "extrastorage:block_16384k",
+    "extrastorage:block_256k",
+    "extrastorage:block_262144b_fluid",
+    "extrastorage:block_4096k",
+    "extrastorage:block_65536b_fluid",
+    "extrastorage:diamond_crafter",
+    "extrastorage:gold_crafter",
+    "extrastorage:iron_crafter",
+    "extrastorage:netherite_crafter"
+  ],
+  "blockstate_count": 14,
+  "item_ids_sample": [
+    "extrastorage:advanced_exporter",
+    "extrastorage:advanced_importer",
+    "extrastorage:block_1024k",
+    "extrastorage:block_1048576b_fluid",
+    "extrastorage:block_16384b_fluid",
+    "extrastorage:block_16384k",
+    "extrastorage:block_256k",
+    "extrastorage:block_262144b_fluid",
+    "extrastorage:block_4096k",
+    "extrastorage:block_65536b_fluid",
+    "extrastorage:diamond_crafter",
+    "extrastorage:disk_1024k",
+    "extrastorage:disk_1048576b_fluid",
+    "extrastorage:disk_16384b_fluid",
+    "extrastorage:disk_16384k",
+    "extrastorage:disk_256k",
+    "extrastorage:disk_262144b_fluid",
+    "extrastorage:disk_4096k",
+    "extrastorage:disk_65536b_fluid",
+    "extrastorage:gold_crafter",
+    "extrastorage:iron_crafter",
+    "extrastorage:netherite_crafter",
+    "extrastorage:neural_processor",
+    "extrastorage:raw_neural_processor",
+    "extrastorage:storagepart_1024k",
+    "extrastorage:storagepart_1048576b_fluid",
+    "extrastorage:storagepart_16384b_fluid",
+    "extrastorage:storagepart_16384k",
+    "extrastorage:storagepart_256k",
+    "extrastorage:storagepart_262144b_fluid",
+    "extrastorage:storagepart_4096k",
+    "extrastorage:storagepart_65536b_fluid"
+  ],
+  "item_count": 32,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "ExtraStorage-1.21.1-5.1.0.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/ExtraStorage-1.21.1-5.1.0.jar",
+  "size_bytes": 409184,
+  "sha512": "29e58ba1cf5aff86b10d109a3b4a2bad37516935ecc61006e1427a0d125675ceb9e710a1789a70201908a39f6942de2b99207dc5576910c11ef463c7b389c2cc",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

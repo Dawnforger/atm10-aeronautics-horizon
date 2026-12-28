@@ -1,0 +1,70 @@
+{
+  "mod_id": "cataclysm",
+  "namespaces": [
+    "cataclysm"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "cataclysm status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "bosses=12"
+    },
+    {
+      "action": "command",
+      "cmd": "cataclysm bosses"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cataclysm bosses [12]"
+    },
+    {
+      "action": "command",
+      "cmd": "cataclysm boss cataclysm:ignis"
+    },
+    {
+      "action": "assert_message",
+      "contains": "burning_arena"
+    },
+    {
+      "action": "command",
+      "cmd": "cataclysm locate cataclysm:abyss_eye"
+    },
+    {
+      "action": "assert_message",
+      "contains": "sunken_city"
+    },
+    {
+      "action": "command",
+      "cmd": "cataclysm fusion"
+    },
+    {
+      "action": "assert_message",
+      "contains": "brontes"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p cataclysm:the_incinerator 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cataclysm:the_incinerator",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 cataclysm:altar_of_fire"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "contains": "cataclysm:altar_of_fire"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*cataclysm",
+    "panicked at.*cataclysm"
+  ]
+}

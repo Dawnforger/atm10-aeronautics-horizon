@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "herbsandharvest:block/placeable_bay_leaf_herb"
+  }
+}

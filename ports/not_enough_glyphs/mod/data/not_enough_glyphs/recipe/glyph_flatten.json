@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:iron_shovel",
+    "minecraft:anvil"
+  ],
+  "result": {
+    "id": "not_enough_glyphs:glyph_flatten",
+    "count": 1
+  }
+}

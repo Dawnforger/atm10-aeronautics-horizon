@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:ender_chest",
+  "item": true,
+  "properties": {
+    "hardness": 22.5,
+    "explosion_resistance": 600.0,
+    "sounds": "minecraft:obsidian",
+    "requires_tool": false,
+    "occludes": false
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#cabletiers:mega_destructors",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cabletiers:orange_mega_destructor"
+  }
+}

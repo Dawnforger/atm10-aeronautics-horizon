@@ -1,0 +1,6 @@
+{
+  "parent": "cabletiers:item/importer/ultra_base",
+  "textures": {
+    "cable": "cabletiers:block/compat/cable/magenta"
+  }
+}

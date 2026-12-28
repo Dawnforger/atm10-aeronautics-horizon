@@ -1,0 +1,354 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "starbunclemania",
+    "displayName": "Starbunclemania",
+    "version": "${file.jarVersion}",
+    "license": "GNU Lesser General Public License v3.0",
+    "authors": "Alexthw",
+    "issueTrackerURL": "https://github.com/Alexthw46/StarbuncleMania/issues",
+    "description": "Starbuncles will conquer the world",
+    "dependencies": [
+      "ars_nouveau"
+    ]
+  },
+  "total_classes": 142,
+  "top_packages": {
+    "alexthw.starbunclemania.datagen": 17,
+    "alexthw.starbunclemania.common.item.cosmetic": 16,
+    "alexthw.starbunclemania.client": 13,
+    "alexthw.starbunclemania.common.block.wixie_stations": 13,
+    "alexthw.starbunclemania": 9,
+    "alexthw.starbunclemania.wixie": 9,
+    "alexthw.starbunclemania.common.block.fluids": 8,
+    "alexthw.starbunclemania.registry": 7,
+    "alexthw.starbunclemania.mixin": 6,
+    "alexthw.starbunclemania.starbuncle": 5,
+    "alexthw.starbunclemania.common": 4,
+    "alexthw.starbunclemania.common.item": 4,
+    "alexthw.starbunclemania.common.data": 3,
+    "alexthw.starbunclemania.starbuncle.energy": 3,
+    "alexthw.starbunclemania.starbuncle.fluid": 3,
+    "alexthw.starbunclemania.starbuncle.gas": 3,
+    "alexthw.starbunclemania.starbuncle.trash": 3,
+    "alexthw.starbunclemania.glyph": 2,
+    "alexthw.starbunclemania.jei": 2,
+    "alexthw.starbunclemania.recipe": 2
+  },
+  "interesting_classes": {
+    "events": [
+      "alexthw/starbunclemania/client/ClientHandler",
+      "alexthw/starbunclemania/common/block/fluids/MixinFluidProvider",
+      "alexthw/starbunclemania/EventHandler",
+      "alexthw/starbunclemania/mixin/MobJarCapability",
+      "alexthw/starbunclemania/mixin/MobJarRendererMixin",
+      "alexthw/starbunclemania/mixin/StarbyBrainFix",
+      "alexthw/starbunclemania/mixin/WixieCauldronTileAccessor",
+      "alexthw/starbunclemania/mixin/WixieCharmMixin"
+    ],
+    "blocks": [
+      "alexthw/starbunclemania/common/block/BlockItemWTooltip",
+      "alexthw/starbunclemania/common/block/fluids/FluidSourcelinkBlock",
+      "alexthw/starbunclemania/common/block/fluids/FluidSourcelinkTile",
+      "alexthw/starbunclemania/common/block/fluids/LiquidJarBlock",
+      "alexthw/starbunclemania/common/block/fluids/LiquidJarTile",
+      "alexthw/starbunclemania/common/block/fluids/MixinFluidProvider",
+      "alexthw/starbunclemania/common/block/fluids/SourceCondenserBlock",
+      "alexthw/starbunclemania/common/block/fluids/SourceCondenserTile",
+      "alexthw/starbunclemania/common/block/wixie_stations/CrucibleWixieCauldron",
+      "alexthw/starbunclemania/common/block/wixie_stations/CrucibleWixieCauldronTile",
+      "alexthw/starbunclemania/common/block/wixie_stations/CuttingWixieCauldron",
+      "alexthw/starbunclemania/common/block/wixie_stations/CuttingWixieCauldronTile",
+      "alexthw/starbunclemania/common/block/wixie_stations/FarmerPotWixieCauldron",
+      "alexthw/starbunclemania/common/block/wixie_stations/FarmerPotWixieCauldronTile",
+      "alexthw/starbunclemania/common/block/wixie_stations/MixerWixieCauldron",
+      "alexthw/starbunclemania/common/block/wixie_stations/MixerWixieCauldronTile",
+      "alexthw/starbunclemania/common/block/wixie_stations/SmeltingWixieCauldron",
+      "alexthw/starbunclemania/common/block/wixie_stations/SmeltingWixieCauldronTile",
+      "alexthw/starbunclemania/common/block/wixie_stations/StonecutterWixieCauldron",
+      "alexthw/starbunclemania/common/block/wixie_stations/StonecutterWixieCauldronTile"
+    ],
+    "items": [
+      "alexthw/starbunclemania/common/item/cosmetic/AbstractCosmeticItem",
+      "alexthw/starbunclemania/common/item/cosmetic/ArchitectHat",
+      "alexthw/starbunclemania/common/item/cosmetic/ChefHat",
+      "alexthw/starbunclemania/common/item/cosmetic/ExampleCosmetic",
+      "alexthw/starbunclemania/common/item/cosmetic/MinerHat",
+      "alexthw/starbunclemania/common/item/cosmetic/PlayerCurioCosmetic",
+      "alexthw/starbunclemania/common/item/cosmetic/ProfHat",
+      "alexthw/starbunclemania/common/item/cosmetic/RRobinHat",
+      "alexthw/starbunclemania/common/item/cosmetic/StarbAABattery",
+      "alexthw/starbunclemania/common/item/cosmetic/StarBalloon",
+      "alexthw/starbunclemania/common/item/cosmetic/StarBin",
+      "alexthw/starbunclemania/common/item/cosmetic/StarBucket",
+      "alexthw/starbunclemania/common/item/cosmetic/StarbySaddle",
+      "alexthw/starbunclemania/common/item/cosmetic/StarSword",
+      "alexthw/starbunclemania/common/item/cosmetic/StarWand",
+      "alexthw/starbunclemania/common/item/DirectionScroll",
+      "alexthw/starbunclemania/common/item/FluidJarItem",
+      "alexthw/starbunclemania/common/item/FluidScroll",
+      "alexthw/starbunclemania/starbuncle/item/AdvancedItemTransportBehavior",
+      "alexthw/starbunclemania/starbuncle/item/RRobinItemTransport"
+    ],
+    "config": [
+      "alexthw/starbunclemania/Configs"
+    ],
+    "recipes": [
+      "alexthw/starbunclemania/recipe/FluidSourcelinkRecipe"
+    ]
+  },
+  "assets_by_ns": {
+    "ars_nouveau": {
+      "patchouli_books": 15,
+      "textures": 8,
+      "geo": 7,
+      "animations": 3
+    },
+    "starbunclemania": {
+      "models": 62,
+      "textures": 46,
+      "blockstates": 11,
+      "lang": 3,
+      "animations": 1,
+      "geo": 1
+    }
+  },
+  "data_by_ns": {
+    "ars_nouveau": {
+      "advancement": 12
+    },
+    "c": {
+      "tags": 1
+    },
+    "curios": {
+      "tags": 1
+    },
+    "mekanism": {
+      "data_maps": 1,
+      "tags": 1
+    },
+    "minecraft": {
+      "tags": 1
+    },
+    "starbunclemania": {
+      "recipe": 34,
+      "advancement": 21,
+      "loot_table": 9,
+      "curios": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 15,
+    "minecraft:crafting_shapeless": 6,
+    "starbunclemania:fluid_sourcelink": 6,
+    "ars_nouveau:enchanting_apparatus": 3,
+    "ars_nouveau:glyph": 2,
+    "ars_nouveau:dye": 1,
+    "mekanism:rotary": 1
+  },
+  "lang_en_us_keys": 150,
+  "blockstate_ids_sample": [
+    "starbunclemania:cooking_pot_wixie_cauldron",
+    "starbunclemania:crucible_wixie_cauldron",
+    "starbunclemania:cutting_wixie_cauldron",
+    "starbunclemania:fluid_jar",
+    "starbunclemania:fluid_mix_wixie_cauldron",
+    "starbunclemania:fluid_sourcelink",
+    "starbunclemania:mixer_wixie_cauldron",
+    "starbunclemania:smelting_wixie_cauldron",
+    "starbunclemania:source_condenser",
+    "starbunclemania:source_fluid_block",
+    "starbunclemania:stonecutting_wixie_cauldron"
+  ],
+  "blockstate_count": 11,
+  "item_ids_sample": [
+    "starbunclemania:alak_hat",
+    "starbunclemania:chef_hat",
+    "starbunclemania:cooking_pot_wixie_cauldron",
+    "starbunclemania:crucible_wixie_cauldron",
+    "starbunclemania:cutting_wixie_cauldron",
+    "starbunclemania:direction_scroll",
+    "starbunclemania:direction_scroll_0",
+    "starbunclemania:direction_scroll_1",
+    "starbunclemania:direction_scroll_2",
+    "starbunclemania:direction_scroll_3",
+    "starbunclemania:direction_scroll_4",
+    "starbunclemania:direction_scroll_5",
+    "starbunclemania:drygmy_horns",
+    "starbunclemania:fluid_jar",
+    "starbunclemania:fluid_jar_old",
+    "starbunclemania:fluid_scroll_allow",
+    "starbunclemania:fluid_scroll_deny",
+    "starbunclemania:fluid_sourcelink",
+    "starbunclemania:glyph_pickup_fluid",
+    "starbunclemania:glyph_place_fluid",
+    "starbunclemania:mixer_wixie_cauldron",
+    "starbunclemania:robin_mask",
+    "starbunclemania:sea_bunny",
+    "starbunclemania:smelting_wixie_cauldron",
+    "starbunclemania:source_condenser",
+    "starbunclemania:source_fluid_bucket",
+    "starbunclemania:star_balloon",
+    "starbunclemania:star_balloon_old",
+    "starbunclemania:star_battery",
+    "starbunclemania:star_bin",
+    "starbunclemania:star_bucket",
+    "starbunclemania:star_build",
+    "starbunclemania:star_hat",
+    "starbunclemania:star_miner",
+    "starbunclemania:star_saddle",
+    "starbunclemania:star_sword",
+    "starbunclemania:star_wand",
+    "starbunclemania:starby_ears",
+    "starbunclemania:stonecutting_wixie_cauldron",
+    "starbunclemania:whirli_prop",
+    "starbunclemania:wyrm_degree"
+  ],
+  "item_count": 41,
+  "icon_candidates": [],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/sauce-1.21.1-0.0.40.82.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "sauce",
+        "displayName": "Sauce Library",
+        "version": "${file.jarVersion}",
+        "license": "GNU Lesser General Public License v3.0",
+        "authors": "Alexthw.",
+        "issueTrackerURL": "http://my.issue.tracker/",
+        "description": "Library mod for Ars Nouveau addons, adding common code and functionality as well as liquified source for Ars Nouveau.\n\nGoes well with nuggets!",
+        "dependencies": [
+          "ars_nouveau"
+        ]
+      },
+      "total_classes": 100,
+      "top_packages": {
+        "com.alexthw.sauce.datagen": 14,
+        "com.alexthw.sauce.util": 13,
+        "com.alexthw.sauce.mixin": 12,
+        "com.alexthw.sauce.common.block": 11,
+        "com.alexthw.sauce": 6,
+        "com.alexthw.sauce.api.item": 6,
+        "com.alexthw.sauce.common.fluid": 5,
+        "com.alexthw.sauce.event": 4,
+        "com.alexthw.sauce.common.recipe": 4,
+        "com.alexthw.sauce.common.item": 4,
+        "com.alexthw.sauce.client": 3,
+        "com.alexthw.sauce.common.recipe.jei": 3,
+        "com.alexthw.sauce.common.entity": 3,
+        "com.alexthw.sauce.api": 3,
+        "com.alexthw.sauce.common.mob_effect": 2,
+        "com.alexthw.sauce.api.item.components": 2,
+        "com.alexthw.sauce.registry": 2,
+        "com.alexthw.sauce.documentation": 1,
+        "com.alexthw.sauce.common.glyphs": 1,
+        "com.alexthw.sauce.api.spell_style": 1
+      },
+      "interesting_classes": {
+        "config": [
+          "com/alexthw/sauce/SauceConfig"
+        ],
+        "events": [
+          "com/alexthw/sauce/mixin/TurretTileMixin",
+          "com/alexthw/sauce/mixin/SourcelinkTileMixin",
+          "com/alexthw/sauce/mixin/SpellSchoolAccessor",
+          "com/alexthw/sauce/mixin/LivingEntityMixin",
+          "com/alexthw/sauce/mixin/JarTileMixin",
+          "com/alexthw/sauce/mixin/TurretAccessor",
+          "com/alexthw/sauce/mixin/EntityMixin",
+          "com/alexthw/sauce/mixin/SplitterRelayTileMixin",
+          "com/alexthw/sauce/mixin/EntityOrbitMixin",
+          "com/alexthw/sauce/mixin/ImbuementChamberTileMixin",
+          "com/alexthw/sauce/mixin/RelayTileMixin",
+          "com/alexthw/sauce/mixin/DocumentationMixin",
+          "com/alexthw/sauce/event/GenericEventHandler",
+          "com/alexthw/sauce/event/AttributeEventHandler",
+          "com/alexthw/sauce/event/ClientEventHandler",
+          "com/alexthw/sauce/event/DamageEventHandler",
+          "com/alexthw/sauce/api/WrappedExtractedItemHandler"
+        ],
+        "recipes": [
+          "com/alexthw/sauce/common/recipe/jei/JeiSaucePlugin",
+          "com/alexthw/sauce/common/recipe/jei/ElementalUpgradeRecipeCategory",
+          "com/alexthw/sauce/common/recipe/jei/CharmChargingRecipeCategory",
+          "com/alexthw/sauce/common/recipe/CharmChargingRecipe",
+          "com/alexthw/sauce/common/recipe/ElementalArmorRecipe"
+        ],
+        "blocks": [
+          "com/alexthw/sauce/common/block/DynamicSourceJarTileValve",
+          "com/alexthw/sauce/common/block/DynamicSourceJarTile",
+          "com/alexthw/sauce/common/block/FocusEnhancedSpellTurret",
+          "com/alexthw/sauce/common/block/SourceJarValve",
+          "com/alexthw/sauce/common/block/SourceJarFrame",
+          "com/alexthw/sauce/common/block/FocusEnhancedSpellTurretTile",
+          "com/alexthw/sauce/common/block/SourceJarCore"
+        ],
+        "entities": [
+          "com/alexthw/sauce/common/entity/FollowOwnerGoal",
+          "com/alexthw/sauce/common/entity/ThrallTargetGoal",
+          "com/alexthw/sauce/common/entity/EnthrallUtil"
+        ],
+        "items": [
+          "com/alexthw/sauce/common/item/SchoolCasterTome",
+          "com/alexthw/sauce/common/item/ExampleCosmetic",
+          "com/alexthw/sauce/common/item/NecroEssence",
+          "com/alexthw/sauce/api/item/AbstractCharm",
+          "com/alexthw/sauce/api/item/ISchoolProvider",
+          "com/alexthw/sauce/api/item/ISchoolFocus",
+          "com/alexthw/sauce/api/item/IElementalArmor",
+          "com/alexthw/sauce/api/item/ISchoolBangle",
+          "com/alexthw/sauce/api/item/components/SchoolCasterTomeData",
+          "com/alexthw/sauce/api/item/components/CharmData",
+          "com/alexthw/sauce/api/item/SpellPrismLens"
+        ]
+      },
+      "assets_by_ns": {
+        "ars_nouveau": {
+          "textures": 5
+        },
+        "sauce": {
+          "textures": 17,
+          "models": 9,
+          "blockstates": 3,
+          "lang": 2,
+          "sounds.json": 1
+        }
+      },
+      "data_by_ns": {
+        "ars_nouveau": {
+          "tags": 2
+        },
+        "sauce": {
+          "tags": 5,
+          "banner_pattern": 1
+        }
+      },
+      "recipe_types": {},
+      "lang_en_us_keys": 74,
+      "blockstate_ids_sample": [
+        "sauce:source_fluid_block",
+        "sauce:source_jar_core",
+        "sauce:source_jar_frame"
+      ],
+      "blockstate_count": 3,
+      "item_ids_sample": [
+        "sauce:anima_essence",
+        "sauce:glyph_test",
+        "sauce:source_fluid_bucket",
+        "sauce:source_jar_core",
+        "sauce:source_jar_frame",
+        "sauce:source_jar_valve",
+        "sauce:star_hat"
+      ],
+      "item_count": 7,
+      "icon_candidates": [],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "starbunclemania-1.21.1-1.5.9.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/starbunclemania-1.21.1-1.5.9.jar",
+  "size_bytes": 726370,
+  "sha512": "271648189405894a96da2a292b2a5403f96aa293a694ebee513c1b26f5688dcf7e7300ecf0bf650a7ff8750a4322e543093445760e517547dc8655dbc166b4d2",
+  "asset_policy": "ARR_USE_JAR"
+}

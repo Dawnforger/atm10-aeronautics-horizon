@@ -1,0 +1,67 @@
+{
+  "type": "rechiseledcreate:chiseling",
+  "source_family": "rechiseled:diorite",
+  "overwrite": false,
+  "entries": [
+    {
+      "block": "create:cut_diorite",
+      "connecting_block": null,
+      "slab": "create:cut_diorite_slab",
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": "create:cut_diorite_stairs",
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:cut_diorite_bricks",
+      "connecting_block": null,
+      "slab": "create:cut_diorite_brick_slab",
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": "create:cut_diorite_brick_stairs",
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:layered_diorite",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:diorite_pillar",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:polished_cut_diorite",
+      "connecting_block": "rechiseledcreate:diorite_cut_polished_connecting",
+      "slab": "create:polished_cut_diorite_slab",
+      "slab_halves": 1,
+      "connecting_slab": "rechiseledcreate:diorite_cut_polished_slab_connecting",
+      "connecting_slab_halves": 1,
+      "stairs": "create:polished_cut_diorite_stairs",
+      "connecting_stairs": "rechiseledcreate:diorite_cut_polished_stairs_connecting"
+    },
+    {
+      "block": "create:small_diorite_bricks",
+      "connecting_block": "rechiseledcreate:diorite_cut_small_brick_connecting",
+      "slab": "create:small_diorite_brick_slab",
+      "slab_halves": 1,
+      "connecting_slab": "rechiseledcreate:diorite_cut_small_brick_slab_connecting",
+      "connecting_slab_halves": 1,
+      "stairs": "create:small_diorite_brick_stairs",
+      "connecting_stairs": "rechiseledcreate:diorite_cut_small_brick_stairs_connecting"
+    }
+  ]
+}

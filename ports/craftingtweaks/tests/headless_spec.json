@@ -1,0 +1,84 @@
+{
+  "mod_id": "craftingtweaks",
+  "namespaces": [
+    "craftingtweaks"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "craftingtweaks status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Crafting Tweaks: mode=default"
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks debug"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Crafting Tweaks debug mode: true"
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks debug"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Crafting Tweaks debug mode: false"
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks mode hotkeys"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Crafting Tweaks mode set to: hotkeys"
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks mode default"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Crafting Tweaks mode set to: default"
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks denylist add minecraft:glowstone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Added minecraft:glowstone to compress denylist."
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks denylist"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:glowstone"
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks denylist remove minecraft:glowstone"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Removed minecraft:glowstone from compress denylist."
+    },
+    {
+      "action": "command",
+      "cmd": "craftingtweaks grids"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:crafting (3x3, on)"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*craftingtweaks",
+    "panicked at.*craftingtweaks"
+  ]
+}

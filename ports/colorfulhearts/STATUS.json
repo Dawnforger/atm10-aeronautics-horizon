@@ -1,0 +1,18 @@
+{
+  "port_id": "colorfulhearts",
+  "pkg_id": "colorfulhearts",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 85,
+  "tests_summary": "17 logic tests + 8 FakeHost SDK tests passed; build_content (114 assets, 236 baked sprites) and cargo-horizon-mod build+check OK (165164 bytes, SHA-256 e8f5f327e71e4b27dc64a73b03c9d75743f06cd62c23b770709526301531dbf2)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/colorfulhearts.hmod",
+  "gaps": [
+    "PlayerTabOverlayMixin / TabHeartRenderer: Horizon 0342a42 has no hook to replace Tab-list scoreboard health hearts (tab_list_latency_draw only covers the latency column).",
+    "Custom non-default hex colors use multiplicative GuiDraw::Texture tinting over extracted base PNGs rather than runtime Photoshop Overlay + Screen atlas synthesis; all default palettes (health, absorption, poisoned, withered, frozen) are pre-baked with exact upstream Overlay + Screen math.",
+    "Upstream ColorSelectionScreen GUI replaced by Horizon native Options -> Mods SettingSpec::toggle/color widgets and /colorfulhearts commands.",
+    "Upstream third-party compat mixins (AppleSkin, FarmersDelight, OverflowingBars, Undergarden) and NeoForge HeartRegistry/HeartRender Java addon events have no Horizon equivalent.",
+    "horizon-mod-vocab current_phase() defaults to ModPhase::Packages in external FakeHost unit tests (dispatch_scope is private), so config_files/play_local_sound/chat_line are guarded with access_allowed() (always true in runtime World/Setup/Config)."
+  ]
+}

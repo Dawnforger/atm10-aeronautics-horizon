@@ -1,0 +1,16 @@
+The Aether (Horizon 26.4.1 Port)
+==================================
+
+Upstream Mod: The Aether (aether 1.5.10 for NeoForge 1.21.1)
+Authors: AlphaMode, baguchi, bconlon, Blodhgarm, Burning Cactus, Drullkus,
+         Hugo Payn, Jaryt, Katie 'Oz' Payn, quek, Raptor, reetam, RENREN, sunsette
+URL: https://modrinth.com/mod/aether
+Upstream License: Assets: All Rights Reserved; Code: LGPL-3.0
+
+Asset Policy (ARR_USE_JAR):
+  - NO upstream textures, models, sounds, lang files, blockstates, fonts,
+    particles, or shaders are copied into `mod/assets/` or the `.hmod`.
+  - Clients layer `assets/aether` and `assets/minecraft/atlases` directly from
+    the player's local `aether-1.21.1-1.5.10-neoforge.jar` via `[[jar]]` in
+    `mod/horizon-mod.toml` (SHA-512 verified).
+  - All Rust simulation code is a clean-room Horizon 26.4.1 port.

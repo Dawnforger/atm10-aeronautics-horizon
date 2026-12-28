@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GLG",
+    "LBL",
+    "GLG"
+  ],
+  "key": {
+    "G": "minecraft:glowstone_dust",
+    "L": "minecraft:sea_lantern",
+    "B": "xycraft_machines:machine_base"
+  },
+  "result": {
+    "id": "xycraft_machines:light_field",
+    "count": 1
+  }
+}

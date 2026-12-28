@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "create:redstone_link",
+    "B": "create:brass_casing",
+    "C": "create:electron_tube",
+    "T": "create:transmitter",
+    "P": "create:precision_mechanism"
+  },
+  "pattern": [
+    " A ",
+    "TBP",
+    " C "
+  ],
+  "result": {
+    "id": "aeroworks:control_desk",
+    "count": 1
+  }
+}

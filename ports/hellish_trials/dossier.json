@@ -1,0 +1,43 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "hellish_trials",
+    "displayName": "Hellish Trials",
+    "version": "1.0.5",
+    "license": "ARR",
+    "authors": "Aureljz, Kaapre",
+    "description": "Generates unique Trial Chambers in the Nether dimension!",
+    "dependencies": [
+      "architectury"
+    ]
+  },
+  "total_classes": 3,
+  "top_packages": {
+    "architectury_inject_hellish_trials_common_976cd9e36d69456c8bd120db90076452_1e308c51c28e343db99be772bc8bcd496c15562608f04195118e036b0f1c122dhellish_trialscommon105devjar": 1,
+    "net.aurelj": 1,
+    "net.aurelj.neoforge": 1
+  },
+  "interesting_classes": {},
+  "assets_by_ns": {},
+  "data_by_ns": {
+    "hellish_trials": {
+      "structure": 47,
+      "loot_table": 9,
+      "worldgen": 9,
+      "tags": 1
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "HellishTrials-neoforge-1.0.5.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/HellishTrials-neoforge-1.0.5.jar",
+  "size_bytes": 581988,
+  "sha512": "1a8034fab1a8e8240fcf69eed2d65428ea2a20bb4da51cba9104a8bc267cb70de3472014b1c74a351755fd9f8ce8c70c51629387f5c587ad38344855aee1529e",
+  "asset_policy": "ARR_USE_JAR"
+}

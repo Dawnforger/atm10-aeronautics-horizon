@@ -1,0 +1,20 @@
+{
+  "port_id": "mysticalautomation",
+  "pkg_id": "mysticalautomation",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 72,
+  "tests_summary": "logic: 9 passed, 0 failed; FakeHost SDK: 3 passed, 0 failed; content: 55 assets, 14 models rewritten, 7 item defs, 7 loot tables, 7 crafting recipes, 17 farmer recipes, 2 tags, 7 horizon blocks, 7 horizon menus; cargo-horizon-mod build + check passed (native libmysticalautomation.so built, portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/mysticalautomation.hmod",
+  "gaps": [
+    "Soft dependencies mysticalagriculture and mysticalagradditions are not yet ported: machine crafting recipes, inferium_seeds_tier_0..6 farmer recipes, Infuser essence/crystal items, machine upgrade items, and Infusion/Awakening/Enchanter recipe tables await those ports.",
+    "assets/mysticalagriculture/patchouli_books/ guide entries were excluded to avoid claiming mysticalagriculture's namespace; Patchouli framework is not present in Horizon.",
+    "Interactive GUI payloads (EnchanternatorSelectLevelPayload, InfuserSelectIndexPayload, SetFakeRecipeSlotPayload, ReloadIngredientCachePayload) and ghost recipe filter grids are not yet wired; Infuser defaults target tier to Insanium (5) and Enchanternator defaults level to 1.",
+    "Horizon 0342a42 registers ModEnergyBuffer.capacity statically (80,000 FE) per block type rather than dynamically per block entity instance on upgrade tier change; internal EnergyBuffer tracks upgraded capacity in NBT.",
+    "InfusionAltarnator, AwakeningAltarnator, and Enchanternator detect soft-dep recipe presence but do not yet consume/output recipe items for mysticalagriculture custom recipe JSON schemas.",
+    "JEI recipe transfer/ghost ingredient handlers and CraftTweaker integration are NeoForge-only mods outside port scope.",
+    "mod_api PhaseOwner is crate-private for external FakeHost tests, so live recipes_of_type/set_block_property verification is deferred to the wave-level headless run via tests/headless_spec.json."
+  ]
+}

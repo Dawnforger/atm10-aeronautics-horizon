@@ -1,0 +1,67 @@
+{
+  "mod_id": "betteradvancements",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5ebe8d915f7b/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false\",\"[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='[Better Advancements] v0.4.3-alpha.1' matched=True seen=['[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained', '[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] Configuration (16 options):\",\"  default_uncompleted_icon_color = #FFFFFF\",\"  default_uncompleted_title_color = #0489C1\",\"  default_completed_icon_color = #DBA213\",\"  default_completed_title_color = #DBA213\",\"  do_advancements_background_fade = true\",\"  show_debug_coor"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='default_completed_icon_color = #DBA213' matched=True seen=['  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained', '[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] Set ui_scaling = 75\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='Set ui_scaling = 75' matched=True seen=['  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained', '[Better Advancements] v0.4.3-alpha.1 | criteria=Default shift=false lines=Elbow scale=100% fade=true alpha_tabs=false above_only=false inv_btn=false debug=false']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] lines = Direct\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='lines = Direct' matched=True seen=['  default_completed_icon_color = #DBA213', '  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):', '[Better Advancements] Tracked: 1 completed, 0 in progress, 1 criteria obtained']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Better Advancements] 0 matching advancements (completed=1, in_progress=0, detail=Default)\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='[Better Advancements]' matched=True seen=['  default_completed_title_color = #DBA213', '  default_completed_icon_color = #DBA213', '  default_uncompleted_title_color = #0489C1', '  default_uncompleted_icon_color = #FFFFFF', '[Better Advancements] Configuration (16 options):']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Couldn't load tag minecraft:bypasses_resistance as it is missing following references: utilitarian:drit, utilitarian:grrass\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor, utilitarian:drit, utilitarian:grrass\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 365.293199ms\nHorizon: network recipes key: mods=9ca9f4 features=3e7837 packs=3377ff resources=2bb6c7 defaults=a331be recipes=fc2fe0\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 426.820639ms\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}\nHorizon: a native mod's command was left out: `simplemagnets range <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range items <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range xp <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets items <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets xp <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter add <item>`: `<item>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil range <integer> <integer> <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil show_range <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: network recipes key: mods=bdd702 features=897da3 packs=65e031 resources=3e99b5 defaults=8673e9 recipes=2ceb05\nHorizon: the network recipes are built (139 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}",
+  "elapsed_s": 6.51
+}

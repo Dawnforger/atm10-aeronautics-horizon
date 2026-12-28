@@ -1,0 +1,7 @@
+{
+  "template": "minecraft:oak_leaves",
+  "properties": {
+    "occludes": false
+  },
+  "item": true
+}

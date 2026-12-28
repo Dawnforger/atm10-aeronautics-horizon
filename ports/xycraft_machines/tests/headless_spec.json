@@ -1,0 +1,56 @@
+{
+  "mod_id": "xycraft_machines",
+  "namespaces": [
+    "xycraft_machines"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s xycraft_machines:aluminum_wrench 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s xycraft_machines:flare_rod 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 xycraft_machines:light_field"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_machines status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[xycraft_machines] light_fields="
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_machines extractor list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "27 extractor recipes"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_machines tank form 0 64 0 4 4 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "capacity=64000 mB"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft_machines cell -5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "stored=495/500"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*xycraft_machines",
+    "panicked at.*xycraft_machines"
+  ]
+}

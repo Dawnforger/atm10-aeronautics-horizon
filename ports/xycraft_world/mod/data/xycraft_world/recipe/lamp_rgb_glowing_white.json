@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "RGB",
+    "GLG",
+    " W "
+  ],
+  "key": {
+    "R": "xycraft_world:xychorium_gem_red",
+    "G": "xycraft_world:xychorium_gem_green",
+    "B": "xycraft_world:xychorium_gem_blue",
+    "L": "minecraft:redstone_lamp",
+    "W": "xycraft_world:xychorium_gem_light"
+  },
+  "result": {
+    "id": "xycraft_world:lamp_rgb_glowing_white",
+    "count": 4
+  }
+}

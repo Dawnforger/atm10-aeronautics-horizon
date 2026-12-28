@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "potionsmaster:ore_powder",
+  "ingredients": [
+    "potionsmaster:pestle",
+    "potionsmaster:tile_mortar",
+    "minecraft:glowstone",
+    "potionsmaster:ender_powder",
+    "#c:ores/nickel"
+  ],
+  "result": {
+    "id": "potionsmaster:nickel_oresight_powder",
+    "count": 1
+  }
+}

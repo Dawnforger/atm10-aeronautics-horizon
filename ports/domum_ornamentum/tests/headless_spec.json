@@ -1,0 +1,105 @@
+{
+  "mod_id": "domum_ornamentum",
+  "namespaces": [
+    "domum_ornamentum"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "do info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocks=100"
+    },
+    {
+      "action": "command",
+      "cmd": "do groups"
+    },
+    {
+      "action": "assert_message",
+      "contains": "panel(15)"
+    },
+    {
+      "action": "command",
+      "cmd": "do variants domum_ornamentum:fancy_door"
+    },
+    {
+      "action": "assert_message",
+      "contains": "creeper"
+    },
+    {
+      "action": "command",
+      "cmd": "do recipe panel_boss"
+    },
+    {
+      "action": "assert_message",
+      "contains": "variant=boss"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s domum_ornamentum:architectscutter 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "domum_ornamentum:architectscutter",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @s domum_ornamentum:framed_light 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "domum_ornamentum:framed_light",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 domum_ornamentum:architectscutter"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:architectscutter"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 100 0 domum_ornamentum:white_floating_carpet"
+    },
+    {
+      "action": "assert_block",
+      "x": 1,
+      "y": 100,
+      "z": 0,
+      "contains": "domum_ornamentum:white_floating_carpet"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s minecraft:spruce_planks 2"
+    },
+    {
+      "action": "command",
+      "cmd": "do set 0 minecraft:spruce_planks"
+    },
+    {
+      "action": "assert_message",
+      "contains": "spruce_planks"
+    },
+    {
+      "action": "command",
+      "cmd": "do cut domum_ornamentum:panel_boss 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "domum_ornamentum:panel",
+      "min": 4
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*domum_ornamentum",
+    "panicked at.*domum_ornamentum"
+  ]
+}

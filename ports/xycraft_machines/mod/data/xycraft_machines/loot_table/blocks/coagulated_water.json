@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xycraft_machines:coagulated_water"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "xycraft_machines:blocks/coagulated_water"
+}

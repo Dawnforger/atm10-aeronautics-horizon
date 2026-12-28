@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "herbsandharvest:aged_cheddar"
+  ],
+  "result": {
+    "id": "herbsandharvest:cheddar_wedge",
+    "count": 4
+  }
+}

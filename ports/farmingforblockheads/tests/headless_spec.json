@@ -1,0 +1,45 @@
+{
+  "mod_id": "farmingforblockheads",
+  "namespaces": [
+    "farmingforblockheads"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ffb info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "market_listings=68"
+    },
+    {
+      "action": "command",
+      "cmd": "ffb config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "feedingTroughRange=8"
+    },
+    {
+      "action": "command",
+      "cmd": "ffb market"
+    },
+    {
+      "action": "assert_message",
+      "contains": "12 listings"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s farmingforblockheads:green_fertilizer 4"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 farmingforblockheads:market"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*farmingforblockheads",
+    "panicked at.*farmingforblockheads",
+    "Part is attached twice"
+  ]
+}

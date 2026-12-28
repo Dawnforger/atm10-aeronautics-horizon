@@ -1,0 +1,51 @@
+{
+  "mod_id": "pylons",
+  "namespaces": [
+    "pylons"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "pylons info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Pylons 5.4.2"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p pylons:expulsion_pylon 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:expulsion_pylon",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p pylons:potion_filter 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "pylons:potion_filter",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 pylons:protection_pylon"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 100, 0],
+      "block": "pylons:protection_pylon"
+    },
+    {
+      "action": "command",
+      "cmd": "pylons list"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*pylons",
+    "panicked at.*pylons"
+  ]
+}

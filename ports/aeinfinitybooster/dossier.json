@@ -1,0 +1,74 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "aeinfinitybooster",
+    "displayName": "AEInfinityBooster",
+    "version": "1.21.1-1.0.0.58",
+    "license": "GNU Lesser General Public License",
+    "authors": "Hexeption",
+    "description": "Adds Infinite Range Card and Dimension Card to AE2",
+    "dependencies": [
+      "ae2"
+    ]
+  },
+  "total_classes": 15,
+  "top_packages": {
+    "uk.co.hexeption.aeinfinitybooster.mixins": 6,
+    "uk.co.hexeption.aeinfinitybooster.setup": 2,
+    "uk.co.hexeption.aeinfinitybooster": 2,
+    "uk.co.hexeption.aeinfinitybooster.item": 2,
+    "uk.co.hexeption.aeinfinitybooster.datagen": 2,
+    "uk.co.hexeption.aeinfinitybooster.config": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "uk/co/hexeption/aeinfinitybooster/mixins/MixinWirelessTerminalMenuHost",
+      "uk/co/hexeption/aeinfinitybooster/mixins/MixinWirelessMenu",
+      "uk/co/hexeption/aeinfinitybooster/mixins/MixinWirelessBlockEntity",
+      "uk/co/hexeption/aeinfinitybooster/mixins/MixinWirelessAccessPointScreen",
+      "uk/co/hexeption/aeinfinitybooster/mixins/MixinRestrictedInputSlot"
+    ],
+    "block_entities": [
+      "uk/co/hexeption/aeinfinitybooster/mixins/MixinWirelessBlockEntity"
+    ],
+    "items": [
+      "uk/co/hexeption/aeinfinitybooster/setup/ModItems",
+      "uk/co/hexeption/aeinfinitybooster/item/InfinityCard",
+      "uk/co/hexeption/aeinfinitybooster/item/DimensionCard"
+    ],
+    "config": [
+      "uk/co/hexeption/aeinfinitybooster/config/AEInfinityBoosterConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "aeinfinitybooster": {
+      "lang": 11,
+      "models": 2,
+      "textures": 2
+    }
+  },
+  "data_by_ns": {
+    "aeinfinitybooster": {
+      "advancement": 2,
+      "recipe": 2
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 2
+  },
+  "lang_en_us_keys": 4,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "aeinfinitybooster:dimension_card",
+    "aeinfinitybooster:infinity_card"
+  ],
+  "item_count": 2,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "aeinfinitybooster-neoforge-1.21.1-1.0.0.58.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/aeinfinitybooster-neoforge-1.21.1-1.0.0.58.jar",
+  "size_bytes": 30454,
+  "sha512": "3e09e02562d4764829f9bd106367e550b847407e1edadb9f88cb7f1bf62c3cb2c19ded43aaf3f67a8dfd833b44eb80e34ca06c0d7871e9a9ad1d67ea608057ce",
+  "asset_policy": "ARR_USE_JAR"
+}

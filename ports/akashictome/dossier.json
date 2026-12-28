@@ -1,0 +1,67 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "akashictome",
+    "displayName": "Akashic Tome",
+    "version": "${file.jarVersion}",
+    "license": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License",
+    "authors": "Vazkii, MoreThanHidden, Uraneptus",
+    "issueTrackerURL": "https://github.com/Vazkii/AkashicTome",
+    "description": "The book to end all books.",
+    "dependencies": []
+  },
+  "total_classes": 17,
+  "top_packages": {
+    "vazkii.akashictome": 7,
+    "vazkii.akashictome.network": 3,
+    "vazkii.akashictome.client": 3,
+    "vazkii.akashictome.proxy": 2,
+    "vazkii.akashictome.data_components": 2
+  },
+  "interesting_classes": {
+    "events": [
+      "vazkii/akashictome/MorphingHandler",
+      "vazkii/akashictome/ConfigHandler",
+      "vazkii/akashictome/network/NetworkHandler",
+      "vazkii/akashictome/client/HUDHandler"
+    ],
+    "config": [
+      "vazkii/akashictome/ConfigHandler"
+    ],
+    "network": [
+      "vazkii/akashictome/network/MessageMorphTome",
+      "vazkii/akashictome/network/MessageUnmorphTome",
+      "vazkii/akashictome/network/NetworkHandler"
+    ]
+  },
+  "assets_by_ns": {
+    "akashictome": {
+      "lang": 10,
+      "textures": 2,
+      "models": 1
+    }
+  },
+  "data_by_ns": {
+    "akashictome": {
+      "recipe": 2
+    }
+  },
+  "recipe_types": {
+    "akashictome:attachment": 1,
+    "minecraft:crafting_shapeless": 1
+  },
+  "lang_en_us_keys": 11,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "akashictome:tome"
+  ],
+  "item_count": 1,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "AkashicTome-1.8-30.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/AkashicTome-1.8-30.jar",
+  "size_bytes": 50256,
+  "sha512": "c0061c263e1d701e71a75355c3db11c9a975dd1e47da0fe6592973bf12d4f5b44aa476f5daaeec42a3146a8d94fe96f1d57f1a4e37dcd18357e4d752b1a194bb",
+  "asset_policy": "ARR_USE_JAR"
+}

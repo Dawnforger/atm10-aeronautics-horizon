@@ -1,0 +1,56 @@
+{
+  "mod_id": "ars_elemental",
+  "namespaces": [
+    "ars_elemental"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ars_elemental status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "effects=15"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_elemental focus fire greater"
+    },
+    {
+      "action": "assert_message",
+      "contains": "discount=25%"
+    },
+    {
+      "action": "command",
+      "cmd": "ars_elemental shield 3 120"
+    },
+    {
+      "action": "assert_message",
+      "contains": "chance=75%"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ars_elemental:fire_focus 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 ars_elemental:everfull_urn"
+    },
+    {
+      "action": "command",
+      "cmd": "effect give @p ars_elemental:hellfire 5 0"
+    },
+    {
+      "action": "command",
+      "cmd": "say headless_probe_ars_elemental_ok"
+    },
+    {
+      "action": "assert_message",
+      "contains": "headless_probe_ars_elemental_ok"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ars_elemental",
+    "panicked at.*ars_elemental"
+  ]
+}

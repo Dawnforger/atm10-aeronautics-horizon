@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    "RBR",
+    "III"
+  ],
+  "key": {
+    "F": "minecraft:flint_and_steel",
+    "R": "minecraft:redstone",
+    "B": "xycraft_machines:machine_base",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "xycraft_machines:ignition_plate",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "cobblegengalore:block/iron_bottom",
+    "top": "cobblegengalore:block/iron_top",
+    "side": "cobblegengalore:block/iron_side"
+  }
+}

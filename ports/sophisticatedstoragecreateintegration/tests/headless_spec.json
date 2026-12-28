@@ -1,0 +1,69 @@
+{
+  "mod_id": "sophisticatedstoragecreateintegration",
+  "namespaces": [
+    "sophisticatedstoragecreateintegration"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ssci status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ssci v0.1.23"
+    },
+    {
+      "action": "command",
+      "cmd": "ssci check sophisticatedstorage:iron_chest"
+    },
+    {
+      "action": "assert_message",
+      "contains": "chest_transformer=true"
+    },
+    {
+      "action": "command",
+      "cmd": "ssci transform north left left_right clockwise_90"
+    },
+    {
+      "action": "assert_message",
+      "contains": "facing=west chest_type=right"
+    },
+    {
+      "action": "command",
+      "cmd": "ssci mount 10 1 2 3 sophisticatedstorage:limited_barrel_2"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mounted_limited_barrel"
+    },
+    {
+      "action": "command",
+      "cmd": "ssci openness 10 1 2 3 true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "open=true"
+    },
+    {
+      "action": "command",
+      "cmd": "ssci safenbt 10 1 2 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "storageWrapper"
+    },
+    {
+      "action": "command",
+      "cmd": "ssci unmount 10 1 2 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ssci unmounted"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*sophisticatedstoragecreateintegration",
+    "panicked at.*sophisticatedstoragecreateintegration",
+    "Part is attached twice"
+  ]
+}

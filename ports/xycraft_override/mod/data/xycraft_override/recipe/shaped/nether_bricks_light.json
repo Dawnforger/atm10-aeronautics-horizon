@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "1": "xycraft_world:xychorium_gem_light",
+    "2": "minecraft:nether_bricks"
+  },
+  "pattern": [
+    "12",
+    "21"
+  ],
+  "result": {
+    "count": 2,
+    "id": "xycraft_override:nether_bricks_light"
+  }
+}

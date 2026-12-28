@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:magma_block",
+  "properties": {
+    "hardness": 2.0,
+    "light": 6,
+    "sounds": "minecraft:magma_block"
+  },
+  "item": true
+}

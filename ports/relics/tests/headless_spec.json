@@ -1,0 +1,76 @@
+{
+  "mod_id": "relics",
+  "namespaces": [
+    "relics"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "relics list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Relics (20):"
+    },
+    {
+      "action": "command",
+      "cmd": "relics give relics:leafy_mantle"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Leafy Mantle"
+    },
+    {
+      "action": "command",
+      "cmd": "relics info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Level 0/20"
+    },
+    {
+      "action": "command",
+      "cmd": "relics level set 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "level set to 5/20"
+    },
+    {
+      "action": "command",
+      "cmd": "relics experience add 1000"
+    },
+    {
+      "action": "assert_message",
+      "contains": "gained 1000 XP"
+    },
+    {
+      "action": "command",
+      "cmd": "relics reroll"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Rerolled Leafy Mantle stats"
+    },
+    {
+      "action": "command",
+      "cmd": "relics reset"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Reset Leafy Mantle abilities"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s relics:cooked_meatball 2"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s relics:relic_experience_bottle 1"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*relics",
+    "panicked at.*relics"
+  ]
+}

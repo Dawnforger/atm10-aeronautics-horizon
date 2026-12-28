@@ -1,0 +1,53 @@
+{
+  "mod_id": "xycraft_core",
+  "namespaces": [
+    "xycraft_core",
+    "xycraft"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "xycraft info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[xycraft_core] paradigm=Xynergy"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft systems xycraft_core:janitor enabled"
+    },
+    {
+      "action": "assert_message",
+      "contains": "System xycraft_core:janitor is enabled"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft systems xycraft_core:janitor frequency 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "frequency set to 5t"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p xycraft_core:errored 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Gave 1"
+    },
+    {
+      "action": "command",
+      "cmd": "xycraft config paradigm Neo"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Energy paradigm set to Neo"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*xycraft_core",
+    "panicked at.*xycraft_core"
+  ]
+}

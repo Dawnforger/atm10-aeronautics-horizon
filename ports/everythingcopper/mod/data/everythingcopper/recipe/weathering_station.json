@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:copper_ingot",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    "# #",
+    "W W",
+    "WWW"
+  ],
+  "result": {
+    "id": "everythingcopper:weathering_station",
+    "count": 1
+  }
+}

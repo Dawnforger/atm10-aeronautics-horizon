@@ -1,0 +1,13 @@
+{
+  "title": "itemGroup.create_aquatic_ambitions",
+  "icon": "create_aquatic_ambitions:mechanical_conduit",
+  "items": [
+    "create_aquatic_ambitions:prismarine_alloy_block",
+    "create_aquatic_ambitions:mechanical_conduit",
+    "create_aquatic_ambitions:prismarine_alloy",
+    "create_aquatic_ambitions:prismarine_alloy_rod",
+    "create_aquatic_ambitions:calcium_rich_powder",
+    "create_aquatic_ambitions:spiky_shell",
+    "create_aquatic_ambitions:suspicious_rock"
+  ]
+}

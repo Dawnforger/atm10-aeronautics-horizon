@@ -1,0 +1,65 @@
+{
+  "mod_id": "ae2importexportcard",
+  "namespaces": [
+    "ae2importexportcard",
+    "ae2"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p ae2importexportcard:import_card 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ae2importexportcard:export_card 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ae2importexportcard:block_picker_card 1"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Import Card"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec import slot 0 true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "import slot 0 = on"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec export slot 1 32"
+    },
+    {
+      "action": "assert_message",
+      "contains": "export slot 1 target = 32"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec picker amount 16"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Block Picker amount: 16"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2iec config show"
+    },
+    {
+      "action": "assert_message",
+      "contains": "allow_energy_export=true"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ae2importexportcard",
+    "panicked at.*ae2importexportcard"
+  ]
+}

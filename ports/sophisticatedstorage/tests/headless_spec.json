@@ -1,0 +1,74 @@
+{
+  "mod_id": "sophisticatedstorage",
+  "namespaces": [
+    "sophisticatedstorage"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "sophisticatedstorage info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "59 blocks"
+    },
+    {
+      "action": "command",
+      "cmd": "sophisticatedstorage tiers"
+    },
+    {
+      "action": "assert_message",
+      "contains": "netherite=132(5u)"
+    },
+    {
+      "action": "command",
+      "cmd": "sophisticatedstorage capacity netherite 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "x160"
+    },
+    {
+      "action": "command",
+      "cmd": "sophisticatedstorage tool mode lock"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mode set to lock"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 100 0 sophisticatedstorage:limited_iron_barrel_1"
+    },
+    {
+      "action": "command",
+      "cmd": "sophisticatedstorage limited deposit 0 100 0 minecraft:cobblestone 500"
+    },
+    {
+      "action": "assert_message",
+      "contains": "accepted=500"
+    },
+    {
+      "action": "command",
+      "cmd": "sophisticatedstorage upgrade 0 100 0 sophisticatedstorage:iron_to_diamond_tier_upgrade"
+    },
+    {
+      "action": "assert_message",
+      "contains": "limited_diamond_barrel_1"
+    },
+    {
+      "action": "command",
+      "cmd": "sophisticatedstorage inspect 0 100 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:cobblestone x500"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*sophisticatedstorage",
+    "panicked at.*sophisticatedstorage",
+    "Part is attached twice",
+    "refused.*sophisticatedstorage"
+  ]
+}

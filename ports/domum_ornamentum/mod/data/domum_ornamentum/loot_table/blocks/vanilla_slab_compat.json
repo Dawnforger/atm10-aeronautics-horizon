@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "add": false,
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "domum_ornamentum:vanilla_slab_compat",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2.0,
+              "type": "minecraft:set_count"
+            }
+          ],
+          "name": "domum_ornamentum:vanilla_slab_compat"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "domum_ornamentum:blocks/vanilla_slab_compat"
+}

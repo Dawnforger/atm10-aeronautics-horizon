@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " N ",
+    "CRC",
+    "CRC"
+  ],
+  "key": {
+    "N": "minecraft:gold_nugget",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "starbunclemania:star_battery",
+    "count": 1
+  }
+}

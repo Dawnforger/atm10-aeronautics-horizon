@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RGR",
+    "EBE",
+    "RGR"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "G": "minecraft:experience_bottle",
+    "E": "minecraft:ender_eye",
+    "B": "sophisticatedbackpacks:pump_upgrade"
+  },
+  "result": {
+    "id": "sophisticatedbackpacks:xp_pump_upgrade",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "pylons:harvesting",
+  "block": "minecraft:nether_wart",
+  "output": {
+    "id": "minecraft:nether_wart",
+    "count": 3
+  }
+}

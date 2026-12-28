@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mss:large_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 996503632,
+    "spacing": 231,
+    "separation": 158,
+    "horizon:min_distance_from_world_origin": 250
+  }
+}

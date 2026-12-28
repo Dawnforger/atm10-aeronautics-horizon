@@ -1,0 +1,5 @@
+{
+  "template": "minecraft:snowball",
+  "item": "livingthings:ostrich_egg",
+  "damage": 1.0
+}

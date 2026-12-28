@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "xycraft_world:aluminum_bricks_cloud_green",
+    "xycraft_world:aluminum_pillar_green",
+    "xycraft_world:aluminum_tiles_cloud_green",
+    "xycraft_world:aluminum_trim_green",
+    "xycraft_world:inverted_bricks_cloud_green",
+    "xycraft_world:inverted_tiles_cloud_green",
+    "xycraft_world:kivi_bricks_cloud_green",
+    "xycraft_world:kivi_pillar_green",
+    "xycraft_world:kivi_tiles_cloud_green",
+    "xycraft_world:kivi_trim_green",
+    "xycraft_world:xychorium_gem_green",
+    "xycraft_world:xychorium_storage_green"
+  ]
+}

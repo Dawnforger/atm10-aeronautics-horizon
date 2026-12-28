@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:amethyst_shard",
+    "E": "minecraft:ender_pearl",
+    "G": "minecraft:emerald"
+  },
+  "pattern": [
+    "DED",
+    "EGE",
+    "DED"
+  ],
+  "result": {
+    "id": "waystones:warp_stone",
+    "count": 1
+  }
+}

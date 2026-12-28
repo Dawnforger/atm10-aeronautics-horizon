@@ -1,0 +1,69 @@
+{
+  "mod_id": "botanypotsmystical",
+  "namespaces": [
+    "botanypotsmystical"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "catalog_crops=154"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical soils"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mysticalagradditions:dragon_egg_crux (+50%)"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical tiers"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mysticalagriculture:5 (val=5): 2400t"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical generate mysticalagriculture:inferium"
+    },
+    {
+      "action": "assert_message",
+      "contains": "\"crop_id\":\"mysticalagriculture:inferium\""
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical resolve mysticalagriculture:diamond 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "#botanypotsmystical:soil/supremium"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical set require_soil_tier false"
+    },
+    {
+      "action": "assert_message",
+      "contains": "require_soil_tier = false"
+    },
+    {
+      "action": "command",
+      "cmd": "botanypotsmystical resolve mysticalagriculture:diamond 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "#botanypots:soil/dirt"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*botanypotsmystical",
+    "panicked at.*botanypotsmystical",
+    "both use the namespace"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "mod_id": "xycraft_world",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-15a189b7ed0d/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":10,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"XyCraft World: 332 blocks, 12 standalone items, 7 ore features, 113 lamp blocks, 43 glass viewers, 11 immortal blocks, 0 atmosphere volumes (ARR_USE_JAR)\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='332 blocks' matched=True seen=['XyCraft World: 332 blocks, 12 standalone items, 7 ore features, 113 lamp blocks, 43 glass viewers, 11 immortal blocks, 0 atmosphere volumes (ARR_USE_JAR)', 'XyCraft World: 332 blocks, 12 standalone items, 7 ore features, 113 lamp blocks, 43 glass viewers, 11 immortal blocks, 0 atmosphere volumes (ARR_USE_JAR)']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"xycraft_world/lamps: 113 blocks (e.g. xycraft_world:lamp_cube_black, xycraft_world:lamp_cube_blue, xycraft_world:lamp_cube_brown, xycraft_world:lamp_cube_cyan)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='xycraft_world/lamps: 113 blocks' matched=True seen=['XyCraft World: 332 blocks, 12 standalone items, 7 ore features, 113 lamp blocks, 43 glass viewers, 11 immortal blocks, 0 atmosphere volumes (ARR_USE_JAR)', 'XyCraft World: 332 blocks, 12 standalone items, 7 ore features, 113 lamp blocks, 43 glass viewers, 11 immortal blocks, 0 atmosphere volumes (ARR_USE_JAR)', 'xycraft_world/lamps: 113 blocks (e.g. xycraft_world:lamp_cube_black, xycraft_world:lamp_cube_blue, xycraft_world:lamp_cube_brown, xycraft_world:lamp_cube_cyan)', 'xycraft_world/lamps: 113 blocks (e.g. xycraft_world:lamp_cube_black, xycraft_world:lamp_cube_blue, xycraft_world:lamp_cube_brown, xycraft_world:lamp_cube_cyan)', 'XyCraft World: 332 blocks, 12 standalone items, 7 ore features, 113 lamp blocks, 43 glass viewers, 11 immortal blocks, 0 atmosphere volumes (ARR_USE_JAR)']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"signal=12 -> normal=12 (tint 0.80), inverted=3 (tint 0.20)\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='normal=12' matched=True seen=['XyCraft World: 332 blocks, 12 standalone items, 7 ore features, 113 lamp blocks, 43 glass viewers, 11 immortal blocks, 0 atmosphere volumes (ARR_USE_JAR)', 'signal=12 -> normal=12 (tint 0.80), inverted=3 (tint 0.20)', 'signal=12 -> normal=12 (tint 0.80), inverted=3 (tint 0.20)', 'xycraft_world/lamps: 113 blocks (e.g. xycraft_world:lamp_cube_black, xycraft_world:lamp_cube_blue, xycraft_world:lamp_cube_brown, xycraft_world:lamp_cube_cyan)', 'XyCraft World: 332 blocks, 12 standalone items, 7 ore features, 113 lamp blocks, 43 glass viewers, 11 immortal blocks, 0 atmosphere volumes (ARR_USE_JAR)']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"signal=12 -> normal=12 (tint 0.80), inverted=3 (tint 0.20)\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='inverted=3' matched=True seen=['signal=12 -> normal=12 (tint 0.80), inverted=3 (tint 0.20)', 'signal=12 -> normal=12 (tint 0.80), inverted=3 (tint 0.20)', 'signal=12 -> normal=12 (tint 0.80), inverted=3 (tint 0.20)', 'xycraft_world/lamps: 113 blocks (e.g. xycraft_world:lamp_cube_black, xycraft_world:lamp_cube_blue, xycraft_world:lamp_cube_brown, xycraft_world:lamp_cube_cyan)', 'XyCraft World: 332 blocks, 12 standalone items, 7 ore features, 113 lamp blocks, 43 glass viewers, 11 immortal blocks, 0 atmosphere volumes (ARR_USE_JAR)']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 4 [item.xycraft_world.aluminum_ingot] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 69, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 69, 2\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon: network recipes key: mods=ec191e features=c2e5ef packs=54e094 resources=4b32f2 defaults=6adcbb recipes=b557b6\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 901.029703ms\nHorizon: live features ready in 1.067739227s\nmod productivetrees: invalid data file data/productivetrees/loot_table/blocks/firecracker_fruit.json skipped: .pools[1].entries[0].name: Unknown minecraft:item minecraft:firework\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/1024b_chemical_storage_part.json: P: unknown item refinedstorage:improved_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/256b_chemical_storage_part.json: P: unknown item refinedstorage:basic_processor\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/64b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_block.json: M: unknown item refinedstorage:machine_casing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_disk_from_storage_housing.json: ingredients: unknown item refinedstorage:storage_housing\nmod refinedstorage_mekanism_integration: invalid data file data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json skipped: recipe data/refinedstorage_mekanism_integration/recipe/8192b_chemical_storage_part.json: P: unknown item refinedstorage:advanced_processor\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nHorizon: network recipes key: mods=8ced1e features=c8104d packs=e61948 resources=990ce6 defaults=7382db recipes=bc000f\nHorizon: the network recipes are built (4605 pack files, inert packs: false)\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:silicon\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nrecipes: invalid ingredient (unresolved tag or malformed input): \"#c:ingots/osmium\"\nCouldn't parse data file 'refinedstorage_mekanism_integration:storing_chemicals': Visible advancement roots must have background\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 6.64
+}

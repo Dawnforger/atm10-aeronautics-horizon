@@ -1,0 +1,17 @@
+{
+  "template": "minecraft:iron_block",
+  "item": true,
+  "properties": {
+    "hardness": 3.5,
+    "explosion_resistance": 6.0,
+    "sounds": "minecraft:iron_block",
+    "occludes": false,
+    "requires_tool": false
+  },
+  "state_properties": {
+    "working": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "mod_id": "cobblegengalore",
+  "namespaces": [
+    "cobblegengalore"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p cobblegengalore:block_gen_stone 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "cobblegengalore:block_gen_stone",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "cobblegen info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "7 tiers"
+    },
+    {
+      "action": "command",
+      "cmd": "cobblegen tickrate 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "5 ticks"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 105 0 cobblegengalore:block_gen_stone replace"
+    },
+    {
+      "action": "assert_block",
+      "x": 2,
+      "y": 105,
+      "z": 0,
+      "contains": "block_gen_stone"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 104 0 minecraft:andesite replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 105 -1 minecraft:water replace"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 105 1 minecraft:lava replace"
+    },
+    {
+      "action": "wait",
+      "seconds": 2.0
+    },
+    {
+      "action": "command",
+      "cmd": "cobblegen inspect 2 105 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "andesite"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*cobblegengalore",
+    "panicked at.*cobblegengalore",
+    "unknown block.*cobblegengalore",
+    "unknown item.*cobblegengalore"
+  ]
+}

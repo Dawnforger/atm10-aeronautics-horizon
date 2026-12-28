@@ -1,0 +1,17 @@
+{
+  "port_id": "ae2wtlib",
+  "pkg_id": "ae2wtlib",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "12/12 logic + 6/6 FakeHost SDK (0 warnings)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ae2wtlib.hmod",
+  "gaps": [
+    "Requires upstream ae2 mod port for live MEStorage/IGrid insertion (PICKUP_ME), quantum network bridge lookup (Locatables.quantumNetworkBridges), ae2:wireless_crafting_terminal, and crafting/pattern recipes referencing ae2:* items.",
+    "Curios optional slot API is not present in Horizon 0342a42; terminals operate from player hotbar, offhand, and main inventory.",
+    "Mixin bytecode hooks (AEItemsMixin, ServerPlayerGameModeMixin, ServerPlayerMixin, GuiMixin, MinecraftMixin) are not available; pick-block-from-ME, restock packet sync, and radial WUT selector HUD are replaced by /ae2wtlib commands and sneak+right-click interactions (AngleHelper math is ported in rules.rs).",
+    "AE2-backed menu screens (WCTScreen, WETScreen, WATScreen, MagnetScreen, TrashScreen, WirelessTerminalSettingsScreen) depend on AE2 menus/storage services and are not yet rendered."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "sgearmetalworks:uru_metal_ingot",
+    "sgearmetalworks:uru_metal_ingot",
+    "sgearmetalworks:uru_metal_ingot",
+    "sgearmetalworks:uru_metal_ingot",
+    "sgearmetalworks:uru_metal_ingot",
+    "sgearmetalworks:uru_metal_ingot",
+    "sgearmetalworks:uru_metal_ingot",
+    "sgearmetalworks:uru_metal_ingot",
+    "sgearmetalworks:uru_metal_ingot"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sgearmetalworks:uru_metal_block"
+  }
+}

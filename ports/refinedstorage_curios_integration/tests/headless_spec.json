@@ -1,0 +1,30 @@
+{
+  "mod_id": "refinedstorage_curios_integration",
+  "namespaces": [
+    "refinedstorage_curios_integration",
+    "curios"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "rscurios status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "refinedstorage_curios_integration: id=refinedstorage_curios_integration display=\"Refined Storage\" order=5 size=2"
+    },
+    {
+      "action": "command",
+      "cmd": "rscurios find"
+    },
+    {
+      "action": "assert_message",
+      "contains": "refinedstorage_curios_integration: 0 matching slot references"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*refinedstorage_curios_integration",
+    "panicked at.*refinedstorage_curios_integration",
+    "Failed to load tag curios:refinedstorage_curios_integration"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "mod_id": "utilitarian",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5ebe8d915f7b/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":5,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='utilitarian:' matched=True seen=['utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"utilitarian tps: 20.00 (redstone signal: 15)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='redstone signal:' matched=True seen=['utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true', 'utilitarian tps: 20.00 (redstone signal: 15)', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"utilitarian config: snad_height=+3 snad_mult=5 drit_dmg=2 clock_min=5 muffler_range=8 banner_chunks=6 wind_air=100 cursed_earth=true\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='snad_height=+3' matched=True seen=['utilitarian tps: 20.00 (redstone signal: 15)', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true', 'utilitarian config: snad_height=+3 snad_mult=5 drit_dmg=2 clock_min=5 muffler_range=8 banner_chunks=6 wind_air=100 cursed_earth=true', 'utilitarian tps: 20.00 (redstone signal: 15)', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"utilitarian toggle no_trampling = false\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='no_trampling = false' matched=True seen=['utilitarian toggle no_trampling = false', 'utilitarian toggle no_trampling = false', 'utilitarian config: snad_height=+3 snad_mult=5 drit_dmg=2 clock_min=5 muffler_range=8 banner_chunks=6 wind_air=100 cursed_earth=true', 'utilitarian tps: 20.00 (redstone signal: 15)', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"utilitarian toggle no_trampling = true\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='no_trampling = true' matched=True seen=['utilitarian toggle no_trampling = true', 'utilitarian toggle no_trampling = false', 'utilitarian config: snad_height=+3 snad_mult=5 drit_dmg=2 clock_min=5 muffler_range=8 banner_chunks=6 wind_air=100 cursed_earth=true', 'utilitarian tps: 20.00 (redstone signal: 15)', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.utilitarian.trowel] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 8 [item.utilitarian.tiny_coal] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [block.utilitarian.angel_block] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Player93151] headless_probe_utilitarian\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_message",
+      "ok": true,
+      "detail": "needle='headless_probe_utilitarian' matched=True seen=['utilitarian toggle no_trampling = true', 'utilitarian toggle no_trampling = false', 'utilitarian config: snad_height=+3 snad_mult=5 drit_dmg=2 clock_min=5 muffler_range=8 banner_chunks=6 wind_air=100 cursed_earth=true', 'utilitarian tps: 20.00 (redstone signal: 15)', 'utilitarian: tps=20.0 clocks=0 tps_meters=0 mufflers=0 banners=0 carpets=0 no_raiders=0 no_trample=true flower_dup=true better_sleep=true']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Couldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor, utilitarian:drit, utilitarian:grrass\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 305.485928ms\nHorizon: live features ready in 366.329406ms\nHorizon: network recipes key: mods=9ca9f4 features=3e7837 packs=3377ff resources=14a232 defaults=2bc04d recipes=ef5b5d\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}\nHorizon: a native mod's command was left out: `simplemagnets range <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range items <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range xp <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets items <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets xp <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter add <item>`: `<item>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil range <integer> <integer> <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil show_range <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: network recipes key: mods=bdd702 features=897da3 packs=65e031 resources=458626 defaults=865ae4 recipes=cea5be\nHorizon: the network recipes are built (139 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 5.36
+}

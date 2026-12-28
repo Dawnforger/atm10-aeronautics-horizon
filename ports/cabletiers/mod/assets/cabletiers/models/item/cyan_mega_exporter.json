@@ -1,0 +1,6 @@
+{
+  "parent": "cabletiers:item/exporter/mega_base",
+  "textures": {
+    "cable": "cabletiers:block/compat/cable/cyan"
+  }
+}

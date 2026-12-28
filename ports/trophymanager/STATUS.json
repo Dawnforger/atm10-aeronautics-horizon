@@ -1,0 +1,19 @@
+{
+  "port_id": "trophymanager",
+  "pkg_id": "trophymanager",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 68,
+  "tests_summary": "14/14 logic tests, 4/4 FakeHost SDK tests, content build (6 clean-room data files, 0 upstream assets), check.sh pass (42306 bytes portable native .hmod)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/trophymanager.hmod",
+  "gaps": [
+    "Custom 3D entity/item trophy renderers (TrophyBlockEntityRenderer, PlayerTrophyRenderer, TrophyItemStackRenderer, RenderPlayer) not ported; uses clean-room vanilla smooth_stone_slab fallback.",
+    "Client configuration GUI (TrophyScreen) and custom packets (PacketOpenGui/PacketUpdateTrophy) replaced by /trophymanager set, /trophymanager setblock, and sneak+right-click pose cycling.",
+    "ARR external [[jar]] layer not enabled by default in horizon-mod.toml because CurseForge-only JAR SHA-512 is absent from Modrinth (fails cargo-horizon-mod check without --url); opt in locally via build_content.py --use-jar.",
+    "Curios head slot tag (data/curios/), JEI plugin, Cobblemon compat, and modded-entity entries in nbt_map/properties_map omitted.",
+    "OP_BLOCKS creative tab population of the 78 prebuilt mob trophies not yet wired; use /trophymanager list and /trophymanager give entity.",
+    "CraftingRecipeKind::assemble receives no &dyn Host, so crafted item trophies cannot resolve registry IDs/localized item names directly in assemble (uses \"Item\" label)."
+  ]
+}

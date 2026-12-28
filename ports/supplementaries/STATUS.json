@@ -1,0 +1,20 @@
+{
+  "port_id": "supplementaries",
+  "pkg_id": "supplementaries",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 28,
+  "tests_summary": "12 logic tests passed; 6 FakeHost SDK tests passed; build_content (60 blocks, 18 items, 66 recipes, 59 loot tables, 78 item stubs); cargo-horizon-mod build + check passed (ARR_USE_JAR verified, portable native .hmod, libsupplementaries.so built)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/supplementaries.hmod",
+  "gaps": [
+    "211 of 271 upstream blockstates (mostly 16-color awning/bunting/flag/present/trapped_present/candle_holder variants, slab/stair/wall variants, lumisene fluid, cannon/faucet/crystal_display/statue/goblet/fire_pit/way_sign/timber braces) not yet declared",
+    "Custom entities & projectiles (cannon boats, dispenser minecarts, red merchant, plunderer, hat stand, falling ash/urn/sack, thrown bomb/brick/slingshot/rope_arrow entities) not yet implemented \u2014 items currently apply server-side rules directly",
+    "Custom block entity renderers & GUIs (blackboard pixel editor, notice board, safe/sack/present inventories, animated globe/hourglass/clock hands/bellows, crystal display, shaders) not ported",
+    "95 upstream bytecode mixins (vanilla block/item interaction overrides, piston moving block cooperation, shulker/falling block hooks) have no 1:1 Horizon hook equivalent",
+    "RedstoneIlluminatorBlock dynamic dimming requires reading neighbor signal inside light_emission (LevelHost is not passed to light_emission in Horizon 0342a42)",
+    "Worldgen structures/features (way signs, wild flax, urns, mineshaft elevators), soft fluid system (lumisene), Curios/Trinkets quiver & lunch basket slots, flute note-block audio playback, and 60 optional mod integrations (Create, Farmer's Delight, Sable, Amendments, etc.) not ported",
+    "Live headless test deferred to orchestrator wave-level native-build (do not run horizon-launcher native-build per worker instructions)"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:carved_pumpkin",
+  "item": true,
+  "properties": {
+    "hardness": 1.0,
+    "explosion_resistance": 1.0,
+    "sounds": "minecraft:stone",
+    "requires_tool": false,
+    "occludes": false
+  }
+}

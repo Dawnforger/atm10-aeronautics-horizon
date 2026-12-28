@@ -1,0 +1,21 @@
+{
+  "port_id": "sophisticatedbackpacks",
+  "pkg_id": "sophisticatedbackpacks",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "logic: 11/11 passed; FakeHost SDK: 5/5 passed; JSON/recipe validation: 294/294 valid (59 recipes, 6 blocks, 65 upgrade/base items); cargo-horizon-mod check: OK (163459 bytes, 384 entries, libsophisticatedbackpacks.so)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/sophisticatedbackpacks.hmod",
+  "gaps": [
+    "ARR_USE_JAR: no upstream textures/models/sounds/lang copied; clean-room 16x16 procedural pixel-art assets, models, 26.4.1 items/*.json, and en_us.json are generated instead (upstream 1.21.1 jar lacks 26.4.1 assets/<ns>/items/*.json and requires CurseForge fetch).",
+    "No Curios/Accessories equipment slot API or 3D worn-backpack player renderer in Horizon 0342a42; backpacks operate from hotbar/inventory and placed in world.",
+    "No custom multi-panel backpack GUI screen with side upgrade tabs, search bar, or >64 slot count rendering; Horizon open_menu provides chest menus (generic_9x1..generic_9x6, max 54 slots/page), so Gold (81), Diamond (108), and Netherite (120) use pagination (/sbp page <n>) and upgrades are managed via tooltips and /sbp commands.",
+    "Horizon minecraft:container enforces vanilla per-slot stack limits (<=99 / item max stack); Stack Upgrade multipliers (1.5x..2147483647x) and Tank/Battery capacities are modeled accurately in rules.rs and metadata/tooltips, not physically exceeded inside container slots.",
+    "Magnet upgrade scans entities within exact radius (3 basic / 5 advanced) via level.entities_in, awaiting Horizon dropped-item entity ItemStack extraction/removal helpers to avoid phantom pickups.",
+    "Special NBT-copying crafting serializers (backpack_dye, backpack_upgrade, smithing_backpack_upgrade, basic_backpack, upgrade_next_tier) are replaced with standard 26.4.1 shaped/smithing recipes.",
+    "Placed backpack block_entity_tick upgrade automation (block-side compacting/voiding/smelting) and non-core upgrades (Tank/Battery fluid & FE item capabilities, Everlasting indestructible ItemEntity, Mob Catcher, Jukebox streaming, Alchemy UI, Tool Swapper keybind, entity-worn backpack spawns) are not yet wired.",
+    "Optional foreign-mod compat namespaces (curios, accessories, carryon, sophisticatedcore) intentionally excluded from horizon-mod.toml and data/ to avoid namespace collisions."
+  ]
+}

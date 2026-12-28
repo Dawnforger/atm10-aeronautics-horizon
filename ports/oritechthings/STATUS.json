@@ -1,0 +1,20 @@
+{
+  "port_id": "oritechthings",
+  "pkg_id": "oritechthings",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 58,
+  "tests_summary": "9/9 logic unit tests, 5/5 FakeHost/command tests, build_content.py clean (0 copied assets), cargo-horizon-mod build+check OK (68590 bytes)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/oritechthings.hmod",
+  "gaps": [
+    "7 upstream Mixin integrations targeting parent `oritech` classes (AcceleratorControllerBlockEntity, AcceleratorMotor, MachineAddonBlock, AcceleratorParticleLogic, DronePortEntity, AcceleratorMotorTooltip) require the parent `oritech` Horizon port and cross-mod integration hooks.",
+    "58 of 59 upstream recipes depend on parent `oritech` items or `oritech:assembler` / `oritech:atomic_forge` recipe serializers; only self-contained `advanced_target_designator_clear` is emitted here.",
+    "`amethyst_fish` entity loot table omits the `oritech:fluxite` pool until parent `oritech` is present.",
+    "Custom client screens/menus (`AcceleratorSpeedSensorScreen`, `FramePlacerScreen`) and custom renderers (`AmethystFishModel`/`Renderer`, `AcceleratorSpeedSensorBlockEntityRender`) are not ported; commands and chat-based BlockPart/ItemPart interactions cover core configuration.",
+    "`minecraft:amethyst_geode` configured_feature override is omitted to avoid colliding on the `minecraft` namespace.",
+    "Energy transfer capabilities, redstone comparator emission, and Silk Touch enchantment check on `infested_amethyst_block` are not yet wired to Horizon block-entity/energy/enchantment hooks.",
+    "Exo Jetpack creative flight polling and cross-dimensional drone interception are implemented as pure-Rust rules in `rules.rs` but wait on parent `oritech:exo_jetpack` and `oritech:drone_port`."
+  ]
+}

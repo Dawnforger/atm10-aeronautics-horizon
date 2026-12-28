@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:stick",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "xycraft_machines:stake",
+    "count": 1
+  }
+}

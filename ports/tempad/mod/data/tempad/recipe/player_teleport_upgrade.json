@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "kkk",
+    "ELE",
+    "kkk"
+  ],
+  "key": {
+    "k": "minecraft:dried_kelp",
+    "E": "minecraft:ender_pearl",
+    "L": "tempad:location_broadcaster"
+  },
+  "result": {
+    "id": "tempad:player_teleport_upgrade",
+    "count": 1
+  }
+}

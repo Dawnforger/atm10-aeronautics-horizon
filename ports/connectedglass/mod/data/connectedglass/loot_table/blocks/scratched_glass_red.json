@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": "minecraft:tool/can_silk_touch",
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "connectedglass:scratched_glass_red"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "connectedglass:blocks/scratched_glass_red"
+}

@@ -1,0 +1,87 @@
+{
+  "mod_id": "waystonessable",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-495c55a1dafc/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[waystonessable] group=waystonessable:sable snapshots=0 active_guards=0 guard_default_ms=5000 bridge=standalone (awaiting native waystones/sable APIs)\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='waystonessable:sable' matched=True seen=['[waystonessable] group=waystonessable:sable snapshots=0 active_guards=0 guard_default_ms=5000 bridge=standalone (awaiting native waystones/sable APIs)', '[waystonessable] group=waystonessable:sable snapshots=0 active_guards=0 guard_default_ms=5000 bridge=standalone (awaiting native waystones/sable APIs)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[waystonessable] saved snapshot 27eea83a-af98-2e6a-f618-60db054b7597 = (12.500, 70.000, -3.250)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='saved snapshot' matched=True seen=['[waystonessable] saved snapshot 27eea83a-af98-2e6a-f618-60db054b7597 = (12.500, 70.000, -3.250)', '[waystonessable] saved snapshot 27eea83a-af98-2e6a-f618-60db054b7597 = (12.500, 70.000, -3.250)', '[waystonessable] group=waystonessable:sable snapshots=0 active_guards=0 guard_default_ms=5000 bridge=standalone (awaiting native waystones/sable APIs)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[waystonessable] snapshots (1): 27eea83a-af98-2e6a-f618-60db054b7597=(12.50,70.00,-3.25)\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='snapshots (1)' matched=True seen=['[waystonessable] snapshots (1): 27eea83a-af98-2e6a-f618-60db054b7597=(12.50,70.00,-3.25)', '[waystonessable] saved snapshot 27eea83a-af98-2e6a-f618-60db054b7597 = (12.500, 70.000, -3.250)', '[waystonessable] group=waystonessable:sable snapshots=0 active_guards=0 guard_default_ms=5000 bridge=standalone (awaiting native waystones/sable APIs)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[waystonessable] snapshot 27eea83a-af98-2e6a-f618-60db054b7597 = (12.500, 70.000, -3.250)\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='12.500' matched=True seen=['[waystonessable] snapshots (1): 27eea83a-af98-2e6a-f618-60db054b7597=(12.50,70.00,-3.25)', '[waystonessable] saved snapshot 27eea83a-af98-2e6a-f618-60db054b7597 = (12.500, 70.000, -3.250)', '[waystonessable] group=waystonessable:sable snapshots=0 active_guards=0 guard_default_ms=5000 bridge=standalone (awaiting native waystones/sable APIs)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[waystonessable] feet=(0.000, 63.500, 0.000) internal_plot=false\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='63.500' matched=True seen=['[waystonessable] snapshots (1): 27eea83a-af98-2e6a-f618-60db054b7597=(12.50,70.00,-3.25)', '[waystonessable] saved snapshot 27eea83a-af98-2e6a-f618-60db054b7597 = (12.500, 70.000, -3.250)', '[waystonessable] group=waystonessable:sable snapshots=0 active_guards=0 guard_default_ms=5000 bridge=standalone (awaiting native waystones/sable APIs)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[waystonessable] Armed teleport guard for 5s (5000ms)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Armed teleport guard for 5s' matched=True seen=['[waystonessable] snapshots (1): 27eea83a-af98-2e6a-f618-60db054b7597=(12.50,70.00,-3.25)', '[waystonessable] saved snapshot 27eea83a-af98-2e6a-f618-60db054b7597 = (12.500, 70.000, -3.250)', '[waystonessable] group=waystonessable:sable snapshots=0 active_guards=0 guard_default_ms=5000 bridge=standalone (awaiting native waystones/sable APIs)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[waystonessable] cleared 1 snapshot(s)\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_message",
+      "ok": true,
+      "detail": "needle='cleared 1 snapshot(s)' matched=True seen=['[waystonessable] snapshots (1): 27eea83a-af98-2e6a-f618-60db054b7597=(12.50,70.00,-3.25)', '[waystonessable] saved snapshot 27eea83a-af98-2e6a-f618-60db054b7597 = (12.500, 70.000, -3.250)', '[waystonessable] group=waystonessable:sable snapshots=0 active_guards=0 guard_default_ms=5000 bridge=standalone (awaiting native waystones/sable APIs)', \"Mama's Herbs and Harvest loaded! Run /herbsandharvest guide for cheesemaking, salt, and churning tips.\", '[FTB Quests] Loaded Horizon Quests (0/8 quests complete). Run /ftbquests status to view.']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 11 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/5afd135c63e49b50\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 5239 images in 5048 places (191 repeats share one)\nHorizon: block sprites: 1477 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.56s\nload pack tables: 0.66s\nload items: 0.81s\nHorizon: resources loaded in 0.9s; 40124 block states, 2350 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-waystonessable-1121909-44479.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 121.761498ms\nHorizon: network recipes key: mods=548839 features=09a702 packs=be70ca resources=6eeb45 defaults=8db4b7 recipes=348076\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 160.613279ms\nHorizon: network recipes key: mods=481eae features=f85c2d packs=7be6e5 resources=64021c defaults=7dfdf6 recipes=82f313\nHorizon: the network recipes are built (165 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected",
+  "elapsed_s": 3.89
+}

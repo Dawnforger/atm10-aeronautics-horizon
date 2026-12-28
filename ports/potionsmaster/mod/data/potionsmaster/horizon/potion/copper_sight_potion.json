@@ -1,0 +1,10 @@
+{
+  "name": "copper_sight_potion",
+  "effects": [
+    {
+      "id": "potionsmaster:copper_sight",
+      "duration": 2500,
+      "amplifier": 0
+    }
+  ]
+}

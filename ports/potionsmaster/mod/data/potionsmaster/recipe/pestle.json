@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    " W ",
+    " o "
+  ],
+  "key": {
+    "W": "minecraft:quartz",
+    "o": "minecraft:diamond"
+  },
+  "result": {
+    "id": "potionsmaster:pestle",
+    "count": 1
+  }
+}

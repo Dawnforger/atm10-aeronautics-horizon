@@ -1,0 +1,112 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "struts",
+    "displayName": "Strut Your Stuff",
+    "version": "1.3.1",
+    "license": "MIT",
+    "authors": "Cake",
+    "description": "Extracted girder strut library for NeoForge.",
+    "dependencies": []
+  },
+  "total_classes": 81,
+  "top_packages": {
+    "com.cake.struts.content": 12,
+    "com.cake.struts.content.structure": 10,
+    "com.cake.struts.content.shape": 10,
+    "com.cake.struts.content.block": 6,
+    "com.cake.struts.content.cap": 6,
+    "com.cake.struts.internal.util": 6,
+    "com.cake.struts.internal.microliner": 6,
+    "com.cake.struts.content.mesh": 5,
+    "com.cake.struts.compat.flywheel": 4,
+    "com.cake.struts": 4,
+    "com.cake.struts.registry": 3,
+    "com.cake.struts.content.geometry": 2,
+    "com.cake.struts.mixin.compat.create": 2,
+    "com.cake.struts.network": 2,
+    "com.cake.struts.content.connection": 1,
+    "com.cake.struts.foundation": 1,
+    "com.cake.struts.mixin": 1
+  },
+  "interesting_classes": {
+    "blocks": [
+      "com/cake/struts/content/block/StrutBlock",
+      "com/cake/struts/content/block/StrutBlockEntity",
+      "com/cake/struts/content/block/StrutBlockItem",
+      "com/cake/struts/content/block/StrutBlockEntityRenderer",
+      "com/cake/struts/registry/StrutBlocks"
+    ],
+    "block_entities": [
+      "com/cake/struts/content/block/StrutBlockEntity",
+      "com/cake/struts/content/block/StrutBlockEntityRenderer"
+    ],
+    "events": [
+      "com/cake/struts/content/structure/GirderStrutStructureRestoreHandler",
+      "com/cake/struts/content/shape/StrutInteractionHandler",
+      "com/cake/struts/foundation/StrutsCompatMixinPlugin",
+      "com/cake/struts/mixin/StrutRenderSystemAccessor",
+      "com/cake/struts/mixin/compat/create/StrutTransformCompat",
+      "com/cake/struts/mixin/compat/create/StrutWrenchCompat"
+    ],
+    "network": [
+      "com/cake/struts/network/StrutPackets",
+      "com/cake/struts/network/BreakStrutPacket"
+    ]
+  },
+  "assets_by_ns": {
+    "struts": {
+      "lang": 1
+    }
+  },
+  "data_by_ns": {
+    "struts": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 1,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [
+    {
+      "jar_entry": "META-INF/jarjar/sable-companion-common-1.21.1-1.5.0.jar",
+      "loader": "neoforge",
+      "meta": {
+        "modId": "sablecompanion",
+        "displayName": "Sable Companion",
+        "version": "1.5.0",
+        "license": "MIT",
+        "authors": "RyanHCode, Ocelot",
+        "issueTrackerURL": "https://github.com/ryanhcode/sable-companion/issues",
+        "description": "A lightweight library for making mods compatible with Sable",
+        "dependencies": []
+      },
+      "total_classes": 14,
+      "top_packages": {
+        "dev.ryanhcode.sable.companion.math": 7,
+        "dev.ryanhcode.sable.companion": 4,
+        "dev.ryanhcode.sable.companion.impl": 3
+      },
+      "interesting_classes": {},
+      "assets_by_ns": {},
+      "data_by_ns": {},
+      "recipe_types": {},
+      "lang_en_us_keys": 0,
+      "blockstate_ids_sample": [],
+      "blockstate_count": 0,
+      "item_ids_sample": [],
+      "item_count": 0,
+      "icon_candidates": [],
+      "nested_jars": []
+    }
+  ],
+  "jar_file": "struts-1.3.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/struts-1.3.1.jar",
+  "size_bytes": 216678,
+  "sha512": "f7c9c3b66c926c163a8c747d3b50c45589f1796711bc9de0e3bb3f024cb18a552e9b7df6e667b813d12aba50377a39a1cd80a493925f164deb89c8a9dc709f49",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

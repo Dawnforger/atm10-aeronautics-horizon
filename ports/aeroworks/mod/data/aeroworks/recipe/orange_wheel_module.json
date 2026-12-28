@@ -1,0 +1,12 @@
+{
+  "type": "aeroworks:transform_module",
+  "category": "misc",
+  "ingredients": [
+    "#aeroworks:wheel_modules",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "id": "aeroworks:orange_wheel_module",
+    "count": 1
+  }
+}

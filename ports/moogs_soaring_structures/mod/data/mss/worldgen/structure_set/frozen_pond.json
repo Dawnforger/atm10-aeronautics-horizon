@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mss:frozen_pond",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 336255419,
+    "spacing": 155,
+    "separation": 51,
+    "horizon:min_distance_from_world_origin": 250
+  }
+}

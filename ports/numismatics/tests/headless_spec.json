@@ -1,0 +1,84 @@
+{
+  "mod_id": "numismatics",
+  "namespaces": [
+    "numismatics"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s numismatics:cog 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "numismatics:cog",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "give @s numismatics:white_card 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "numismatics:white_card",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 2 numismatics:bank_terminal[facing=north]"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 64,
+      "z": 2,
+      "contains": "numismatics:bank_terminal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 64 2 numismatics:andesite_depositor[facing=north,locked=false]"
+    },
+    {
+      "action": "assert_block",
+      "x": 1,
+      "y": 64,
+      "z": 2,
+      "contains": "numismatics:andesite_depositor"
+    },
+    {
+      "action": "command",
+      "cmd": "numismatics pay @s 2 crown"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1,024"
+    },
+    {
+      "action": "command",
+      "cmd": "numismatics view"
+    },
+    {
+      "action": "assert_message",
+      "contains": "2 Crowns"
+    },
+    {
+      "action": "command",
+      "cmd": "numismatics bank deposit 2 cog"
+    },
+    {
+      "action": "assert_message",
+      "contains": "128"
+    },
+    {
+      "action": "command",
+      "cmd": "numismatics toggle_admin_mode"
+    },
+    {
+      "action": "assert_message",
+      "contains": "enabled"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*numismatics",
+    "panicked at.*numismatics"
+  ]
+}

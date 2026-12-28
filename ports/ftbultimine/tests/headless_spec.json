@@ -1,0 +1,44 @@
+{
+  "mod_id": "ftbultimine",
+  "namespaces": [
+    "ftbultimine"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ftbultimine status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "FTB Ultimine:"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbultimine config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_blocks=64"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbultimine set_max_blocks 32"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_blocks set to 32"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbultimine config"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_blocks=32"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ftbultimine",
+    "panicked at.*ftbultimine"
+  ]
+}

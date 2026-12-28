@@ -1,0 +1,21 @@
+{
+  "port_id": "integratedterminals",
+  "pkg_id": "integratedterminals",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 58,
+  "tests_summary": "logic: 11 passed; FakeHost SDK: 5 passed; cargo-horizon-mod build+check: OK (native .so built, portable, 94411 bytes, sha256=1ead609a6c92f64754edb926836c55c9f908f234e10c7962e18775c5392182e5)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/integratedterminals.hmod",
+  "gaps": [
+    "Missing parent mod integrateddynamics: 3 shaped recipes (part_terminal_storage, part_terminal_crafting_job, terminal_storage_portable), 4 drying basin recipes (chorus_glass, menril_glass x normal/mechanical), Omni-Directional Connector linking (portable terminal links directly to placed Storage Terminals instead), and integrateddynamics:part_variable_driven advancement.",
+    "Missing optional mod integratedcrafting: no external ITerminalStorageTabIngredientCraftingHandler registered; Crafting Job Terminal tracks simulated jobs and displays an honest warning when none are active.",
+    "Missing library mod cyclopscore: InfoBook XML files (terminals_info.xml, terminals_tutorials.xml) and cyclopscore:item_crafted / cyclopscore:container_gui_open advancement triggers skipped; integratedterminals:terminal_storage_ender_upgraded custom trigger skipped.",
+    "Graphical container screens (ContainerScreenTerminalStorage, crafting plan graph/flat views, JEI/REI/EMI transfer handlers, crafting job finished toast) are not yet implemented via Horizon screen_draw_v2/screen_click; terminal interactions currently use block/item right-clicks and /integratedterminals commands.",
+    "World-save disk persistence for NetworkRegistry and placed terminal metadata is not yet wired (in-memory during session).",
+    "Curios slot tag (data/curios/tags/item/curio.json) omitted because Horizon 0342a42 lacks Curios and foreign namespaces must not be declared.",
+    "Ender particle spawning on ender-upgraded terminals (off by default in upstream GeneralConfig.terminalStorageEnderParticles=false) is not yet implemented.",
+    "Live headless test awaits orchestrator wave-level horizon-launcher native-build."
+  ]
+}

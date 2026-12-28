@@ -1,0 +1,37 @@
+{
+  "mod_id": "akashictome",
+  "namespaces": [
+    "akashictome"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s akashictome:tome 1"
+    },
+    {
+      "action": "assert_message",
+      "contains": "akashictome.tome"
+    },
+    {
+      "action": "command",
+      "cmd": "akashictome info"
+    },
+    {
+      "action": "assert_message",
+      "contains": "base tome, 0 stored book(s)"
+    },
+    {
+      "action": "command",
+      "cmd": "akashictome list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "no stored books"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*akashictome",
+    "panicked at.*akashictome",
+    "unregistered.*akashictome:attachment"
+  ]
+}

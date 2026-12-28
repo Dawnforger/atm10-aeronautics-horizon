@@ -1,0 +1,62 @@
+{
+  "mod_id": "attributefix",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-5ebe8d915f7b/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='Widened 5 attributes' matched=True seen=['[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].']"
+    },
+    {
+      "step": "2:assert_message",
+      "ok": true,
+      "detail": "needle='max_health [1..1000000]' matched=True seen=['[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].']"
+    },
+    {
+      "step": "3:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[AttributeFix] minecraft:max_health | vanilla [1..1024] (default 20) | active [1..1000000]\"],\"ok\":true}"
+    },
+    {
+      "step": "4:assert_message",
+      "ok": true,
+      "detail": "needle='minecraft:max_health' matched=True seen=['[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].', '[AttributeFix] minecraft:max_health | vanilla [1..1024] (default 20) | active [1..1000000]', '[AttributeFix] minecraft:max_health | vanilla [1..1024] (default 20) | active [1..1000000]', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].']"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value for attribute Max Health for entity Player93151 set to 2000.0\"],\"ok\":true}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value of attribute Max Health for entity Player93151 is 2000.0\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='2000' matched=True seen=['The base value of attribute Max Health for entity Player93151 is 2000.0', 'The base value of attribute Max Health for entity Player93151 is 2000.0', 'The base value for attribute Max Health for entity Player93151 set to 2000.0', '[AttributeFix] minecraft:max_health | vanilla [1..1024] (default 20) | active [1..1000000]', '[AttributeFix] Widened 5 attributes: armor [0..1000000], armor_toughness [0..1000000], attack_damage [0..1000000], attack_knockback [0..1000000], max_health [1..1000000].']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"The base value for attribute Max Health for entity Player93151 set to 20.0\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Couldn't load tag minecraft:bypasses_resistance as it is missing following references: utilitarian:drit, utilitarian:grrass\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor, utilitarian:drit, utilitarian:grrass\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 126.962831ms\nHorizon: network recipes key: mods=9ca9f4 features=3e7837 packs=3377ff resources=4ff0fd defaults=169e1c recipes=8995cc\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: live features ready in 169.510333ms\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_resistance has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}\nHorizon: a native mod's command was left out: `simplemagnets range <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range items <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets range xp <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets items <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets xp <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter add <item>`: `<item>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil range <integer> <integer> <integer>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil mode <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil durability <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil show_range <word>`: `<word>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter set <integer> <item>`: `<integer>` is not `<name:kind>`\nHorizon: a native mod's command was left out: `simplemagnets coil filter clear <integer>`: `<integer>` is not `<name:kind>`\nHorizon: network recipes key: mods=bdd702 features=897da3 packs=65e031 resources=6d2288 defaults=d6d9c9 recipes=5951d6\nHorizon: the network recipes are built (139 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advanced_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/advanced_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:dusts/glowstone\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/advancedmagnet.json skipped: recipe data/simplemagnets/recipe/advancedmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basic_demagnetization_coil.json skipped: recipe data/simplemagnets/recipe/basic_demagnetization_coil.json: A: invalid ingredient object {\"tag\":\"c:ingots/gold\"}\nmod simplemagnets: invalid data file data/simplemagnets/recipe/basicmagnet.json skipped: recipe data/simplemagnets/recipe/basicmagnet.json: A: invalid ingredient object {\"tag\":\"c:ingots/iron\"}",
+  "elapsed_s": 5.72
+}

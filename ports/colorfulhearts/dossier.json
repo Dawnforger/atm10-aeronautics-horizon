@@ -1,0 +1,95 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "colorfulhearts",
+    "displayName": "Colorful Hearts",
+    "version": "10.5.9",
+    "license": "MIT",
+    "authors": "Terrails",
+    "issueTrackerURL": "https://github.com/Terrails/colorful-hearts",
+    "description": "A client side mod that replaces multiple vanilla heart rows with a single row using colored hearts",
+    "dependencies": []
+  },
+  "total_classes": 53,
+  "top_packages": {
+    "terrails.colorfulhearts.api.heart.drawing": 7,
+    "terrails.colorfulhearts.api.neoforge.event": 6,
+    "terrails.colorfulhearts.config": 6,
+    "terrails.colorfulhearts.api.event": 5,
+    "terrails.colorfulhearts.config.screen": 4,
+    "terrails.colorfulhearts.render": 4,
+    "terrails.colorfulhearts.neoforge": 3,
+    "terrails.colorfulhearts.neoforge.compat": 3,
+    "terrails.colorfulhearts": 2,
+    "terrails.colorfulhearts.compat": 2,
+    "terrails.colorfulhearts.config.screen.base": 2,
+    "terrails.colorfulhearts.config.screen.widgets": 2,
+    "terrails.colorfulhearts.render.atlas.sources": 2,
+    "terrails.colorfulhearts.api.heart": 1,
+    "terrails.colorfulhearts.mixin": 1,
+    "terrails.colorfulhearts.neoforge.mixin.compat.appleskin": 1,
+    "terrails.colorfulhearts.neoforge.mixin.compat.farmersdelight": 1,
+    "terrails.colorfulhearts.neoforge.render": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "terrails/colorfulhearts/api/event/HeartRegistry",
+      "terrails/colorfulhearts/api/event/HeartRenderEvent",
+      "terrails/colorfulhearts/api/event/HeartSingleRenderEvent",
+      "terrails/colorfulhearts/api/neoforge/event/NeoHeartRegistryEvent",
+      "terrails/colorfulhearts/api/neoforge/event/NeoHeartRenderEvent",
+      "terrails/colorfulhearts/api/neoforge/event/NeoHeartSingleRenderEvent",
+      "terrails/colorfulhearts/api/neoforge/event/NeoHeartUpdateEvent",
+      "terrails/colorfulhearts/mixin/PlayerTabOverlayMixin",
+      "terrails/colorfulhearts/neoforge/NeoMixinPlugin",
+      "terrails/colorfulhearts/neoforge/mixin/compat/appleskin/HUDOverlayHandlerAccessor",
+      "terrails/colorfulhearts/neoforge/mixin/compat/farmersdelight/HUDOverlaysMixin",
+      "terrails/colorfulhearts/neoforge/render/RenderEventHandler"
+    ],
+    "config": [
+      "terrails/colorfulhearts/config/ConfigOption",
+      "terrails/colorfulhearts/config/ConfigUtils",
+      "terrails/colorfulhearts/config/Configuration",
+      "terrails/colorfulhearts/config/SimpleConfigOption",
+      "terrails/colorfulhearts/config/screen/ColorSelectionScreen",
+      "terrails/colorfulhearts/config/screen/ConfigurationScreen",
+      "terrails/colorfulhearts/config/screen/HeartType",
+      "terrails/colorfulhearts/config/screen/base/ScrollableWidgetList",
+      "terrails/colorfulhearts/config/screen/widgets/HeartColorEditBox",
+      "terrails/colorfulhearts/config/screen/widgets/LabelLine"
+    ],
+    "menus_screens": [
+      "terrails/colorfulhearts/config/screen/ColorSelectionScreen",
+      "terrails/colorfulhearts/config/screen/ConfigurationScreen",
+      "terrails/colorfulhearts/config/screen/HeartType",
+      "terrails/colorfulhearts/config/screen/base/ScrollableWidgetList",
+      "terrails/colorfulhearts/config/screen/widgets/HeartColorEditBox",
+      "terrails/colorfulhearts/config/screen/widgets/LabelLine"
+    ]
+  },
+  "assets_by_ns": {
+    "colorfulhearts": {
+      "textures": 110,
+      "lang": 4
+    },
+    "minecraft": {
+      "atlases": 1
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 14,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [
+    "icon.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "colorfulhearts-neoforge-1.21.1-10.5.9.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/colorfulhearts-neoforge-1.21.1-10.5.9.jar",
+  "size_bytes": 156588,
+  "sha512": "4791dddc6932a74c28a5e58b51865c09a6be0715bf235eb4d95a050a9130b4013cf4883d35f7c7ccea6997534a0e3cd0e5ec59b79acc8ce01f52d230d476a889",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

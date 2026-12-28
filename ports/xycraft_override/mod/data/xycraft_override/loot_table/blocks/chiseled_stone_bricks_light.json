@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xycraft_override:chiseled_stone_bricks_light"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "xycraft_override:blocks/chiseled_stone_bricks_light"
+}

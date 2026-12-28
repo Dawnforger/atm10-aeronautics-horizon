@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "rechiseledcreate:blocks/oak_window_rounded",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rechiseledcreate:oak_window_rounded"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "wits",
+    "displayName": "Wits",
+    "version": "1.3.1",
+    "license": "MIT",
+    "authors": "TelepathicGrunt",
+    "displayURL": "https://www.curseforge.com/projects/909375",
+    "issueTrackerURL": "https://github.com/TelepathicGrunt/WITS/issues",
+    "description": "Use `wits` command to get registry name of all structures where you are standing.",
+    "dependencies": []
+  },
+  "total_classes": 3,
+  "top_packages": {
+    "com.telepathicgrunt.wits.commands": 1,
+    "com.telepathicgrunt.wits.neoforge": 1,
+    "com.telepathicgrunt.wits": 1
+  },
+  "interesting_classes": {
+    "commands": [
+      "com/telepathicgrunt/wits/commands/WITSCommand"
+    ]
+  },
+  "assets_by_ns": {
+    "wits": {
+      "wits_logo.png": 1
+    }
+  },
+  "data_by_ns": {},
+  "recipe_types": {},
+  "lang_en_us_keys": 0,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "wits-neoforge-1.3.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/wits-neoforge-1.3.1.jar",
+  "size_bytes": 11148,
+  "sha512": "8bf6da87a6fc62d74b77c78a2e261d078109fb9faf1da55efd89ab0e559d5b8d6fe12670e2622ba73e510c7d90f711005f5d48f88a8af21b211fd0e314117ba1",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "allthemodium:allthemodium_dust",
+  "result": {
+    "id": "allthemodium:allthemodium_ingot"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

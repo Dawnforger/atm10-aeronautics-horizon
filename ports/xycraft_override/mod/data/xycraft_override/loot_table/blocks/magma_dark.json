@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xycraft_override:magma_dark"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "xycraft_override:blocks/magma_dark"
+}

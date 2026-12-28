@@ -1,0 +1,17 @@
+{
+  "port_id": "sophisticatedstoragecreateintegration",
+  "pkg_id": "sophisticatedstoragecreateintegration",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 55,
+  "tests_summary": "13 logic tests passed, 3 FakeHost/SDK tests passed, 0 warnings, .hmod checked (23024 bytes, portable)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/sophisticatedstoragecreateintegration.hmod",
+  "gaps": [
+    "Horizon 0342a42 has no Create contraption APIs (MountedItemStorageType, MovementBehaviour, BlockMovementChecks, MovedBlockTransformerRegistries, SafeNbtWriterRegistry, AbstractContraptionEntity).",
+    "No sophisticatedstorage or sophisticatedcore host registries/block-entities exist in Horizon 0342a42 to bind MountedSophisticatedStorage, StorageTierUpgradeItem, StorageToolItem, PaintbrushItem, PackingTapeItem, or EnderLinkerItem interactions automatically.",
+    "Upstream registers C2S open_mounted_storage_inventory under the foreign sophisticatedcore: namespace; this port declares it under owned sophisticatedstoragecreateintegration: to prevent namespace collisions.",
+    "Custom client container screens (MountedStorageScreen, MountedLimitedBarrelScreen, settings screens/tabs) and JEI/EMI/REI/InventoryTweaks compat plugins have no upstream targets in Horizon 0342a42."
+  ]
+}

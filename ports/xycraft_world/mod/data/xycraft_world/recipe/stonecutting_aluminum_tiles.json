@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "xycraft_world:aluminum_storage",
+  "result": {
+    "id": "xycraft_world:aluminum_tiles",
+    "count": 1
+  }
+}

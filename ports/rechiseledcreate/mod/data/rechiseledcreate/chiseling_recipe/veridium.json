@@ -1,0 +1,77 @@
+{
+  "type": "rechiseledcreate:chiseling",
+  "source_family": "rechiseledcreate:veridium",
+  "overwrite": false,
+  "entries": [
+    {
+      "block": "create:veridium",
+      "connecting_block": null,
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:cut_veridium",
+      "connecting_block": null,
+      "slab": "create:cut_veridium_slab",
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": "create:cut_veridium_stairs",
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:cut_veridium_bricks",
+      "connecting_block": null,
+      "slab": "create:cut_veridium_brick_slab",
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": "create:cut_veridium_brick_stairs",
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:layered_veridium",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": null,
+      "connecting_block": "create:veridium_pillar",
+      "slab": null,
+      "slab_halves": 1,
+      "connecting_slab": null,
+      "connecting_slab_halves": 1,
+      "stairs": null,
+      "connecting_stairs": null
+    },
+    {
+      "block": "create:polished_cut_veridium",
+      "connecting_block": "rechiseledcreate:veridium_cut_polished_connecting",
+      "slab": "create:polished_cut_veridium_slab",
+      "slab_halves": 1,
+      "connecting_slab": "rechiseledcreate:veridium_cut_polished_slab_connecting",
+      "connecting_slab_halves": 1,
+      "stairs": "create:polished_cut_veridium_stairs",
+      "connecting_stairs": "rechiseledcreate:veridium_cut_polished_stairs_connecting"
+    },
+    {
+      "block": "create:small_veridium_bricks",
+      "connecting_block": "rechiseledcreate:veridium_cut_small_brick_connecting",
+      "slab": "create:small_veridium_brick_slab",
+      "slab_halves": 1,
+      "connecting_slab": "rechiseledcreate:veridium_cut_small_brick_slab_connecting",
+      "connecting_slab_halves": 1,
+      "stairs": "create:small_veridium_brick_stairs",
+      "connecting_stairs": "rechiseledcreate:veridium_cut_small_brick_stairs_connecting"
+    }
+  ]
+}

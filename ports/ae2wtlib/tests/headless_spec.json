@@ -1,0 +1,66 @@
+{
+  "mod_id": "ae2wtlib",
+  "namespaces": [
+    "ae2wtlib",
+    "ae2",
+    "curios"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @p ae2wtlib:wireless_universal_terminal"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ae2wtlib:quantum_bridge_card"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p ae2wtlib:magnet_card"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2wtlib status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "ae2wtlib:wireless_universal_terminal"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2wtlib upgrade quantum"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Installed ae2wtlib:quantum_bridge_card"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2wtlib link 123456"
+    },
+    {
+      "action": "assert_message",
+      "contains": "123456"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2wtlib restock"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Restock: On"
+    },
+    {
+      "action": "command",
+      "cmd": "ae2wtlib config range 24"
+    },
+    {
+      "action": "assert_message",
+      "contains": "24.0"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ae2wtlib",
+    "panicked at.*ae2wtlib"
+  ]
+}

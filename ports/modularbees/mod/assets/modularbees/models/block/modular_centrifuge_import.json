@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "modularbees:block/centrifuge_import",
+    "south": "modularbees:block/centrifuge_side",
+    "east": "modularbees:block/centrifuge_side",
+    "west": "modularbees:block/centrifuge_side",
+    "up": "modularbees:block/centrifuge_end",
+    "down": "modularbees:block/centrifuge_end",
+    "particle": "modularbees:block/centrifuge_import"
+  }
+}

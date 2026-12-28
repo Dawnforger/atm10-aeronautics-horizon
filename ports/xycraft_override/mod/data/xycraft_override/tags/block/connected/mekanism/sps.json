@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "mekanism:sps_casing",
+      "required": false
+    },
+    {
+      "id": "mekanism:sps_port",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "port_id": "logisticsnetworks",
+  "pkg_id": "logisticsnetworks",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 55,
+  "tests_summary": "10/10 logic unit tests passed, 3/3 FakeHost SDK tests passed (including filtered ITEMS transfer across a server-rack bridge), .hmod packed & checked cleanly (61731 bytes, SHA-256 f675ad3bb3f498ece0230f7418ec76479106602882c6698dca47a51fc50b51e8)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/logisticsnetworks.hmod",
+  "gaps": [
+    "Upstream jar (logisticsnetworks-1.21.1-1.17.2.jar) is ARR and CurseForge-only (not indexed on Modrinth by SHA-512), so [[jar]] fails cargo-horizon-mod check; shipped 100% clean-room procedural 16x16 PNG textures, models, blockstates, 26.4.1 item definitions, and en_us lang instead.",
+    "Custom NeoForge container GUIs (ComputerScreen, NodeScreen, NodeGraphScreen, FilterScreen, ServerRackScreen, FlowMonitorPage, MassPlacementScreen, ClipboardScreen, WrenchModeScreen) and 95 network payload classes are replaced by /logisticsnetworks (/ln) commands and right-click interaction messages.",
+    "LogisticsNodeEntity custom world entity renderer/model is replaced by logical face-mounted nodes stored in LogisticsWorld.",
+    "Cross-mod integrations/recipes/mixins (AE2, Refined Storage, Mekanism chemicals, Ars Nouveau source, Create, Sable, Building Gadgets 2, Functional Storage, ComputerCraft, JEI, Jade, GuideME 122-page guide, Iris) are unavailable in vanilla Horizon 0342a42; chemical/source/network upgrade items are registered without backend handlers.",
+    "Custom recipe serializer logisticsnetworks:filter_copy_clear is not implemented.",
+    "World-save disk persistence (world_saved / world_lifecycle) for networks/nodes/racks across restarts is not yet wired.",
+    "Async multi-threaded transfer planning (AsyncTransferRuntime) is simplified to deterministic single-threaded server_tick planning."
+  ]
+}

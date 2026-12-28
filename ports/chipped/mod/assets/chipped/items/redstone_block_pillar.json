@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "chipped:item/redstone_block_pillar"
+  }
+}

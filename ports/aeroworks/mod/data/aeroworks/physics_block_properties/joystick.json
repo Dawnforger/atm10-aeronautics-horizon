@@ -1,0 +1,6 @@
+{
+  "selector": "aeroworks:joystick",
+  "properties": {
+    "sable:mass": 0.0
+  }
+}

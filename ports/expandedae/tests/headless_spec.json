@@ -1,0 +1,132 @@
+{
+  "mod_id": "expandedae",
+  "namespaces": [
+    "expandedae"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "expandedae probe"
+    },
+    {
+      "action": "assert_message",
+      "contains": "expandedae ok blocks=24 items=7 tiers=21"
+    },
+    {
+      "action": "command",
+      "cmd": "expandedae tiers"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1m=1048576"
+    },
+    {
+      "action": "command",
+      "cmd": "expandedae ioport 5 5"
+    },
+    {
+      "action": "assert_message",
+      "contains": "power=2103 AE/t"
+    },
+    {
+      "action": "command",
+      "cmd": "expandedae scale 8 2 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "[2, 4] -> [16, 32]"
+    },
+    {
+      "action": "command",
+      "cmd": "expandedae scale -2 8 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "rejected"
+    },
+    {
+      "action": "command",
+      "cmd": "expandedae format 4194303"
+    },
+    {
+      "action": "assert_message",
+      "contains": "4.19M"
+    },
+    {
+      "action": "command",
+      "cmd": "expandedae blockmode smart minecraft:iron_ingot minecraft:iron_ingot"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocked=false"
+    },
+    {
+      "action": "command",
+      "cmd": "expandedae blockmode all minecraft:iron_ingot minecraft:iron_ingot"
+    },
+    {
+      "action": "assert_message",
+      "contains": "blocked=true"
+    },
+    {
+      "action": "command",
+      "cmd": "expandedae upgrades exp_io_port"
+    },
+    {
+      "action": "assert_message",
+      "contains": "greater_accel_card"
+    },
+    {
+      "action": "command",
+      "cmd": "expandedae controller 12 true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_controller_size=12 ignore_controller_rules=true"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p expandedae:exp_pattern_provider 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "expandedae:exp_pattern_provider",
+      "min": 1
+    },
+    {
+      "action": "command",
+      "cmd": "give @p expandedae:greater_accel_card 2"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "expandedae:greater_accel_card",
+      "min": 2
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 70 0 expandedae:exp_pattern_provider"
+    },
+    {
+      "action": "assert_block",
+      "x": 0,
+      "y": 70,
+      "z": 0,
+      "contains": "expandedae:exp_pattern_provider"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 1 70 0 expandedae:exp_crafting_accelerator_1m"
+    },
+    {
+      "action": "assert_block",
+      "x": 1,
+      "y": 70,
+      "z": 0,
+      "contains": "expandedae:exp_crafting_accelerator_1m"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*expandedae",
+    "panicked at.*expandedae"
+  ]
+}

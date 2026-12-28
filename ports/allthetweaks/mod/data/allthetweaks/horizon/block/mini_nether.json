@@ -1,0 +1,25 @@
+{
+  "template": "minecraft:netherrack",
+  "item": true,
+  "properties": {
+    "hardness": 0.75,
+    "explosion_resistance": 0.75,
+    "sounds": "minecraft:netherrack",
+    "requires_tool": false,
+    "occludes": false
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ]
+    }
+  },
+  "default_state": {
+    "facing": "north"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "livingthings:crab",
+  "result": {
+    "id": "livingthings:cooked_crab"
+  },
+  "experience": 0.3,
+  "cookingtime": 100
+}

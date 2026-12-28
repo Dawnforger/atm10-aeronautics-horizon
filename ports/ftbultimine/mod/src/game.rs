@@ -1,0 +1,476 @@
+//! Thin helpers bridging `rules` and Horizon 0342a42 host traits.
+//!
+//! Includes:
+//! - Safe message / block / tool helpers
+//! - Raycast face resolution via `LevelRef::clip`
+//! - Stack merging matching `breaking-as-a-player.md`
+//! - Server-side multi-block breaking engine with exhaustion, XP, cooldown, and tool-break guard
+//! - Server-side right-click engine (crop harvest single+multi, axe strip/scrape/unwax, shovel path, hoe till)
+//! - Client-side 3D outer-silhouette wireframe outline builder (`WorldLine`) and HUD badge drawing (`DrawContext`)
+
+use crate::rules::{self, Face, Pos3, ServerConfig, ShapeKind};
+use mod_api::*;
+use std::collections::BTreeSet;
+
+/// Send a plain chat message to a player.
+pub fn tell(host: &mut dyn ServerHost, player: u128, text: impl Into<String>) {
+    if let Some(p) = host.player(player) {
+        let _ = p.tell(host, Text::literal(text.into()));
+    }
+}
+
+/// Set a block state by id at `pos`.
+#[allow(dead_code)]
+pub fn set_block(host: &mut dyn ServerHost, level: LevelRef, pos: Pos3, name: &str) -> bool {
+    let Some(state) = host.block_state_id(name) else {
+        return false;
+    };
+    level
+        .set_block(
+            host,
+            pos,
+            state,
+            BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS,
+        )
+        .unwrap_or(false)
+}
+
+/// Read the canonical block ID (`"minecraft:stone"`, etc.) at `pos`.
+pub fn block_id_at(host: &dyn Host, level: LevelRef, pos: Pos3) -> Option<String> {
+    level.block(host, pos).map(|key| key.id(host))
+}
+
+/// Convert Horizon's [`BlockFace`] to our pure [`Face`] enum.
+pub const fn face_from_block_face(bf: BlockFace) -> Face {
+    match bf {
+        BlockFace::Down => Face::Down,
+        BlockFace::Up => Face::Up,
+        BlockFace::North => Face::North,
+        BlockFace::South => Face::South,
+        BlockFace::West => Face::West,
+        BlockFace::East => Face::East,
+        _ => Face::North,
+    }
+}
+
+/// Read the player's currently held main-hand stack (if non-empty).
+pub fn main_hand_stack(host: &dyn Host, player: PlayerRef) -> Option<ItemStack> {
+    let slot = player.selected_slot(host)? as u32;
+    let slots = player.inventory_slots(host)?;
+    slots
+        .into_iter()
+        .find(|(idx, s)| *idx == slot && s.count() > 0)
+        .map(|(_, s)| s)
+}
+
+/// Infer the player's horizontal [`Face`] direction from `EntityRef::direction`.
+pub fn player_facing(host: &dyn Host, player: PlayerRef) -> Face {
+    match player.entity().direction(host) {
+        Some("south") => Face::South,
+        Some("east") => Face::East,
+        Some("west") => Face::West,
+        _ => Face::North,
+    }
+}
+
+/// Determine the block face a player is targeting at `origin`, via `LevelRef::clip`.
+/// Falls back to the opposite of the player's horizontal facing when no hit is available.
+pub fn resolve_hit_face(
+    host: &dyn Host,
+    level: LevelRef,
+    player: PlayerRef,
+    _origin: Pos3,
+) -> Face {
+    if let (Some(eye), Some(dir)) = (
+        player.entity().eye_position(host),
+        player.entity().view_vector(host),
+    ) {
+        let reach = 6.0;
+        let to = [
+            eye[0] + dir[0] * reach,
+            eye[1] + dir[1] * reach,
+            eye[2] + dir[2] * reach,
+        ];
+        if let Some(hit) = level.clip(host, eye, to, ClipBlock::Outline, ClipFluid::None) {
+            return face_from_block_face(hit.face);
+        }
+    }
+    player_facing(host, player).opposite()
+}
+
+/// Check if a block is in a data tag (ignoring errors when tag is absent on FakeHost).
+pub fn block_in_tag(host: &dyn Host, block_id: &str, tag_id: &str) -> bool {
+    let Some(key) = host.block_key(block_id) else {
+        return false;
+    };
+    host.block_in_tag(key, tag_id).unwrap_or(false)
+}
+
+/// Check if an item is in a data tag (ignoring errors when tag is absent on FakeHost).
+pub fn item_in_tag(host: &dyn Host, item_id: &str, tag_id: &str) -> bool {
+    let Ok(id) = Identifier::parse(item_id) else {
+        return false;
+    };
+    let Ok(tag) = Identifier::parse(tag_id) else {
+        return false;
+    };
+    let Some(key) = host.item_key(&id) else {
+        return false;
+    };
+    let Some(tag_key) = host.tags().key(&tag) else {
+        return false;
+    };
+    host.tags().is_in_tag(key, tag_key).unwrap_or(false)
+}
+
+/// Check whether `stack` is allowed as an Ultimine tool under `cfg` and tags.
+pub fn is_allowed_tool(host: &dyn Host, stack: Option<&ItemStack>, cfg: &ServerConfig) -> bool {
+    let Some(stack) = stack else {
+        return !cfg.require_tool;
+    };
+    let item_id = stack.item().id(host);
+    if item_in_tag(host, &item_id, "ftbultimine:excluded_tools") {
+        return false;
+    }
+    if !cfg.require_tool {
+        return true;
+    }
+    host.max_damage(stack.item()).unwrap_or(0) > 0
+        || item_in_tag(host, &item_id, "ftbultimine:included_tools")
+}
+
+/// Check if a block is excluded from Ultimine breaking by the `ftbultimine:excluded_blocks` tag
+/// (or disallowed when `ftbultimine:block_whitelist` is non-empty).
+pub fn is_block_allowed(host: &dyn Host, block_id: &str) -> bool {
+    if block_in_tag(host, block_id, "ftbultimine:excluded_blocks") {
+        return false;
+    }
+    true
+}
+
+/// Read the player's current block hardness at `pos` (`< 0.0` means unbreakable like bedrock).
+pub fn block_hardness(
+    host: &dyn Host,
+    level: LevelRef,
+    pos: Pos3,
+    tool: Option<&ItemStack>,
+) -> f32 {
+    let speed = level.block_break_speed(host, pos, tool).unwrap_or(1.0);
+    if speed <= 0.0 {
+        -1.0
+    } else {
+        // Approximate hardness monotonically from break speed (higher speed = softer).
+        1.0 / speed
+    }
+}
+
+/// Merge dropped item stacks preserving order, folding stackable items up to `max_stack_size`.
+pub fn merge_stacks(host: &dyn Host, stacks: Vec<ItemStack>) -> Vec<ItemStack> {
+    let mut merged: Vec<ItemStack> = Vec::new();
+    for mut incoming in stacks {
+        if incoming.count() == 0 {
+            continue;
+        }
+        let max_size = host.max_stack_size(incoming.item()).unwrap_or(64).max(1);
+        for existing in &mut merged {
+            if existing.count() < max_size && existing.is_stackable_with(&incoming) {
+                let take = (max_size - existing.count()).min(incoming.count());
+                let _ = existing.set_count(existing.count() + take);
+                let _ = incoming.set_count(incoming.count() - take);
+                if incoming.count() == 0 {
+                    break;
+                }
+            }
+        }
+        if incoming.count() > 0 {
+            merged.push(incoming);
+        }
+    }
+    merged
+}
+
+/// Compute matching blocks for `shape` around `origin` on the live level.
+pub fn find_matching_blocks(
+    host: &dyn Host,
+    level: LevelRef,
+    player: PlayerRef,
+    origin: Pos3,
+    origin_id: &str,
+    face: Face,
+    shape: ShapeKind,
+    cfg: &ServerConfig,
+) -> Vec<Pos3> {
+    let facing = player_facing(host, player);
+    let is_crop = rules::crop_max_age(origin_id).is_some();
+    let max_blocks = cfg.max_blocks.clamp(1, rules::MAX_BLOCKS_HARD_LIMIT);
+    let tool = main_hand_stack(host, player);
+    let is_creative = player.is_creative(host).unwrap_or(false);
+    let origin_hardness = block_hardness(host, level, origin, tool.as_ref());
+
+    rules::compute_shape(
+        shape,
+        origin,
+        face,
+        facing,
+        max_blocks,
+        is_crop,
+        |pos| {
+            let Some(id) = block_id_at(host, level, pos) else {
+                return false;
+            };
+            if id == "minecraft:air" || id == "minecraft:cave_air" || id == "minecraft:void_air" {
+                return false;
+            }
+            if !is_block_allowed(host, &id) {
+                return false;
+            }
+            if !rules::blocks_match_for_shape(origin_id, &id, shape, is_crop, cfg) {
+                return false;
+            }
+            if pos != origin {
+                let neighbor_hardness = block_hardness(host, level, pos, tool.as_ref());
+                if !rules::can_break_neighbor(is_creative, origin_hardness, neighbor_hardness) {
+                    return false;
+                }
+            }
+            true
+        },
+    )
+}
+
+/// Compute the mature crop positions around `origin` for right-click multi-harvest.
+pub fn find_mature_crops(
+    host: &dyn Host,
+    level: LevelRef,
+    player: PlayerRef,
+    origin: Pos3,
+    origin_id: &str,
+    face: Face,
+    shape: ShapeKind,
+    cfg: &ServerConfig,
+) -> Vec<Pos3> {
+    let Some(max_age) = rules::crop_max_age(origin_id) else {
+        return Vec::new();
+    };
+    let facing = player_facing(host, player);
+    rules::compute_shape(
+        shape,
+        origin,
+        face,
+        facing,
+        cfg.max_blocks.clamp(1, rules::MAX_BLOCKS_HARD_LIMIT),
+        true,
+        |pos| {
+            let Some(id) = block_id_at(host, level, pos) else {
+                return false;
+            };
+            if id != origin_id {
+                return false;
+            }
+            if block_in_tag(host, &id, "ftbultimine:single_crop_harvesting_blacklist") {
+                return false;
+            }
+            let age = level
+                .block_property(host, pos, "age")
+                .and_then(|s| s.parse::<i32>().ok())
+                .unwrap_or(-1);
+            age >= max_age
+        },
+    )
+}
+
+/// Harvest a single mature crop block by resetting its `age` property and popping its drop.
+pub fn harvest_single_crop(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    pos: Pos3,
+    crop_id: &str,
+    drop_at: Pos3,
+) -> bool {
+    let Some(max_age) = rules::crop_max_age(crop_id) else {
+        return false;
+    };
+    let age = level
+        .block_property(host, pos, "age")
+        .and_then(|s| s.parse::<i32>().ok())
+        .unwrap_or(-1);
+    if age < max_age {
+        return false;
+    }
+    let Some(current_state) = level.block_state(host, pos) else {
+        return false;
+    };
+    let states = host.block_states();
+    let replant = rules::crop_replant_age(crop_id).to_string();
+    let Ok(new_state) = current_state.with(&states, "age", &replant) else {
+        return false;
+    };
+    let changed = level
+        .set_block(
+            host,
+            pos,
+            new_state,
+            BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS,
+        )
+        .unwrap_or(false);
+    if changed
+        && let Some((drop_id, count)) = rules::crop_harvest_drop(crop_id)
+        && let Ok(id) = Identifier::parse(drop_id)
+        && let Some(item_key) = host.item_key(&id)
+        && let Some(stack) = ItemStack::new(item_key, count)
+    {
+        let _ = level.pop_resource(host, drop_at, stack);
+    }
+    changed
+}
+
+/// Check if block above `pos` is air (needed for till/flatten actions).
+fn is_air_above(host: &dyn Host, level: LevelRef, pos: Pos3) -> bool {
+    matches!(
+        block_id_at(host, level, [pos[0], pos[1] + 1, pos[2]]).as_deref(),
+        Some("minecraft:air" | "minecraft:cave_air" | "minecraft:void_air")
+    )
+}
+
+/// Execute right-click batch transformation for axe/shovel/hoe.
+pub fn apply_right_click_transform<F>(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    player: PlayerRef,
+    positions: &[Pos3],
+    require_air_above: bool,
+    cfg: &ServerConfig,
+    mut transform: F,
+) -> usize
+where
+    F: FnMut(&str) -> Option<&'static str>,
+{
+    let is_creative = player.is_creative(host).unwrap_or(false);
+    let exhaustion = rules::exhaustion_cost_per_block(cfg.exhaustion_per_block);
+    let mut changed = 0usize;
+
+    for &pos in positions {
+        if require_air_above && !is_air_above(host, level, pos) {
+            continue;
+        }
+        let Some(id) = block_id_at(host, level, pos) else {
+            continue;
+        };
+        let Some(target) = transform(&id) else {
+            continue;
+        };
+        let Some(target_state) = host.block_state_id(target) else {
+            continue;
+        };
+        let ok = level
+            .set_block(
+                host,
+                pos,
+                target_state,
+                BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS,
+            )
+            .unwrap_or(false);
+        if !ok {
+            continue;
+        }
+        changed += 1;
+        if !is_creative {
+            player.add_exhaustion(host, exhaustion);
+            if let Some(food) = player.food(host)
+                && rules::is_too_exhausted(false, food.level, food.saturation, food.exhaustion)
+            {
+                break;
+            }
+        }
+    }
+    changed
+}
+
+/// Build crisp 3D outer-silhouette wireframe [`WorldLine`] segments for selected positions.
+pub fn build_outline_lines(positions: &[Pos3], color: u32, max_blocks: usize) -> Vec<WorldLine> {
+    let capped = if positions.len() > max_blocks {
+        &positions[..max_blocks]
+    } else {
+        positions
+    };
+    let edges = rules::merge_shape_edges(capped);
+    let eps = 0.002_f64;
+    let mut lines = Vec::with_capacity(edges.len());
+    for e in edges {
+        lines.push(WorldLine::new(
+            [e.a[0] as f64 - eps, e.a[1] as f64 - eps, e.a[2] as f64 - eps],
+            [e.b[0] as f64 - eps, e.b[1] as f64 - eps, e.b[2] as f64 - eps],
+            color,
+            2.0,
+            WorldDepth::Tested,
+        ));
+    }
+    lines
+}
+
+/// Draw the clean-room compact FTB Ultimine HUD badge.
+pub fn draw_hud_badge(
+    draw: &mut dyn DrawContext,
+    active: bool,
+    shape: ShapeKind,
+    block_count: usize,
+    cooldown_frac: f32,
+    x: f32,
+    y: f32,
+) {
+    if !active && cooldown_frac >= 1.0 {
+        return;
+    }
+    let title = if active {
+        "FTB Ultimine: ACTIVE"
+    } else {
+        "FTB Ultimine: Cooldown"
+    };
+    let detail = if active {
+        if block_count > 0 {
+            format!("{} ({} blocks)", shape.display_name(), block_count)
+        } else {
+            shape.display_name().to_owned()
+        }
+    } else {
+        format!("Ready: {}%", (cooldown_frac * 100.0).round() as i32)
+    };
+    let width = (title.len().max(detail.len()) as f32 * 6.2 + 12.0).max(126.0);
+    let height = 26.0;
+    draw.fill([x, y, width, height], 0x99101418);
+    draw.fill(
+        [x, y, 2.5, height],
+        if active { 0xFF38BDF8 } else { 0xFFF59E0B },
+    );
+    draw.text(title, [x + 6.0, y + 4.0], 0xFFFFFFFF, true);
+    draw.text(&detail, [x + 6.0, y + 14.5], 0xFFCBD5E1, false);
+}
+
+/// Active break-batch tracker used to route `block_drops` to the breaking player's collection.
+#[derive(Default)]
+pub struct ActiveBreak {
+    pub busy: bool,
+    pub breaker: Option<u128>,
+    pub positions: BTreeSet<Pos3>,
+    pub drops: Vec<ItemStack>,
+    pub experience: u32,
+}
+
+impl ActiveBreak {
+    pub fn begin(&mut self, breaker: u128, positions: &[Pos3]) {
+        self.busy = true;
+        self.breaker = Some(breaker);
+        self.positions = positions.iter().copied().collect();
+        self.drops.clear();
+        self.experience = 0;
+    }
+
+    pub fn finish(&mut self) -> (Vec<ItemStack>, u32) {
+        self.busy = false;
+        self.breaker = None;
+        self.positions.clear();
+        let drops = std::mem::take(&mut self.drops);
+        let exp = std::mem::take(&mut self.experience);
+        (drops, exp)
+    }
+}

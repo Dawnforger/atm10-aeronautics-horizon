@@ -1,0 +1,12 @@
+{
+  "type": "aeroworks:transform_module",
+  "category": "misc",
+  "ingredients": [
+    "#aeroworks:wheel_modules",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "aeroworks:copper_wheel_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "port_id": "chipped",
+  "pkg_id": "chipped",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 82,
+  "tests_summary": "14/14 logic unit tests passed, 5/5 FakeHost SDK tests passed, cargo-horizon-mod build + check passed (0 upstream leaks, 0 foreign namespaces)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/chipped.hmod",
+  "gaps": [
+    "Custom WorkbenchScreen GUI and FakeLevel 3D block preview widget are not yet ported; workbenches and portable tools currently drive conversion via /chipped list, /chipped filter, /chipped convert, /chipped replace, and /chipped next.",
+    "Athena connected-texture rendering (CTM) metadata in assets/chipped is not interpreted by Horizon's vanilla renderer.",
+    "JEI/REI compatibility plugins are not ported.",
+    "Non-player removal of 2-wide workbench halves (explosions/pistons/setblock) is not handled; player breaks remove the partner half via player_destroyed_block."
+  ]
+}

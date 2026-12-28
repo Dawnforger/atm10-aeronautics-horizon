@@ -1,0 +1,82 @@
+{
+  "mod_id": "cookingforblockheads",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-7ea016353de6/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='Cooking for Blockheads' matched=True seen=['Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false', 'Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.cookingforblockheads.recipe_book] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "3:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 3 [Wheat] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Recipes (1): Bread\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='Bread' matched=True seen=['Recipes (1): Bread', 'Recipes (1): Bread', 'Gave 3 [Wheat] to Player93151', 'Gave 1 [item.cookingforblockheads.recipe_book] to Player93151', 'Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Crafted 1x Bread.\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='Crafted 1x Bread' matched=True seen=['Crafted 1x Bread.', 'Recipes (1): Bread', 'Gave 3 [Wheat] to Player93151', 'Gave 1 [item.cookingforblockheads.recipe_book] to Player93151', 'Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 69, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 69, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 69, 2\"],\"ok\":true}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Kitchen: 3 blocks | providers=1 processors=1 slots=20 | sink=true milk=false oven=true toaster=false double_fridge=false\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_message",
+      "ok": true,
+      "detail": "needle='Kitchen:' matched=True seen=['Crafted 1x Bread.', 'Recipes (1): Bread', 'Gave 3 [Wheat] to Player93151', 'Gave 1 [item.cookingforblockheads.recipe_book] to Player93151', 'Cooking for Blockheads v0.1.0-alpha.1 | 140 blocks, 6 items | cow_jar=true (1 mB/t) | oven_fuel=0.33x | sink_requires_water=false']"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 14 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/4f124830a5166d85\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 17395 images in 16315 places (1080 repeats share one)\nHorizon: block sprites: 8268 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 13.65s\nload pack tables: 13.93s\nload items: 14.38s\nHorizon: resources loaded in 14.5s; 96966 block states, 9292 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-cookingforblockheads-935597-54630.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=20f92d features=b1abf0 packs=1c116e resources=76d226 defaults=c7dad7 recipes=db7c31\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 833.028155ms\nHorizon: live features ready in 1.010941169s\nHorizon: network recipes key: mods=d94e08 features=051392 packs=c33779 resources=b2c6cd defaults=ccc3c5 recipes=0a6450\nHorizon: the network recipes are built (2297 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: a client command was left out: `colorfulhearts`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts status`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts toggle`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts reset`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts vanilla <section:word> <enabled:boolean>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts color <section:word> <effect:word> <slot:integer> <hex:text>`: vanilla has /colorfulhearts\nHorizon: a client command was left out: `colorfulhearts preview <hp:integer> <max_hp:integer> <absorption:integer>`: vanilla has /colorfulhearts",
+  "elapsed_s": 20.29
+}

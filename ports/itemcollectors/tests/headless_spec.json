@@ -1,0 +1,81 @@
+{
+  "mod_id": "itemcollectors",
+  "namespaces": [
+    "itemcollectors"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s itemcollectors:basic_collector 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s itemcollectors:advanced_collector 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 minecraft:chest"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 itemcollectors:basic_collector[facing=down]"
+    },
+    {
+      "action": "command",
+      "cmd": "itemcollectors info 0 65 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "itemcollectors:basic_collector"
+    },
+    {
+      "action": "command",
+      "cmd": "itemcollectors range 0 65 0 5 4 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "(5, 4, 3)"
+    },
+    {
+      "action": "command",
+      "cmd": "itemcollectors showarea 0 65 0 true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "show_area set to true"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 65 0 itemcollectors:advanced_collector[facing=down]"
+    },
+    {
+      "action": "command",
+      "cmd": "itemcollectors whitelist 2 65 0 true"
+    },
+    {
+      "action": "assert_message",
+      "contains": "whitelist"
+    },
+    {
+      "action": "command",
+      "cmd": "itemcollectors filter 2 65 0 0 minecraft:diamond"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:diamond"
+    },
+    {
+      "action": "command",
+      "cmd": "itemcollectors info 2 65 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "filters=1/9"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*itemcollectors",
+    "panicked at.*itemcollectors",
+    "unknown block.*itemcollectors"
+  ]
+}

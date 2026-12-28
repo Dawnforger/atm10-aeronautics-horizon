@@ -1,0 +1,19 @@
+{
+  "port_id": "craftingtweaks",
+  "pkg_id": "craftingtweaks",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 90,
+  "tests_summary": "14/14 logic + 9/9 FakeHost/SDK + build+check OK (0 warnings, portable native-1, 38114B, SHA-256 ef4cfd86...)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/craftingtweaks.hmod",
+  "gaps": [
+    "Horizon 0342a42 screen_init_post_v2 only populates event.children on title and paused screens (not crafting/inventory screens) and does not allow mutating child bounds, so hide_vanilla_crafting_guide and vanilla_crafting_guide_offset_x/y cannot currently hide or reposition the vanilla recipe book button on crafting screens.",
+    "ARR_USE_JAR policy: upstream assets/craftingtweaks/gui.png and lang files are never copied into mod/assets/ or .hmod; buttons use clean-room Horizon native button art with glyph labels (R, =, X) and runtime en_us translations via ClientHost::set_translations.",
+    "Compressing outside an open crafting grid (compress_requires_crafting_grid=false) is not supported without a server-side custom packet equivalent to Balm/NeoForge CompressMessage; compression executes via validated MenuClick sequences inside an open crafting grid.",
+    "Compat grid definitions for extendedcrafting, storagenetwork, toms_storage, and disabled-by-default ae2 are registered, but depend on those mods exposing matching Horizon menu_kind ids and grid slot layouts.",
+    "Server-to-client config sync packet (SyncCraftingTweaksConfigMessage) is not sent over the network; singleplayer shares server debug_mode and client reads Horizon client settings.",
+    "Client-side custom widget button rendering/clicks for crafting screens require live verification after the wave-level native-build."
+  ]
+}

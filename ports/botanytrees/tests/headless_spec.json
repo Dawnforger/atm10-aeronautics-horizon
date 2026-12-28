@@ -1,0 +1,52 @@
+{
+  "mod_id": "botanytrees",
+  "namespaces": [
+    "botanytrees"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "botanytrees status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "368 recipes across 47 namespaces (8 active"
+    },
+    {
+      "action": "command",
+      "cmd": "botanytrees list minecraft"
+    },
+    {
+      "action": "assert_message",
+      "contains": "BotanyTrees [minecraft] (8):"
+    },
+    {
+      "action": "command",
+      "cmd": "botanytrees info minecraft:oak_sapling"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft/oak [active]: block=minecraft:oak_sapling, grow_time=2400 ticks"
+    },
+    {
+      "action": "command",
+      "cmd": "botanytrees soils allthemodium:ancient_sapling"
+    },
+    {
+      "action": "assert_message",
+      "contains": "botanypots:soil/nether"
+    },
+    {
+      "action": "command",
+      "cmd": "botanytrees roll minecraft:oak_sapling shears"
+    },
+    {
+      "action": "assert_message",
+      "contains": "minecraft:oak_leaves"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*botanytrees",
+    "panicked at.*botanytrees"
+  ]
+}

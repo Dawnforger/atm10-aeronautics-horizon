@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "bits_n_bobs:block/nixie_board/nixie_board_single"
+  }
+}

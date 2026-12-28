@@ -1,0 +1,89 @@
+{
+  "mod_id": "simulatedcoasters",
+  "namespaces": [
+    "simulatedcoasters"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "max_span=45"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters bezier 0 64 0 20 64 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "valid=true"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters chainlift 256"
+    },
+    {
+      "action": "assert_message",
+      "contains": "speed=16.00bps"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters rivet cycle 75"
+    },
+    {
+      "action": "assert_message",
+      "contains": "next=0"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters balloon hover 3"
+    },
+    {
+      "action": "assert_message",
+      "contains": "hover_factor=1.000"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p simulatedcoasters:coaster_anchorpoint 2"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p simulatedcoasters:coaster_track 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p simulatedcoasters:coaster_cart 2"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p simulatedcoasters:rivet 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p simulatedcoasters:red_balloon 2"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 65 0 simulatedcoasters:coaster_anchorpoint[facing=up,chain_lift_shaft=false,track_connected=false]"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 65 0 simulatedcoasters:red_balloon"
+    },
+    {
+      "action": "command",
+      "cmd": "simulatedcoasters balloon pop 2 65 0"
+    },
+    {
+      "action": "assert_message",
+      "contains": "popped=true"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*simulatedcoasters",
+    "panicked at.*simulatedcoasters",
+    "Part is attached twice"
+  ]
+}

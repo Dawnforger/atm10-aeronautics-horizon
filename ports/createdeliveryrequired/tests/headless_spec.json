@@ -1,0 +1,114 @@
+{
+  "mod_id": "createdeliveryrequired",
+  "namespaces": [
+    "createdeliveryrequired"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "cadr status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Rank 1"
+    },
+    {
+      "action": "command",
+      "cmd": "cadr admin prices check minecraft:diamond_block"
+    },
+    {
+      "action": "assert_message",
+      "contains": "100sp"
+    },
+    {
+      "action": "command",
+      "cmd": "cadr admin fluids list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "fluid:minecraft:lava"
+    },
+    {
+      "action": "command",
+      "cmd": "cadr admin potions list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "healing"
+    },
+    {
+      "action": "command",
+      "cmd": "cadr zones create 4"
+    },
+    {
+      "action": "assert_message",
+      "contains": "radius 4"
+    },
+    {
+      "action": "command",
+      "cmd": "cadr contracts offers"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Offers"
+    },
+    {
+      "action": "command",
+      "cmd": "give @p createdeliveryrequired:delivery_marker 1"
+    },
+    {
+      "action": "assert_inventory",
+      "item": "createdeliveryrequired:delivery_marker",
+      "min_count": 1
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 0 64 0 createdeliveryrequired:contractor"
+    },
+    {
+      "action": "assert_block",
+      "pos": [0, 64, 0],
+      "block": "createdeliveryrequired:contractor"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 2 64 0 createdeliveryrequired:market"
+    },
+    {
+      "action": "assert_block",
+      "pos": [2, 64, 0],
+      "block": "createdeliveryrequired:market"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 4 64 0 createdeliveryrequired:p2p_terminal"
+    },
+    {
+      "action": "assert_block",
+      "pos": [4, 64, 0],
+      "block": "createdeliveryrequired:p2p_terminal"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 6 64 0 createdeliveryrequired:p2p_link"
+    },
+    {
+      "action": "assert_block",
+      "pos": [6, 64, 0],
+      "block": "createdeliveryrequired:p2p_link"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock 8 64 0 createdeliveryrequired:admin_market"
+    },
+    {
+      "action": "assert_block",
+      "pos": [8, 64, 0],
+      "block": "createdeliveryrequired:admin_market"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*createdeliveryrequired",
+    "panicked at.*createdeliveryrequired"
+  ]
+}

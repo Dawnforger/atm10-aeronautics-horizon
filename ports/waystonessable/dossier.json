@@ -1,0 +1,81 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "waystonessable",
+    "displayName": "WaystonesSable",
+    "version": "1.0.7",
+    "license": "MIT",
+    "authors": "Shinonome Shakusora",
+    "description": "A compatibility mod that allows Waystones to work properly within Sable's SubLevel system. Fixes teleportation, validation, distance calculation, and client synchronization for waystones placed inside or targeting SubLevels.",
+    "dependencies": [
+      "sable",
+      "waystones"
+    ]
+  },
+  "total_classes": 40,
+  "top_packages": {
+    "com.sshakusora.waystonessable.compat": 13,
+    "com.sshakusora.waystonessable.gametest": 12,
+    "com.sshakusora.waystonessable.mixin": 4,
+    "com.sshakusora.waystonessable.mixin.client": 3,
+    "com.sshakusora.waystonessable.network": 3,
+    "com.sshakusora.waystonessable.client": 2,
+    "com.sshakusora.waystonessable.command": 1,
+    "com.sshakusora.waystonessable.compat.create": 1,
+    "com.sshakusora.waystonessable": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "com/sshakusora/waystonessable/client/SableWaystoneClientHandler",
+      "com/sshakusora/waystonessable/compat/SableWaystoneEventHandler",
+      "com/sshakusora/waystonessable/mixin/client/ClientboundStartTrackingSubLevelPacketMixin",
+      "com/sshakusora/waystonessable/mixin/client/ClientboundStopTrackingSubLevelPacketMixin",
+      "com/sshakusora/waystonessable/mixin/client/ClientPacketListenerMixin",
+      "com/sshakusora/waystonessable/mixin/SubLevelAssemblyHelperMixin",
+      "com/sshakusora/waystonessable/mixin/WaystoneBlockBaseMixin",
+      "com/sshakusora/waystonessable/mixin/WaystoneBlockEntityBaseMixin",
+      "com/sshakusora/waystonessable/mixin/WaystonesSableMixinPlugin"
+    ],
+    "commands": [
+      "com/sshakusora/waystonessable/command/ActivateAllWaystonesCommand"
+    ],
+    "blocks": [],
+    "network": [
+      "com/sshakusora/waystonessable/mixin/client/ClientboundStartTrackingSubLevelPacketMixin",
+      "com/sshakusora/waystonessable/mixin/client/ClientboundStopTrackingSubLevelPacketMixin",
+      "com/sshakusora/waystonessable/mixin/client/ClientPacketListenerMixin",
+      "com/sshakusora/waystonessable/network/ModPayloads",
+      "com/sshakusora/waystonessable/network/SableTeleportPayload",
+      "com/sshakusora/waystonessable/network/SubLevelGuardPayload"
+    ],
+    "block_entities": [
+      "com/sshakusora/waystonessable/mixin/WaystoneBlockEntityBaseMixin"
+    ]
+  },
+  "assets_by_ns": {
+    "waystones": {
+      "textures": 1
+    },
+    "waystonessable": {
+      "lang": 2
+    }
+  },
+  "data_by_ns": {
+    "waystonessable": {
+      "structure": 5
+    }
+  },
+  "recipe_types": {},
+  "lang_en_us_keys": 4,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [],
+  "item_count": 0,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "waystonessable-1.0.7.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/waystonessable-1.0.7.jar",
+  "size_bytes": 113903,
+  "sha512": "20b677c77baf5fd33cccf1ac2bf80220d7162d30ca33dc04516285690f8fac9392a4789b57545b5fd20014213a1f55812ad6e2efd3518a2ba77a9a54bc6ab51a",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

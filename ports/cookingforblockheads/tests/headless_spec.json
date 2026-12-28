@@ -1,0 +1,64 @@
+{
+  "mod_id": "cookingforblockheads",
+  "namespaces": [
+    "cookingforblockheads"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "cfb status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Cooking for Blockheads"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s cookingforblockheads:recipe_book 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s minecraft:wheat 3"
+    },
+    {
+      "action": "command",
+      "cmd": "cfb recipes"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Bread"
+    },
+    {
+      "action": "command",
+      "cmd": "cfb craft minecraft:bread"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Crafted 1x Bread"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~ ~ ~2 cookingforblockheads:sink"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~1 ~ ~2 cookingforblockheads:cooking_table"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~2 ~ ~2 cookingforblockheads:white_oven"
+    },
+    {
+      "action": "command",
+      "cmd": "cfb kitchen"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Kitchen:"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*cookingforblockheads",
+    "panicked at.*cookingforblockheads"
+  ]
+}

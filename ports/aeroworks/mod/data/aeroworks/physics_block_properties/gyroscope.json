@@ -1,0 +1,6 @@
+{
+  "selector": "aeroworks:gyroscope",
+  "properties": {
+    "sable:mass": 4.0
+  }
+}

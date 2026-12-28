@@ -1,0 +1,56 @@
+{
+  "mod_id": "allthecompressed",
+  "namespaces": [
+    "allthecompressed"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "give @s allthecompressed:cobblestone_9x 1"
+    },
+    {
+      "action": "command",
+      "cmd": "give @s allthecompressed:blaze_rod_block_1x 1"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~ ~ ~2 allthecompressed:cobblestone_1x"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~1 ~ ~2 allthecompressed:oak_log_1x"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~2 ~ ~2 allthecompressed:sand_1x"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~3 ~ ~2 allthecompressed:flint_block"
+    },
+    {
+      "action": "command",
+      "cmd": "setblock ~4 ~ ~2 allthecompressed:allthemodium_block_1x"
+    },
+    {
+      "action": "command",
+      "cmd": "atc info cobblestone_9x"
+    },
+    {
+      "action": "assert_message",
+      "contains": "387,420,489"
+    },
+    {
+      "action": "command",
+      "cmd": "atc info blaze_rod_block_5x"
+    },
+    {
+      "action": "assert_message",
+      "contains": "1,417,176,000"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*allthecompressed",
+    "panicked at.*allthecompressed"
+  ]
+}

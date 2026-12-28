@@ -1,0 +1,12 @@
+{
+  "category": "neutral",
+  "color": 5016806,
+  "attribute_modifiers": [
+    {
+      "attribute": "minecraft:scale",
+      "id": "not_enough_glyphs:effects.shrink",
+      "amount": -0.2,
+      "operation": "add_value"
+    }
+  ]
+}

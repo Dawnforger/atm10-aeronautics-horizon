@@ -1,0 +1,93 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "appmek",
+    "displayName": "Applied Mekanistics",
+    "version": "1.6.3",
+    "license": "See GitHub repository for details",
+    "authors": "ramidzkh",
+    "displayURL": "https://github.com/AppliedEnergistics/Applied-Mekanistics#readme",
+    "issueTrackerURL": "https://github.com/AppliedEnergistics/Applied-Mekanistics/issues",
+    "description": "Use Mekanism resources through your ME network",
+    "dependencies": [
+      "ae2",
+      "mekanism"
+    ]
+  },
+  "total_classes": 49,
+  "top_packages": {
+    "me.ramidzkh.mekae2.ae2": 10,
+    "me.ramidzkh.mekae2": 9,
+    "me.ramidzkh.mekae2.data": 8,
+    "me.ramidzkh.mekae2.ae2.stack": 5,
+    "me.ramidzkh.mekae2.integration.jei": 4,
+    "me.ramidzkh.mekae2.integration.emi": 3,
+    "me.ramidzkh.mekae2.item": 3,
+    "me.ramidzkh.mekae2.qio": 3,
+    "me.ramidzkh.mekae2.integration.jade": 2,
+    "me.ramidzkh.mekae2.mixin": 2
+  },
+  "interesting_classes": {
+    "items": [
+      "me/ramidzkh/mekae2/AMItems",
+      "me/ramidzkh/mekae2/item/ChemicalStorageCell",
+      "me/ramidzkh/mekae2/item/package-info",
+      "me/ramidzkh/mekae2/item/ChemicalPortableCellItem"
+    ],
+    "events": [
+      "me/ramidzkh/mekae2/ae2/stack/ChemicalHandlerFacade",
+      "me/ramidzkh/mekae2/mixin/MEInventoryHandlerMixin",
+      "me/ramidzkh/mekae2/mixin/CondenserMEStorageMixin"
+    ]
+  },
+  "assets_by_ns": {
+    "ae2": {
+      "screens": 1
+    },
+    "appmek": {
+      "models": 18,
+      "textures": 14,
+      "lang": 10
+    }
+  },
+  "data_by_ns": {
+    "appmek": {
+      "recipe": 41,
+      "advancement": 11,
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "ae2:storage_cell_upgrade": 20,
+    "minecraft:crafting_shapeless": 10,
+    "ae2:storage_cell_disassembly": 10,
+    "minecraft:crafting_shaped": 1
+  },
+  "lang_en_us_keys": 15,
+  "blockstate_ids_sample": [],
+  "blockstate_count": 0,
+  "item_ids_sample": [
+    "appmek:chemical_cell_housing",
+    "appmek:chemical_p2p_tunnel",
+    "appmek:chemical_storage_cell_16k",
+    "appmek:chemical_storage_cell_1k",
+    "appmek:chemical_storage_cell_256k",
+    "appmek:chemical_storage_cell_4k",
+    "appmek:chemical_storage_cell_64k",
+    "appmek:portable_chemical_cell_16k",
+    "appmek:portable_chemical_cell_1k",
+    "appmek:portable_chemical_cell_256k",
+    "appmek:portable_chemical_cell_4k",
+    "appmek:portable_chemical_cell_64k"
+  ],
+  "item_count": 12,
+  "icon_candidates": [
+    "logo.png"
+  ],
+  "nested_jars": [],
+  "jar_file": "Applied-Mekanistics-1.6.3.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/Applied-Mekanistics-1.6.3.jar",
+  "size_bytes": 149709,
+  "sha512": "1a693c3c05862805bd88cf1265fd4b9b98b2da4efe986c9ff26efa0e675df14373983ffdf7ededb26f07864b6702fabc299ac1a06fb8fa35de0b341b596dbf9b",
+  "asset_policy": "ARR_USE_JAR"
+}

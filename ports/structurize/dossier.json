@@ -1,0 +1,191 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "structurize",
+    "displayName": "Structurize",
+    "version": "1.0.832-1.21.1",
+    "license": "GPL 3.0",
+    "authors": "LDT Team",
+    "displayURL": "https://minecolonies.com/",
+    "issueTrackerURL": "https://github.com/ldtteam/structurize/issues/new/choose",
+    "description": "An astonishing way to copy & paste structures!\n\nAllows you to:\n - save structures of your choice into a file of small size\n - load them back and place them anywhere anytime\n - create various shapes using math formulas\n - and many other nice things a great builder would love to have!",
+    "dependencies": [
+      "blockui",
+      "domum_ornamentum"
+    ]
+  },
+  "total_classes": 268,
+  "top_packages": {
+    "com.ldtteam.structurize.client.gui": 30,
+    "com.ldtteam.structurize.placement.handlers.placement": 29,
+    "com.ldtteam.structurize.network.messages": 26,
+    "com.ldtteam.structurize.util": 22,
+    "com.ldtteam.structurize.storage": 19,
+    "com.ldtteam.structurize.placement": 18,
+    "com.ldtteam.structurize.api": 14,
+    "com.ldtteam.structurize.items": 13,
+    "com.ldtteam.structurize.client": 12,
+    "com.ldtteam.structurize.commands": 11,
+    "com.ldtteam.structurize.operations": 9,
+    "com.ldtteam.structurize.event": 8,
+    "com.ldtteam.structurize.blueprints.v1": 7,
+    "com.ldtteam.structurize.blocks.interfaces": 6,
+    "com.ldtteam.structurize.client.gui.util": 6,
+    "com.ldtteam.structurize.api.constants": 5,
+    "com.ldtteam.structurize.blocks.schematic": 4,
+    "com.ldtteam.structurize.datagen": 3,
+    "com.ldtteam.structurize.blueprints": 3,
+    "com.ldtteam.structurize.placement.structure": 3
+  },
+  "interesting_classes": {
+    "block_entities": [
+      "com/ldtteam/structurize/datagen/BlockEntityTagProvider",
+      "com/ldtteam/structurize/blockentities/BlockEntityTagSubstitution",
+      "com/ldtteam/structurize/util/BlockEntityInfo",
+      "com/ldtteam/structurize/api/IRotatableBlockEntity"
+    ],
+    "commands": [
+      "com/ldtteam/structurize/commands/PasteFolderCommand",
+      "com/ldtteam/structurize/commands/AbstractCommand",
+      "com/ldtteam/structurize/commands/UpdateSchematicsCommand",
+      "com/ldtteam/structurize/commands/UpdateSchematicPackCommand",
+      "com/ldtteam/structurize/commands/EntryPoint",
+      "com/ldtteam/structurize/commands/ScanCommand",
+      "com/ldtteam/structurize/commands/PasteCommand",
+      "com/ldtteam/structurize/commands/UpgradeCommand"
+    ],
+    "network": [
+      "com/ldtteam/structurize/network/messages/ItemMiddleMouseMessage",
+      "com/ldtteam/structurize/network/messages/TransferStructurePackToClient",
+      "com/ldtteam/structurize/network/messages/ClientBlueprintRequestMessage",
+      "com/ldtteam/structurize/network/messages/BlueprintSyncMessage",
+      "com/ldtteam/structurize/network/messages/AbsorbBlockMessage",
+      "com/ldtteam/structurize/network/messages/NotifyClientAboutStructurePacksMessage",
+      "com/ldtteam/structurize/network/messages/ReplaceBlockMessage",
+      "com/ldtteam/structurize/network/messages/OperationHistoryMessage",
+      "com/ldtteam/structurize/network/messages/RemoveBlockMessage",
+      "com/ldtteam/structurize/network/messages/SyncPreviewCacheToServer",
+      "com/ldtteam/structurize/network/messages/SyncSettingsToServer",
+      "com/ldtteam/structurize/network/messages/ScanOnServerMessage",
+      "com/ldtteam/structurize/network/messages/SyncPreviewCacheToClient",
+      "com/ldtteam/structurize/network/messages/UpdateScanToolMessage",
+      "com/ldtteam/structurize/network/messages/BuildToolPlacementMessage",
+      "com/ldtteam/structurize/network/messages/UpdateClientRender",
+      "com/ldtteam/structurize/network/messages/UndoRedoMessage",
+      "com/ldtteam/structurize/network/messages/RemoveEntityMessage",
+      "com/ldtteam/structurize/network/messages/ScanToolTeleportMessage",
+      "com/ldtteam/structurize/network/messages/NotifyServerAboutStructurePacksMessage",
+      "com/ldtteam/structurize/network/messages/SetTagInTool",
+      "com/ldtteam/structurize/network/messages/SaveScanMessage",
+      "com/ldtteam/structurize/network/messages/AddRemoveTagMessage",
+      "com/ldtteam/structurize/network/messages/ShowScanMessage",
+      "com/ldtteam/structurize/network/messages/FillTopPlaceholderMessage"
+    ],
+    "events": [
+      "com/ldtteam/structurize/storage/SurvivalBlueprintHandlers",
+      "com/ldtteam/structurize/storage/ISurvivalBlueprintHandler",
+      "com/ldtteam/structurize/blocks/interfaces/ISpecialCreativeHandlerAnchorBlock",
+      "com/ldtteam/structurize/event/ClientLifecycleSubscriber",
+      "com/ldtteam/structurize/event/WorldRenderContext",
+      "com/ldtteam/structurize/event/LifecycleSubscriber",
+      "com/ldtteam/structurize/event/ClientEventSubscriber",
+      "com/ldtteam/structurize/event/EventSubscriber",
+      "com/ldtteam/structurize/placement/structure/CreativeStructureHandler",
+      "com/ldtteam/structurize/placement/structure/AbstractStructureHandler",
+      "com/ldtteam/structurize/placement/structure/IStructureHandler",
+      "com/ldtteam/structurize/placement/handlers/placement/PlacementError",
+      "com/ldtteam/structurize/placement/handlers/placement/DoDoorBlockPlacementHandler",
+      "com/ldtteam/structurize/placement/handlers/placement/DoBlockPlacementHandler",
+      "com/ldtteam/structurize/placement/handlers/placement/BlockTagSubstitutionPlacementHandler",
+      "com/ldtteam/structurize/placement/handlers/placement/PlacementHandlers",
+      "com/ldtteam/structurize/placement/handlers/placement/IPlacementHandler",
+      "com/ldtteam/structurize/client/BlueprintHandler",
+      "com/ldtteam/structurize/client/BlueprintEntityInfoTransformHandler",
+      "com/ldtteam/structurize/client/BlueprintBlockInfoTransformHandler"
+    ],
+    "config": [
+      "com/ldtteam/structurize/config/ServerConfiguration",
+      "com/ldtteam/structurize/config/ClientConfiguration"
+    ],
+    "blocks": [
+      "com/ldtteam/structurize/blocks/ModBlocks"
+    ],
+    "items": [
+      "com/ldtteam/structurize/items/ModItems"
+    ],
+    "menus_screens": [
+      "com/ldtteam/structurize/client/gui/WindowSelectRes",
+      "com/ldtteam/structurize/client/gui/WindowShapeTool",
+      "com/ldtteam/structurize/client/gui/WindowBlockGetterContents",
+      "com/ldtteam/structurize/client/gui/util/InputFilters",
+      "com/ldtteam/structurize/client/gui/util/ItemUtil",
+      "com/ldtteam/structurize/client/gui/util/ItemPositionsStorage",
+      "com/ldtteam/structurize/client/gui/WindowExtendedBuildTool",
+      "com/ldtteam/structurize/client/gui/AbstractBlueprintManipulationWindow",
+      "com/ldtteam/structurize/client/gui/WindowSwitchPack",
+      "com/ldtteam/structurize/client/gui/WindowTagTool",
+      "com/ldtteam/structurize/client/gui/WindowUndoRedo",
+      "com/ldtteam/structurize/client/gui/WindowReplaceBlock",
+      "com/ldtteam/structurize/client/gui/AbstractWindowSkeleton",
+      "com/ldtteam/structurize/client/gui/WindowScan"
+    ]
+  },
+  "assets_by_ns": {
+    "structurize": {
+      "textures": 287,
+      "models": 21,
+      "gui": 14,
+      "blockstates": 10,
+      "schematics": 1,
+      "shaders": 1,
+      "lang": 1
+    }
+  },
+  "data_by_ns": {
+    "structurize": {
+      "tags": 7,
+      "recipe": 6
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shaped": 6
+  },
+  "lang_en_us_keys": 236,
+  "blockstate_ids_sample": [
+    "structurize:blockbarreldeco_onside",
+    "structurize:blockbarreldeco_standing",
+    "structurize:blockfluidsubstitution",
+    "structurize:blocksolidsubstitution",
+    "structurize:blocksubstitution",
+    "structurize:blocktagsubstitution",
+    "structurize:caliper",
+    "structurize:multiblock",
+    "structurize:sceptergold",
+    "structurize:sceptersteel"
+  ],
+  "blockstate_count": 10,
+  "item_ids_sample": [
+    "structurize:blockbarreldeco_onside",
+    "structurize:blockbarreldeco_standing",
+    "structurize:blockfluidsubstitution",
+    "structurize:blocksolidsubstitution",
+    "structurize:blocksubstitution",
+    "structurize:blocktagsubstitution",
+    "structurize:blocktimberframe",
+    "structurize:buildtoolplusplus",
+    "structurize:caliper",
+    "structurize:multiblock",
+    "structurize:sceptergold",
+    "structurize:sceptersteel",
+    "structurize:sceptertag",
+    "structurize:shapetool"
+  ],
+  "item_count": 14,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "structurize-1.0.832-1.21.1.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/structurize-1.0.832-1.21.1.jar",
+  "size_bytes": 1063849,
+  "sha512": "0d535f32033d4e2369e35c061cfc4efa994836d5bacd2d503765b79857728ef69297a6997c30e44ecfd74c058b8e7e4624c85dfbc1993013e8c20110afaf7945",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}

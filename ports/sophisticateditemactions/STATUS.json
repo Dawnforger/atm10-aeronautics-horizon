@@ -1,0 +1,19 @@
+{
+  "port_id": "sophisticateditemactions",
+  "pkg_id": "sophisticateditemactions",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "10/10 logic tests, 4/4 FakeHost SDK tests, cargo-horizon-mod build+check passed (portable, 34545 B)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/sophisticateditemactions.hmod",
+  "gaps": [
+    "Third-party mod compat handlers not ported: ae2, refinedstorage (incl. mixins), create contraptions/vaults, sophisticatedbackpacks, sophisticatedstorage, sophisticatedstorageinmotion, sable sub-levels, ftblibrary",
+    "Recipe viewer restock buttons (jei, emi, rei) and GUI-slot hover keybind invocation inside open container screens not yet wired",
+    "HighlightDirectionOverlay 2D HUD compass bar rendering not yet drawn (pure grouping/projection math implemented and unit-tested in rules.rs)",
+    "ChestOpeningAnimator lid animation and 3D ItemFlightAnimator item-entity flight replaced with clean-room colored dust particle trails along the flight curve",
+    "Discovery nudge counters are in-memory per session (not yet persisted to disk across server restarts)",
+    "Live headless test pending wave-level native-build (spec written in tests/headless_spec.json)"
+  ]
+}

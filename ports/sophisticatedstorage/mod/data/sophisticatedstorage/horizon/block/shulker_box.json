@@ -1,0 +1,14 @@
+{
+  "template": "minecraft:barrel",
+  "item": true,
+  "properties": {
+    "hardness": 2.5,
+    "explosion_resistance": 3.0,
+    "sounds": "minecraft:shulker_box",
+    "requires_tool": true,
+    "occludes": true
+  },
+  "components": {
+    "minecraft:max_stack_size": 1
+  }
+}

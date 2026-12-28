@@ -1,0 +1,15 @@
+{
+  "name": "mvs:tree_monument/start_pool",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_0/ruins/tree_monument",
+        "processors": "mvs:tuff_to_ores",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "SGS",
+    "SGS"
+  ],
+  "key": {
+    "G": "apotheosis:gem_fused_slate",
+    "M": "apotheosis:mysterious_scrap_metal",
+    "S": "minecraft:stone"
+  },
+  "result": {
+    "id": "apotheosis:iron_upgrade_smithing_template",
+    "count": 2
+  }
+}

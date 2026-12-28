@@ -1,0 +1,20 @@
+id = "xycraft_machines"
+name = "XyCraft Machines"
+version = "0.1.0-alpha.1"
+description = "Unofficial Horizon port of XyCraft Machines (All rights reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior."
+authors = ["Soaryn", "Dawnforger (Horizon port)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = []
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[jar]]
+id = "xycraft_machines"
+version = "0.7.53"
+sha512 = "a1c9e73bac33462ac3829041cb5eb8ecd671e7fe1be1d5ac8d62fe079f8e8e4a6a079113949e0507491c758376e767dca5ded86831de596f50c4be9173396eb7"
+take = ["assets/xycraft_machines", "assets/minecraft/textures/models/armor/aluminum_hover_pack_layer_1.png"]

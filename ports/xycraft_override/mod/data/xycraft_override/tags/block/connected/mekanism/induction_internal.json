@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "mekanism:basic_induction_cell",
+      "required": false
+    },
+    {
+      "id": "mekanism:advanced_induction_cell",
+      "required": false
+    },
+    {
+      "id": "mekanism:elite_induction_cell",
+      "required": false
+    },
+    {
+      "id": "mekanism:ultimate_induction_cell",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_induction_provider",
+      "required": false
+    },
+    {
+      "id": "mekanism:advanced_induction_provider",
+      "required": false
+    },
+    {
+      "id": "mekanism:elite_induction_provider",
+      "required": false
+    },
+    {
+      "id": "mekanism:ultimate_induction_provider",
+      "required": false
+    }
+  ]
+}

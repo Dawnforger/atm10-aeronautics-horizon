@@ -1,0 +1,9 @@
+{
+  "name": "minecraft.haste",
+  "effects": [
+    {
+      "id": "minecraft:haste",
+      "duration": 3600
+    }
+  ]
+}

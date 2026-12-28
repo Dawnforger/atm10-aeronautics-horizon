@@ -1,0 +1,17 @@
+{
+  "port_id": "moogs_soaring_structures",
+  "pkg_id": "moogs_soaring_structures",
+  "mode": "content",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 97,
+  "tests_summary": "logic: 5/5 passed; check.sh: passed (75274B .hmod, jar mss 2.2.0 verified); headless_test_runner: 11/11 steps passed, 0 log errors; real-worldgen probe: placed & located calcite_house, desert_pyramid, castle_tower, large_tower, volcano, and arena (after size 30->20 clamp)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/moogs_soaring_structures.hmod",
+  "gaps": [
+    "Horizon 0342a42 enforces vanilla minecraft:jigsaw Codec.intRange(0, 20) on `size` (crates/horizon-world/src/worldgen/structure/start.rs:344-365); mss:arena was clamped from size=30 to size=20 so it generates instead of becoming StructureKind::Unsupported.",
+    "Upstream jar declares LGPL-3.0 in META-INF/neoforge.mods.toml, META-INF/mods.toml, and fabric.mod.json, while port policy remains ARR_USE_JAR; upstream assets/mss (icon.png and ModMenu-only lang/en_us.json) and data/mss/moogs_structures/replace_vanilla.json are excluded.",
+    "Optional foreign biome refs (byg:*, biomesoplenty:*, #c:*) inside data/mss/tags/worldgen/biome/has_structure/*.json are already marked required:false and ignored when those mods are absent.",
+    "Requires the player's local MoogsSoaringStructures-universal-1.21-2.2.0.jar (SHA-512 1460cbb932e8...) staged in <game home>/jars/ for structure/*.nbt, unmodified loot_table/*.json, tags/worldgen/*.json, and trial_spawner/*.json."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "port_id": "ars_technica",
+  "pkg_id": "ars_technica",
+  "mode": "native",
+  "asset_policy": "ARR_USE_JAR",
+  "status": "verified",
+  "parity_pct": 42,
+  "tests_summary": "logic 8/8, FakeHost 4/4, check.sh 4/4 OK (0 warnings)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/ars_technica.hmod",
+  "gaps": [
+    "Upstream jar (ars_technica-1.21.1-2.7.6.jar, SHA-512 5b2e8f46...) is CurseForge-only (not indexed on Modrinth), so [[jar]] was removed from horizon-mod.toml to keep cargo-horizon-mod check passing; clean-room procedural 16x16 textures/models/lang are shipped instead (zero upstream assets copied).",
+    "Ars Nouveau is not ported: no live spell execution for the 11 glyphs, no Source Jar network for Source Motor / Transmutation Turret, no ManaCap/MANA_REGEN_EFFECT integration (full-set mana restore is tracked in mod state only), and no ars_nouveau:glyph / enchanting_apparatus / dye / sauce:armor_upgrade recipes.",
+    "Create is not ported: no rotational kinetic SU network for Source Motor, no create:mixing / grinding recipes, no Schematicannon speed boost mixin, and runic_spanner is a standalone item instead of a data component on create:wrench.",
+    "Curios slot API is not available on Horizon 0342a42 (spy_monocle zoom and transmutation_focus Fortune slot effects are pending).",
+    "GeckoLib animated models/renderers (processing entities, turret, relay), custom config GUIs (SourceMotorScreen, RelayTileScreen, RuneTileScreen, CooldownScreen), Ponder scenes, and upstream pocket_factory .ogg audio are not bundled (jukebox_song uses vanilla minecraft:music_disc.cat fallback).",
+    "Source Motor and Precise Relay runtime state is currently in-memory (not persisted to chunk/block-entity NBT across restarts); SIMPLE_DUNGEON 50% loot injection for pocket_factory is not yet wired."
+  ]
+}

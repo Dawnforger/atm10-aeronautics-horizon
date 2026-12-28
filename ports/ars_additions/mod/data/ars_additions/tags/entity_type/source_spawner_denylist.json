@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#ars_nouveau:jar_release_blacklist",
+      "required": false
+    },
+    {
+      "id": "#c:bosses",
+      "required": false
+    }
+  ]
+}

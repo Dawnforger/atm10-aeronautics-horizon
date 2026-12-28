@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "createpropulsion:wing",
+  "result": {
+    "id": "createpropulsion:copycat_wing",
+    "count": 4
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "mod_id": "ftbteams",
+  "namespaces": [
+    "ftbteams"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "ftbteams list"
+    },
+    {
+      "action": "assert_message",
+      "contains": "FTB Teams (all):"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams server create HeadlessTestTeam"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Created new server team 'HeadlessTestTeam'"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams list server_teams"
+    },
+    {
+      "action": "assert_message",
+      "contains": "HeadlessTestTeam"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams info server_id"
+    },
+    {
+      "action": "assert_message",
+      "contains": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "action": "command",
+      "cmd": "ftbteams server delete HeadlessTestTeam"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Deleted server team 'HeadlessTestTeam'"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*ftbteams",
+    "panicked at.*ftbteams"
+  ]
+}

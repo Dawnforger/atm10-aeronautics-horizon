@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "livingthings:lion",
+  "result": {
+    "id": "livingthings:cooked_lion"
+  },
+  "experience": 0.3,
+  "cookingtime": 100
+}

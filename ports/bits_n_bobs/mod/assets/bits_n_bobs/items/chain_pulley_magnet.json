@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "bits_n_bobs:block/chain_pulley/chain_pulley_magnet"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "mod_id": "createdeliveryrequired",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-e90478ec1a4a/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[CDR] Rank 1 (0/100 XP) | Balance: 0sp | Active contract: none | P2P links: 0 | Zones: 0\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='Rank 1' matched=True seen=['[CDR] Rank 1 (0/100 XP) | Balance: 0sp | Active contract: none | P2P links: 0 | Zones: 0', '[CDR] Rank 1 (0/100 XP) | Balance: 0sp | Active contract: none | P2P links: 0 | Zones: 0']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[CDR] Price check minecraft:diamond_block: contract=100sp, market=300sp\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='100sp' matched=True seen=['[CDR] Rank 1 (0/100 XP) | Balance: 0sp | Active contract: none | P2P links: 0 | Zones: 0', '[CDR] Rank 1 (0/100 XP) | Balance: 0sp | Active contract: none | P2P links: 0 | Zones: 0', '[CDR] Price check minecraft:diamond_block: contract=100sp, market=300sp', '[CDR] Price check minecraft:diamond_block: contract=100sp, market=300sp', '[CDR] Rank 1 (0/100 XP) | Balance: 0sp | Active contract: none | P2P links: 0 | Zones: 0']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[CDR] Priced fluids (1): fluid:minecraft:lava (contract=1sp, market=4sp)\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='fluid:minecraft:lava' matched=True seen=['[CDR] Rank 1 (0/100 XP) | Balance: 0sp | Active contract: none | P2P links: 0 | Zones: 0', '[CDR] Priced fluids (1): fluid:minecraft:lava (contract=1sp, market=4sp)', '[CDR] Priced fluids (1): fluid:minecraft:lava (contract=1sp, market=4sp)', '[CDR] Price check minecraft:diamond_block: contract=100sp, market=300sp', '[CDR] Rank 1 (0/100 XP) | Balance: 0sp | Active contract: none | P2P links: 0 | Zones: 0']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[CDR] Default potion ids (7): healing, regeneration, swiftness, strength, fire_resistance, night_vision, water_breathing\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='healing' matched=True seen=['[CDR] Default potion ids (7): healing, regeneration, swiftness, strength, fire_resistance, night_vision, water_breathing', '[CDR] Default potion ids (7): healing, regeneration, swiftness, strength, fire_resistance, night_vision, water_breathing', '[CDR] Priced fluids (1): fluid:minecraft:lava (contract=1sp, market=4sp)', '[CDR] Price check minecraft:diamond_block: contract=100sp, market=300sp', '[CDR] Rank 1 (0/100 XP) | Balance: 0sp | Active contract: none | P2P links: 0 | Zones: 0']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[CDR] Created delivery zone #17 at (0,69,0) radius 4.\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='radius 4' matched=True seen=['[CDR] Created delivery zone #17 at (0,69,0) radius 4.', '[CDR] Default potion ids (7): healing, regeneration, swiftness, strength, fire_resistance, night_vision, water_breathing', '[CDR] Priced fluids (1): fluid:minecraft:lava (contract=1sp, market=4sp)', '[CDR] Price check minecraft:diamond_block: contract=100sp, market=300sp', '[CDR] Rank 1 (0/100 XP) | Balance: 0sp | Active contract: none | P2P links: 0 | Zones: 0']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[CDR] Offers (10 total, showing top 5): #1 64x minecraft:brick (4\u2605, 1162m, 206sp) | #2 43x minecraft:iron_ingot (1\u2605, 539m, 430sp) | #3 10x minecraft:clay_ball (5\u2605, 1160m, 22sp) | #4 25x minecraft:netherite_ingot (3\u2605, 900m, 10500sp) | #5 24x minecraft:leather (4\u2605, 1136m, 103sp)\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_message",
+      "ok": true,
+      "detail": "needle='Offers' matched=True seen=['[CDR] Created delivery zone #17 at (0,69,0) radius 4.', '[CDR] Default potion ids (7): healing, regeneration, swiftness, strength, fire_resistance, night_vision, water_breathing', '[CDR] Priced fluids (1): fluid:minecraft:lava (contract=1sp, market=4sp)', '[CDR] Price check minecraft:diamond_block: contract=100sp, market=300sp', '[CDR] Rank 1 (0/100 XP) | Balance: 0sp | Active contract: none | P2P links: 0 | Zones: 0']"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [item.createdeliveryrequired.delivery_marker] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_inventory",
+      "ok": true,
+      "detail": "createdeliveryrequired:delivery_marker count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createdeliveryrequired:contractor\",\"loaded\":true,\"pos\":[0,64,0],\"state\":\"createdeliveryrequired:contractor[facing=north]\"}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createdeliveryrequired:market\",\"loaded\":true,\"pos\":[2,64,0],\"state\":\"createdeliveryrequired:market[facing=north]\"}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createdeliveryrequired:p2p_terminal\",\"loaded\":true,\"pos\":[4,64,0],\"state\":\"createdeliveryrequired:p2p_terminal[facing=north]\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createdeliveryrequired:p2p_link\",\"loaded\":true,\"pos\":[6,64,0],\"state\":\"createdeliveryrequired:p2p_link[facing=north]\"}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 64, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"createdeliveryrequired:admin_market\",\"loaded\":true,\"pos\":[8,64,0],\"state\":\"createdeliveryrequired:admin_market[facing=north]\"}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 8 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/66604bd97018516a\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4871 images in 4664 places (207 repeats share one)\nHorizon: block sprites: 1448 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 0.50s\nload pack tables: 0.60s\nload items: 0.78s\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: resources loaded in 0.8s; 43105 block states, 2781 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-createdeliveryrequired-1052808-51798.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: worldgen data loaded in 336.591528ms\nHorizon: live features ready in 403.299664ms\nHorizon: network recipes key: mods=6dc97a features=b328f2 packs=ac0889 resources=b98629 defaults=efdd70 recipes=401faf\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nmod aether: invalid data file data/aether/recipe/swet_banner.json skipped: recipe data/aether/recipe/swet_banner.json: 'minecraft:hide_additional_tooltip' is not a persistent component\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nHorizon: network recipes key: mods=05f547 features=ba0243 packs=2ab7e5 resources=0037e0 defaults=722130 recipes=1c6060\nHorizon: the network recipes are built (573 pack files, inert packs: false)\nrecipes: ingredient has no placement candidates; recipe cannot be placed: \"#aether:crafts_skyroot_planks\"\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 6.4
+}

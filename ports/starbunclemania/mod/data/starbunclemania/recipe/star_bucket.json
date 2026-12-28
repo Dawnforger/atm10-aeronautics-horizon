@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "GJG",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "J": "starbunclemania:fluid_jar"
+  },
+  "result": {
+    "id": "starbunclemania:star_bucket",
+    "count": 1
+  }
+}

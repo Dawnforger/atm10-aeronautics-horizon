@@ -1,0 +1,44 @@
+{
+  "mod_id": "mysticalcustomization",
+  "namespaces": [
+    "mysticalcustomization"
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "cmd": "mysticalcustomization status"
+    },
+    {
+      "action": "assert_message",
+      "contains": "Mystical Customization:"
+    },
+    {
+      "action": "command",
+      "cmd": "mysticalcustomization tiers"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mysticalagriculture:1"
+    },
+    {
+      "action": "command",
+      "cmd": "mysticalcustomization types"
+    },
+    {
+      "action": "assert_message",
+      "contains": "mysticalagriculture:resource"
+    },
+    {
+      "action": "command",
+      "cmd": "mysticalcustomization errors"
+    },
+    {
+      "action": "assert_message",
+      "contains": "0 errors"
+    }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*mysticalcustomization",
+    "panicked at.*mysticalcustomization"
+  ]
+}

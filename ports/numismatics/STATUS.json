@@ -1,0 +1,21 @@
+{
+  "port_id": "numismatics",
+  "pkg_id": "numismatics",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 62,
+  "tests_summary": "logic: 10 passed, 0 failed; FakeHost: 3 passed, 0 failed; cargo-horizon-mod check: OK (portable, 0 errors)",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/numismatics.hmod",
+  "gaps": [
+    "Horizon 0342a42 disallows assets/minecraft/font/default.json overrides in mods, so coin private-use bitmap font glyphs (\\uf011..\\uf016) are omitted and chat/tooltips render the currency symbol '\u00a4' instead.",
+    "Horizon 0342a42 disallows writing into foreign mod namespaces (data/create/tags/block/fan_transparent.json and data/create/tags/block/passive_boiler_heaters.json) without owning 'create', so those 2 Create compatibility tags are omitted.",
+    "Custom container GUIs/menus for Bank Terminal, Blaze Banker, Depositors, Vendor, and Salepoint are not yet implemented (interactions work via right-click/sneak-click and /numismatics commands).",
+    "Salepoint fluid/energy trade handlers, hopper/pipe automation capabilities (WorldlyContainer / NeoForge capabilities), and redstone comparator analog output hooks are not yet wired.",
+    "Create Ponder scenes (11 scenes), JEI ghost ingredient handler, ComputerCraft peripheral compat, and mixin-based Create bogey/portable-interface hooks are not supported in Horizon 0342a42.",
+    "Upstream block models reference create:block/{andesite,brass,creative}_casing textures and create:block/blaze_burner/block model, and crafting recipes reference create:* items; requires the Create port to be loaded for full visuals and crafting.",
+    "Upstream jar contains no standalone LICENSE file (only license = \"LGPL\" in META-INF/neoforge.mods.toml); attribution is preserved in NOTICE.",
+    "Sub-account CLI handlers are implemented in run_command() but not yet added to the registered COMMANDS usage list."
+  ]
+}

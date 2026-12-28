@@ -1,0 +1,124 @@
+{
+  "loader": "neoforge",
+  "meta": {
+    "modId": "arseng",
+    "displayName": "Ars \u00c9nergistique",
+    "version": "2.1.1-beta",
+    "license": "LGPLv3.0",
+    "authors": "90, dkmk100",
+    "displayURL": "https://github.com/62832/ArsEnergique",
+    "issueTrackerURL": "https://github.com/62832/ArsEnergique/issues",
+    "description": "Bringing magic to the digital age.\nAdds digital source storage, P2P transport and various other cross-compatibility improvements to Ars Nouveau and AE2.",
+    "dependencies": [
+      "ae2",
+      "ars_nouveau"
+    ]
+  },
+  "total_classes": 40,
+  "top_packages": {
+    "gripe._90.arseng.me.strategy": 8,
+    "gripe._90.arseng.part": 6,
+    "gripe._90.arseng.definition": 6,
+    "gripe._90.arseng.me.cell": 3,
+    "gripe._90.arseng.client": 3,
+    "gripe._90.arseng.mixin": 3,
+    "gripe._90.arseng.me.misc": 2,
+    "gripe._90.arseng.me.key": 2,
+    "gripe._90.arseng.block": 2,
+    "gripe._90.arseng.block.entity": 2,
+    "gripe._90.arseng.item": 2,
+    "gripe._90.arseng": 1
+  },
+  "interesting_classes": {
+    "events": [
+      "gripe/_90/arseng/me/cell/SourceCellHandler",
+      "gripe/_90/arseng/mixin/ScribesTileMixin",
+      "gripe/_90/arseng/mixin/WixieCauldronTileMixin",
+      "gripe/_90/arseng/mixin/EffectNameMixin"
+    ],
+    "block_entities": [
+      "gripe/_90/arseng/client/MESourceJarBlockEntityRenderer",
+      "gripe/_90/arseng/block/entity/SourceConverterBlockEntity",
+      "gripe/_90/arseng/block/entity/MESourceJarBlockEntity"
+    ],
+    "blocks": [
+      "gripe/_90/arseng/block/SourceConverterBlock",
+      "gripe/_90/arseng/block/MESourceJarBlock",
+      "gripe/_90/arseng/block/entity/SourceConverterBlockEntity",
+      "gripe/_90/arseng/block/entity/MESourceJarBlockEntity",
+      "gripe/_90/arseng/definition/ArsEngBlocks"
+    ],
+    "entities": [
+      "gripe/_90/arseng/block/entity/SourceConverterBlockEntity",
+      "gripe/_90/arseng/block/entity/MESourceJarBlockEntity"
+    ],
+    "items": [
+      "gripe/_90/arseng/definition/ArsEngItems",
+      "gripe/_90/arseng/item/SourceCellItem",
+      "gripe/_90/arseng/item/PortableSourceCellItem"
+    ],
+    "config": [
+      "gripe/_90/arseng/definition/ArsEngConfig"
+    ]
+  },
+  "assets_by_ns": {
+    "arseng": {
+      "models": 27,
+      "textures": 12,
+      "lang": 5,
+      "blockstates": 2,
+      "ae2guide": 1
+    }
+  },
+  "data_by_ns": {
+    "ars_nouveau": {
+      "tags": 3
+    },
+    "arseng": {
+      "recipe": 25,
+      "advancement": 12,
+      "loot_table": 2,
+      "tags": 2
+    },
+    "minecraft": {
+      "tags": 1
+    }
+  },
+  "recipe_types": {
+    "minecraft:crafting_shapeless": 12,
+    "ae2:storage_cell_disassembly": 10,
+    "ars_nouveau:enchanting_apparatus": 3
+  },
+  "lang_en_us_keys": 17,
+  "blockstate_ids_sample": [
+    "arseng:me_source_jar",
+    "arseng:source_acceptor"
+  ],
+  "blockstate_count": 2,
+  "item_ids_sample": [
+    "arseng:cable_source_acceptor",
+    "arseng:me_source_jar",
+    "arseng:portable_source_cell_16k",
+    "arseng:portable_source_cell_1k",
+    "arseng:portable_source_cell_256k",
+    "arseng:portable_source_cell_4k",
+    "arseng:portable_source_cell_64k",
+    "arseng:source_acceptor",
+    "arseng:source_cell_housing",
+    "arseng:source_p2p_tunnel",
+    "arseng:source_storage_cell_16k",
+    "arseng:source_storage_cell_1k",
+    "arseng:source_storage_cell_256k",
+    "arseng:source_storage_cell_4k",
+    "arseng:source_storage_cell_64k",
+    "arseng:spell_p2p_tunnel"
+  ],
+  "item_count": 16,
+  "icon_candidates": [],
+  "nested_jars": [],
+  "jar_file": "arseng-2.1.1-beta.jar",
+  "jar_path": "/home/dawn/Desktop/atm10A server files/mods/arseng-2.1.1-beta.jar",
+  "size_bytes": 123229,
+  "sha512": "4d6229c3c4f627e9804b2afdbeb58fedf172c70e8704b0fa91cfc4d5073bb13ede99b71cd35ee397a92b891a4f884b63bead4a7fbcbe8513fbc8f29c786f42c2",
+  "asset_policy": "PERMISSIVE_EXTRACT"
+}
